@@ -1,0 +1,717 @@
+10	*a)* *Roll a number of D12 equal to your Attribute. Count* *the number
+10	*b) Add any* {dan} *modifiers you have on the Item used in* *this Acti
+10	*c)* *Deal that much* {dan} *to the* «Melmoso»*.* Since it only has 1 
+10	*b)* Now, for the second part of the card (_Clumsy Bash_). *The* «Melm
+10	– The Attacked Character should use a Defensive Reaction card, such as
+10	*c)* *He strikes the target for (* {C2} {dan} *+2) . The Difficulty* *
+10	– The damage is equal to half of the number of Characters in the game 
+10	– As before, each Attacked Character should use a Defensive Reaction c
+10	►Esempio: Se un Personaggio si trova in {@10x10_23_1} space on Sheet *
+10	– If you are in Cover, gain 2 {arm} against the Attack. ■If the Enemy 
+10	*d)* Finally, let’s resolve the third part of the card (_Summon_). *Pl
+10	*d)* If you feel your damage is too low to take the _Murderer_ down, d
+13	Ogni Personaggio ottiene 1 {fato} and the *Fate* Help card.
+17	*Tutorial:* No person can brave Evershade alone. Fortunately, you have
+20	◆ (Richiede «Destrezza di Mano») *Pick the lock* – Go to A.
+20	◆ (Richiede «Atletica») *Break the lock* – Go to B.
+20	◆ *Ignore the lock and leave* – Go to C.
+20	None of them have the «Destrezza di Mano» keyword, so the first option
+21	For each Character, take one *Fate* token {fato} and put it in the Cha
+21	{KO} : Vai a 15 *Primo lancio di aiuto: Ecco come risolvere questo lan
+21	Check the results of all dice and count the number of successes (rolls
+21	In this Roll, you need to achieve {C} successes – the icon represents 
+21	Once you’re satisfied with the result, or decide to stop rerolling, Ch
+21	– If your score was {C} or more, go to entry 7.
+27	*Tutorial:* You’ve just gained some Terror ( {ter} )! These tokens rep
+27	◆ If all four slots are taken by {ter} , ignore the excess tokens.
+27	◆ If some slots are taken by Boons, discard a Boon before you slot in 
+27	After gaining {ter} , if all four slots now contain the {ter} tokens, 
+27	Most of these outcomes cause you harm and heal some of the {ter} . Som
+27	*Hint:* Some effects can prevent and heal {ter} .
+29	*Tutorial:* To draw a random Item, place all available Items in a bag,
+29	Each Character moves their _Club_ / _Staff Sling_ Item from their Pouc
+32	It’s easy to get lost in a web of small, nearly identical alleyways. T
+33	dangerous opponent with just your traveling stick. But you will come t
+33	◆ *Prima prendete un’arma migliore* – Running to the confused
+33	housecarl at the entrance and coming back with a good weapon will not 
+51	With the high wall surrounding the town on all sides, you realize the 
+64	*c)* If {C} is 4 or more, place _Rally_ (EC01) at the end of the Enemy
+64	*h)* Place the _Mysterious Murderer_ (model 30) in a space marked with
+64	*j)* Place all Party members in chosen spaces marked with {@10x9_19_1}
+65	*c)* If {C} is 4 or more, place _Rally_ (EC01) at the end of the Enemy
+65	*g)* Place the _Mysterious Murderer_ (model 30) in a space marked with
+65	*i)* Place all Party members in chosen spaces marked with {@10x9_19_1}
+70	*c)* Set HP for the _Mysterious Murderer_ on the HP dial.
+70	*d)* If {C} is 4 or more, place _Rally_ (EC01) at the end of the Enemy
+70	*h)* Place the _Mysterious Murderer_ (model 30) in a space marked with
+70	*i)* Place {C} +1 _Mudlings_ (model 31) in the spaces marked with {@10
+75	Gain the _Noble’s Signet_ Item. Then:
+79	*Tutorial:* You have just gained your first Boon! Boons represent vari
+79	– If you cannot add a Boon, because some slots are taken by {ter} , re
+83	◆ *Fermatevi e riprendete più tardi* – Leave the components on the tab
+85	◆ *Fermatevi e riprendete più tardi* – Leave the components on the tab
+90	◆ *Keep studying the view* – You hope this won’t be an af-
+90	front to the impatient patrician. Vai a 102.
+95	◆ *Fermatevi e riprendete più tardi* – Leave the components on the tab
+112	◆ *Tell him all the truth* – «You will reveal the entire story» «about
+112	◆ *Tell him a part of the truth* – You will only tell him
+112	you have proof of a crime committed by one of the other patricians, an
+112	◆ *Refuse to tell him anything* – In return for your services,
+112	you will ask him to promise you a favor: one that won’t be difficult o
+114	– *Insert the Advancement token into slot 1* of one of your three Adva
+115	◆ (Requires a marker in your space) *Ask him to reveal* *in return eve
+115	he in mourning? What exactly does he want you to find there? Vai a 121
+115	◆ (Requires: «Cittadino» or «Inganno») *Haggle for some* *money as an 
+118	◆ (Requires a marker in your space) *Ask him to reveal* *in return eve
+118	he in mourning? What exactly does he want you to find there? Vai a 121
+118	◆ (Requires: «Cittadino» or «Inganno») *Haggle for some* *money as an 
+119	A Character with «Cittadino» or «Inganno» Rolls for *CAR* {D8} , +1 da
+121	◆ (Requires: «Cittadino» or «Inganno») *Haggle for some* *money as an 
+123	◆ (Requires: «Cittadino» or «Inganno») *Haggle for some* *money as an 
+125	*Tutorial:* Remember to always take the first redirection for which yo
+126	◆ (Requires a unanimous decision from all players) *Pick a person to r
+126	◆ *Let the Divinum make the choice* – Pick a random Character (roll a 
+127	Move the Danger model to a connected space with a {@10x10_16_1} . Pren
+129	*1-5* – Move the Danger model to the {@10x9_19_1} space.
+129	*6-8* – Move the Danger model to the {@10x10_16_1} space.
+131	◆ (Pay 1 brill) *Pay for her funeral* – Vai a 134.
+131	◆ *Refuse to pay* – The priest nods grimly. He says her
+131	body will be sent to the pits where the beggars, vagabonds and crimina
+136	*b)* Roll a *d10* and check the result below:
+138	Most outlaws are soon vanquished. The rest flee the area.
+140	◆ (Richiede «Distanza») *Shoot the shadow* – At this distance
+140	and in dim light, you’d have to count on a higher power to guide your 
+140	◆ *Leave the wagons and chase the shadow* – Tira su *AGI* o *FOR* {D8}
+141	◆ *Let the young spy go* – You pretend the boy knocked
+141	you to the ground and let him run. Then, there’s nothing left but to r
+141	◆ *Hand the young spy over to the grain merchants* –
+141	The merchants are glad you caught one of the outlaws. They tie him dow
+143	*a)* Place Sheet *4* in the right slot of the Registro della Storia.
+143	*b)* Place an Enemy Effect token in a space with {@10x10_21_1} .
+143	*d)* If {C} is 4 or more, place _Spur_ (EC02) at the end of the Enemy 
+143	*g)* Choose unused Character models (4-19) to represent the _Rogue_ an
+143	*h)* Place {C} +2 _Goons_ (model 29) in the lowest-numbered spaces mar
+143	*i)* Place all Party members in spaces marked with {@10x10_16_1} . *j)
+144	◆ (Lose all brill) *Give them all your coin* – Vai a 127.
+144	◆ (Requires a Quest model in the _Foothills Camp_ space) *Warn them* –
+144	◆ (Requires no «Nobile») *Try to convince them you’re also* *simple pe
+145	◆ *Rush to help the mercenaries* – Vai a 154.
+146	*b)* Place an Enemy Effect token in a space with {@10x10_21_1} .
+146	*d)* If {C} is 4 or more, place _Spur_ (EC02) at the end of the Enemy 
+146	*g)* Choose unused Character models (4-19) to represent the _Rogue_ an
+146	*h)* Place {C} +2 _Goons_ (model 29) in the lowest-numbered spaces mar
+146	*i)* Place all Party members in spaces marked with {@10x10_16_1} . *j)
+147	◆ *Attack him and his men* – Vai a 143.
+147	◆ *Ask him how they are better than the merchants if* *they sell the g
+147	◆ *Tell him the city needs the grain badly* – Vai a 137.
+147	◆ *Promise to stop helping the grain merchants* – Vai a 149.
+154	*b)* Place an Enemy Effect token in a space with {@10x10_21_1} .
+154	*d)* If {C} is 4 or more, place _Spur_ (EC02) at the end of the Enemy 
+154	*g)* Choose unused Character models (4-19) to represent the _Rogue_ an
+154	*h)* Place {C} +1 _Goons_ (model 29) in the lowest-numbered spaces mar
+154	*i)* Place all Party members in spaces marked with {@10x10_16_1} . *j)
+156	◆ *Trade* – With so many people heading up and down
+156	the trail, there’s plenty of lightly used equipment to buy here. Vai a
+156	◆ (Requires a Quest model in the _Mountain Pass_ space) *Look for the 
+156	◆ (Requires only one marker in this space) *Approach* *the strange whi
+159	◆ *Tell them you need more time* – The mercenaries
+159	grunt hearing this, but the merchants agree to give you more time. Vai
+162	◆ *Refuse* – She hopes you will reconsider and come back. Vai a 165.
+165	◆ *Trade* – With so many people heading up and down
+165	the trail, there’s plenty of lightly used equipment to buy here. Vai a
+165	◆ (Requires a Quest model in the _Mountain Pass_ space) *Look for the 
+165	◆ (Requires only one marker in this space) *Approach* *the strange whi
+167	◆ (Pay 1 brill) *Buy his map* – Vai a 169.
+168	◆ ) *Direct him toward his home* – Go (Requires {M+G} to 151.
+168	◆ *Convince him to forget the past and take care of* *the present* – T
+168	◆ : Vai a 156. *Leave him for now* – {M+W} or {M+R} Otherwise, vai a 1
+170	◆ (Richiede «Rurale» o «Sopravvivenza») *Make a new rope from* *the re
+170	◆ *Study the landscape beyond the cliff* – Vai a 172.
+171	◆ (Richiede «Rurale» o «Sopravvivenza») *Make a new rope from* *the re
+171	◆ *Study the landscape beyond the cliff* – Vai a 172.
+175	◆ (Requires fewer than 2 markers in this space) *Inspect* *the stream*
+176	Choose one Character with «Dwerg» or «Orientamento». This Character Ro
+177	◆ *Use the boat to go downstream* – Tira su *AGI* {D8} , +1 dado: «Rur
+180	Ascending the narrow path toward the peak, you encounter a villager wh
+180	◆ (Requires a Quest model in the _Foothills Camp_ space) *Warn the out
+182	Tira su *FOR* {D10} , +1 dado: «Comando», «Arte della Guerra» then div
+185	{M+G} : There’s nothing more left here; Take an Action from Sheet *3*.
+192	Each Character separately Rolls for *AGI* {D9} , +1 dado: «Armatura», 
+196	◆ *Make an offering to the Lady* – It’s customary to leave
+196	an offering before asking the goddess for a favor. Place any number of
+196	◆ *Pray for the Lady to help Lioreth* – Vai a 197.
+196	◆ *Pray for the Lady to grant you her boon* – Vai a 244.
+197	A chosen Character with «Clero» makes a *CAR* Roll – add 1 {suc} to th
+200	*d)* If {C} is 4 or more, place _Spur_ (EC02) at the end of the Enemy 
+200	*g)* Build the Initiative bag with {C} dual tokens, 1 white token and 
+201	*b)* Place {C} +1 _Goons_ (model 29) in the lowest-numbered spaces mar
+201	*c)* Choose unused Character models (4-19) to represent the _Rogue_ an
+201	*d)* Place all Party members in the spaces marked with {@10x9_19_1} . 
+203	*b)* Place an Enemy Effect token in a space with {@10x10_21_1} .
+203	*d)* If {C} is 4 or more, place _Spur_ (EC02) at the end of the Enemy 
+203	*g)* Choose unused Character models (4-19) to represent the _Rogue_ an
+203	*h)* Place {C} +2 _Goons_ (model 29) in the lowest-numbered spaces mar
+203	*i)* Place all Party members in spaces marked with {@10x10_16_1} . *j)
+204	*a)* Choose unused Character models (4-19) to represent the _Rogue_ an
+204	*b)* Place {C} +2 _Goons_ (model 29) in the lowest-numbered spaces mar
+204	*c)* Place all Party members in spaces marked with {@10x9_19_1} . Vai 
+205	◆ *Convince them to give up without a fight* – Tira su *CAR* {D11} , +
+206	Discard {suc} _Goons_ of your choice from the Sheet.
+211	*f)* Gain the _Tablet of Flame_ Item.
+212	*g)* Place the Party model in the _Squalid District_ space.
+215	◆ *Give the old inn a wide berth* – Take an Action from Sheet *3*.
+217	◆ *Conjure a protective shield to stop the blows* – Tira su *INT* {D10
+217	◆ *Break the door down and escape* – Tira su *FOR* {D10} , +1 dado: «A
+217	◆ *Stand your ground and protect yourself as well as* *you can* – Each
+217	{OK2} : Nothing happens. When all Characters have Rolled, vai a 194.
+217	{KO} : Receive 6 {dan} reduced by your *AGI*. When all Characters have
+218	◆ *Agree* – Ilsi promises not to be a nuisance and gets on
+218	the cart. Place the _Ilsi_, _Child Beggar_ (ItW C02) card in your *Par
+218	◆ *Refuse* – The woman is saddened. Vai a 222.
+221	◆ *Agree* – Ilsi looks scared, but she climbs onto the cart
+221	without a word of complaint. Place the _Ilsi_, _Child Beggar_ (ItW C02
+221	◆ *Ask why they lack food* – Vai a 218.
+221	◆ *Refuse* – The woman is saddened. Vai a 222.
+222	◆ *Trade* – Many people here are desperate and hungry,
+222	selling off their family heirlooms to anyone with gold to spare. Vai a
+222	◆ *Ask them about the nearby lands* – Vai a 213.
+227	◆ *Study the landscape beyond the cliff* – Vai a 172.
+228	◆ *Study the landscape beyond the cliff* – Vai a 172.
+230	◆ (Pay 1 brill) *Stay a while in the inn* – Vai a 231.
+230	◆ {C} brill) *Exchange your cart for fast horses* – (Pay Vai a 232.
+231	{M-M} : Place a Quest model in the _Decrepit Inn_ space.
+233	*1-5* – Move the Danger model to the {@10x9_19_1} space. *6-8* – Move 
+235	◆ *Share the meal with her* – Vai a 236.
+235	◆ *Don’t share* – These are your rations! She should have
+236	◆ *Let her sleep* – Continue resolving the *Camp Sheet*.
+243	◆ *Make an offering to the Lady* – Place any number of brill or non-ba
+243	◆ *Pray for the Lady to grant you her boon* – Vai a 244.
+244	If there are fewer than {C} tokens in this space, vai a 199.
+246	◆ (Pay 1 brill requires _Lioreth, the Wounded Apprentice_ Camp card) *
+246	◆ *Sell Lioreth to the crone* – Gain 5 brill. Vai a 247.
+251	◆ (Requires unanimous agreement from all players) *Murder Lioreth in h
+251	her Divinum is so tempting… Vai a 158.
+251	◆ *Allow Lioreth to heal you* – Discard one «Ferita» Condition from on
+255	*e)* Place the Party model in the {@10x9_19_1} space.
+255	*h)* Place 1 brill token, representing a Survivor, spaces marked with 
+257	◆ *Climb along the outer wall* – Tira su *AGI* {D9} , +1 dado: «Atleti
+257	{OK4} : Move the Party model to the space on the other side of the das
+257	{OK2} : Move the Party model to the space on the other side of the das
+259	◆ *Kill him and use the rope* – Discard 1 Survivor from the Survivor p
+259	◆ *Convince him to let you use the rope* – Tira su *CAR* {D9} , +1 dad
+259	{OK2} : Place an Empty space token on the dashed line. Take an Action 
+259	{KO} : Progress the Time token by 1. Take an Action from Sheet *14*.
+260	{KO} : Gain 1 «Ferita» Condition and 1 {ter} . When all Characters fin
+260	Place the Party model in the closest space without a marker. If all sp
+261	◆ ) *Tend to Lioreth’s wounds* – Mark *H* (Requires {M-H} in the Regis
+261	◆ (Requires unanimous agreement from all players) *Murder Lioreth in h
+262	◆ *Push through the flames* – Tira su *AGI* {D8} , +1 dado: «Atletica»
+262	{OK4} : Move the Party model to the space on the other side of the lin
+262	{OK2} : Move the Party model to the space on the other side of the lin
+262	{KO} : Progress the Time token by 1. Take an Action from Sheet *14*.
+264	◆ *Get past the guards and into the gardens* – Tira su *INT* {D9} , +1
+264	{OK3} : Place an Empty space token on the dashed line. Take an Action 
+264	{OK2} : Place an Empty space token on the dashed line. Resolve {KO} .
+265	*a)* Set the _Candles_ Time token to 3 candles.
+265	*b)* Place markers in all spaces adjacent to spaces with markers (rega
+265	*c)* Discard any empty space and brill tokens from spaces with markers
+265	*d)* If the Party model is now in a space with a marker: Each Characte
+266	◆ *Neutralize the alchemical fire* – Tira su *INT* {D9} , +1 dado: «Al
+266	{OK3} : Place an Empty space token on the dashed line. Take an Action 
+266	{OK2} : Place an Empty space token on the dashed line. Progress the Ti
+268	◆ *Disperse the onlookers* – Tira su *FOR* {D9} , +1 dado: «Intimidazi
+268	{OK3} : Place an Empty space token on the dashed line. Take an Action 
+268	{OK2} : Place an Empty space token on the dashed line. Progress the Ti
+271	◆ (Requires unanimous agreement from all players) *Murder Lioreth in h
+273	◆ *Build a ramp out of the rubble and head up* – Tira su *AGI* o *INT*
+273	{OK3} : Place an Empty space token on the dashed line. Take an Action 
+273	{OK2} : Place an Empty space token on the dashed line. Resolve {KO} .
+275	◆ *Solve the riddle* – Tira su *CAR* o *INT* {D9} , +1 dado: «Cittadin
+275	{OK3} : Place an Empty space token on the dashed line. Take an Action 
+275	{OK2} : Place an Empty space token on the dashed line. Progress the Ti
+296	◆ *Report to her the crime committed by Valerius* – Vai a 299.
+296	◆ *Ask her why she won’t send her Moonshields to search* *the corridor
+296	◆ *Leave* – You agree to be on the lookout for anything
+296	that could help your order. Segna *N* nel Registro della Storia. Take 
+300	◆ (Pay 1 brill) *Buy spelunking tools and supplies* – Place the _Torch
+300	◆ (Pay 1 brill) *Buy trinkets* – Take any available Item and place it 
+300	◆ ) *Find information about the other* (Requires {M+B} *group* – Vai a
+300	◆ *Gather rumors* – Progress the Time token by 1. Vai a 303.
+300	◆ *Shop for armor* – Progress the Time token by 1. Draw 1 random Item,
+300	Item. You may buy any of them for 2 brill. Then, place the rest back i
+300	◆ *Shop for weapons* – Progress the Time token by 1. Draw 2 random , I
+300	◆ *Sell your items* – Discard any number of non-basic, non-quest Items
+300	◆ *Leave the market* – If {M-F} and there’s no marker in this space, v
+304	◆ *Follow the man* – Progress the Time token by 1. Vai a 305.
+309	◆ *Tell him you just found him suspicious* – Vai a 317.
+312	◆ *Hand the tablet over to the authorities and demand* *a reward* – Ga
+312	◆ *Leave the tablet hidden in the alley* – Take an Action from Sheet *
+317	“Please, I just wanted to earn some coin and do the right thing. I’m n
+317	◆ *Hand him and the tablet over to the Graywatch and* *demand a reward
+317	◆ *Set him free* – Take an Action from Sheet *5*.
+320	◆ *Help the mage mend the structure* – Tira su *INT* {D9} , +1 dado: «
+325	◆ *Try to bring some order* – Tira su *CAR* {D10} , +1 dado: «Comando»
+330	*1-2* The crowd is out for blood, and you’re the one
+330	they blame. Each Character gains 1 «Ferita» Condition and 2 {ter} .
+330	*3-4* Despite your best efforts, many choose to criticize
+330	*8-9* Some people you’ve saved stop you to personally
+330	*10-11* Many look to you as their savior. Each Character gains 1 chose
+330	*12-14* Countless people praise you as you walk among
+330	those you saved. Each Character gains 1 chosen Greater Boon and 1 {fat
+330	*15+* Countless people praise you, and some of those
+331	◆ *Help the medic* – Tira su *INT* {D10} , +1 dado: «Alchimia», «Medic
+331	{OK2} : Add 2 Survivors to the Survivor pool OR each Character discard
+350	◆ *Wait…* – Progress the Time token by 1. Vai a 350.
+360	*c)* If {C} is 4 or more, place _Spur_ (EC02) at the end of the Enemy 
+360	*d)* Set HP for the _Rogue_ and _Mage_ on the HP dials. Add 5 addition
+360	*f)* Place {C2} +3 _Goons_ (model 29) in the lowest-numbered spaces ma
+360	*g)* Choose unused Character models (4-19) to represent the _Rogue_ an
+360	*h)* Place all Party members in spaces marked with {@10x9_19_1} . Sceg
+360	◆ *Rush to fight* – Build the Initiative bag with {C} dual tokens, 2 w
+360	◆ *Run toward the boarding planks and try to push* *them away* – Tira 
+363	Build the Initiative bag with {C} dual tokens, 2 white tokens and 3 bl
+364	Ponile il token Spazio Pericoloso (­5HP) sul gradino superiore. Build 
+365	Build the Initiative bag with {C} dual tokens, 1 white token and 4 bla
+366	◆ *Fermatevi e riprendete più tardi* – Leave the components on the tab
+370	◆ *Look for a way to the western districts* – Vai a 378.
+370	◆ *Look for the House of Healing* – Vai a 417.
+370	◆ *Ignore the situation and walk away* – Take an Action from Sheet *11
+371	◆ *Look for a way to the western districts* – Vai a 378.
+371	◆ *Ignore the situation and walk away* – Take an Action from Sheet *11
+372	◆ *Sneak into the garrison and open the gate* – Tira su *AGI* {D8} , +
+372	◆ *Help the crowd to break down the gate* – Tira su *FOR* {D8} , +1 da
+372	◆ *Scare the watchmen by pretending a huge force of* *protesters is he
+372	◆ *Change your mind and help the Graywatch* – Vai a 375.
+372	◆ *Change your mind and leave* – Take an Action from Sheet *11*.
+373	◆ *Look for a way to the western districts* – Vai a 378.
+373	◆ *Look for the House of Healing* – Vai a 417.
+375	◆ *Convince the crowd to disperse* – Tira su *CAR* {D8} , +1 dado: «Ci
+375	◆ *Intimidate the crowd to disperse* – Tira su *FOR* {D8} , +1 dado: «
+375	◆ *Scare the crowd by pretending the fires are heading* *this way* – T
+375	◆ *Change your mind and help the people* – Vai a 372.
+375	◆ *Change your mind and leave* – Take an Action from Sheet *11*.
+377	Each Character receives 4 {dan} reduced by their *FOR*.
+390	◆ ) (Requires a Quest model in this space and {M+K} *Attend the annive
+393	◆ *Fermatevi e riprendete più tardi* – Leave the components on the tab
+395	If you have the _Exquisite Regalia_ Item, vai a 396.
+395	If you have the _Ceremonial Fur Cap_ Item, vai a 397.
+395	If you have the _Fashionable Circlet_ Item, vai a 398.
+395	If you have the _Formal Robe_ Item, vai a 399.
+396	If you have the _Ceremonial Fur Cap_ Item token, vai a 397. If you hav
+397	If you have the _Fashionable Circlet_ Item token, vai a 398. If you ha
+398	If you have the _Formal Robe_ Item token, vai a 399. Vai a 405.
+402	◆ (Pay 5 brill) *Buy* «Mace of Divine Light» – Gain the _Mace_ _of Div
+402	◆ (Pay 3 brill) *Buy* «Tablet of Flight» – Gain the _Tablet of_ _Fligh
+402	◆ (Pay 3 brill) *Buy* «Diadem of Flame» – Gain the _Diadem_ _of Flame_
+402	◆ ) *Ask about an object that came* (Requires {M+C} *from below* – Vai
+405	{M+A} : We have information about the affair between the pa-
+405	trician Lucia Stillwater and her housemaiden who is now blackmailing h
+405	{M+B} : We know Corvus Thom steals the grain intended for
+405	{M+C} : Due to recent events, Aelian Mirev is not attending
+405	{M+D} : Desmod clashed with Valerius while trying to obtain
+405	a Vestigial. Maybe we can take advantage of this situation.
+405	{M+E} : We’ve made an enemy of Garrick Waylen. It’s best to
+405	{M+L} : Security seems to be extremely tight, with guards and
+405	servants checking every visitor carefully. The guests are impatient an
+408	*d)* If you have the _Elegant Shoes_ Item, vai a 395. If you have the 
+410	◆ *Approach the patrician’s house* – Vai a 426.
+412	◆ *Question the man* – Tira su *INT* {D8} , +1 dado: «Inganno», «Intim
+417	◆ (Requires a Quest model in this space) *Visit Lioreth* – Vai a 411.
+417	◆ (Requires _Touch_) *Consult the priests of Erid* – Go to *P16* in th
+420	If you have the _Herbs_ Item, vai a 436.
+421	◆ *Free the sick* – Tira su *FOR* {D8} , +1 dado: «Atletica», «Close» 
+423	Each Character receives 6 {dan} reduced by their *FOR*.
+425	I locali ti fanno un esame accurato, giudicando il tuo valore in brill
+426	◆ ) (Requires the _Map Vestigial_ Item and {M+P} *Prove your business 
+427	◆ *Accept and take the invitation to the anniversary* *feast* – Vai a 
+427	◆ *Tell him you need to think about it* – Vai a 429.
+428	*d)* Gain the _Exquisite Regalia_ Item, if you don’t have it yet.
+428	◆ *Go there immediately* – Place the Party model in the _Piazza_ space
+428	◆ *Do something else first* – Take an Action from Sheet *11*.
+429	◆ *Accept and take the invitation to the anniversary* *feast* – Vai a 
+429	◆ *Fight your way out of the mansion* – Vai a 435.
+430	◆ (Requires a Quest model in this Location) *Look for* *Ilsi* – Tira s
+436	◆ ) *Sell the herbs* – Discard (Requires _Herbs_ the _Herbs_ Item. Gai
+440	◆ (Pay 4 brill) *Buy a* «Tablet of Flight» – Gain the _Tablet of_ _Fli
+440	the blood of the previous owner. Gain 1 random Item. Then, scegliete d
+440	◆ (Pay 2 brill) *Buy looted weapon* – A fixture that
+440	kept it attached to the wall of some nobleman’s house hangs from the h
+440	◆ *Sell your items* – Discard any number of non-basic, non-quest Items
+441	◆ *Accept and take the invitation* – Vai a 473.
+441	◆ *Refuse and leave* – Their offer remains standing, should
+441	you ever change your mind. If there’s no marker in this space, place o
+443	◆ *Agree to listen to his plan* – Vai a 441.
+443	◆ *Leave* – If there’s no marker in this space, place one here. Take a
+451	◆ *Turn back and walk away* – Vai a 453.
+452	◆ *Rush to catch the basket* – Tira su *AGI* {D10} , +1 dado: «Atletic
+452	◆ *Leave* – She’ll soon forget she lost it anyway! Take any Action fro
+453	◆ *Follow the man* – Progress the Time token by 1. Vai a 551.
+460	◆ *Navigate the fires trying to reach the Artisan District* – Vai a 46
+460	◆ ) *Visit the warehouse you fought* (Requires {M+F} *in* – Vai a 469.
+461	◆ *Search the ruined warehouses for the entrance to* *the tunnels* – V
+461	◆ *Navigate the fires trying to reach the Artisan District* – Vai a 46
+461	◆ (Requires a marker in this space) *Use the secret passage* – Vai a 4
+461	◆ ) *Visit the warehouse you fought* (Requires {M+F} *in* – Vai a 469.
+469	◆ *Explore the rest of the district* – Vai a 460.
+470	◆ (Requires a Quest model in this space) *Look for the* *hideout of th
+472	◆ *Pretend it wasn’t you* – Vai a 477.
+472	◆ *Admit it was you but explain you had no choice* – Vai a 478.
+472	◆ *Admit it was you, and tell them you’ll kill them too* *if they give
+473	◆ *Go there immediately* – Place the Party model in the _Piazza_ space
+473	◆ *Do something else first* – Take an Action from Sheet *11*.
+474	◆ *Pretend it wasn’t you* – Vai a 477.
+474	◆ *Admit it was you but explain you had no choice* – Vai a 478.
+474	◆ *Admit it was you, and tell them you’ll kill them too* *if they give
+480	◆ *Retrace your path back to the warehouse district* – Place the Party
+480	◆ (Requires a Quest model in this space) *Find someone who knows somet
+481	◆ *Agree* – Discard the _Map Vestigial_ Item. Gain 2 brill. Discard a 
+483	◆ *Tell him you know he’s lying* – Vai a 485.
+483	◆ *Agree* – Discard the _Map Vestigial_ Item. Gain 2 brill. Discard a 
+489	◆ (Requires no markers in this space) *Refuse and go to* *Aelian’s hou
+489	◆ (Richiede «Touch») *Refuse and consult the priests of* *Erid* – Go t
+489	◆ (Richiede «Memories») *Refuse and visit a cemetery* – Go to P54 in t
+490	{M+N} and you have the _Map Vestigial_ Item: Vai a 489. Scegliete:
+490	◆ (Requires no markers in this space) *Approach the patrician’s house*
+490	◆ (Requires a brill token in this space) *Return to the* *Moonshields*
+490	◆ (Richiede «Touch») *Consult the priests of Erid* – Go to P16 in the 
+490	◆ (Richiede «Memories») *Visit a cemetery* – Go to P54 in the _Player’
+491	◆ Item) *Prove your busi-* (Requires the _Map Vestigial_ *ness is extr
+492	◆ *Lie that you know* – Tira su *CAR* {D8} , +1 dado: «Antico», «Ingan
+492	◆ *Admit you don’t know* – Vai a 494.
+493	◆ *Lie that you don’t know* – Tira su *CAR* {D8} , +1 dado: «Antico», 
+494	◆ *Agree and hand the Vestigial over* – Vai a 497.
+494	◆ *Refuse and keep the Vestigial* – Vai a 486.
+496	◆ *Tell Aelian he needs to support your accusation* *against Valerius,
+496	◆ *Swear to Aelian you will destroy the Vestigial if* *he supports you
+496	◆ *Tell Aelian you want money and riches, or else you’ll* *reveal the 
+499	*d)* Gain the _Elegant Shoes_ Item if you don’t have it yet. Nota: Ora
+499	◆ *Go there immediately* – Place the Party model in the _Piazza_ space
+499	◆ *Do something else first* – Take an Action from Sheet *11*.
+502	{KO} : Receive 5 {dan} reduced by your *AGI*. Once all Characters fini
+510	◆ (Requires no marker in this space) *Shop for armor* – Place a marker
+510	◆ (Requires no marker in this space) *Shop for weapons* – Place a mark
+512	◆ (Pay 4 brill) *Fly with them* – Vai a 513.
+512	◆ *Go back to the market* – Vai a 510.
+521	◆ (Requires the _Map Vestigial_ Item and a brill token in this space) 
+522	*d)* Gain the _Ceremonial Fur Cap_ Item.
+522	◆ *Go there immediately* – Place the Party model in the _Piazza_ space
+522	◆ *Do something else first* – Take an Action from Sheet *11*.
+533	◆ *Tell him you first want to finish something* – If there are no mark
+534	◆ Item) *Give him the* (Requires the _Map Vestigial_ *Vestigial* – Vai
+534	◆ ) *Tell him you found the Vestigial* (Requires {M+R} *in the archive
+534	◆ *Tell him you have nothing but information that* *could help other g
+535	{M+X} or you have the _Darien Cazad_ Companion card: Vai a 538.
+535	{M+P} and you have the _Map Vestigial_ Item: Vai a 539. Vai a 540.
+539	◆ *Show the Vestigial to Valerius and explain its meaning* – Vai a 543
+539	◆ *Jump into the ancient slimy gutter* – Vai a 541.
+541	{OK3} : Place an Activation token on your Character board and the boar
+541	{OK1} : Place an Activation token on your Character board,
+545	◆ (Pay 1 brill, requires a Quest model in this space) *Seek* *out info
+545	◆ (Pay 1 brill) *Seek out information about the patricians of Whitewel
+545	◆ (Pay 1 brill, requires «Legacy») *Seek out information* *about your 
+545	◆ *Use the top of the wall to circumvent the fires* – Vai a 548.
+550	◆ ) *Look for the hideout of the other* (Requires {M+B} *team* – This 
+551	Place the Party model in the _Warehouses_ space. Poi scegliete:
+552	Progress the Time token by 3 reduced by {suc} .
+553	◆ *Look again* – This is bound to take time! Roll for *INT*
+563	Discard a Quest model from this space. Place a Quest model in the _Ind
+563	{dan} , reduced by their *AGI*. *Note:* Look for a different power in 
+565	◆ *Accept and take the invitation* – Vai a 566.
+565	◆ *Tell him you need to think about it* – If there are no markers in t
+566	◆ *Go there immediately* – Place the Party model in the _Piazza_ space
+566	◆ *Do something else first* – Take an Action from Sheet *11*.
+600	If you have the _Erid’s Headband_ Item, go to *P27* in the _Player’s H
+600	◆ (Pay 1 brill, requires: «Cittadino» or «Terre di Mezzo») *Grease* *s
+600	◆ ) *and* (requires ) *Visit* (Requires {M+D} {M-M} and {M-S} *the sur
+601	◆ ) *and* (requires ) *Visit* (Requires {M+D} {M-M} and {M-S} *the sur
+603	◆ *Convince him to stand down* – Tira su *INT* or *CAR*
+603	◆ *Disarm him* – Tira su *FOR* o *AGI* {D8} , +1 dado: «Intimidazione»
+605	◆ *Drag Sil back to Cazad’s mansion to face the lord* –
+605	He betrayed the trust of Cazad’s son and likely caused his death! A cr
+605	◆ *Refuse his request and leave him* – You have your
+605	own problems. You can’t be found helping an outlaw. Take any Action fr
+605	◆ *Accept and deliver the message* – He went through
+605	great danger to build a future for Brigi and himself. They deserve to 
+607	*a)* Place the Party model in the _Cazad’s Mansion_ space.
+612	◆ Item) *Throw a torch down* (Requires the _Torch_ *the hole* – Discar
+618	◆ (Pay 1 brill) *Buy spelunking tools and supplies* – Place the _Torch
+618	◆ (Pay 1 brill) *Buy trinkets* – Take any available Item and place it 
+618	◆ *Leave* – You come back down, trying to ignore the killing
+618	stares of the crane crew who need to work the winches again. Vai a 650
+648	Each Character with *MOB* 4 rolls *D12*, and each Character with highe
+650	◆ *Search the landing point* – Progress the Time token by 1. Vai a 651
+650	◆ *Return topside to resupply* – You realize you have not siete prepar
+650	◆ or _Discovery_ «1» or _Discovery_ «2» slot (Requires {M+X} marked on
+650	achieved enough to fulfill your end of the bargain! If the Discovery 2
+650	◆ *Go into the corridors* – Take an Action from Sheet *8*.
+655	◆ *Inspect the statues* – Progress the Time token by 1. Vai a 656.
+655	◆ *Learn from the disarmed traps* – Vai a 657.
+655	◆ *Leave the area* – Take an Action from Sheet *8*.
+661	◆ *Inspect the statues* – Progress the Time token by 1. Vai a 656.
+661	◆ *Leave the area* – Take an Action from Sheet *8*.
+670	◆ *Search the dead* – If you don’t have «Indagine», «Destrezza di Mano
+670	◆ *Leave the area* – Take an Action from Sheet *8*.
+672	◆ *Tie him up and leave him on the platform* – Tira su *FOR* {D9} , +1
+672	◆ *Agree and take him with you* – While his reasons may
+672	be wrong, he may still prove of use in the depths. Vai a 668.
+675	◆ *Find and disarm traps* – Progress the Time token by 1. Tira su *INT
+675	{OKC} : Place a marker in this space and vai a 674,
+675	◆ *Try to run through the traps* – Each Character Rolls for *AGI* {D10
+675	◆ *Retrace your steps carefully* – Progress the Time token by 1. Place
+678	◆ *Go up with him* – You went down the Whitewell. You
+678	retrieved something of value. This should be enough for Lord Desmod! V
+678	◆ *Stay in the corridors* – Send him up and continue your
+679	◆ *Refuse and go up with him* – _You will personally escort_ _him to h
+679	◆ *Agree to stay and search some more* – Vai a 671.
+681	Tira su *FOR* {D10} , +1 dado: «Comando», «Arte della Guerra» then div
+686	◆ *Agree to escort him out of here* – Vai a 677.
+686	◆ *Tell him to wait here* – Vai a 697.
+687	◆ ) *Tell him Sil is hiding in the squalid* (Requires {M+D} *district 
+687	◆ ) *Tell him Sil is already a prisoner* (Requires {M+S} *at the Cazad
+687	◆ ) *Tell him Sil left the city with Brigi* (Requires {M+M} *after you
+687	◆ *Tell him Sil is dead* – Vai a 683.
+687	◆ *Tell him you haven’t seen Sil* – Vai a 697.
+689	◆ *Inquire what made him go down here despite his* *father’s wishes* –
+689	◆ *Tell him to be patient and leave the area* – Take an Action from Sh
+690	Discard the _Map Vestigial_ Item. Remove a mark from the _Discovery 2_
+690	◆ *Take the map back by force* – Vai a 763.
+690	◆ *Convince him to tell you why he wants the map* *destroyed* – Tira s
+690	◆ *Agree and let him destroy the map* – Vai a 767.
+692	◆ *Stop the boulder* – This requires inhuman strength! Tira su *FOR* {
+692	but perhaps better than being crushed. Each Character Rolls for *AGI* 
+692	◆ *Keep running!* – It’s dangerous, but the knowledge of
+692	traps ahead could help you just as much as nimble feet. Vai a 648.
+695	◆ *Escape him* – You run, and Darien chases you for a while,
+696	◆ *Try to disarm the trap* – Tira su *INT* {D10} , +2 dice:
+696	◆ *Jam the pressure plate with your weapon and continue* – Discard any
+696	◆ *Run!* – Each Character Rolls for *AGI* {D10} , +1 dado: «Arte», «So
+698	◆ *Convince him to join you instead and keep searching* – Vai a 694.
+698	◆ *Tell him to be patient and leave the area* – Take an Action from Sh
+701	{M+X} or if the _Discovery 1_ slot is marked on Sheet *8*: Vai a 703.
+720	◆ *Look for a way to open the door* – If there’s no marker in this spa
+720	◆ *Leave the area* – Take an Action from Sheet *8*.
+722	◆ *Leave the area* – Take an Action from Sheet *8*.
+725	◆ *Read the dusty book* – Many of the pages are damaged,
+725	and the language is very archaic. Tira su *INT* {D9} , +1 dado: «Arcan
+725	◆ *Inspect the machine* – Se avete «Ingegneria» o «Destrezza di Mano»,
+725	◆ *Search the room* – Tira su *INT* {D8} , +1 dado: «Ingegneria», «Des
+725	◆ *Leave the area* – Take an Action from Sheet *8*.
+726	◆ (Richiede «Piccolo») *Squeeze into the tunnel* – Replace the Party m
+726	◆ *Read the dusty book* – Many of the pages are dam-
+726	aged, and the language is very archaic. Tira su *INT* {D9} , +1 dado: 
+726	◆ *Inspect the machine* – If you don’t have «Ingegneria» or «Destrezza
+726	◆ *Leave the area* – Take an Action from Sheet *8*.
+727	◆ {M-R} and _Discovery 2_ slot *not marked* on (Requires Sheet *8*) *L
+727	◆ *Travel back through the tunnel* – Remove all Character models from 
+727	◆ *Inspect the locked door to the east* – Vai a 735.
+728	◆ *Squeeze back into the tunnel* – Remove all Character models from Sh
+728	◆ *Look into the room to the left* – Vai a 736.
+735	◆ *Analyze the mechanism* – Tira su *INT* {D9} , +2 dadi: «Dwerg», +1 
+736	If all Characters are present in space *L*, remove their models from S
+737	◆ *Enter the room* – If there are Activation tokens on any Character b
+755	{M+R} or if the _Discovery 2_ slot is marked on Sheet *8*: Vai a 753.
+755	_"ThiEveS! yOu WilL taKe NOthInG fRoM HerE."_
+755	*d)* If {C} is 4 or more, place _Frenzy_ (EC03) at the end of the Enem
+755	*e)* Set HP for the _Archivist Figment_ on the HP dial.
+755	*g)* Place the _Archivist Figment_ (model 27) in the {@11x9_29_1} spac
+755	*h)* Place {C} _Small Vestigials_ (model 28) in the lowestnumbered spa
+755	*i)* Place all Party members in spaces marked with {@10x10_16_1} . *j)
+757	◆ *Take the map back by force* – Vai a 763.
+757	◆ *Agree and let him destroy the map* – Vai a 767.
+760	The Figment is finally laid to rest, hacked to pieces with most of its
+762	◆ *Take the map back by force* – Vai a 763.
+762	◆ *Convince him to tell you why he wants the map destroyed* – Tira su 
+762	◆ *Agree and let him destroy the map* – Vai a 767.
+764	◆ *Take the map with you* – Vai a 765.
+769	*h)* Gain the _Archivist’s Circlet_ Item.
+807	◆ Item) *Use Vale-* (Requires the _Draining Dagger_ *rius’s dagger to 
+807	◆ *Attempt to pick the lock* – Tira su *AGI* {D10} , +1 dado: «Ingegne
+807	◆ *Ignore the door and leave* – Vai a 806.
+809	The neglected interior of the mansion is eerily silent.
+819	{M+N} and you have the _Map Vestigial_ Item: Vai a 827.
+820	{M+P} and any Character has the _Map Vestigial_ Item: Vai a 823.
+820	Any Character has the _Map Vestigial_ Item: Vai a 822.
+820	Place a Quest model in the _Cazad’s Mansion_ space.
+821	Place a Quest model in the _Cazad’s Mansion_ space.
+825	{M+N} and you have the _Map Vestigial_ Item: Vai a 827.
+826	{M+N} and you have the _Map Vestigial_ Item: Vai a 827.
+835	◆ Item) *Show* (Requires {M+P} and _Map Vestigial_ *him the map and re
+835	◆ Item) *Show him Vale-* (Requires the _Noble’s Signet_ *rius’s ring, 
+835	◆ *Admit you have no physical evidence* – Vai a 850.
+836	If you have the _Map Vestigial_ Item, vai a 843.
+838	◆ (Requires at least 1 marker in this space) *Approach* *the servants*
+838	◆ *Check all nooks of the room and the spaces behind* *the curtains* –
+840	◆ (Requires *2* or *3* marked in Sheet *12*) *Tell him you have* *alre
+841	◆ (Requires *2* or fewer markers in the _Banquet Hall_ space) *Talk to
+842	◆ *Convince her to leave the city* – Pay 4 brill to mark *N* in the Re
+842	◆ *Convince her to join your camp* – Tira su *CAR* {D10} , +1 dado: «F
+843	◆ *Destroy the map* – Discard the _Map Vestigial_ Item. Mark *6* in Sh
+845	◆ *Promise him a share of Valerius’s Divinum* – Mark *1* on Sheet *12*
+846	If you have the _Noble’s Signet_ Item, vai a 856.
+847	◆ ) *Invoking your authority, order* (Requires {M+2} *them to go elsew
+847	◆ (Richiede «Comando») *In a confident manner, tell* *a servant to go 
+850	◆ *Convince him to share the information* – Tira su *CAR* {D10} , +1 d
+852	◆ Item) *Re-* (Requires {M+P} and the _Map Vestigial_ *veal the map fr
+854	{OK3} : Mark *4* in Sheet *12* and progress the Time token by 1. Conti
+854	{OK1} : Mark *4* and *9* in Sheet *12* and progress the Time token by 
+856	◆ *Give him the signet* – Discard the _Noble’s Signet_ Item. Progress 
+857	Place {ter} on *4*, *5* and *6* – Marks with {ter} will not be counted
+862	If you have at least half the marks of the available patricians (marks
+866	{M+8} : You have nothing to discuss with the half-alf. Take an Action 
+866	◆ ) *Tell him a story of how you de-* (Requires {M+W} *feated the band
+866	◆ ) *Tell him a story of how you saved* (Requires {M+T} *Nightbloom Cr
+868	◆ *Discreetly fish out the object* – Tira su *AGI* {D8} , +1 dado: «In
+869	◆ Item) *Show Valerius’s* (Requires the _Noble’s Signet_ *signet* – Va
+869	◆ ) *Reveal some of the information* (Requires {M+L} *you’ve gathered*
+869	◆ *Try to convince him you’re serious* – Vai a 879.
+869	◆ *Ask him for the “sensitive information” he mentioned* – Vai a 884.
+871	He had to hide it here before the ceremony, in case he needed it. Gain
+872	◆ Item) *Reveal your ev-* (Requires the _Noble’s Signet_ *idence, Vale
+872	◆ *Do your best to convince them* – Vai a 953.
+874	◆ *Give him the signet* – Discard the _Noble’s Signet_ Item to mark *5
+875	◆ Item) (Requires {M+P} and the _Map Vestigial_ *Show him the map from
+875	◆ Item) *Show him* (Requires the _Noble’s Signet_ *that you have solid
+875	◆ ) *Blackmail him with your infor-* (Requires {M+B} *mation about the
+875	◆ *Change the topic to something less serious* – Vai a 895.
+877	◆ (Requires a marker in this space) *Chat with the* *guards* – Vai a 8
+877	◆ (Requires no markers in this space) *Inspect the entry* *door* – Vai
+877	◆ *Search the area* – This may take some time. Vai a 882.
+877	◆ *Use the cloakroom to change* – Each Character may move Equipment to
+878	{M+S} : Roll a *D6* – if the result is 5 or 6, vai a 881.
+878	◆ *(Pay 1 brill) Give a servant a tip and ask about the locations of a
+878	{OK1} : Gain 1 brill and progress the Time token by 1,
+881	Each Character in your space receives {C2} {dan} +2 , reduced by their
+882	◆ *Check the containers, drawers and potted plants* – Vai a 888.
+882	◆ (Requires no marker in this space) *Inspect the paintings* – Vai a 8
+882	◆ (Requires at least 1 marker in this space) *Approach* *the servants*
+883	◆ *Discreetly lead him away from the servants and the* *crowds* – Tira
+883	{OK2} : Place your Character in an adjacent space and vai a 886. Conti
+884	◆ *Agree* – Segna *B* nel Registro della Storia. Progress the Time tok
+887	◆ *Discreetly unlock the entry door* – Tira su *AGI* {D11} , +1 dado: 
+887	{OK2} : Segna *H* nel Registro della Storia and move each marker one s
+889	◆ Item) *Tell him* (Requires the _Ceremonial Fur Cap_ *you’re in fact 
+891	◆ (Requires no Quest model in this space) *Try to* *open the safe* – T
+891	{OK2} : Gain 5 brill, place a Quest model on the _Library_ space and p
+892	◆ *Sabotage the locking mechanism* – Tira su *AGI* {D11} , +1 dado: «A
+892	{OK2} : Segna *H* nel Registro della Storia, move each marker one spac
+892	◆ *Sabotage the glyphs* – Tira su *INT* {D8} , +1 dado: «Arcano», «Fie
+892	{OK2} : Segna *H* nel Registro della Storia and move each marker one s
+893	◆ *Exchange an object made of brilliance* – Discard a «Splendore» or «
+893	◆ *Probe his knowledge about the patricians* – Tira su *CAR* {D9} , +1
+897	◆ ) *Look for Lucia’s handmaiden* – Go (Requires {M+A} to 943.
+898	◆ *Say a short prayer* – Gain 1 {fato} . Progress the Time token by 1.
+899	◆ *Agree* – Segna *B* nel Registro della Storia. Progress the Time tok
+899	◆ *Push him over the banister and into the well* – Vai a 904.
+902	{M+8} ) *Chat with Garrick Waylen, who only talks* *to interesting gue
+902	◆ (Requires 2 markers in this space) *Talk to Corvus* *Thom, who saw t
+902	◆ (Requires at least 1 marker in this space) *Talk to* *the servants* 
+902	◆ *Search the area* – This may take some time. Vai a 907.
+903	◆ *Tell him about the crimes of his father* – Vai a 906.
+903	◆ *Ask him about his studies* – Vai a 916.
+904	{OK2} : Segna *C* nel Registro della Storia and progress the Time toke
+905	◆ *Try to improvise answers that won’t make you look* *like a fool* – 
+905	◆ (Richiede «Arte» o «Indagine») *Tell him you’re in* *fact an investi
+906	◆ Item) *Show him solid* (Requires the _Noble’s Signet_ *evidence of h
+906	◆ *Promise him a fair share of Valerius’s Divinum in* *return for his 
+906	◆ *Convince him to help you bring Valerius to justice* – Tira su *CAR*
+907	◆ (Requires no markers in this space) *Check the paintings* – Vai a 86
+907	◆ (Requires at least 1 marker in this space) *Approach* *the servants*
+907	◆ *Check all nooks and the spaces behind the curtains* – Vai a 898.
+908	*c)* Each Character with at least 2 markers on their space Rolls for *
+910	◆ Item) (Requires {M+P} and the _Map Vestigial_ *Show him the map and 
+910	◆ Item) *Show him Vale-* (Requires the _Noble’s Signet_ *rius’s ring, 
+910	◆ ) *Blackmail him with the informa-* (Requires {M+B} *tion about the 
+910	◆ *Change the subject and talk about the celebrations* – Vai a 895.
+911	◆ (Richiede «Arcano») *Just be yourself; you’re well-versed* *in the t
+911	◆ *Attempt to take part in their debate* – Tira su *INT* {D8} , +1 dad
+911	◆ *Try to weasel out of the debate* – Tira su *AGI* {D10} , +1 dado: «
+912	◆ ) *Talk to Myranda Long-* (Requires «Nobile» or {M+8} *mire who only
+912	◆ (Requires at least 1 marker in this space) *Approach* *a drunken mer
+912	◆ *Search the area* – This may take some time. Vai a 917.
+912	◆ *Spend some time dancing* – All Characters in this space lose 1 {ter
+914	If any Character has the _Elegant Shoes_ Item in their Equipment or Po
+915	◆ (Requires a Quest model in this space) *Tell her you* *have the item
+915	◆ Item) *Re-* (Requires {M+P} and the _Map Vestigial_ *veal the map* –
+915	◆ Item) *Show her Vale-* (Requires the _Noble’s Signet_ *rius’s signet
+915	◆ (Requires DIV Attribute *D8* or higher) *Discreetly* *show off your 
+915	◆ *Change the topic and talk about the celebrations* – Vai a 935.
+917	◆ (Requires no marker in this space) *Inspect the suit* *of armor* – V
+917	◆ (Requires at least 1 marker in this space) *Approach* *the servants*
+917	◆ *Check the nooks of the room and the spaces behind* *the curtains* –
+918	Each Character with at least 2 markers on their space, Rolls for *CAR*
+920	◆ (Requires 2 markers total on *1*, *2*, *4*, *5*, *6*) *Assure her yo
+921	*c)* Each Character with at least 2 markers on their space Rolls for *
+922	◆ (Richiede «Antico» o «Comando») *Approach a retired halfalf general,
+922	◆ *Approach Desmod Cazad, smoking a long pipe in* *one of the armchair
+922	◆ *Approach Valerius, who’s busy talking with some* *other aristocrats
+922	◆ *Search the area* – This may take some time. Vai a 927.
+924	◆ Item) *Agree and de-* (Requires the _Map Vestigial_ *stroy the map* 
+924	◆ *Tell him you need some time to think about it* – Leave. Take an Act
+927	◆ (Requires at least 1 marker in this space) *Approach* *the servants*
+927	◆ *Check the containers, shelves, and potted plants* – Vai a 888.
+927	◆ *Check the nooks of the room and spaces behind the* *urtains* – Vai 
+928	*c)* Each Character with at least 2 markers on their space Rolls for *
+930	◆ Item) *Show her* (Requires _Draining Dagger_ *the dagger* – Discard 
+931	If you have the _Formal Robe_ Item, vai a 938.
+933	◆ *Order them to move faster and bring more* – Tira su *CAR* {D10} , +
+933	{OK1} : Move a marker from any space to the _Kitchen_ or _Banquet Hall
+933	◆ *Eat as much as you can, so that they have to move* *faster and brin
+933	{OK3} : Move a marker from any space to the _Kitchen_ or _Banquet Hall
+933	◆ *Discreetly empty the platters somewhere so that* *they think they n
+933	{OK2} : Move 2 markers from any spaces to the _Kitchen_ or _Banquet Ha
+934	◆ *Tell him you want to accuse Valerius publicly during* *this ceremon
+937	◆ (Requires no marker in this space) *Approach Lucia* *Stillwater, who
+937	◆ (Requires «Arcano» or no marker in this space) *Approach* *the alf a
+937	He’s reluctant to talk with so many witnesses around, but if you use o
+937	◆ (Requires no «Erudizione») *Approach the young noble* *paging throug
+937	He seems to have a bone to pick with the scholars. Vai a 903.
+937	◆ *Search the area* – This may take some time. Vai a 942.
+938	everyone to the ground, causing several rooms to partially collapse. T
+938	{M+H} or {M-F} : An explosion blasts the front door open
+938	and damages the foyer. Despite the efforts of the Graywatch, the prote
+938	{M-H} and {M+F} : The door holds, and the men outside
+938	the palace are quickly chased by a hail of bolts and arrows. The coup 
+939	If any Character has the _Fashionable Circlet_ Item in their Equipment
+942	◆ (Requires no marker in this space) *Check the paintings* – Vai a 891
+942	◆ (Requires at least 1 marker in this space) *Approach* *the servants*
+943	{M+N} : The handmaiden is no longer in the kitchens. Take an Action fr
+943	◆ *Approach her and reveal Lucia’s plans to get rid of* *her* – Vai a 
+944	◆ Item) *Agree and de-* (Requires the _Map Vestigial_ *stroy the map* 
+945	◆ *Convince her to trust you* – Vai a 834.
+945	◆ ) *Use your growing influence to* (Requires {M+8} *convince her* – V
+945	◆ ) *Blackmail her with the informa-* (Requires {M+A} *tion about her 
+945	◆ Item) *Say the secret* (Requires the _Formal Robe_ *greeting you lea
+945	a discreetly hidden symbol, similar to the one you’ve seen in the hide
+946	{OK4} : Remove «S» from the Registro della Storia and progress the Tim
+946	{OK2} : Progress the Time token by 1. Take an Action from Sheet *12*.
+947	◆ (Requires 2 markers in the _Banquet Hall_ space) *Tell* *Corvus the 
+947	◆ *Search the area* – This may take some time. Vai a 838.
+949	◆ *Tell him you’re planning to publicly accuse Valerius* – Vai a 836.
+950	◆ *Try to slip away* – Tira su *AGI* {D10} , +2 dadi: «Nobile», +1 dad
+950	◆ *Convince them they’re mistaken* – Tira su *CAR* {D8} , +1 dado: «In
+953	*c)* Place Sheet *13* in the left slot of the Registro della Storia.
+953	*f)* If {C} is 4 or more, place _Rally_ (EC01) at the end of the Enemy
+953	*h)* Choose {C2} +1 unused Character models (4-19) to represent _Guard
+953	*i)* Place {C} +1 _Servants_ (model 29) in the lowestnumbered {@11x11_
+953	*j)* Place all Party members in spaces marked with {@10x10_21_1} . *k)
+956	◆ *Try to talk your way out of this* – Vai a 953.
+958	{M+H} : The doors are not secured anymore. Continue the Combat.
+958	◆ *Sabotage the lock* – Tira su *AGI* {D11} , +1 dado: «Arcano», «Inge
+958	◆ *Sabotage the warding glyphs* – Tira su *INT* {D8} , +1 dado: «Arcan
+959	If you have at least half the marks of the available patricians (marks
+960	*c)* Place {C} +1 _Overcharged Divlings_ (model 31) in the spaces mark
+960	*d)* Place {C} markers on the _Defeated Valerius_ Enemy card.
+961	*c)* If {C} is 4 or more, place _Frenzy_ (EC03) at the end of the Enem
+961	*d)* Find the Enemy Activation cards for the Enemies, shuffle them and
+961	*f)* Place {C} +1 _Overcharged Divlings_ (model 31) in the lowest-numb
+961	*g)* Place all Party members in spaces marked with {@10x9_19_1} .
+961	*h)* Build the Initiative bag with {C} dual tokens, 1 white token and 
+963	Spawn _Guards_ on the empty {@10x9_19_1} spaces closest to {@11x11_77_
+963	There may not be more than {C2} +3 _Guards_ on the Sheet. Continua la 
+975	◆ *Make him stand trial for his crimes* – Vai a 976.
+991	◆ *Ask them to proceed with the execution* – Vai a 984.
+991	◆ ) *Ask that Valerius’s Divinum re-* (Requires {M+T} *turns to Blackr
+991	◆ ) *Demand Valerius’s Divi-* (Requires {M-I} or {M-J} *num for yourse
+997	If you have a _Ceremonial Fur Cap_ : Go Item and {M+O} to 989.
+998	If you have a _Ceremonial Fur Cap_ : Go Item and {M+O} to 989.
+999	CONGRATULAZIONI! Avete completato l'avventura Into the Whitewell.
