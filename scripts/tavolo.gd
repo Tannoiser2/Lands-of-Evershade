@@ -146,6 +146,20 @@ func _basetta(r: float, colore: Color) -> MeshInstance3D:
 	b.position.y = 0.035
 	return b
 
+## Miniatura 3D del modulo (Gruppo, Pericolo), in tinta unita come le originali.
+func _miniatura(nome: String, alta: float, colore: Color) -> Node3D:
+	var n := Node3D.new()
+	var mi := MeshInstance3D.new()
+	mi.mesh = load("res://assets/modelli/%s.obj" % nome)
+	var m := StandardMaterial3D.new()
+	m.albedo_color = colore
+	m.roughness = 0.8
+	m.metallic_specular = 0.15
+	mi.material_override = m
+	mi.scale = Vector3(alta, alta, alta)
+	n.add_child(mi)
+	return n
+
 ## Pedina di un Personaggio: sagoma colorata con il nome (non ci sono illustrazioni dei pregenerati nel modulo).
 func _pedina(nome: String, colore: Color, alta: float) -> Node3D:
 	var n := Node3D.new()
@@ -213,7 +227,7 @@ func aggiorna() -> void:
 			var p := _mondo_cella(u["cella"])
 			if u["tipo"] == "pg":
 				var g: Dictionary = u["pg"]
-				voluti["pg:" + g["nome"]] = {"pos": p, "giu": u.get("ko", false), "crea": _pedina.bind(g["nome"], Dati.COLORI[g["i"]], alta * 0.8)}
+				voluti["pg:" + g["nome"]] = {"pos": p, "giu": u.get("ko", false), "crea": _sagoma.bind("pg_" + g["nome"], alta * 1.05, Dati.COLORI[g["i"]])}
 			elif u["tipo"] == "assassino":
 				voluti["assassino"] = {"pos": p, "crea": _sagoma.bind("assassino", alta * 1.15, Color(0.5, 0.1, 0.1))}
 			else:
@@ -224,10 +238,10 @@ func aggiorna() -> void:
 	elif n <= 1:
 		if s.get("gruppo", "") != "":
 			var p := _mondo(Dati.LUOGHI[s["gruppo"]]["p"]) + Vector3(-0.3, 0, 0.42)
-			voluti["gruppo"] = {"pos": p, "crea": _pedina.bind("Gruppo", Color(0.85, 0.7, 0.3), 0.75)}
+			voluti["gruppo"] = {"pos": p, "crea": _miniatura.bind("gruppo", 1.0, Color(0.56, 0.46, 0.27))}
 		if s.get("pericolo", "") != "":
 			var p2 := _mondo(Dati.LUOGHI[s["pericolo"]]["p"]) + Vector3(0.32, 0, 0.42)
-			voluti["pericolo"] = {"pos": p2, "crea": _sagoma.bind("assassino", 0.95, Color(0.5, 0.1, 0.1))}
+			voluti["pericolo"] = {"pos": p2, "crea": _miniatura.bind("pericolo", 0.9, Color(0.46, 0.13, 0.12))}
 		for l in s.get("segnalini", []):
 			voluti["segn:" + l] = {"pos": _mondo(Dati.LUOGHI[l]["p"]) + Vector3(0, 0, 0.75), "crea": _segnalino}
 	for k in pedine.keys():

@@ -15,6 +15,11 @@ Storybook, tiri, inseguimento sulla Scheda 1, combattimento sulla Scheda 2, da 2
 
 Comandi: `godot --headless --path . -s tests/prova.gd`; `python3 tools/copione.py`; `python3 tools/controlla_glifi.py`.
 
+## Pedine
+- Personaggi: sagome in piedi con i ritratti del modulo (`assets/img/pg_*.webp`, ritagliati dalle texture dei segnalini Personaggio; ci sono anche Nal, Havra, Thoga, Daglar, Vylnir, Alaric, Droana, Raalan, Chiri, Ekket, Sylphael).
+- Gruppo e Pericolo sulla Scheda 1: miniature 3D del modulo (`assets/modelli/*.obj`, estratte dai file Unity con UnityPy, saldate e ridotte a 22.000 facce). C'è anche la miniatura Missione (Quest), non ancora usata.
+- Nemici: sagome numerate del modulo.
+
 ## Da controllare sul regolamento (interpretazioni mie)
 - Carte Resistenza (B01, B02, B03): lette come «previene danni pari ai successi», «successi +1», «1 danno senza tiro».
 - Sacchetto: 1 doppio per Personaggio, 2 bianchi, 2 neri; il Round finisce quando esce un segnalino per chi si è già attivato tutto.
@@ -26,7 +31,7 @@ Comandi: `godot --headless --path . -s tests/prova.gd`; `python3 tools/copione.p
 - Testi: la bozza italiana è usata così com'è (solo ripulitura dei segni di corsivo e ricucitura dei paragrafi spezzati); 4 paragrafi dell'Atto 1 sono ancora in inglese nella bozza. I paragrafi narrativi sono distribuiti nei punti giusti in proporzione alla lunghezza: da rileggere nelle voci con più blocchi.
 - Voci di tutorial (10, 20, 21, 25, 27, 79) saltate: il gioco fa da solo quello che spiegano.
 - Schede con le scritte in inglese (nomi dei luoghi, regole speciali); carte mostrate in originale.
-- Pedine dei Personaggi generiche (nel modulo non ci sono sagome dei pregenerati); carte di Professione (PP) e oggetti senza effetto; segnalino Decisione solo annotato.
+- Carte di Professione (PP) e oggetti senza effetto; segnalino Decisione solo annotato.
 - Replay finale continuo (i movimenti e i colpi sono già registrati in `scontro.registro`).
 - Solitario con il Compagno (voce 17), Atto 2 e seguenti.
 - Pubblicazione: `pages.yml` è solo manuale e non è stato lanciato; scheda in `ludoteca/`.
