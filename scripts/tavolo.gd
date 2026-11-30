@@ -1,0 +1,378 @@
+## Tavolo 3D: la Scheda in gioco stesa sul tavolo, sagome in piedi, segnalini, caselle da toccare.
+## Le pedine non seguono la camera: restano ferme sul tavolo con il loro orientamento.
+extends Node3D
+
+signal cella_scelta(i: int)
+
+const LARGO := 10.0
+var cam: Camera3D
+var bersaglio := Vector3(0, 0, 0.4)
+var imbardata := 0.0
+var inclinazione := 0.98
+var distanza := 12.5
+var scheda_mesh: MeshInstance3D
+var scheda_vista := -1
+var rapporto := 1.0
+var pedine := {}        # chiave -> Node3D
+var evidenze: Array = []
+var celle_attive: Array = []   # [{cella, i}]
+var tex := {}
+var font_titoli: Font
+var ultimo_colpo := 0
+# gesti
+var tocchi := {}
+var trascinato := 0.0
+var d_prec := 0.0
+var a_prec := 0.0
+var mouse_giu := -1
+
+func _ready() -> void:
+	font_titoli = load("res://assets/font/Cinzel.ttf")
+	var amb := WorldEnvironment.new()
+	var e := Environment.new()
+	e.background_mode = Environment.BG_COLOR
+	e.background_color = Color(0.045, 0.05, 0.075)
+	e.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+	e.ambient_light_color = Color(0.72, 0.72, 0.8)
+	e.ambient_light_energy = 0.55
+	e.tonemap_mode = Environment.TONE_MAPPER_FILMIC
+	amb.environment = e
+	add_child(amb)
+	var sole := DirectionalLight3D.new()
+	sole.rotation = Vector3(-1.0, 0.5, 0)
+	sole.light_energy = 0.55
+	sole.light_color = Color(1.0, 0.94, 0.85)
+	sole.shadow_enabled = true
+	add_child(sole)
+	cam = Camera3D.new()
+	cam.fov = 42
+	add_child(cam)
+	var tavolo := MeshInstance3D.new()
+	var pm := PlaneMesh.new()
+	pm.size = Vector2(60, 60)
+	tavolo.mesh = pm
+	var mt := StandardMaterial3D.new()
+	mt.albedo_color = Color(0.085, 0.075, 0.08)
+	mt.roughness = 0.9
+	tavolo.material_override = mt
+	tavolo.position.y = -0.03
+	add_child(tavolo)
+	scheda_mesh = MeshInstance3D.new()
+	add_child(scheda_mesh)
+	Motore.aggiornato.connect(aggiorna)
+	Motore.richiesta_cambiata.connect(_richiesta)
+	_camera()
+	aggiorna()
+
+func _tex(nome: String) -> Texture2D:
+	if not tex.has(nome):
+		tex[nome] = load("res://assets/img/%s.webp" % nome)
+	return tex[nome]
+
+func _camera() -> void:
+	inclinazione = clamp(inclinazione, 0.35, 1.5)
+	distanza = clamp(distanza, 4.0, 22.0)
+	bersaglio.x = clamp(bersaglio.x, -6.0, 6.0)
+	bersaglio.z = clamp(bersaglio.z, -6.0, 6.0)
+	var dir := Vector3(sin(imbardata) * cos(inclinazione), sin(inclinazione), cos(imbardata) * cos(inclinazione))
+	cam.position = bersaglio + dir * distanza
+	cam.look_at(bersaglio, Vector3.UP)
+
+func _mondo(f: Vector2) -> Vector3:
+	return Vector3((f.x - 0.5) * LARGO, 0, (f.y - 0.5) * LARGO * rapporto)
+
+func _mondo_cella(c: Vector2i) -> Vector3:
+	var g: Dictionary = Dati.GRIGLIA
+	return _mondo(Vector2(g["x0"] + (c.x + 0.5) * (g["x1"] - g["x0"]) / 6.0, g["y0"] + (c.y + 0.5) * (g["y1"] - g["y0"]) / 6.0))
+
+func lato_cella() -> float:
+	return LARGO * (Dati.GRIGLIA["x1"] - Dati.GRIGLIA["x0"]) / 6.0
+
+func _metti_scheda(n: int) -> void:
+	if n == scheda_vista:
+		return
+	scheda_vista = n
+	var t := _tex("scheda2" if n == 2 else "scheda1")
+	rapporto = float(t.get_height()) / t.get_width()
+	var pm := PlaneMesh.new()
+	pm.size = Vector2(LARGO, LARGO * rapporto)
+	scheda_mesh.mesh = pm
+	var m := StandardMaterial3D.new()
+	m.albedo_texture = t
+	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED   # la Scheda non si brucia sotto la luce
+	m.albedo_color = Color(0.92, 0.92, 0.92) if n > 0 else Color(0.45, 0.45, 0.5)
+	scheda_mesh.material_override = m
+	for k in pedine:
+		pedine[k].queue_free()
+	pedine.clear()
+	bersaglio = Vector3(0, 0, 0.3) if n == 2 else Vector3(0, 0, -0.6)
+	distanza = 11.5 if n == 2 else 12.5
+	imbardata = 0.0
+	_camera()
+
+## Sagoma in piedi con immagine, su una basetta.
+func _sagoma(immagine: String, alta: float, colore: Color) -> Node3D:
+	var n := Node3D.new()
+	var t := _tex(immagine)
+	var q := MeshInstance3D.new()
+	var qm := QuadMesh.new()
+	qm.size = Vector2(alta * t.get_width() / t.get_height(), alta)
+	q.mesh = qm
+	var m := StandardMaterial3D.new()
+	m.albedo_texture = t
+	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
+	m.alpha_scissor_threshold = 0.5
+	m.cull_mode = BaseMaterial3D.CULL_DISABLED
+	m.roughness = 1.0
+	m.metallic_specular = 0.0
+	q.material_override = m
+	q.position.y = alta / 2 + 0.05
+	q.rotation.x = -0.12
+	n.add_child(q)
+	n.add_child(_basetta(alta * 0.3, colore))
+	return n
+
+func _basetta(r: float, colore: Color) -> MeshInstance3D:
+	var b := MeshInstance3D.new()
+	var c := CylinderMesh.new()
+	c.top_radius = r
+	c.bottom_radius = r * 1.08
+	c.height = 0.07
+	b.mesh = c
+	var m := StandardMaterial3D.new()
+	m.albedo_color = colore
+	m.roughness = 0.7
+	b.material_override = m
+	b.position.y = 0.035
+	return b
+
+## Pedina di un Personaggio: sagoma colorata con il nome (non ci sono illustrazioni dei pregenerati nel modulo).
+func _pedina(nome: String, colore: Color, alta: float) -> Node3D:
+	var n := Node3D.new()
+	var corpo := MeshInstance3D.new()
+	var cm := CapsuleMesh.new()
+	cm.radius = alta * 0.2
+	cm.height = alta * 0.8
+	corpo.mesh = cm
+	var m := StandardMaterial3D.new()
+	m.albedo_color = colore.darkened(0.15)
+	m.roughness = 0.6
+	corpo.material_override = m
+	corpo.position.y = alta * 0.4 + 0.07
+	corpo.scale.z = 0.55
+	n.add_child(corpo)
+	var testa := MeshInstance3D.new()
+	var sm := SphereMesh.new()
+	sm.radius = alta * 0.15
+	sm.height = alta * 0.3
+	testa.mesh = sm
+	testa.material_override = m
+	testa.position.y = alta * 0.92
+	n.add_child(testa)
+	n.add_child(_basetta(alta * 0.3, colore))
+	var l := Label3D.new()
+	l.text = nome
+	l.font = font_titoli
+	l.font_size = 64
+	l.pixel_size = 0.0034
+	l.outline_size = 14
+	l.modulate = Color(1, 0.96, 0.85)
+	l.outline_modulate = Color(0.05, 0.04, 0.03)
+	l.position = Vector3(0, alta * 1.22, 0)
+	l.rotation.x = -0.5
+	n.add_child(l)
+	return n
+
+func _segnalino() -> Node3D:
+	var n := Node3D.new()
+	var b := MeshInstance3D.new()
+	var c := CylinderMesh.new()
+	c.top_radius = 0.2
+	c.bottom_radius = 0.2
+	c.height = 0.08
+	b.mesh = c
+	var m := StandardMaterial3D.new()
+	m.albedo_color = Color(0.85, 0.55, 0.15)
+	b.material_override = m
+	b.position.y = 0.04
+	n.add_child(b)
+	return n
+
+func aggiorna() -> void:
+	var s: Dictionary = Motore.s
+	if s.is_empty():
+		_metti_scheda(0)
+		return
+	var n: int = int(s.get("scheda", 0))
+	_metti_scheda(n)
+	var voluti := {}   # chiave -> {pos, crea: Callable, giu: bool}
+	if n == 2 and Motore.scontro != null:
+		var sc = Motore.scontro
+		var alta: float = lato_cella() * 1.05
+		for u in sc.unita:
+			var p := _mondo_cella(u["cella"])
+			if u["tipo"] == "pg":
+				var g: Dictionary = u["pg"]
+				voluti["pg:" + g["nome"]] = {"pos": p, "giu": u.get("ko", false), "crea": _pedina.bind(g["nome"], Dati.COLORI[g["i"]], alta * 0.8)}
+			elif u["tipo"] == "assassino":
+				voluti["assassino"] = {"pos": p, "crea": _sagoma.bind("assassino", alta * 1.15, Color(0.5, 0.1, 0.1))}
+			else:
+				voluti["melmoso:" + u["lettera"]] = {"pos": p, "crea": _sagoma.bind("melmoso_" + u["lettera"], alta, Color(0.35, 0.4, 0.2))}
+		if sc.ultimo.get("t", 0) != ultimo_colpo:
+			ultimo_colpo = sc.ultimo["t"]
+			_colpo(_mondo_cella(sc.ultimo["da"]), _mondo_cella(sc.ultimo["a"]), sc.ultimo.get("divinum", false))
+	elif n <= 1:
+		if s.get("gruppo", "") != "":
+			var p := _mondo(Dati.LUOGHI[s["gruppo"]]["p"]) + Vector3(-0.3, 0, 0.42)
+			voluti["gruppo"] = {"pos": p, "crea": _pedina.bind("Gruppo", Color(0.85, 0.7, 0.3), 0.75)}
+		if s.get("pericolo", "") != "":
+			var p2 := _mondo(Dati.LUOGHI[s["pericolo"]]["p"]) + Vector3(0.32, 0, 0.42)
+			voluti["pericolo"] = {"pos": p2, "crea": _sagoma.bind("assassino", 0.95, Color(0.5, 0.1, 0.1))}
+		for l in s.get("segnalini", []):
+			voluti["segn:" + l] = {"pos": _mondo(Dati.LUOGHI[l]["p"]) + Vector3(0, 0, 0.75), "crea": _segnalino}
+	for k in pedine.keys():
+		if not voluti.has(k):
+			pedine[k].queue_free()
+			pedine.erase(k)
+	for k in voluti:
+		var v: Dictionary = voluti[k]
+		if not pedine.has(k):
+			var nodo: Node3D = v["crea"].call()
+			nodo.position = v["pos"]
+			add_child(nodo)
+			pedine[k] = nodo
+		else:
+			var nodo: Node3D = pedine[k]
+			if nodo.position.distance_to(v["pos"]) > 0.01:
+				var tw := create_tween()
+				tw.tween_property(nodo, "position", v["pos"], 0.45).set_trans(Tween.TRANS_SINE)
+		pedine[k].rotation.z = 1.45 if v.get("giu", false) else 0.0
+
+## Effetto di un colpo: un fascio che corre dall'attaccante al bersaglio e un lampo.
+func _colpo(da: Vector3, a: Vector3, divinum: bool) -> void:
+	var col := Color(0.45, 0.75, 1.0) if divinum else Color(1.0, 0.8, 0.4)
+	var s := MeshInstance3D.new()
+	var sm := SphereMesh.new()
+	sm.radius = 0.14
+	sm.height = 0.28
+	s.mesh = sm
+	var m := StandardMaterial3D.new()
+	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	m.albedo_color = col
+	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	s.material_override = m
+	s.position = da + Vector3(0, 0.6, 0)
+	add_child(s)
+	var tw := create_tween()
+	tw.tween_property(s, "position", a + Vector3(0, 0.5, 0), 0.28)
+	tw.tween_property(s, "scale", Vector3(3.2, 3.2, 3.2), 0.22)
+	tw.parallel().tween_property(m, "albedo_color:a", 0.0, 0.22)
+	tw.tween_callback(s.queue_free)
+
+## Caselle da toccare quando il motore chiede una casella.
+func _richiesta() -> void:
+	for e in evidenze:
+		e.queue_free()
+	evidenze.clear()
+	celle_attive.clear()
+	var r: Dictionary = Motore.richiesta
+	if r.get("tipo", "") != "casella":
+		return
+	var lato := lato_cella()
+	var o: Array = r["opzioni"]
+	for i in o.size():
+		if not o[i].has("cella"):
+			continue
+		var q := MeshInstance3D.new()
+		var pm := PlaneMesh.new()
+		pm.size = Vector2(lato * 0.9, lato * 0.9)
+		q.mesh = pm
+		var m := StandardMaterial3D.new()
+		m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		m.albedo_color = Color(0.4, 0.95, 0.55, 0.38)
+		q.material_override = m
+		q.position = _mondo_cella(o[i]["cella"]) + Vector3(0, 0.012, 0)
+		add_child(q)
+		evidenze.append(q)
+		celle_attive.append({"cella": o[i]["cella"], "i": i})
+
+func _tocco(pos: Vector2) -> void:
+	if celle_attive.is_empty():
+		return
+	var da := cam.project_ray_origin(pos)
+	var dir := cam.project_ray_normal(pos)
+	if abs(dir.y) < 0.001:
+		return
+	var p := da + dir * (-da.y / dir.y)
+	var lato := lato_cella()
+	for c in celle_attive:
+		var w := _mondo_cella(c["cella"])
+		if abs(p.x - w.x) <= lato / 2 and abs(p.z - w.z) <= lato / 2:
+			cella_scelta.emit(c["i"])
+			return
+
+## Gesti: mouse (trascina = sposta, tasto destro = ruota, rotella = zoom) e tocco
+## (un dito = sposta, due dita = pizzica per lo zoom e ruota).
+func gesto(ev: InputEvent, scala: float) -> void:
+	if ev is InputEventScreenTouch:
+		if ev.pressed:
+			tocchi[ev.index] = ev.position
+			if tocchi.size() == 1:
+				trascinato = 0.0
+			d_prec = 0.0
+		else:
+			tocchi.erase(ev.index)
+			if tocchi.is_empty() and trascinato < 14.0:
+				_tocco(ev.position * scala)
+			d_prec = 0.0
+	elif ev is InputEventScreenDrag:
+		tocchi[ev.index] = ev.position
+		trascinato += ev.relative.length()
+		if tocchi.size() == 1:
+			_sposta(ev.relative)
+		elif tocchi.size() >= 2:
+			var k := tocchi.keys()
+			var v: Vector2 = tocchi[k[1]] - tocchi[k[0]]
+			if d_prec > 0.0:
+				distanza *= d_prec / max(1.0, v.length())
+				imbardata -= angle_difference(a_prec, v.angle())
+			d_prec = v.length()
+			a_prec = v.angle()
+			_camera()
+	elif ev is InputEventMouse and ev.device == InputEvent.DEVICE_ID_EMULATION:
+		return
+	elif ev is InputEventMouseButton:
+		if ev.button_index == MOUSE_BUTTON_WHEEL_UP:
+			distanza *= 0.92
+			_camera()
+		elif ev.button_index == MOUSE_BUTTON_WHEEL_DOWN:
+			distanza *= 1.08
+			_camera()
+		elif ev.pressed:
+			mouse_giu = ev.button_index
+			trascinato = 0.0
+		else:
+			if ev.button_index == MOUSE_BUTTON_LEFT and trascinato < 6.0:
+				_tocco(ev.position * scala)
+			mouse_giu = -1
+	elif ev is InputEventMouseMotion and mouse_giu >= 0:
+		trascinato += ev.relative.length()
+		if mouse_giu == MOUSE_BUTTON_LEFT:
+			_sposta(ev.relative)
+		else:
+			imbardata -= ev.relative.x * 0.006
+			inclinazione += ev.relative.y * 0.005
+			_camera()
+	elif ev is InputEventMagnifyGesture:
+		distanza /= ev.factor
+		_camera()
+	elif ev is InputEventPanGesture:
+		_sposta(-ev.delta * 8.0)
+
+func _sposta(rel: Vector2) -> void:
+	var k := distanza * 0.0011
+	var destra := Vector3(cos(imbardata), 0, -sin(imbardata))
+	var avanti := Vector3(sin(imbardata), 0, cos(imbardata))
+	bersaglio -= destra * rel.x * k + avanti * rel.y * k
+	_camera()

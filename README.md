@@ -1,12 +1,10 @@
-# Lands of Evershade — versione digitale (in lavorazione)
+# Lands of Evershade — versione digitale
 
-Strumenti per preparare il materiale del modulo Tabletop Simulator di *Lands of Evershade*.
-Testi e immagini del gioco originale non sono in questo repository: restano nella cartella del gioco sul computer.
+Adattamento in Godot 4.7 di *Lands of Evershade*, avventura *Into the Whitewell*, per uso personale. Repository privato: contiene immagini e testi del gioco originale.
 
-## Strumenti (`tools/`)
-- `estrai_libro.py`: legge uno Storybook in PDF e produce le righe con stili e icone vettoriali riconosciute.
-- `paragrafi_libro.py`: raggruppa le righe in voci e paragrafi con una marcatura compatta (tiri, esiti, segni, parole chiave).
-- `glossario.py`: glossario inglese-italiano di parole chiave, luoghi e termini di gioco.
-- `traduci.py`: traduce in italiano le righe di regole (tiri, scelte, spostamenti, segni) in una forma che il gioco sa interpretare.
-- `costruisci_dati.py`: unisce voci e traduzioni nei dati del gioco.
-- `manifest.py`, `estrai_dev.py`: elencano e ritagliano carte, Schede, sagome e segnalini dal file `.ttsmod`.
+Per ora si gioca l'Atto 1 del Capitolo I. Lo stato dei lavori è in `STATO.md`.
+
+- `scripts/`, `scenes/`: il gioco.
+- `data/atto1.json`: il copione dell'Atto 1 (generato da `tools/copione.py`).
+- `tools/`: strumenti per estrarre il materiale dal modulo Tabletop Simulator e costruire i dati.
+- `tests/`: partite automatiche e schermate.

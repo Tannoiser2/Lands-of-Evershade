@@ -1,0 +1,514 @@
+## Combattimento sulla Scheda 2: sacchetto dell'Iniziativa, attivazioni, carte Azione, Nemici automatici.
+extends RefCounted
+
+var m                      # il motore
+var cfg: Dictionary
+var unita: Array = []      # {tipo: pg|melmoso|assassino, cella, pf, pg?, lettera?, ko?}
+var attivati: Array = []   # Personaggi già attivati nel Round
+var nemici_attivi: Array = []   # carte Nemico già attivate nel Round
+var linea: Array = []      # carte Nemico da sinistra: melmosi, assassino, [raduno]
+var usate := {}            # nome -> carte sul lato scuro
+var carta_assassino := 0   # 0 = A02, 1 = A03
+var pf_assassino := 0
+var pf_assassino_max := 0
+var round_n := 0
+var registro: Array = []   # per il replay: [{da, a, chi}] movimenti e colpi
+var ultimo := {}           # ultimo colpo, per gli effetti sul tavolo
+
+func _init(motore, c: Dictionary) -> void:
+	m = motore
+	cfg = c
+
+func pgs() -> Array:
+	return unita.filter(func(u): return u["tipo"] == "pg")
+
+func in_piedi() -> Array:
+	return unita.filter(func(u): return u["tipo"] == "pg" and not u.get("ko", false))
+
+func nemici() -> Array:
+	return unita.filter(func(u): return u["tipo"] != "pg")
+
+func a_cella(c: Vector2i):
+	for u in unita:
+		if u["cella"] == c and not u.get("ko", false):
+			return u
+	return null
+
+func dentro(c: Vector2i) -> bool:
+	return c.x >= 0 and c.y >= 0 and c.x < 6 and c.y < 6 and not Dati.CHIUSE.has(c)
+
+static func dist(a: Vector2i, b: Vector2i) -> int:
+	return abs(a.x - b.x) + abs(a.y - b.y)
+
+const DIR := [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]
+
+## Caselle raggiungibili entro `passi`: i bloccanti fermano, gli amici si attraversano ma non ci si ferma sopra.
+func raggiungibili(da: Vector2i, passi: int, blocca: Callable) -> Dictionary:
+	var d := {da: 0}
+	var coda := [da]
+	while not coda.is_empty():
+		var c: Vector2i = coda.pop_front()
+		if d[c] >= passi:
+			continue
+		for v in DIR:
+			var x: Vector2i = c + v
+			if dentro(x) and not d.has(x):
+				var u = a_cella(x)
+				if u != null and blocca.call(u):
+					continue
+				d[x] = d[c] + 1
+				coda.append(x)
+	var out := {}
+	for c in d:
+		if c != da and a_cella(c) == null:
+			out[c] = d[c]
+	return out
+
+## Distanza di cammino da una casella a tutte le altre (ignora le pedine).
+func cammino(da: Vector2i) -> Dictionary:
+	var d := {da: 0}
+	var coda := [da]
+	while not coda.is_empty():
+		var c: Vector2i = coda.pop_front()
+		for v in DIR:
+			var x: Vector2i = c + v
+			if dentro(x) and not d.has(x):
+				d[x] = d[c] + 1
+				coda.append(x)
+	return d
+
+## Copertura: il bersaglio è accanto a una casella chiusa e l'attaccante sta dall'altra parte.
+func coperto(bersaglio: Vector2i, attaccante: Vector2i) -> bool:
+	for v in DIR:
+		if Dati.CHIUSE.has(bersaglio + v):
+			var rel: Vector2i = attaccante - bersaglio
+			if rel.x * v.x + rel.y * v.y >= 1:
+				return true
+	return false
+
+## ---------- preparazione ----------
+
+func esegui() -> bool:
+	var c: int = m.n_pg()
+	pf_assassino_max = 6 * c
+	pf_assassino = max(1, pf_assassino_max - int(cfg.get("riduci", 0)))
+	unita.append({"tipo": "assassino", "cella": Dati.CELLA_ASSASSINO, "pf": pf_assassino})
+	var lettere := "ABCDEF"
+	for k in min(6, c + int(cfg.get("melmosi_piu", 0))):
+		unita.append({"tipo": "melmoso", "cella": Dati.CELLE_MELMOSI[k], "pf": 1, "lettera": lettere[k]})
+	linea = ["melmosi", "assassino"]
+	if c >= 4:
+		linea.append("raduno")
+	for g in m.vivi():
+		usate[g["nome"]] = []
+		var libere: Array = Dati.CELLE_GRUPPO.filter(func(x): return a_cella(x) == null)
+		var i: int = await m.chiedi({"tipo": "casella", "titolo": "Schieramento", "testo": "Dove parte %s? Scegliete una casella con il triangolo." % g["nome"],
+			"opzioni": libere.map(func(x): return {"e": "Colonna %d, riga %d" % [x.x + 1, x.y + 1], "cella": x})})
+		unita.append({"tipo": "pg", "pg": g, "cella": libere[i]})
+		m.aggiornato.emit()
+	m.nota("Inizia il Combattimento: Assassino Misterioso (%d PF) e %d Melmosi." % [pf_assassino, nemici().size() - 1])
+	while true:
+		round_n += 1
+		var esito = await _round()
+		if esito != null:
+			return esito
+	return false
+
+func _finito():
+	if pf_assassino <= 0:
+		return true
+	if in_piedi().is_empty():
+		return false
+	return null
+
+func _round():
+	attivati = []
+	nemici_attivi = []
+	var sacca := []
+	for k in m.n_pg():
+		sacca.append("d")
+	sacca += ["b", "b", "n", "n"]
+	var bianchi := 0
+	var neri := 0
+	m.nota("Round %d." % round_n)
+	while not sacca.is_empty():
+		var t: String = sacca.pop_at(m.rng.randi() % sacca.size())
+		if t == "d":
+			t = "b" if neri > bianchi else "n"
+		var da_attivare := in_piedi().filter(func(u): return not attivati.has(u))
+		if t == "b":
+			bianchi += 1
+			if da_attivare.is_empty():
+				break
+			await _attiva_scelto(da_attivare)
+		else:
+			neri += 1
+			if nemici_attivi.size() >= linea.size():
+				break
+			await _attiva_nemico(linea[nemici_attivi.size()])
+		var f = _finito()
+		if f != null:
+			return f
+	# chi non si è ancora attivato si attiva ora, da sinistra a destra
+	while nemici_attivi.size() < linea.size():
+		await _attiva_nemico(linea[nemici_attivi.size()])
+		var f = _finito()
+		if f != null:
+			return f
+	while true:
+		var resto := in_piedi().filter(func(u): return not attivati.has(u))
+		if resto.is_empty():
+			break
+		await _attiva_scelto(resto)
+		var f = _finito()
+		if f != null:
+			return f
+	return null
+
+func _attiva_scelto(da_attivare: Array) -> void:
+	var i := 0
+	if da_attivare.size() > 1:
+		i = await m.chiedi({"tipo": "scelta", "titolo": "Segnalino bianco", "testo": "Tocca al Gruppo. Chi si attiva?",
+			"opzioni": da_attivare.map(func(u): return {"e": "%s (%d PF)" % [u["pg"]["nome"], u["pg"]["pf"]]})})
+	await _attiva_pg(da_attivare[i])
+
+## ---------- attivazione di un Personaggio ----------
+
+func _attiva_pg(u: Dictionary) -> void:
+	attivati.append(u)
+	var g: Dictionary = u["pg"]
+	# le carte tornano sul lato chiaro; Comando solo pagando 1 Fato
+	var scure: Array = usate[g["nome"]]
+	for c in scure.duplicate():
+		if Dati.CARTE[c]["tipo"] != "com":
+			scure.erase(c)
+	for c in scure.duplicate():
+		if g["fato"] > 0:
+			var i: int = await m.chiedi({"tipo": "scelta", "titolo": "Attivazione di %s" % g["nome"], "testo": "%s è sul lato scuro: si ricarica solo pagando 1 Fato." % Dati.CARTE[c]["nome"],
+				"opzioni": [{"e": "Paga 1 Fato e ricarica"}, {"e": "Lascia la carta scarica"}], "attivo": g["nome"]})
+			if i == 0:
+				g["fato"] -= 1
+				scure.erase(c)
+	var azioni := 2
+	var divinum_usato := false
+	while azioni > 0 and not u.get("ko", false) and _finito() == null:
+		var ops := []
+		var cosa := []
+		var mosse := raggiungibili(u["cella"], g["mob"], func(x): return x["tipo"] != "pg")
+		ops.append({"e": "Muovi (fino a %d caselle)" % g["mob"], "attiva": not mosse.is_empty()})
+		cosa.append("muovi")
+		for c in g["carte"]:
+			var k: Dictionary = Dati.CARTE[c]
+			if k["tipo"] == "att" and k["arma"] == g["arma"]:
+				var bers := _bersagli(u, c)
+				ops.append({"e": "%s (%s contro la Difficoltà del Nemico)" % [k["nome"], k["att"]], "attiva": not bers.is_empty() and not scure.has(c), "carta": c})
+				cosa.append(c)
+			elif k["tipo"] == "com":
+				var amici := _comandabili(u, k)
+				ops.append({"e": "%s (CAR, difficoltà 8: fa attivare subito un compagno)" % k["nome"], "attiva": not amici.is_empty() and not scure.has(c), "carta": c})
+				cosa.append(c)
+		ops.append({"e": "Esplosione di Divinum (INT e dado Divinum, difficoltà 10; dà 1 Terrore)", "attiva": not divinum_usato})
+		cosa.append("divinum")
+		var caduti := pgs().filter(func(x): return x.get("ko", false) and dist(x["cella"], u["cella"]) <= 1)
+		if not caduti.is_empty():
+			ops.append({"e": "Primo Soccorso a %s (AGI o INT, difficoltà 6)" % caduti[0]["pg"]["nome"]})
+			cosa.append("soccorso")
+		ops.append({"e": "Termina l'attivazione"})
+		cosa.append("fine")
+		var i: int = await m.chiedi({"tipo": "scelta", "titolo": "%s: azione %d di 2" % [g["nome"], 3 - azioni], "testo": "", "opzioni": ops, "attivo": g["nome"], "mano": true})
+		var a: String = cosa[i]
+		if a == "fine":
+			break
+		elif a == "muovi":
+			var celle: Array = mosse.keys()
+			var j: int = await m.chiedi({"tipo": "casella", "titolo": "Movimento di %s" % g["nome"], "testo": "Toccate la casella di arrivo.",
+				"opzioni": celle.map(func(x): return {"e": "Colonna %d, riga %d" % [x.x + 1, x.y + 1], "cella": x}) + [{"e": "Annulla"}], "attivo": g["nome"]})
+			if j >= celle.size():
+				continue
+			_sposta(u, celle[j])
+		elif a == "divinum":
+			divinum_usato = true
+			await _divinum(u)
+		elif a == "soccorso":
+			var r: Dictionary = await m.tira({"chi": g, "att": ["AGI", "INT"], "diff": 6, "bonus": [{"q": 1, "chiavi": ["Medicina", "Sopravvivenza"]}],
+				"soglia": 1, "titolo": "Primo Soccorso: AGI o INT, difficoltà 6.", "supporti": _supporti(u, false)})
+			if r["succ"] >= 1:
+				_stabilizza(caduti[0])
+		elif Dati.CARTE[a]["tipo"] == "att":
+			await _attacco(u, a)
+			scure.append(a)
+		elif Dati.CARTE[a]["tipo"] == "com":
+			scure.append(a)
+			var r: Dictionary = await m.tira({"chi": g, "att": ["CAR"], "diff": 8, "bonus": [{"q": 1, "chiavi": ["Comando"]}], "soglia": 2,
+				"titolo": "Comando: CAR, difficoltà 8, servono 2 successi.", "supporti": _supporti(u, false)})
+			if r["succ"] >= 2:
+				var amici := _comandabili(u, Dati.CARTE[a])
+				var j := 0
+				if amici.size() > 1:
+					j = await m.chiedi({"tipo": "scelta", "titolo": "Comando", "testo": "Chi si attiva subito?", "opzioni": amici.map(func(x): return {"e": x["pg"]["nome"]})})
+				m.nota("%s comanda: %s si attiva subito." % [g["nome"], amici[j]["pg"]["nome"]])
+				await _attiva_pg(amici[j])
+				return
+		azioni -= 1
+		m.aggiornato.emit()
+
+func _comandabili(u: Dictionary, k: Dictionary) -> Array:
+	return in_piedi().filter(func(x): return x != u and not attivati.has(x) and dist(x["cella"], u["cella"]) <= int(k["raggio"]))
+
+func _bersagli(u: Dictionary, carta: String) -> Array:
+	var mischia: bool = Dati.CARTE[carta]["arma"] == "mischia"
+	return nemici().filter(func(x):
+		var d := dist(x["cella"], u["cella"])
+		return d == 1 if mischia else d >= 2)
+
+func _sposta(u: Dictionary, a: Vector2i) -> void:
+	registro.append({"chi": _nome(u), "da": u["cella"], "a": a})
+	u["cella"] = a
+	m.aggiornato.emit()
+
+func _nome(u: Dictionary) -> String:
+	if u["tipo"] == "pg":
+		return u["pg"]["nome"]
+	return "Assassino" if u["tipo"] == "assassino" else "Melmoso %s" % u["lettera"]
+
+func _difficolta(n: Dictionary) -> int:
+	return 9 if n["tipo"] == "assassino" else 6
+
+func _supporti(u: Dictionary, reazione: bool) -> Array:
+	var out := []
+	for x in in_piedi():
+		if x == u:
+			continue
+		for c in x["pg"]["carte"]:
+			var k: Dictionary = Dati.CARTE[c]
+			if k["tipo"] == "sup" and not usate[x["pg"]["nome"]].has(c) and (reazione or not k.get("solo_reazioni", false)):
+				var nome: String = x["pg"]["nome"]
+				out.append({"pg": x["pg"], "nome": k["nome"], "dadi": k["dadi"], "usa": func(): usate[nome].append(c)})
+	return out
+
+func _scegli_nemico(u: Dictionary, lista: Array, titolo: String) -> Dictionary:
+	if lista.size() == 1:
+		return lista[0]
+	var i: int = await m.chiedi({"tipo": "casella", "titolo": titolo, "testo": "Toccate il bersaglio.",
+		"opzioni": lista.map(func(x): return {"e": _nome(x) + (" (in copertura)" if coperto(x["cella"], u["cella"]) else ""), "cella": x["cella"]}), "attivo": u["pg"]["nome"]})
+	return lista[i]
+
+func _attacco(u: Dictionary, carta: String) -> void:
+	var g: Dictionary = u["pg"]
+	var k: Dictionary = Dati.CARTE[carta]
+	var n: Dictionary = await _scegli_nemico(u, _bersagli(u, carta), k["nome"])
+	var r: Dictionary = await m.tira({"chi": g, "att": [k["att"]], "diff": _difficolta(n), "bonus": [], "soglia": 1,
+		"titolo": "%s contro %s: %s, difficoltà %d. I danni sono pari ai successi%s." % [k["nome"], _nome(n), k["att"], _difficolta(n), ", +1 per la Clava" if k["arma"] == "mischia" else ""],
+		"supporti": _supporti(u, false)})
+	if r["succ"] >= 1:
+		var danni: int = r["succ"] + (1 if k["arma"] == "mischia" else 0)
+		_ferisci_nemico(u, n, danni)
+	else:
+		m.nota("%s manca %s." % [g["nome"], _nome(n)])
+
+func _divinum(u: Dictionary) -> void:
+	var g: Dictionary = u["pg"]
+	var n: Dictionary = await _scegli_nemico(u, nemici(), "Esplosione di Divinum")
+	var r: Dictionary = await m.tira({"chi": g, "att": ["INT"], "diff": 10, "bonus": [], "soglia": 2, "div": true,
+		"titolo": "Esplosione di Divinum contro %s: INT, difficoltà 10. Con 2 successi: dado Divinum +1 danni. Altrimenti: metà del dado." % _nome(n),
+		"supporti": _supporti(u, false)})
+	var danni: int = r["div"] + 1 if r["succ"] >= 2 else int(ceil(r["div"] / 2.0))
+	_ferisci_nemico(u, n, danni, true)
+	await m.terrore(g)
+
+func _ferisci_nemico(u: Dictionary, n: Dictionary, danni: int, divinum := false) -> void:
+	if coperto(n["cella"], u["cella"]):
+		danni = max(0, danni - 2)
+		m.nota("%s è in copertura: 2 danni in meno." % _nome(n))
+	ultimo = {"da": u["cella"], "a": n["cella"], "divinum": divinum, "t": Time.get_ticks_msec()}
+	registro.append({"chi": _nome(u), "colpo": n["cella"], "da": u["cella"]})
+	m.nota("%s infligge %d danni a %s." % [u["pg"]["nome"], danni, _nome(n)])
+	if n["tipo"] == "assassino":
+		pf_assassino -= danni
+		n["pf"] = pf_assassino
+	elif danni > 0:
+		unita.erase(n)
+		m.nota("%s è distrutto." % _nome(n))
+	m.aggiornato.emit()
+
+func _stabilizza(x: Dictionary) -> void:
+	var g: Dictionary = x["pg"]
+	g["pf"] = min(g["pfmax"], m.rng.randi_range(1, g["div"]))
+	g["fato"] = min(10, g["fato"] + 1)
+	x["ko"] = false
+	usate[g["nome"]] = []
+	if a_cella(x["cella"]) != x:
+		var libere := cammino(x["cella"])
+		var best := x["cella"] as Vector2i
+		var bd := 99
+		for c in libere:
+			if a_cella(c) == null and libere[c] < bd:
+				bd = libere[c]
+				best = c
+		x["cella"] = best
+	m.nota("%s viene stabilizzato e torna in piedi con %d PF." % [g["nome"], g["pf"]])
+	m.aggiornato.emit()
+
+## ---------- Nemici ----------
+
+func _attiva_nemico(carta: String) -> void:
+	nemici_attivi.append(carta)
+	if carta == "assassino":
+		var a: Array = unita.filter(func(x): return x["tipo"] == "assassino")
+		if not a.is_empty():
+			await _assassino(a[0])
+	else:
+		if carta == "raduno":
+			m.nota("Raduno: i Melmosi si attivano di nuovo.")
+		var ms: Array = unita.filter(func(x): return x["tipo"] == "melmoso")
+		ms.sort_custom(func(a, b): return a["lettera"] < b["lettera"])
+		for x in ms:
+			if in_piedi().is_empty():
+				return
+			await _melmoso(x)
+
+func _piu_vicino(da: Vector2i) -> Dictionary:
+	var best: Dictionary = {}
+	var bd := 99
+	for x in in_piedi():
+		var d := dist(x["cella"], da)
+		if d < bd or (d == bd and x["pg"]["pf"] > best["pg"]["pf"]):
+			bd = d
+			best = x
+	return best
+
+func _melmoso(x: Dictionary) -> void:
+	var b := _piu_vicino(x["cella"])
+	if dist(b["cella"], x["cella"]) > 1:
+		var verso := cammino(b["cella"])
+		var mosse := raggiungibili(x["cella"], 2, func(k): return k["tipo"] == "pg")
+		var best: Vector2i = x["cella"]
+		var bd: int = verso.get(x["cella"], 99)
+		for c in mosse:
+			var d: int = verso.get(c, 99)
+			if d < bd or (d == bd and c != x["cella"] and mosse[c] < mosse.get(best, 99)):
+				bd = d
+				best = c
+		if best != x["cella"]:
+			_sposta(x, best)
+	var vicini := in_piedi().filter(func(k): return dist(k["cella"], x["cella"]) == 1)
+	if vicini.is_empty():
+		return
+	var t: Dictionary = vicini[0]
+	if vicini.size() > 1:
+		var i: int = await m.chiedi({"tipo": "scelta", "titolo": "Melmoso %s attacca" % x["lettera"], "testo": "Più Personaggi sono adiacenti: decidete voi chi viene colpito.",
+			"opzioni": vicini.map(func(k): return {"e": "%s (%d PF)" % [k["pg"]["nome"], k["pg"]["pf"]]})})
+		t = vicini[i]
+	await _colpisci(x, t, 3, 6, "Colpo Goffo del Melmoso %s" % x["lettera"])
+
+func _assassino(x: Dictionary) -> void:
+	var seconda := carta_assassino == 1
+	carta_assassino = 1 - carta_assassino
+	var passi := 4 if seconda else 2
+	var b := _piu_vicino(x["cella"])
+	var mosse := raggiungibili(x["cella"], passi, func(k): return k["tipo"] == "pg")
+	var best: Vector2i = x["cella"]
+	var bd := dist(b["cella"], x["cella"])
+	for c in mosse:
+		var d := dist(b["cella"], c)
+		if d > bd:
+			bd = d
+			best = c
+	if best != x["cella"]:
+		m.nota("L'Assassino arretra.")
+		_sposta(x, best)
+	b = _piu_vicino(x["cella"])
+	var danni := int(ceil(m.n_pg() / 2.0)) + 2
+	if b["pg"]["chiavi"].has("Grande"):
+		danni += 2
+	await _colpisci(x, b, danni, 9 if seconda else 7, "Dardo di Potere dell'Assassino")
+	if in_piedi().is_empty():
+		return
+	# evocazione: un Melmoso sul triangolo libero più vicino all'Assassino
+	var usate_l := unita.filter(func(k): return k["tipo"] == "melmoso").map(func(k): return k["lettera"])
+	var lettera := ""
+	for l in "ABCDEF":
+		if not usate_l.has(l):
+			lettera = l
+			break
+	if lettera == "":
+		return
+	var dove = null
+	var dd := 99
+	for c in Dati.CELLE_GRUPPO:
+		if a_cella(c) == null and dist(c, x["cella"]) < dd:
+			dd = dist(c, x["cella"])
+			dove = c
+	if dove == null:
+		for c in cammino(x["cella"]):
+			if a_cella(c) == null and dist(c, x["cella"]) < dd:
+				dd = dist(c, x["cella"])
+				dove = c
+	if dove != null:
+		unita.append({"tipo": "melmoso", "cella": dove, "pf": 1, "lettera": lettera})
+		m.nota("L'Assassino evoca il Melmoso %s." % lettera)
+		m.aggiornato.emit()
+
+## Un Nemico colpisce un Personaggio: danni fissi, il Personaggio può usare una Reazione difensiva.
+func _colpisci(n: Dictionary, t: Dictionary, danni: int, diff: int, nome: String) -> void:
+	var g: Dictionary = t["pg"]
+	if coperto(t["cella"], n["cella"]):
+		danni = max(0, danni - 2)
+	ultimo = {"da": n["cella"], "a": t["cella"], "divinum": n["tipo"] == "assassino", "t": Time.get_ticks_msec()}
+	registro.append({"chi": _nome(n), "colpo": t["cella"], "da": n["cella"]})
+	var scure: Array = usate[g["nome"]]
+	while danni > 0:
+		var ops := []
+		var cosa := []
+		for c in g["carte"]:
+			var k: Dictionary = Dati.CARTE[c]
+			if k["tipo"] != "dif":
+				continue
+			if scure.has(c):
+				if g["fato"] > 0:
+					ops.append({"e": "Paga 1 Fato per ricaricare %s" % k["nome"]})
+					cosa.append(["ricarica", c])
+			else:
+				var d := ""
+				match k["modo"]:
+					"successi":
+						d = "FOR, difficoltà %d: previene tanti danni quanti i successi%s" % [diff, " +1" if k["piu"] > 0 else ""]
+					"soglia":
+						d = "AGI, difficoltà %d: con %d successi previene %d danni" % [diff, k["soglia"], k["previene"]]
+					"fisso":
+						d = "previene %d danno, senza tiro" % k["previene"]
+				ops.append({"e": "%s (%s)" % [k["nome"], d], "carta": c})
+				cosa.append(["usa", c])
+		ops.append({"e": "Nessuna reazione: subisce %d danni" % danni})
+		cosa.append(["niente"])
+		var i: int = await m.chiedi({"tipo": "scelta", "titolo": "%s: %d danni a %s" % [nome, danni, g["nome"]],
+			"testo": "%s ha %d PF. Una sola Reazione difensiva per attacco%s." % [g["nome"], g["pf"], "; il bersaglio è in copertura (2 danni in meno)" if coperto(t["cella"], n["cella"]) else ""],
+			"opzioni": ops, "attivo": g["nome"], "mano": true})
+		var a: Array = cosa[i]
+		if a[0] == "ricarica":
+			g["fato"] -= 1
+			scure.erase(a[1])
+			m.aggiornato.emit()
+			continue
+		if a[0] == "usa":
+			var k: Dictionary = Dati.CARTE[a[1]]
+			scure.append(a[1])
+			if k["modo"] == "fisso":
+				danni -= int(k["previene"])
+			else:
+				var r: Dictionary = await m.tira({"chi": g, "att": [k["att"]], "diff": diff, "bonus": [{"q": -1, "chiavi": ["Armatura"]}] if k["modo"] == "soglia" else [],
+					"soglia": int(k.get("soglia", 1)), "titolo": "%s di %s contro %s (difficoltà %d)." % [k["nome"], g["nome"], nome, diff], "supporti": _supporti(t, true)})
+				if k["modo"] == "successi" and r["succ"] >= 1:
+					danni -= r["succ"] + int(k["piu"])
+				elif k["modo"] == "soglia" and r["succ"] >= int(k["soglia"]):
+					danni -= int(k["previene"])
+		break
+	danni = max(0, danni)
+	g["pf"] = max(0, g["pf"] - danni)
+	m.nota("%s: %s subisce %d danni (%d PF)." % [nome, g["nome"], danni, g["pf"]])
+	if g["pf"] <= 0:
+		t["ko"] = true
+		g["fato"] = min(10, g["fato"] + 1)
+		g["ferite"] += 1
+		m.nota("%s è a terra: ottiene 1 Fato e una Ferita." % g["nome"])
+	m.aggiornato.emit()
