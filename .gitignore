@@ -1,0 +1,6 @@
+# Testi e immagini del gioco originale: restano sul computer, non nel repository
+tools/libro/
+data/libro_*.json
+web/
+build/
+.godot/
