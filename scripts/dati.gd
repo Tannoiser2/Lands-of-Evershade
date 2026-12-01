@@ -152,6 +152,18 @@ const ORE := ["Mattina", "Mezzogiorno", "Pomeriggio", "Sera", "Notte", "Alba"]
 const GRIGLIE := {
 	2: {"x0": 0.264, "x1": 0.822, "y0": 0.212, "y1": 0.767, "nx": 6, "ny": 6},
 	4: {"x0": 0.2109, "x1": 0.962, "y0": 0.168, "y1": 0.822, "nx": 8, "ny": 7},
+	6: {"x0": 0.1838, "x1": 0.9296, "y0": 0.1190, "y1": 0.7712, "nx": 8, "ny": 7},
+}
+## Foglio 6, «Magazzino». Botti numerate 1-4, casse; rombi = Canaglia e Mago, triangoli = Scagnozzi, cerchi 1-6 = Gruppo.
+const FOGLIO6 := {
+	"barili": [Vector2i(6, 0), Vector2i(4, 6), Vector2i(0, 5), Vector2i(0, 0)],
+	"casse": [Vector2i(4, 1), Vector2i(4, 3), Vector2i(4, 4), Vector2i(2, 5), Vector2i(0, 6), Vector2i(6, 6)],
+	"chiuse": [Vector2i(0, 0), Vector2i(1, 0), Vector2i(2, 0), Vector2i(6, 0), Vector2i(4, 1), Vector2i(4, 3), Vector2i(4, 4), Vector2i(0, 5),
+		Vector2i(2, 5), Vector2i(0, 6), Vector2i(4, 6), Vector2i(6, 6)],
+	"rombi": [Vector2i(1, 4), Vector2i(1, 2)],
+	"triangoli": [Vector2i(7, 1), Vector2i(6, 2), Vector2i(7, 2), Vector2i(6, 3), Vector2i(7, 3), Vector2i(7, 4)],
+	"gruppo": [Vector2i(3, 2), Vector2i(2, 3), Vector2i(4, 0), Vector2i(2, 1), Vector2i(3, 4), Vector2i(2, 6)],
+	"effetto": Vector2i(-1, -1),
 }
 ## Foglio 4, «I Fuorilegge di Bear Peak».
 const FOGLIO4 := {
@@ -166,6 +178,8 @@ const NEMICI := {
 	"canaglia": {"nome": "Canaglia", "carta": "ItW_E03", "pf_c": 5, "arm": "meta", "diff": 8, "elite": true, "mazzo": ["A06", "A07", "A08"]},
 	"capo": {"nome": "Capo dei Fuorilegge", "carta": "ItW_E10", "pf_c": 6, "arm": 2, "diff": 8, "elite": true, "mazzo": ["A04", "A05", "A06"]},
 	"salva": {"nome": "Salva di Frecce", "carta": "ItW_E11", "ambiente": true},
+	"mago": {"nome": "Mago", "carta": "ItW_E04", "pf_c": 5, "arm": 0, "diff": 8, "elite": true, "mazzo": ["A09", "A10", "A11"]},
+	"barili": {"nome": "Barili", "carta": "ItW_E06", "ambiente": true},
 	"scagnozzo": {"nome": "Scagnozzi", "carta": "ItW_E05", "pf": 1, "arm": 1, "diff": 6, "mazzo": ["A12"]},
 	"sprone": {"nome": "Sprone", "carta": "EC02", "ambiente": true},
 }
@@ -178,6 +192,9 @@ const ATTIVAZIONI := {
 	"A06": [{"copertura": 1, "nome": "Al Riparo"}, {"att": {"nome": "Tiro", "bers": "luna", "quanti": "meta", "danni": 2, "grande": 2}}],
 	"A07": [{"muovi": 6, "verso": "sole", "nome": "Scatto"}, {"att": {"nome": "Taglio Preciso", "mischia": true, "bers": "sole", "danni": 2}}, {"copertura": 1, "nome": "Al Riparo"}],
 	"A08": [{"muovi": 6, "verso": "sole", "nome": "Scatto"}, {"att": {"nome": "Turbine di Lame", "mischia": true, "bers": "sole", "danni": 2, "fronte": 2}}],
+	"A09": [{"copertura": 1, "nome": "Nascondersi"}, {"att": {"nome": "Dardo Magico", "bers": "sole", "danni": 3}}],
+	"A10": [{"copertura": 1, "nome": "Nascondersi"}, {"att": {"nome": "Palla di Fuoco", "bers": "sole", "danni": 2, "croce": 2, "terrore": 1}}],
+	"A11": [{"copertura": 1, "nome": "Passo d'Ombra"}, {"tutti": 2, "terrore": 1, "nome": "Presenza Terrificante"}],
 	"A12": [{"muovi": 3, "verso": "sole", "nome": "Avanzata"}, {"att": {"nome": "Fendente Goffo", "mischia": true, "bers": "sole", "danni": 1}}],
 }
 

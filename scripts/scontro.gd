@@ -22,6 +22,9 @@ var chiuse: Array = Dati.CHIUSE
 var celle_gruppo: Array = Dati.CELLE_GRUPPO
 var mazzi := {}            # id del Nemico -> carte di Attivazione ancora da pescare
 var ultima_carta := {}     # id del Nemico -> ultima carta di Attivazione rivelata
+var elite_ids: Array = ["canaglia", "capo"]
+var barili_bloccati := 0
+var casse_usate: Array = []
 var gettone = null         # casella del segnalino Effetto Nemico (Salva di Frecce)
 
 func _init(motore, c: Dictionary) -> void:
@@ -132,7 +135,10 @@ func esegui() -> bool:
 
 func _finito():
 	if generico:
-		if nemici().is_empty():
+		if int(cfg["foglio"]) == 6:
+			if unita.filter(func(u): return u["tipo"] == "nemico" and elite_ids.has(u["id"])).is_empty():
+				return true
+		elif nemici().is_empty():
 			return true
 		if in_piedi().is_empty():
 			return false
@@ -232,6 +238,10 @@ func _attiva_pg(u: Dictionary) -> void:
 				var amici := _comandabili(u, k)
 				ops.append({"e": "%s (CAR, difficoltà 8: fa attivare subito un compagno)" % k["nome"], "attiva": not amici.is_empty() and not scure.has(c), "carta": c})
 				cosa.append(c)
+		if generico and int(cfg["foglio"]) == 6:
+			var puo: bool = not Dati.FOGLIO6["casse"].filter(func(c): return not casse_usate.has(c) and dist(c, u["cella"]) <= 1 and not nemici().filter(func(n): return n["tipo"] == "nemico" and dist(n["cella"], c) <= 1).is_empty()).is_empty()
+			ops.append({"e": "Rovesciare le Casse (FOR, difficoltà 10: danni pari ai successi più 3 a un Nemico accanto a una cassa vicina)", "attiva": puo})
+			cosa.append("casse")
 		ops.append({"e": "Esplosione di Divinum (INT e dado Divinum, difficoltà 10; dà 1 Terrore)", "attiva": not divinum_usato})
 		cosa.append("divinum")
 		var caduti := pgs().filter(func(x): return x.get("ko", false) and dist(x["cella"], u["cella"]) <= 1)
@@ -251,6 +261,8 @@ func _attiva_pg(u: Dictionary) -> void:
 			if j >= celle.size():
 				continue
 			_sposta(u, celle[j])
+		elif a == "casse":
+			await _rovescia_casse(u)
 		elif a == "divinum":
 			divinum_usato = true
 			await _divinum(u)
@@ -572,30 +584,40 @@ func _prepara_generico() -> void:
 	generico = true
 	var c: int = m.n_pg()
 	var gr: Dictionary = Dati.griglia(int(cfg["foglio"]))
-	var f: Dictionary = Dati.FOGLIO4
+	var magazzino: bool = int(cfg["foglio"]) == 6
+	var f: Dictionary = Dati.FOGLIO6 if magazzino else Dati.FOGLIO4
 	nx = gr["nx"]
 	ny = gr["ny"]
 	chiuse = f["chiuse"]
 	celle_gruppo = f["gruppo"]
 	var tri: Array = f["triangoli"]
 	var capi: Array = f["rombi"] if cfg.get("capi", "rombi") == "rombi" else [tri[tri.size() - 1], tri[tri.size() - 2]]
-	var ids := ["canaglia", "capo"]
+	var ids := ["canaglia", "mago"] if magazzino else ["canaglia", "capo"]
+	elite_ids = ids
 	for k in 2:
 		var d: Dictionary = Dati.NEMICI[ids[k]]
 		var pf: int = max(1, int(d["pf_c"]) * c - int(cfg.get("riduci", 0)))
 		unita.append({"tipo": "nemico", "id": ids[k], "cella": capi[k], "pf": pf, "pfmax": int(d["pf_c"]) * c})
 		mazzi[ids[k]] = []
 	var lettere := "ABCDEF"
-	for k in min(6, c + int(cfg.get("goons", 2))):
+	var n_scag: int = max(0, min(6, c + int(cfg.get("goons", 2))) - int(cfg.get("goons_meno", 0)))
+	for k in n_scag:
 		unita.append({"tipo": "nemico", "id": "scagnozzo", "cella": tri[k], "pf": 1, "pfmax": 1, "lettera": lettere[k]})
-	linea = ["canaglia", "capo"]
-	if cfg.get("salva", true):
+	linea = ids.duplicate()
+	if magazzino:
+		barili_bloccati = int(cfg.get("barili_bloccati", 0))
+		casse_usate = []
+		gettone = null
+	elif cfg.get("salva", true):
 		linea.append("salva")
 		gettone = f["effetto"]
 	linea.append("scagnozzo")
+	if magazzino:
+		linea.append("barili")
 	if c >= 4:
 		linea.append("sprone")
-	cfg["bianchi"] = 1
+	cfg["bianchi"] = int(cfg.get("bianchi", 1)) + int(cfg.get("bianchi_piu", 0))
+	cfg["neri"] = int(cfg.get("neri", 2)) + int(cfg.get("neri_piu", 0))
 	for g in m.vivi():
 		usate[g["nome"]] = []
 		var libere: Array = celle_gruppo.filter(func(x): return a_cella(x) == null)
@@ -603,7 +625,7 @@ func _prepara_generico() -> void:
 			"opzioni": libere.map(func(x): return {"e": "Colonna %d, riga %d" % [x.x + 1, x.y + 1], "cella": x})})
 		unita.append({"tipo": "pg", "pg": g, "cella": libere[i]})
 		m.aggiornato.emit()
-	m.nota("Inizia il Combattimento: Canaglia, Capo dei Fuorilegge e %d Scagnozzi." % (c + int(cfg.get("goons", 2))))
+	m.nota("Inizia il Combattimento: %s, %s e %d Scagnozzi." % [Dati.NEMICI[ids[0]]["nome"], Dati.NEMICI[ids[1]]["nome"], n_scag])
 
 func _meta() -> int:
 	return int(ceil(m.n_pg() / 2.0))
@@ -639,11 +661,14 @@ func _attiva_generico(carta: String) -> void:
 		return
 	if carta == "sprone":
 		m.nota("Sprone: i Nemici Élite si attivano di nuovo.")
-		for id in ["canaglia", "capo"]:
+		for id in elite_ids:
 			await _attiva_elite(id)
 		return
 	if carta == "salva":
 		await _salva_di_frecce()
+		return
+	if carta == "barili":
+		await _barili()
 		return
 	if carta == "scagnozzo":
 		var ms: Array = unita.filter(func(x): return x["tipo"] == "nemico" and x["id"] == "scagnozzo")
@@ -688,6 +713,20 @@ func _esegui_carta(x: Dictionary, carta: String) -> void:
 			if best != null:
 				m.nota("%s si mette al riparo." % _nome(x))
 				_sposta(x, best)
+		elif az.has("tutti"):
+			m.nota("%s: ogni Personaggio perde %d PF e ottiene %d Terrore." % [az["nome"], int(az["tutti"]), int(az.get("terrore", 0))])
+			for t in in_piedi():
+				var g2: Dictionary = t["pg"]
+				g2["pf"] = max(0, g2["pf"] - int(az["tutti"]))
+				if g2["pf"] <= 0:
+					t["ko"] = true
+					g2["fato"] = min(10, g2["fato"] + 1)
+					g2["ferite"] += 1
+					m.nota("%s è a terra." % g2["nome"])
+				else:
+					for k in int(az.get("terrore", 0)):
+						await m.terrore(g2)
+			m.aggiornato.emit()
 		elif az.has("att"):
 			await _attacco_nemico(x, az["att"])
 
@@ -729,6 +768,8 @@ func _attacco_nemico(x: Dictionary, a: Dictionary) -> void:
 			danni += int(a["grande"])
 		var dov: Vector2i = t["cella"]
 		await _colpisci(x, t, danni, diff, "%s di %s" % [a["nome"], _nome(x)])
+		if a.has("terrore") and not t.get("ko", false):
+			await m.terrore(t["pg"])
 		var area := []
 		if a.has("croce"):
 			for v in DIR:
@@ -742,6 +783,8 @@ func _attacco_nemico(x: Dictionary, a: Dictionary) -> void:
 			var altro: Variant = a_cella(c)
 			if altro is Dictionary and altro.get("tipo", "") == "pg" and altro != t:
 				await _colpisci(x, altro, int(a.get("croce", a.get("fronte", 2))), diff, "%s di %s" % [a["nome"], _nome(x)])
+				if a.has("terrore") and not altro.get("ko", false):
+					await m.terrore(altro["pg"])
 		if a.has("spinta") and not t.get("ko", false):
 			var via: Vector2i = dov - x["cella"]
 			var arrivo := dov
@@ -772,3 +815,39 @@ func _salva_di_frecce() -> void:
 			gettone = c
 	m.nota("Il segnalino Effetto Nemico va accanto a %s: lì cadrà la prossima salva." % b["pg"]["nome"])
 	m.aggiornato.emit()
+
+
+## Barili: il Barile con il numero più basso senza segnalino esplode su chi è entro 4 caselle; finiti i Barili la carta non si attiva più.
+func _barili() -> void:
+	var tutti: Array = Dati.FOGLIO6["barili"]
+	if barili_bloccati >= tutti.size():
+		return
+	var da: Vector2i = tutti[barili_bloccati]
+	barili_bloccati += 1
+	m.nota("Barile %d: esplode!" % barili_bloccati)
+	m.aggiornato.emit()
+	for t in in_piedi().filter(func(k): return dist(k["cella"], da) <= 4):
+		await _colpisci({"tipo": "ambiente", "cella": da}, t, _meta() + 3, 8, "Barile %d" % barili_bloccati)
+
+## Azione ambientale del Foglio 6: rovesciare una cassa su un Nemico a 1 casella da essa.
+func _rovescia_casse(u: Dictionary) -> void:
+	var g: Dictionary = u["pg"]
+	var libere: Array = Dati.FOGLIO6["casse"].filter(func(c): return not casse_usate.has(c) and dist(c, u["cella"]) <= 1)
+	var cand: Array = []
+	for c in libere:
+		for n in nemici():
+			if n["tipo"] == "nemico" and dist(n["cella"], c) <= 1:
+				cand.append([c, n])
+	if cand.is_empty():
+		return
+	var i := 0
+	if cand.size() > 1:
+		i = await m.chiedi({"tipo": "scelta", "titolo": "Rovesciare le Casse", "testo": "Su chi cade la cassa?",
+			"opzioni": cand.map(func(x): return {"e": "%s (cassa in colonna %d, riga %d)" % [_nome(x[1]), x[0].x + 1, x[0].y + 1]})})
+	var cassa: Vector2i = cand[i][0]
+	var n: Dictionary = cand[i][1]
+	var r: Dictionary = await m.tira({"chi": g, "att": ["FOR"], "diff": 10, "bonus": [{"q": 1, "chiavi": ["Atletica", "Grande"]}], "soglia": 1,
+		"titolo": "Rovesciare le Casse: FOR, difficoltà 10. Danni pari ai successi più 3.", "supporti": _supporti(u, false)})
+	if r["succ"] >= 1:
+		casse_usate.append(cassa)
+		_ferisci_nemico(u, n, r["succ"] + 3, false, true)

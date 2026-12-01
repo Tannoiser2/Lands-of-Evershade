@@ -123,4 +123,20 @@ MANO3.update({
  '607':[{'T':1},{'gruppo':'Villa di Cazad'},{'se_segno':['O'],'passi':[{'togli_segno':'O'}]},{'segna':'S'},{'effetto':'brill','q':1},_F5],
  '608':[{'T':1},{'gruppo':'Villa di Cazad'},{'effetto':'scarta_terrore','q':2},{'effetto':'favori','q':1},{'segna':'M'},_F5],
 })
+MANO3.update({
+ '200':[{'T':1},{'gruppo':'Magazzini'},{'tiro':{'att':['AGI'],'diff':8,'bonus':[{'q':1,'chiavi':chiavi('«Stealth» «Vigilance»')}],'esiti':[_ok('C',{'vai':201}),_ko({'vai':204})]}}],
+ '201':[{'T':1},{'tmp':{'bianchi_piu':2,'goons':1}},{'vai':205}],
+ '204':[{'T':1},{'tmp':{'goons':2}},{'vai':205}],
+ '205':[{'T':1},{'scelta':[
+        _op('Convinceteli ad arrendersi senza combattere',_tiro(['CAR'],11,chiavi('«Intimidation» «Large» «Leadership»'),[_ok(1,{'vai':206}),_ko({'vai':207})])),
+        _op('Attaccateli',{'vai':202})]}],
+ '206':[{'T':1},{'tmp_succ':'goons_meno'},{'vai':202}],
+ '207':[{'T':1},{'tmp':{'neri_piu':1}},{'vai':202}],
+ '202':[{'T':1},{'tiro':{'att':['INT'],'diff':8,'bonus':[{'q':1,'chiavi':chiavi('«Alchemy» «Engineering» «Subterranean»')}],'esiti':[_ok(2,{'vai':208}),_ko({'vai':210})]}}],
+ '208':[{'T':1},{'tmp':{'barili_bloccati':1}},{'vai':210}],
+ '210':[{'combatti':{'foglio':6,'goons':2,'bianchi':1,'neri':3,'riduci':0,'vittoria':211,'sconfitta':212}}],
+ '211':_DOPO+[{'T':1},{'effetto':'esp','q':1},{'effetto':'brill','q':1},{'oggetto':'Tavoletta della Fiamma'},{'segna':'F'},
+        {'pista':'Non vi resta che prepararvi alla discesa ed essere all’Area di Raduno al momento giusto.'},{'segreto':'Patto','p':9},_F5],
+ '212':_DOPO+[{'T':1},{'effetto':'fato','q':2},{'brill':'via'},{'gruppo':'Distretto Squallido'},{'ora':1},_F5],
+})
 ETICHETTE3={}

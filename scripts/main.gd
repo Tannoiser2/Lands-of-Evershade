@@ -486,11 +486,13 @@ func _stato() -> void:
 			var d := ""
 			if sc.generico:
 				var vivi_e: Array = sc.unita.filter(func(u): return u["tipo"] == "nemico" and u["id"] == e)
-				if Dati.NEMICI[e].get("elite", false):
+				if e == "barili":
+					d = "barili usati: %d di 4" % sc.barili_bloccati
+				elif Dati.NEMICI[e].get("elite", false):
 					d = "PF %d/%d" % [vivi_e[0]["pf"], vivi_e[0]["pfmax"]] if not vivi_e.is_empty() else "sconfitto"
 				elif e == "scagnozzo":
 					d = "in campo: %d" % vivi_e.size()
-				if e != "salva" and e != "sprone" and vivi_e.is_empty():
+				if e != "salva" and e != "sprone" and e != "barili" and vivi_e.is_empty():
 					t.modulate = Color(0.35, 0.35, 0.38)
 			elif e == "assassino":
 				d = "PF %d di %d" % [max(0, sc.pf_assassino), sc.pf_assassino_max]

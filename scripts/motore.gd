@@ -325,7 +325,11 @@ func _passo(p: Dictionary):
 	elif p.has("barra"):
 		nota("Ogni Personaggio prepara la Barra delle Azioni con le sue carte di base.")
 	elif p.has("combatti"):
-		scontro = Scontro.new(self, p["combatti"])
+		var cfg_s: Dictionary = p["combatti"].duplicate()
+		for k in s.get("tmp", {}):
+			cfg_s[k] = s["tmp"][k]
+		s["tmp"] = {}
+		scontro = Scontro.new(self, cfg_s)
 		s["scheda_prima"] = int(s["scheda"])
 		s["scheda"] = int(p["combatti"].get("foglio", 2))
 		aggiornato.emit()
@@ -680,7 +684,7 @@ func _muovi_nemico():
 const PASSI2 := ["tempo_imposta", "tempo", "tempo_via", "se_giorni", "se_senza_tempo", "missione", "missione_via", "se_missione", "se_due",
 	"segnalini_via", "brill", "oggetto_casuale", "perde", "ottieni_carta", "se_ha", "se_piu", "se_luogo", "divinum", "pericolo_dado", "se_pericolo",
 	"campo", "campo_carte", "segreto", "segreti", "se_offerte_meno", "offerta", "tiro_div", "tiro_ciascuno", "ferite_divise", "perdi_pf", "cura_ferita",
-	"ora_imposta", "ora", "se_ora", "pista", "brill_succ", "negozio", "vendi", "paga", "dai_oggetto", "se_segnalini_meno", "effetto_senza", "p_se_ha", "perdi_pf_att", "togli_segno"]
+	"ora_imposta", "ora", "se_ora", "pista", "brill_succ", "negozio", "vendi", "paga", "dai_oggetto", "se_segnalini_meno", "effetto_senza", "p_se_ha", "perdi_pf_att", "togli_segno", "tmp", "tmp_succ"]
 
 func _passo2_conosce(p: Dictionary) -> bool:
 	for k in PASSI2:
@@ -1028,6 +1032,15 @@ func _passo2(p: Dictionary):
 			g["pf"] = max(1, g["pf"] - q2)
 			nota("%s perde %d PF." % [g["nome"], q2])
 		aggiornato.emit()
+	elif p.has("tmp"):
+		var t: Dictionary = s.get("tmp", {})
+		for k in p["tmp"]:
+			t[k] = int(t.get(k, 0)) + int(p["tmp"][k]) if str(k).ends_with("_piu") else int(p["tmp"][k])
+		s["tmp"] = t
+	elif p.has("tmp_succ"):
+		var t2: Dictionary = s.get("tmp", {})
+		t2[p["tmp_succ"]] = int(s["succ"])
+		s["tmp"] = t2
 	elif p.has("togli_segno"):
 		s["segni"].erase(p["togli_segno"])
 	elif p.has("cura_ferita"):
