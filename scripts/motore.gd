@@ -670,7 +670,7 @@ func _muovi_nemico():
 const PASSI2 := ["tempo_imposta", "tempo", "tempo_via", "se_giorni", "se_senza_tempo", "missione", "missione_via", "se_missione", "se_due",
 	"segnalini_via", "brill", "oggetto_casuale", "perde", "ottieni_carta", "se_ha", "se_piu", "se_luogo", "divinum", "pericolo_dado", "se_pericolo",
 	"campo", "campo_carte", "segreto", "segreti", "se_offerte_meno", "offerta", "tiro_div", "tiro_ciascuno", "ferite_divise", "perdi_pf", "cura_ferita",
-	"ora_imposta", "ora", "se_ora", "pista", "brill_succ", "negozio", "vendi", "paga", "dai_oggetto"]
+	"ora_imposta", "ora", "se_ora", "pista", "brill_succ", "negozio", "vendi", "paga", "dai_oggetto", "se_segnalini_meno", "effetto_senza"]
 
 func _passo2_conosce(p: Dictionary) -> bool:
 	for k in PASSI2:
@@ -827,8 +827,25 @@ func _passo2(p: Dictionary):
 	elif p.has("ora"):
 		return _ora(int(p["ora"]))
 	elif p.has("se_ora"):
-		if int(s.get("ora", -1)) >= int(p["se_ora"]):
+		var o := int(s.get("ora", -1))
+		if o >= int(p["se_ora"]) and o <= int(p.get("fino", 99)):
+			if p.has("passi"):
+				return await _passi(p["passi"])
 			return {"vai": p["vai"]}
+	elif p.has("se_segnalini_meno"):
+		if s["segnalini"].count(s["gruppo"]) < int(p["se_segnalini_meno"]):
+			if p.has("passi"):
+				return await _passi(p["passi"])
+			return {"vai": p["vai"]}
+	elif p.has("effetto_senza"):
+		var spec: Dictionary = p["effetto_senza"]
+		for g in vivi():
+			var esente := false
+			for c in spec["chiavi"]:
+				if g["chiavi"].has(c):
+					esente = true
+			if not esente:
+				effetto(g, spec["tipo"], int(spec["q"]))
 	elif p.has("paga"):
 		_paga(_costo(p["paga"]))
 	elif p.has("dai_oggetto"):

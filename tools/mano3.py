@@ -65,4 +65,27 @@ MANO3.update({
  '312':[{'T':1},{'scelta':[_op('Consegnate la tavoletta alle autorità e pretendete una ricompensa',{'brill':2},{'segna':'L'},_F5),_op('Lasciate la tavoletta nascosta nel vicolo',_F5)]}],
  '317':[{'T':1},{'scelta':[_op('Consegnate lui e la tavoletta alla Graywatch e pretendete una ricompensa',{'brill':2},{'segna':'L'},_F5),_op('Lasciatelo andare',_F5)]}],
 })
+MANO3.update({
+ '400':[{'segreto':'Voglia','p':8},{'se_segno':['N'],'non':1,'passi':[{'se_chiave':['Scudo di Luna'],'vai':293}]},{'se_chiave':['Alf','Erudizione'],'vai':403},{'vai':402}],
+ '401':[{'T':1},{'segna':'D'},{'scelta':[_op('Continuate gli acquisti',{'vai':402}),_op('Andate via',_F5)]}],
+ '402':[{'T':1},{'scelta':[
+        _op('Comprate la Mazza della Luce Divina (pagate 5 brill)',{'dai_oggetto':'Mazza della Luce Divina'},{'vai':402},paga=5),
+        _op('Comprate la Tavoletta del Volo (pagate 3 brill)',{'dai_oggetto':'Tavoletta del Volo'},{'vai':402},paga=3),
+        _op('Comprate il Diadema di Fiamma (pagate 3 brill)',{'dai_oggetto':'Diadema di Fiamma'},{'vai':402},paga=3),
+        _op('Comprate oggetti piccoli: ricevete 1 Oggetto disponibile (pagate 1 brill)',{'negozio':{'tutti':['C','Piccolo'],'prezzo':1,'una_volta':True}},{'vai':402}),
+        _op('Chiedete di un oggetto venuto dal basso (richiede il segno C)',{'vai':401},segno='C'),
+        _op('Andate via',_F5)]}],
+ '403':[{'se_segno':['D'],'passi':[{'vai':402}]},{'T':1},{'vai':401}],
+ '450':[{'se_ora':1,'fino':2,'passi':[{'se_segnalini_meno':2,'vai':451}]},
+        {'se_segno':['N'],'non':1,'passi':[{'se_chiave':['Scudo di Luna','Clero'],'vai':293}]},{'T':1},
+        {'se_segnalini_meno':1,'passi':[{'se_chiave':['Cittadino','Furtività','Vigilanza'],'vai':307}]},_F5],
+ '451':[{'T':1},{'segnalino':'qui'},{'segnalino':'qui'},{'scelta':[_op('Continuate a guardare',{'vai':452}),_op('Tornate indietro e andate via',{'vai':453})]}],
+ '452':[{'effetto_senza':{'tipo':'terrore','q':1,'chiavi':['Cittadino','Demoniaco','Terre di Mezzo']}},{'T':1,'k':3},
+        {'se_segno':['B','M','S'],'passi':[_F5]},{'T':1},
+        {'scelta':[_op('Correte a prendere il cesto',_tiro(['AGI'],10,chiavi('«Athletics» «Sleight of Hand»'),[_ok(2,{'vai':454}),_ko({'vai':455})])),
+                   _op('Andate via: tanto fra poco si dimenticherà di averlo perso',_F5)]}],
+ '453':[{'T':1},{'scelta':[_op('Seguite l’uomo: il Tempo avanza di 1',{'ora':1},{'vai':551}),_op('Andate via',_F5)]}],
+ '454':[{'T':1},{'pista':'Un’altra spedizione partirà la stessa notte: forse conviene controllarla prima di incontrarla.'},{'segna':'B'},_F5],
+ '455':[{'T':1},_F5],
+})
 ETICHETTE3={}
