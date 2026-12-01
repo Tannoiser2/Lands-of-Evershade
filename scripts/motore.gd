@@ -32,7 +32,7 @@ func nuova(indici: Array, seme := 0) -> void:
 		b.merge({"i": i, "pfmax": b["pf"], "fato": 0, "terrore": 0, "favori": 0, "ferite": 0, "traumi": 0, "esp": 0, "avanz": 0, "avanzamenti": [], "segreto": 0, "carte_extra": [],
 			"arma": "mischia" if b["att"]["FOR"] >= b["att"]["AGI"] else "distanza", "morto": false, "zaino": []})
 		pg.append(b)
-	s = {"voce": 1, "segni": [], "pg": pg, "scheda": 0, "gruppo": "", "pericolo": "", "segnalini": [], "atto": 1, "finito": false,
+	s = {"voce": 1, "segni": [], "pg": pg, "scheda": 0, "gruppo": "", "pericolo": "", "segnalini": [], "atto": 1, "ora": -1, "finito": false,
 		"giorni": -1, "missioni": [], "offerte": 0, "carte_campo": [], "succ": 0,
 		"nome": ", ".join(pg.map(func(p): return p["nome"])), "aggiornata": 0}
 	diario = []
@@ -47,8 +47,8 @@ func carica(dati: Dictionary, cod: String) -> void:
 	s = dati
 	s["voce"] = int(s["voce"])
 	s["scheda"] = int(s.get("scheda", 0))
-	for k in ["giorni", "offerte", "succ", "atto"]:
-		s[k] = int(s.get(k, {"giorni": -1, "atto": 1}.get(k, 0)))
+	for k in ["giorni", "offerte", "succ", "atto", "ora"]:
+		s[k] = int(s.get(k, {"giorni": -1, "atto": 1, "ora": -1}.get(k, 0)))
 	for k in ["missioni", "carte_campo"]:
 		if not s.has(k):
 			s[k] = []
@@ -60,6 +60,8 @@ func carica(dati: Dictionary, cod: String) -> void:
 		s["finito"] = false
 		s["atto"] = 2
 		s["voce"] = 94
+	elif s.get("finito", false) and s["atto"] == 3 and Dati.copione.has(str(s["voce"])):
+		s["finito"] = false
 		s["scheda"] = 0
 		s["gruppo"] = ""
 		s["pericolo"] = ""
@@ -161,6 +163,9 @@ func gioca() -> void:
 	await _salva(s.duplicate(true))
 	in_corso = false
 	var fatto: int = int(s["atto"]) - 1
+	if int(s["atto"]) == 3 and int(s["voce"]) != 90:
+		await chiedi({"tipo": "fine", "titolo": "Atto 3 in corso", "testo": "Il resto dell'Atto 3 non è ancora disponibile. La campagna è salvata con il codice %s e riprenderà da qui." % codice, "opzioni": [{"e": "Torna al menu"}]})
+		return
 	var testo := "Avete completato l'Atto %d del Capitolo I di Into the Whitewell.\n\nLa campagna è salvata con il codice %s: " % [fatto, codice]
 	testo += "potete riprenderla dal menu quando volete." if pausa else "l'Atto %d non è ancora disponibile e riprenderà da qui." % (fatto + 1)
 	await chiedi({"tipo": "fine", "titolo": "Fine dell'Atto %d" % fatto, "testo": testo, "opzioni": [{"e": "Torna al menu"}]})
@@ -182,6 +187,9 @@ func _salva(dati: Dictionary) -> void:
 func _voce(n: int):
 	var passi = Dati.copione.get(str(n))
 	if passi == null:
+		if int(s.get("scheda", 0)) == 5 and int(s.get("ora", 0)) < 5:
+			nota("Questa parte dell'Atto 3 non è ancora disponibile: si torna alle Azioni del Foglio 5.")
+			return -5
 		nota("Voce %d non presente in questo Atto." % n)
 		return null
 	nota("Voce %d" % n)
@@ -192,10 +200,10 @@ func _voce(n: int):
 		return -int(r["foglio"])
 	if r is Dictionary and r.has("fine"):
 		return null
-	if int(s.get("scheda", 0)) == 3:
+	if int(s.get("scheda", 0)) == 3 or int(s.get("scheda", 0)) == 5:
 		# una voce senza seguito sul Foglio 3: si torna alle Azioni del Foglio
 		buchi.append(n)
-		return -3
+		return -int(s["scheda"])
 	return null
 
 ## Esegue una lista di passi. Restituisce null (prosegui), {"vai": n} oppure {"ancora": "scelta"|"tiro"}.
@@ -661,7 +669,8 @@ func _muovi_nemico():
 
 const PASSI2 := ["tempo_imposta", "tempo", "tempo_via", "se_giorni", "se_senza_tempo", "missione", "missione_via", "se_missione", "se_due",
 	"segnalini_via", "brill", "oggetto_casuale", "perde", "ottieni_carta", "se_ha", "se_piu", "se_luogo", "divinum", "pericolo_dado", "se_pericolo",
-	"campo", "campo_carte", "segreto", "segreti", "se_offerte_meno", "offerta", "tiro_div", "tiro_ciascuno", "ferite_divise", "perdi_pf", "cura_ferita"]
+	"campo", "campo_carte", "segreto", "segreti", "se_offerte_meno", "offerta", "tiro_div", "tiro_ciascuno", "ferite_divise", "perdi_pf", "cura_ferita",
+	"ora_imposta", "ora", "se_ora", "pista", "brill_succ"]
 
 func _passo2_conosce(p: Dictionary) -> bool:
 	for k in PASSI2:
@@ -703,6 +712,18 @@ func _carta_campo(en: String) -> String:
 			return c
 	return ""
 
+## Avanza il segnalino Ora del giorno. All'Alba il tempo è scaduto e si va alla voce 700.
+func _ora(q: int) -> Variant:
+	var prima := int(s.get("ora", -1))
+	if prima < 0:
+		return null
+	s["ora"] = clampi(prima + q, 0, 5)
+	nota("L'Ora del giorno avanza: %s." % Dati.ORE[s["ora"]])
+	aggiornato.emit()
+	if s["ora"] >= 5 and prima < 5:
+		return {"vai": 700}
+	return null
+
 func _tempo(q: int) -> void:
 	if int(s["giorni"]) < 0:
 		return
@@ -739,7 +760,32 @@ func _fine_atto(n: int, poi: int):
 	return {"vai": poi}
 
 func _passo2(p: Dictionary):
-	if p.has("tempo_imposta"):
+	if p.has("ora_imposta"):
+		s["ora"] = int(p["ora_imposta"])
+		nota("Il segnalino Ora del giorno è su %s." % Dati.ORE[s["ora"]])
+		aggiornato.emit()
+	elif p.has("ora"):
+		return _ora(int(p["ora"]))
+	elif p.has("se_ora"):
+		if int(s.get("ora", -1)) >= int(p["se_ora"]):
+			return {"vai": p["vai"]}
+	elif p.has("pista"):
+		if not s.has("piste"):
+			s["piste"] = []
+		if not s["piste"].has(p["pista"]):
+			s["piste"].append(p["pista"])
+			nota("Nuova pista: %s" % p["pista"])
+			aggiornato.emit()
+	elif p.has("brill_succ"):
+		for k in int(s["succ"]) * int(p["brill_succ"]):
+			var povero: Dictionary = vivi()[0]
+			for g in vivi():
+				if g["brill"] < povero["brill"]:
+					povero = g
+			povero["brill"] += 1
+		nota("Guadagnate %d brill." % (int(s["succ"]) * int(p["brill_succ"])))
+		aggiornato.emit()
+	elif p.has("tempo_imposta"):
 		s["giorni"] = int(p["tempo_imposta"])
 		nota("Segnalino Tempo: %d giorni per arrivare a Whitewell." % s["giorni"])
 		aggiornato.emit()
@@ -913,6 +959,8 @@ func _pericolo_dado() -> void:
 
 ## Azioni del Foglio 3: Esplora, Riposa, Viaggia. Restituisce la voce a cui andare.
 func _azione_foglio(n: int):
+	if n == 5:
+		return await _azione_foglio5()
 	while true:
 		var qui: String = s["gruppo"]
 		if not Dati.LUOGHI3.has(qui):
@@ -952,6 +1000,60 @@ func _azione_foglio(n: int):
 			continue
 		_tempo(1)
 		return 128 if int(s["giorni"]) == 0 else 125
+	return null
+
+## Foglio 5, «Città di Whitewell»: Esplora, Viaggia (2 spazi, 3 con Cittadino), Riposa.
+func _azione_foglio5():
+	while true:
+		var qui: String = s["gruppo"]
+		if not Dati.LUOGHI5.has(qui):
+			return null
+		var ora: String = Dati.ORE[clampi(int(s.get("ora", 0)), 0, 5)]
+		var opz := [{"e": "Viaggia: il Tempo avanza di 1 e il Gruppo si sposta di 2 spazi (3 con Cittadino)"},
+			{"e": "Riposa: fate un Accampamento, il Tempo avanza di 1"}]
+		var v: int = Dati.LUOGHI5[qui]["v"]
+		var esplora := v > 0
+		if esplora:
+			opz.push_front({"e": "Esplora: leggete la voce di %s" % qui})
+		var i := await chiedi({"tipo": "scelta", "titolo": "Città di Whitewell", "testo": "Siete in: %s. Ora del giorno: %s. Obiettivo: prepararvi e scendere nel pozzo." % [qui, ora], "opzioni": opz})
+		if esplora:
+			i -= 1
+		if i == -1:
+			nota("Azione: Esplora %s." % qui)
+			return v
+		if i == 1:
+			nota("Azione: Riposa.")
+			await _campo()
+			var r: Variant = _ora(1)
+			if r != null:
+				return r["vai"]
+			continue
+		var passi := 3 if _gruppo_ha(["Cittadino"]) else 2
+		var dist := {qui: 0}
+		var coda := [qui]
+		while not coda.is_empty():
+			var x: String = coda.pop_front()
+			for w in Dati.vicini(x, 5):
+				if not dist.has(w):
+					dist[w] = dist[x] + 1
+					coda.append(w)
+		var vic := []
+		for k in dist:
+			if dist[k] > 0 and dist[k] <= passi:
+				vic.append(k)
+		var ops := []
+		for l in vic:
+			ops.append({"e": "%s (%d spazi)" % [l, dist[l]], "luogo": l})
+		ops.append({"e": "Annulla"})
+		var j := await chiedi({"tipo": "casella", "titolo": "Viaggia", "testo": "Toccate lo spazio di arrivo (fino a %d spazi da %s)." % [passi, qui], "opzioni": ops})
+		if j >= vic.size():
+			continue
+		s["gruppo"] = vic[j]
+		nota("Azione: Viaggia da %s a %s." % [qui, vic[j]])
+		var r2: Variant = _ora(1)
+		aggiornato.emit()
+		if r2 != null:
+			return r2["vai"]
 	return null
 
 ## ---------- tiri particolari ----------

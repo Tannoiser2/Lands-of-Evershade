@@ -10,6 +10,7 @@ V=json.load(open(f'{base}/tools/libro/voci_itw.json'))
 D=json.load(open(f'{base}/data/libro_itw.json'))
 ATTO=int(sys.argv[1]) if len(sys.argv)>1 else 1
 IDS=json.load(open(f'{base}/tools/libro/atto{ATTO}_ids.json'))
+if ATTO==3: pass
 if ATTO==2: IDS+=[x for x in ['104','136','138','139','151','158','216','250','251','261','271'] if x not in IDS]
 TUTORIAL={'10','20','21','25','27','79','11'}
 ATT={'STR':'FOR','AGI':'AGI','INT':'INT','CHA':'CAR'}
@@ -275,6 +276,7 @@ MANO={
  '85':[{'T':1},{'effetto':'esp','q':2},{'fine_atto':1,'vai':94}],
 }
 exec(open(os.path.join(os.path.dirname(__file__),'mano2.py')).read())
+exec(open(os.path.join(os.path.dirname(__file__),'mano3.py')).read())
 import glob
 TR2={}
 for _f in sorted(glob.glob(os.path.join(os.path.dirname(__file__),'libro','tr2_*.json'))): TR2.update(json.load(open(_f)))
@@ -286,6 +288,8 @@ ETICHETTE1={
  '80':['Per giustizia e vendetta: Inid era vostra amica, e la persona più altruista che abbiate mai conosciuto. Non potete lasciare impunito questo crimine né permettere che Valerius si goda il suo nuovo potere senza conseguenze',
   'Per il bene di Blackridge: questa terra è stata la vostra casa per molti mesi e capite quanti uomini, donne e bambini morirebbero di mali che un guaritore con abbastanza Divinum potrebbe curare con facilità. Lioreth deve vivere',
   'Per il potere personale: Inid era un’alleata, e utile per giunta. Non l’avreste mai uccisa per prenderne il potere. Ma questo evento… offre un’occasione unica. Non potete uccidere qualcuno per prendere il Divinum di proposito. Ma se uccidete per errore un fuggitivo, nessuno vi negherà il potere che ne ricavate. E quello era MOLTO potere. Abbastanza per farvi finalmente un nome']}
+TR3={}
+for _f in sorted(glob.glob(os.path.join(os.path.dirname(__file__),'libro','tr3_*.json'))): TR3.update(json.load(open(_f)))
 TR1={}
 for _f in sorted(glob.glob(os.path.join(os.path.dirname(__file__),'libro','tr1_*.json'))): TR1.update(json.load(open(_f)))
 def assegna(passi,testi):
@@ -333,18 +337,20 @@ def togli_vuoti(ps):
         out.append(p)
     return out
 
+MANOX={1:MANO,2:MANO2,3:MANO3}[ATTO]
 out={}; avvisi=[]
 for n in IDS:
     if n in TUTORIAL: continue
+    if ATTO==3 and n not in TR3 and n not in MANO3: continue    # solo le voci già riviste e tradotte
     auto=struttura(n)
-    if n in (MANO if ATTO==1 else MANO2):
+    if n in MANOX:
         passi=[]
-        for p in (MANO if ATTO==1 else MANO2)[n]:
+        for p in MANOX[n]:
             if p=='TIRO': passi+=[x for x in auto if 'tiro' in x]
             else: passi.append(json.loads(json.dumps(p)))
     else: passi=auto
     testi=narrativa_it(n)
-    TR=TR2 if ATTO==2 else TR1
+    TR={1:TR1,2:TR2,3:TR3}[ATTO]
     if n in TR and not (ATTO==1 and n=='9'): testi=TR[n]+TR.get('+'+n,[])    # ritradotto dall'inglese (tools/libro/tr*_*.json)
     elif testi and n!='9': avvisi.append(f'voce {n}: narrativo dalla revisione, senza ritraduzione')
     if ATTO==1 and n=='9':
@@ -358,7 +364,7 @@ for n in IDS:
     avanzo=assegna(passi,testi)
     if avanzo: avvisi.append(f'voce {n}: {avanzo} paragrafi narrativi senza posto')
     # etichette italiane delle opzioni dalla bozza, quando il glossario non le ha
-    oi=[] if (ATTO==2 and n in MANO2) else opzioni_it(n); k=0
+    oi=[] if (ATTO>=2 and n in MANOX) else opzioni_it(n); k=0
     for p in passi:
         if isinstance(p,dict) and 'scelta' in p:
             for o in p['scelta']:

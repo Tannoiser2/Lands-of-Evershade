@@ -261,7 +261,7 @@ func aggiorna() -> void:
 		if sc.ultimo.has("t") and sc.ultimo["t"] != ultimo_colpo:
 			ultimo_colpo = sc.ultimo["t"]
 			_colpo(_mondo_cella(sc.ultimo["da"]), _mondo_cella(sc.ultimo["a"]), sc.ultimo.get("divinum", false))
-	elif n <= 1 or n == 3:
+	elif n <= 1 or n == 3 or n == 5:
 		var L: Dictionary = Dati.luoghi(n)
 		if L.has(s.get("gruppo", "")):
 			var p := _mondo(L[s["gruppo"]]["p"]) + Vector3(-0.3, 0, 0.42)

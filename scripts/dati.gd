@@ -131,6 +131,23 @@ const ADIACENZE3 := [
 	["Locanda Nuova", "Whitewell"], ["Locanda Nuova", "Locanda Decadente"], ["Locanda Decadente", "Vecchia Strada"],
 ]
 
+## Foglio 5, «Città di Whitewell»: gli spazi formano un anello; «v» è la voce che si legge con Esplora (0: nessuna).
+const LUOGHI5 := {
+	"Villa di Cazad": {"p": Vector2(0.583, 0.24), "v": 0, "s": ""},
+	"Area di Raduno": {"p": Vector2(0.69, 0.32), "v": 350, "s": ""},
+	"Piazza": {"p": Vector2(0.78, 0.53), "v": 450, "s": ""},
+	"Manicomio di Dimrot": {"p": Vector2(0.525, 0.69), "v": 500, "s": ""},
+	"Distretto Squallido": {"p": Vector2(0.267, 0.66), "v": 600, "s": ""},
+	"Magazzini": {"p": Vector2(0.125, 0.52), "v": 550, "s": ""},
+	"Distretto degli Artigiani": {"p": Vector2(0.19, 0.32), "v": 400, "s": ""},
+	"Mercato": {"p": Vector2(0.397, 0.24), "v": 300, "s": ""},
+}
+const ADIACENZE5 := [
+	["Villa di Cazad", "Area di Raduno"], ["Area di Raduno", "Piazza"], ["Piazza", "Manicomio di Dimrot"], ["Manicomio di Dimrot", "Distretto Squallido"],
+	["Distretto Squallido", "Magazzini"], ["Magazzini", "Distretto degli Artigiani"], ["Distretto degli Artigiani", "Mercato"], ["Mercato", "Villa di Cazad"],
+]
+const ORE := ["Mattina", "Mezzogiorno", "Pomeriggio", "Sera", "Notte", "Alba"]
+
 ## Griglie dei Fogli di combattimento.
 const GRIGLIE := {
 	2: {"x0": 0.264, "x1": 0.822, "y0": 0.212, "y1": 0.767, "nx": 6, "ny": 6},
@@ -192,7 +209,7 @@ const OGGETTI_COMUNI := ["Corda Robusta", "Otre", "Acciarino", "Coperta di Lana"
 var SEGRETI := []
 
 func _ready() -> void:
-	for nome in ["atto1", "atto2"]:
+	for nome in ["atto1", "atto2", "atto3"]:
 		var f := FileAccess.open("res://data/%s.json" % nome, FileAccess.READ)
 		if f:
 			var j = JSON.parse_string(f.get_as_text())
@@ -205,6 +222,8 @@ func _ready() -> void:
 			SEGRETI = js
 
 func luoghi(scheda: int) -> Dictionary:
+	if scheda == 5:
+		return LUOGHI5
 	return LUOGHI3 if scheda == 3 else LUOGHI
 
 func griglia(scheda: int) -> Dictionary:
@@ -212,7 +231,7 @@ func griglia(scheda: int) -> Dictionary:
 
 func vicini(luogo: String, scheda := 1) -> Array:
 	var out := []
-	for a in (ADIACENZE3 if scheda == 3 else ADIACENZE):
+	for a in (ADIACENZE5 if scheda == 5 else (ADIACENZE3 if scheda == 3 else ADIACENZE)):
 		if a[0] == luogo:
 			out.append(a[1])
 		elif a[1] == luogo:

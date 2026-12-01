@@ -81,7 +81,7 @@ func _avvia() -> void:
 		var d: Array = M.diario
 		var k := "vinto lo scontro" if d.has("Voce 138") else ("perso lo scontro" if d.has("Voce 139") else "senza scontro")
 		esiti[k] = esiti.get(k, 0) + 1
-		if int(M.s["voce"]) != 90:
+		if int(M.s["atto"]) != 3:
 			push_error("partita %d non arrivata alla fine dell'Atto 2 (voce %s)" % [seme, str(M.s["voce"])])
 			quit(1)
 			return

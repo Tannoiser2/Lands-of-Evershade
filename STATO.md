@@ -44,6 +44,15 @@ Comandi: `python3 tools/revisione.py tools/libro/voci_itw_rev03.json`; `python3 
 - Fatti: Atti 1 e 2 (197 voci). Restano circa 536 voci per gli Atti 3-6, con le regole nuove (Fogli 4-8, Missioni, altri combattimenti).
 - Etichette delle opzioni dell'Atto 2 riviste contro l'inglese: corrette.
 
+## Atto 3 (Capitolo II): in corso
+- Punti di ripresa dal libro: Atto 3 voce 90, Atto 4 voce 380, Atto 5 voce 800, Atto 6 voce 408.
+- Fogli dell'Atto 3: Foglio 5 «Città di Whitewell» (anello di 8 spazi, voci 300/350/400/450/500/550/600, Villa di Cazad senza voce), Foglio 6 «Magazzino» (combattimento, vittoria 211, sconfitta 212, con azioni ambientali Casse e Botti), Foglio 7 «Discesa» (combattimento sulla piattaforma, caduta oltre i bordi rossi, «Taglia la catena» 358/359, vittoria 362, sconfitta 229). Immagini dei Fogli 1-8 dal modulo: `estratto/out/carte/ItW/N_(N+8).webp`, copiate in `assets/img/scheda5-8.webp`.
+- Fatto: voci 90-123 (colloquio con Cazad), tradotte in `tools/libro/tr3_0.json`, copione a mano in `tools/mano3.py`, `data/atto3.json`. `copione.py 3` emette solo le voci già riviste (quelle in `TR3` o `MANO3`).
+- Motore: segnalino Ora del giorno (`ora_imposta`, `ora`, `se_ora`; sequenza Mattina, Mezzogiorno, Pomeriggio, Sera, Notte, Alba, DA VERIFICARE sul segnalino: all'Alba si va alla voce 700), `pista` (le «New Lead»), `brill_succ`, Azioni del Foglio 5 (Esplora, Viaggia 2 spazi o 3 con Cittadino, Riposa con Accampamento).
+- Le voci non ancora pronte riportano alle Azioni del Foglio 5 con una nota nel diario. La partita si ferma alla voce 700.
+- Prove: `tests/prova3.gd` (60 partite a caso, tutte fino alla 700), `tests/Schermate3.tscn`.
+- Da fare nell'Atto 3: voci 200-212 (Magazzino, Foglio 6), 293-317 (Mercato), 350-367 e 357-366 (Area di Raduno, Discesa sul Foglio 7), 400-403, 450-455, 500-506, 550-554, 600-608, 700; combattimenti dei Fogli 6 e 7; rimando 209 → 194 e 366 → 380 (inizio Atto 4).
+
 ## Dati dell'Atto 1
 Vedi `scripts/dati.gd` (Personaggi, carte, Schede, tabella del Terrore).
 
