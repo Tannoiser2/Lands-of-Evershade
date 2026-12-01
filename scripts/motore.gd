@@ -585,6 +585,9 @@ func effetto(g: Dictionary, tipo: String, q: int) -> void:
 		"ferita":
 			g["ferite"] += q
 			nota("%s ottiene una Condizione Ferita." % g["nome"])
+		"brill":
+			g["brill"] += q
+			nota("%s guadagna %d brill." % [g["nome"], q])
 		"fato":
 			g["fato"] = min(10, g["fato"] + q)
 		"esp":
@@ -825,7 +828,10 @@ func _passo2(p: Dictionary):
 		nota("Il segnalino Ora del giorno è su %s." % Dati.ORE[s["ora"]])
 		aggiornato.emit()
 	elif p.has("ora"):
-		return _ora(int(p["ora"]))
+		var q: int = int(p["ora"])
+		if p.has("meno_succ"):
+			q = max(0, q - int(s["succ"]))
+		return _ora(q)
 	elif p.has("se_ora"):
 		var o := int(s.get("ora", -1))
 		if o >= int(p["se_ora"]) and o <= int(p.get("fino", 99)):

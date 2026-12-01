@@ -88,4 +88,20 @@ MANO3.update({
  '454':[{'T':1},{'pista':'Un’altra spedizione partirà la stessa notte: forse conviene controllarla prima di incontrarla.'},{'segna':'B'},_F5],
  '455':[{'T':1},_F5],
 })
+MANO3.update({
+ '500':[{'T':1,'k':1},{'se_segnalino':'qui','vai':3001},{'T':1},{'scelta':[_op('Avvicinatevi a lui',{'vai':501}),_op('Andate via',_F5)]}],
+ '501':[{'T':1},{'scelta':[_op('Accettate di aiutarli',{'vai':502}),_op('Andate via',_F5)]}],
+ '502':[{'T':1,'k':1},{'tiro_ciascuno':{'att':['FOR'],'diff':10,'bonus':[{'q':1,'chiavi':['Grande','Tempra']}],'soglia':1,'danni':5,'meno':'AGI'}},
+        {'segnalino':'qui'},{'T':1},{'se_chiave':['Medicina','Natura'],'vai':504},{'vai':505}],
+ '503':[{'effetto':'brill','q':1},{'segna':'D'},_F5],
+ '504':[{'T':1},{'pista':'Cercate nel pozzo erbe e piante curative per i sacerdoti del Ricovero del Marciume Fioco.'},{'vai':503}],
+ '505':[{'T':1},{'vai':503}],
+ '506':[{'T':1},_F5],
+ '550':[{'se_segno':['F'],'passi':[{'vai':554}]},{'se_segnalino':'qui','vai':506},{'T':1},
+        {'scelta':[_op('Cercate il nascondiglio dell’altra squadra: ci vorrà del tempo! (richiede il segno B)',_tiro(['INT'],10,chiavi('«Investigation» «Subterfuge» «Vigilance»'),[_ok(1,{'vai':552}),_ko({'vai':553})]),segno='B'),_op('Andate via',_F5)]}],
+ '551':[{'T':1},{'gruppo':'Magazzini'},{'scelta':[_op('Entrate nel magazzino',{'vai':200}),_op('Andate via',_F5)]}],
+ '552':[{'ora':3,'meno_succ':1},{'se_segnalino':'Distretto degli Artigiani','vai':506},{'T':1},{'scelta':[_op('Entrate nel magazzino',{'vai':200}),_op('Andate via',_F5)]}],
+ '553':[{'ora':1},{'scelta':[_op('Cercate ancora: ci vorrà del tempo!',_tiro(['INT'],9,chiavi('«Investigation» «Subterfuge» «Vigilance»'),[_ok(1,{'vai':552}),_ko({'vai':553})])),_op('Andate via',_F5)]}],
+ '554':[{'T':1},_F5],
+})
 ETICHETTE3={}
