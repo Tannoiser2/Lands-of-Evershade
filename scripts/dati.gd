@@ -208,7 +208,28 @@ const OGGETTI_COMUNI := ["Corda Robusta", "Otre", "Acciarino", "Coperta di Lana"
 ## Segreti Personali (Manuale del Giocatore, capitolo 10): parola chiave e introduzione.
 var SEGRETI := []
 
+## Catalogo degli Oggetti: id inglese, nome italiano, rarità (B, C, U, R) e tipo (Torso, Piedi, Mano, Testa, Piccolo).
+var OGGETTI := []
+
+func pool(rar: String, tipo: String) -> Array:
+	var r := []
+	for o in OGGETTI:
+		if o["rar"] == rar and o["tipo"] == tipo:
+			r.append(o["nome"])
+	return r
+
+func rarita(nome: String) -> String:
+	for o in OGGETTI:
+		if o["nome"] == nome:
+			return o["rar"]
+	return "?"
+
 func _ready() -> void:
+	var fo := FileAccess.open("res://data/oggetti.json", FileAccess.READ)
+	if fo:
+		var jo = JSON.parse_string(fo.get_as_text())
+		if jo is Array:
+			OGGETTI = jo
 	for nome in ["atto1", "atto2", "atto3"]:
 		var f := FileAccess.open("res://data/%s.json" % nome, FileAccess.READ)
 		if f:

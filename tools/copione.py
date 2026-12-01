@@ -10,7 +10,6 @@ V=json.load(open(f'{base}/tools/libro/voci_itw.json'))
 D=json.load(open(f'{base}/data/libro_itw.json'))
 ATTO=int(sys.argv[1]) if len(sys.argv)>1 else 1
 IDS=json.load(open(f'{base}/tools/libro/atto{ATTO}_ids.json'))
-if ATTO==3: pass
 if ATTO==2: IDS+=[x for x in ['104','136','138','139','151','158','216','250','251','261','271'] if x not in IDS]
 TUTORIAL={'10','20','21','25','27','79','11'}
 ATT={'STR':'FOR','AGI':'AGI','INT':'INT','CHA':'CAR'}
@@ -179,7 +178,7 @@ def struttura(n):
     def chiudi():
         nonlocal scelta,opz,tr
         scelta=None; opz=None; tr=None
-    for par in V[n]:
+    for par in V.get(n,[]):
         narr=par.startswith('n '); s=par[2:] if narr else par
         s=re.sub(r' ?\d+ LANDS OF EVERSHADE ?',' ',s).replace('INTO THE WHITEWELL','').strip()
         if not s: continue
@@ -338,6 +337,7 @@ def togli_vuoti(ps):
     return out
 
 MANOX={1:MANO,2:MANO2,3:MANO3}[ATTO]
+if ATTO==3: IDS=list(IDS)+[k for k in MANO3 if k not in IDS]
 out={}; avvisi=[]
 for n in IDS:
     if n in TUTORIAL: continue

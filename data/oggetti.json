@@ -1,0 +1,1016 @@
+[
+{
+"id": "Highlander_s_Belt",
+"nome": "Cintura dell’Highlander",
+"rar": "B",
+"tipo": "Torso"
+},
+{
+"id": "Leather_Apron",
+"nome": "Grembiule di Cuoio",
+"rar": "B",
+"tipo": "Torso"
+},
+{
+"id": "Parrying_Cape",
+"nome": "Mantello da Parata",
+"rar": "B",
+"tipo": "Torso"
+},
+{
+"id": "Protective_Raiment",
+"nome": "Veste Protettiva",
+"rar": "B",
+"tipo": "Torso"
+},
+{
+"id": "Fancy_Poulaines",
+"nome": "Poulaine Eleganti",
+"rar": "B",
+"tipo": "Piedi"
+},
+{
+"id": "Penitent_s_Clogs",
+"nome": "Zoccoli del Penitente",
+"rar": "B",
+"tipo": "Piedi"
+},
+{
+"id": "Poleyn",
+"nome": "Ginocchiera",
+"rar": "B",
+"tipo": "Piedi"
+},
+{
+"id": "Reliable_Boots",
+"nome": "Stivali Affidabili",
+"rar": "B",
+"tipo": "Piedi"
+},
+{
+"id": "Runaway_Shoes",
+"nome": "Scarpe da Fuga",
+"rar": "B",
+"tipo": "Piedi"
+},
+{
+"id": "Treads_of_Fate",
+"nome": "Passi del Fato",
+"rar": "B",
+"tipo": "Piedi"
+},
+{
+"id": "Warden_s_Greaves",
+"nome": "Schinieri del Custode",
+"rar": "B",
+"tipo": "Piedi"
+},
+{
+"id": "Anchor_Chain",
+"nome": "Catena con Ancora",
+"rar": "B",
+"tipo": "Mano"
+},
+{
+"id": "Censer",
+"nome": "Incensiere",
+"rar": "B",
+"tipo": "Mano"
+},
+{
+"id": "Club_Staff_Sling",
+"nome": "Clava / Bastone / Fionda",
+"rar": "B",
+"tipo": "Mano"
+},
+{
+"id": "Garrote",
+"nome": "Garrota",
+"rar": "B",
+"tipo": "Mano"
+},
+{
+"id": "Imperial_Shield",
+"nome": "Scudo Imperiale",
+"rar": "B",
+"tipo": "Mano"
+},
+{
+"id": "Incense",
+"nome": "Incenso",
+"rar": "B",
+"tipo": "Mano"
+},
+{
+"id": "Lantern",
+"nome": "Lanterna",
+"rar": "B",
+"tipo": "Mano"
+},
+{
+"id": "Lucky_Pommel",
+"nome": "Pomo Portafortuna",
+"rar": "B",
+"tipo": "Mano"
+},
+{
+"id": "Lute",
+"nome": "Liuto",
+"rar": "B",
+"tipo": "Mano"
+},
+{
+"id": "Thief_s_Gloves",
+"nome": "Guanti da Ladro",
+"rar": "B",
+"tipo": "Mano"
+},
+{
+"id": "Throwing_dagger",
+"nome": "Pugnale da Lancio",
+"rar": "B",
+"tipo": "Mano"
+},
+{
+"id": "Weighted_Net",
+"nome": "Rete Piombata",
+"rar": "B",
+"tipo": "Mano"
+},
+{
+"id": "Crystal_Glasses",
+"nome": "Occhiali di Cristallo",
+"rar": "B",
+"tipo": "Testa"
+},
+{
+"id": "Erid_s_Headband",
+"nome": "Fascia di Erid",
+"rar": "B",
+"tipo": "Testa"
+},
+{
+"id": "High_Realm_Collar",
+"nome": "Colletto del Regno Superiore",
+"rar": "B",
+"tipo": "Testa"
+},
+{
+"id": "Iron_Mask",
+"nome": "Maschera di Ferro",
+"rar": "B",
+"tipo": "Testa"
+},
+{
+"id": "Straw_Hat",
+"nome": "Cappello di Paglia",
+"rar": "B",
+"tipo": "Testa"
+},
+{
+"id": "Aged_Amulet",
+"nome": "Amuleto Antico",
+"rar": "B",
+"tipo": "Piccolo"
+},
+{
+"id": "Blessed_Charm",
+"nome": "Amuleto Benedetto",
+"rar": "B",
+"tipo": "Piccolo"
+},
+{
+"id": "Book_of_Sagas",
+"nome": "Libro delle Saghe",
+"rar": "B",
+"tipo": "Piccolo"
+},
+{
+"id": "Buckler",
+"nome": "Brocchiere",
+"rar": "B",
+"tipo": "Piccolo"
+},
+{
+"id": "Calling_Reed",
+"nome": "Zufolo Evocatore",
+"rar": "B",
+"tipo": "Piccolo"
+},
+{
+"id": "Codex_Vestigium",
+"nome": "Codex Vestigium",
+"rar": "B",
+"tipo": "Piccolo"
+},
+{
+"id": "Curing_Leaves",
+"nome": "Foglie Curative",
+"rar": "B",
+"tipo": "Piccolo"
+},
+{
+"id": "Death_Whistle",
+"nome": "Fischietto della Morte",
+"rar": "B",
+"tipo": "Piccolo"
+},
+{
+"id": "Demonic_Dice",
+"nome": "Dadi Demoniaci",
+"rar": "B",
+"tipo": "Piccolo"
+},
+{
+"id": "Drysea_Strider_Hatchling",
+"nome": "Cucciolo di Camminatore di Drysea",
+"rar": "B",
+"tipo": "Piccolo"
+},
+{
+"id": "Evidence",
+"nome": "Prove",
+"rar": "B",
+"tipo": "Piccolo"
+},
+{
+"id": "False_Documents",
+"nome": "Documenti Falsi",
+"rar": "B",
+"tipo": "Piccolo"
+},
+{
+"id": "Fleshcraft_Toolkit",
+"nome": "Attrezzi della Plasmacarne",
+"rar": "B",
+"tipo": "Piccolo"
+},
+{
+"id": "Glowjuice",
+"nome": "Succo Luminoso",
+"rar": "B",
+"tipo": "Piccolo"
+},
+{
+"id": "Grimoire",
+"nome": "Grimorio",
+"rar": "B",
+"tipo": "Piccolo"
+},
+{
+"id": "Grisly_Trophy",
+"nome": "Macabro Trofeo",
+"rar": "B",
+"tipo": "Piccolo"
+},
+{
+"id": "Heirloom",
+"nome": "Cimelio di Famiglia",
+"rar": "B",
+"tipo": "Piccolo"
+},
+{
+"id": "Homunculus",
+"nome": "Homunculus",
+"rar": "B",
+"tipo": "Piccolo"
+},
+{
+"id": "Keepsake_Locket",
+"nome": "Medaglione Ricordo",
+"rar": "B",
+"tipo": "Piccolo"
+},
+{
+"id": "Lucky_Charm",
+"nome": "Portafortuna",
+"rar": "B",
+"tipo": "Piccolo"
+},
+{
+"id": "Moon_Pendant",
+"nome": "Pendente della Luna",
+"rar": "B",
+"tipo": "Piccolo"
+},
+{
+"id": "Needle_Dart",
+"nome": "Dardo ad Ago",
+"rar": "B",
+"tipo": "Piccolo"
+},
+{
+"id": "Notram_s_Ring",
+"nome": "Anello di Notram",
+"rar": "B",
+"tipo": "Piccolo"
+},
+{
+"id": "Orb",
+"nome": "Globo",
+"rar": "B",
+"tipo": "Piccolo"
+},
+{
+"id": "Peliago_s_Coin",
+"nome": "Moneta di Peliago",
+"rar": "B",
+"tipo": "Piccolo"
+},
+{
+"id": "Poisoned_Needle",
+"nome": "Ago Avvelenato",
+"rar": "B",
+"tipo": "Piccolo"
+},
+{
+"id": "Prayer_Bell",
+"nome": "Campanella di Preghiera",
+"rar": "B",
+"tipo": "Piccolo"
+},
+{
+"id": "Puffshroom_Bomb",
+"nome": "Bomba di Funghi",
+"rar": "B",
+"tipo": "Piccolo"
+},
+{
+"id": "Rootstalk",
+"nome": "Radice",
+"rar": "B",
+"tipo": "Piccolo"
+},
+{
+"id": "Runic_Chisel",
+"nome": "Scalpello Runico",
+"rar": "B",
+"tipo": "Piccolo"
+},
+{
+"id": "Smoke_Bomb",
+"nome": "Bomba Fumogena",
+"rar": "B",
+"tipo": "Piccolo"
+},
+{
+"id": "Spellbook",
+"nome": "Libro degli Incantesimi",
+"rar": "B",
+"tipo": "Piccolo"
+},
+{
+"id": "Spyglass",
+"nome": "Cannocchiale",
+"rar": "B",
+"tipo": "Piccolo"
+},
+{
+"id": "Stone_of_Nivar",
+"nome": "Pietra di Nivar",
+"rar": "B",
+"tipo": "Piccolo"
+},
+{
+"id": "Sunbreaker_Pendant",
+"nome": "Pendente Spezzasole",
+"rar": "B",
+"tipo": "Piccolo"
+},
+{
+"id": "Survival_Kit",
+"nome": "Kit di Sopravvivenza",
+"rar": "B",
+"tipo": "Piccolo"
+},
+{
+"id": "Tome_of_Omu",
+"nome": "Tomo di Omu",
+"rar": "B",
+"tipo": "Piccolo"
+},
+{
+"id": "Warhorn",
+"nome": "Corno da Guerra",
+"rar": "B",
+"tipo": "Piccolo"
+},
+{
+"id": "Whispering_Box",
+"nome": "Scatola Sussurrante",
+"rar": "B",
+"tipo": "Piccolo"
+},
+{
+"id": "Iron_Chainmail",
+"nome": "Cotta di Maglia di Ferro",
+"rar": "C",
+"tipo": "Torso"
+},
+{
+"id": "Sage_s_Robe",
+"nome": "Veste del Saggio",
+"rar": "C",
+"tipo": "Torso"
+},
+{
+"id": "Studded_Armor",
+"nome": "Armatura Borchiata",
+"rar": "C",
+"tipo": "Torso"
+},
+{
+"id": "Traveler_s_Cloak",
+"nome": "Mantello da Viaggiatore",
+"rar": "C",
+"tipo": "Torso"
+},
+{
+"id": "Light_Sandals",
+"nome": "Sandali Leggeri",
+"rar": "C",
+"tipo": "Piedi"
+},
+{
+"id": "Ragged_Boots",
+"nome": "Stivali Logori",
+"rar": "C",
+"tipo": "Piedi"
+},
+{
+"id": "Shiny_Shoes",
+"nome": "Scarpe Lucide",
+"rar": "C",
+"tipo": "Piedi"
+},
+{
+"id": "Traveling_Boots",
+"nome": "Stivali da Viaggio",
+"rar": "C",
+"tipo": "Piedi"
+},
+{
+"id": "Bow",
+"nome": "Arco",
+"rar": "C",
+"tipo": "Mano"
+},
+{
+"id": "Dagger",
+"nome": "Pugnale",
+"rar": "C",
+"tipo": "Mano"
+},
+{
+"id": "Hammer",
+"nome": "Martello",
+"rar": "C",
+"tipo": "Mano"
+},
+{
+"id": "Javelins",
+"nome": "Giavellotti",
+"rar": "C",
+"tipo": "Mano"
+},
+{
+"id": "Magic_Ward",
+"nome": "Protezione Magica",
+"rar": "C",
+"tipo": "Mano"
+},
+{
+"id": "Quarterstaff",
+"nome": "Bastone Ferrato",
+"rar": "C",
+"tipo": "Mano"
+},
+{
+"id": "Shield",
+"nome": "Scudo",
+"rar": "C",
+"tipo": "Mano"
+},
+{
+"id": "Slingshot",
+"nome": "Fionda",
+"rar": "C",
+"tipo": "Mano"
+},
+{
+"id": "Spear",
+"nome": "Lancia",
+"rar": "C",
+"tipo": "Mano"
+},
+{
+"id": "Sword",
+"nome": "Spada",
+"rar": "C",
+"tipo": "Mano"
+},
+{
+"id": "Torch",
+"nome": "Torcia",
+"rar": "C",
+"tipo": "Mano"
+},
+{
+"id": "Wand_of_Ice",
+"nome": "Bacchetta di Ghiaccio",
+"rar": "C",
+"tipo": "Mano"
+},
+{
+"id": "War_Axe",
+"nome": "Ascia da Guerra",
+"rar": "C",
+"tipo": "Mano"
+},
+{
+"id": "War_Drums",
+"nome": "Tamburi da Guerra",
+"rar": "C",
+"tipo": "Mano"
+},
+{
+"id": "Whimsical_Songbook",
+"nome": "Canzoniere Bizzarro",
+"rar": "C",
+"tipo": "Mano"
+},
+{
+"id": "Hood",
+"nome": "Cappuccio",
+"rar": "C",
+"tipo": "Testa"
+},
+{
+"id": "Iron_Helmet",
+"nome": "Elmo di Ferro",
+"rar": "C",
+"tipo": "Testa"
+},
+{
+"id": "Merchant_s_Headwear",
+"nome": "Copricapo del Mercante",
+"rar": "C",
+"tipo": "Testa"
+},
+{
+"id": "Priest_s_Cowl",
+"nome": "Cappa del Sacerdote",
+"rar": "C",
+"tipo": "Testa"
+},
+{
+"id": "Bandages",
+"nome": "Bende",
+"rar": "C",
+"tipo": "Piccolo"
+},
+{
+"id": "Bracers",
+"nome": "Bracciali",
+"rar": "C",
+"tipo": "Piccolo"
+},
+{
+"id": "Bright_Lamp",
+"nome": "Lampada Splendente",
+"rar": "C",
+"tipo": "Piccolo"
+},
+{
+"id": "Gilded_Amulet",
+"nome": "Amuleto Dorato",
+"rar": "C",
+"tipo": "Piccolo"
+},
+{
+"id": "Gizmos",
+"nome": "Aggeggi",
+"rar": "C",
+"tipo": "Piccolo"
+},
+{
+"id": "Herbs",
+"nome": "Erbe",
+"rar": "C",
+"tipo": "Piccolo"
+},
+{
+"id": "Orb_of_Light",
+"nome": "Globo di Luce",
+"rar": "C",
+"tipo": "Piccolo"
+},
+{
+"id": "Poison_Vial",
+"nome": "Fiala di Veleno",
+"rar": "C",
+"tipo": "Piccolo"
+},
+{
+"id": "Rallying_Whistle",
+"nome": "Fischietto di Raccolta",
+"rar": "C",
+"tipo": "Piccolo"
+},
+{
+"id": "Rat_Flute",
+"nome": "Flauto dei Ratti",
+"rar": "C",
+"tipo": "Piccolo"
+},
+{
+"id": "Spiked_Bracers",
+"nome": "Bracciali Chiodati",
+"rar": "C",
+"tipo": "Piccolo"
+},
+{
+"id": "Whetstone",
+"nome": "Cote",
+"rar": "C",
+"tipo": "Piccolo"
+},
+{
+"id": "Brillmail",
+"nome": "Maglia di Brill",
+"rar": "U",
+"tipo": "Torso"
+},
+{
+"id": "Celestial_Runeplate",
+"nome": "Corazza Runica Celeste",
+"rar": "U",
+"tipo": "Torso"
+},
+{
+"id": "Infused_Brillcoat",
+"nome": "Cappotto Infuso di Brill",
+"rar": "U",
+"tipo": "Torso"
+},
+{
+"id": "Light_Leather_Armor",
+"nome": "Armatura di Cuoio Leggero",
+"rar": "U",
+"tipo": "Torso"
+},
+{
+"id": "Higher_Realm_Footgear",
+"nome": "Calzari del Regno Superiore",
+"rar": "U",
+"tipo": "Piedi"
+},
+{
+"id": "Master_Thief_s_Sneakers",
+"nome": "Scarpe del Maestro Ladro",
+"rar": "U",
+"tipo": "Piedi"
+},
+{
+"id": "Runner_s_Boots",
+"nome": "Stivali del Corridore",
+"rar": "U",
+"tipo": "Piedi"
+},
+{
+"id": "Swift_Jackboots",
+"nome": "Stivaloni Rapidi",
+"rar": "U",
+"tipo": "Piedi"
+},
+{
+"id": "Celestial_Shield",
+"nome": "Scudo Celeste",
+"rar": "U",
+"tipo": "Mano"
+},
+{
+"id": "Celestial_Sword",
+"nome": "Spada Celeste",
+"rar": "U",
+"tipo": "Mano"
+},
+{
+"id": "Crossbow",
+"nome": "Balestra",
+"rar": "U",
+"tipo": "Mano"
+},
+{
+"id": "Greatbow",
+"nome": "Grande Arco",
+"rar": "U",
+"tipo": "Mano"
+},
+{
+"id": "Icy_Throwing_Stars",
+"nome": "Stelle da Lancio Gelide",
+"rar": "U",
+"tipo": "Mano"
+},
+{
+"id": "Mace_of_Thunderous_Shock",
+"nome": "Mazza della Scossa Tonante",
+"rar": "U",
+"tipo": "Mano"
+},
+{
+"id": "Tablet_of_Chaos",
+"nome": "Tavoletta del Caos",
+"rar": "U",
+"tipo": "Mano"
+},
+{
+"id": "Tablet_of_Flame",
+"nome": "Tavoletta della Fiamma",
+"rar": "U",
+"tipo": "Mano"
+},
+{
+"id": "Tablet_of_Shrinking",
+"nome": "Tavoletta del Rimpicciolimento",
+"rar": "U",
+"tipo": "Mano"
+},
+{
+"id": "Two_Handed_Axe",
+"nome": "Ascia a Due Mani",
+"rar": "U",
+"tipo": "Mano"
+},
+{
+"id": "Two_Handed_Sword",
+"nome": "Spada a Due Mani",
+"rar": "U",
+"tipo": "Mano"
+},
+{
+"id": "Crown_of_Ice",
+"nome": "Corona di Ghiaccio",
+"rar": "U",
+"tipo": "Testa"
+},
+{
+"id": "Diadem_of_Flame",
+"nome": "Diadema di Fiamma",
+"rar": "U",
+"tipo": "Testa"
+},
+{
+"id": "Hunter_s_Hood",
+"nome": "Cappuccio del Cacciatore",
+"rar": "U",
+"tipo": "Testa"
+},
+{
+"id": "Scholar_s_Headress",
+"nome": "Copricapo dello Studioso",
+"rar": "U",
+"tipo": "Testa"
+},
+{
+"id": "Cheater_s_Die",
+"nome": "Dado del Baro",
+"rar": "U",
+"tipo": "Piccolo"
+},
+{
+"id": "Enchanted_Pauldrons",
+"nome": "Spallacci Incantati",
+"rar": "U",
+"tipo": "Piccolo"
+},
+{
+"id": "Fine_Herbs",
+"nome": "Erbe Pregiate",
+"rar": "U",
+"tipo": "Piccolo"
+},
+{
+"id": "Flogger",
+"nome": "Flagello",
+"rar": "U",
+"tipo": "Piccolo"
+},
+{
+"id": "Force_Ward",
+"nome": "Protezione di Forza",
+"rar": "U",
+"tipo": "Piccolo"
+},
+{
+"id": "Grim_Totem",
+"nome": "Totem Sinistro",
+"rar": "U",
+"tipo": "Piccolo"
+},
+{
+"id": "Lucky_Bone",
+"nome": "Osso Portafortuna",
+"rar": "U",
+"tipo": "Piccolo"
+},
+{
+"id": "Lucky_Wrench",
+"nome": "Chiave Inglese Portafortuna",
+"rar": "U",
+"tipo": "Piccolo"
+},
+{
+"id": "Runic_Vestigial",
+"nome": "Vestigiale Runico",
+"rar": "U",
+"tipo": "Piccolo"
+},
+{
+"id": "Shroomdust",
+"nome": "Polvere di Fungo",
+"rar": "U",
+"tipo": "Piccolo"
+},
+{
+"id": "Hardened_Battleplate",
+"nome": "Corazza da Battaglia Temprata",
+"rar": "R",
+"tipo": "Torso"
+},
+{
+"id": "Higher_Realm_Robes",
+"nome": "Vesti del Regno Superiore",
+"rar": "R",
+"tipo": "Torso"
+},
+{
+"id": "Moonshroud",
+"nome": "Sudario di Luna",
+"rar": "R",
+"tipo": "Torso"
+},
+{
+"id": "Reclaimed_Tunic",
+"nome": "Tunica Recuperata",
+"rar": "R",
+"tipo": "Torso"
+},
+{
+"id": "Armored_Greaves",
+"nome": "Schinieri Corazzati",
+"rar": "R",
+"tipo": "Piedi"
+},
+{
+"id": "Brill_Woven_Shoes",
+"nome": "Scarpe Intessute di Brill",
+"rar": "R",
+"tipo": "Piedi"
+},
+{
+"id": "Reclaimed_Slippers",
+"nome": "Pantofole Recuperate",
+"rar": "R",
+"tipo": "Piedi"
+},
+{
+"id": "Corrupted_Bow",
+"nome": "Arco Corrotto",
+"rar": "R",
+"tipo": "Mano"
+},
+{
+"id": "Corrupted_Brillshard",
+"nome": "Scheggia di Brill Corrotta",
+"rar": "R",
+"tipo": "Mano"
+},
+{
+"id": "Cursed_Fiddle",
+"nome": "Violino Maledetto",
+"rar": "R",
+"tipo": "Mano"
+},
+{
+"id": "General_s_Banner",
+"nome": "Stendardo del Generale",
+"rar": "R",
+"tipo": "Mano"
+},
+{
+"id": "Mace_of_Divine_Light",
+"nome": "Mazza della Luce Divina",
+"rar": "R",
+"tipo": "Mano"
+},
+{
+"id": "Reclaimed_Scythe",
+"nome": "Falce Recuperata",
+"rar": "R",
+"tipo": "Mano"
+},
+{
+"id": "Springwood_Bow",
+"nome": "Arco di Springwood",
+"rar": "R",
+"tipo": "Mano"
+},
+{
+"id": "Tablet_of_Flight",
+"nome": "Tavoletta del Volo",
+"rar": "R",
+"tipo": "Mano"
+},
+{
+"id": "Tablet_of_Thunder",
+"nome": "Tavoletta del Tuono",
+"rar": "R",
+"tipo": "Mano"
+},
+{
+"id": "Warhammer_of_Chaos",
+"nome": "Martello da Guerra del Caos",
+"rar": "R",
+"tipo": "Mano"
+},
+{
+"id": "Moonshadow_Hood",
+"nome": "Cappuccio dell’Ombra di Luna",
+"rar": "R",
+"tipo": "Testa"
+},
+{
+"id": "Reinforced_Headguard",
+"nome": "Protezione per la Testa Rinforzata",
+"rar": "R",
+"tipo": "Testa"
+},
+{
+"id": "Vestigial_Crown",
+"nome": "Corona Vestigiale",
+"rar": "R",
+"tipo": "Testa"
+},
+{
+"id": "Ancient_Medal",
+"nome": "Medaglia Antica",
+"rar": "R",
+"tipo": "Piccolo"
+},
+{
+"id": "Empowering_Incense",
+"nome": "Incenso Potenziante",
+"rar": "R",
+"tipo": "Piccolo"
+},
+{
+"id": "Energiyzing_Brew",
+"nome": "Infuso Energizzante",
+"rar": "R",
+"tipo": "Piccolo"
+},
+{
+"id": "Focus_Band",
+"nome": "Fascia della Concentrazione",
+"rar": "R",
+"tipo": "Piccolo"
+},
+{
+"id": "Forgotten_Seal",
+"nome": "Sigillo Dimenticato",
+"rar": "R",
+"tipo": "Piccolo"
+},
+{
+"id": "Golden_Amulet",
+"nome": "Amuleto d’Oro",
+"rar": "R",
+"tipo": "Piccolo"
+},
+{
+"id": "Golden_Obol",
+"nome": "Obolo d’Oro",
+"rar": "R",
+"tipo": "Piccolo"
+},
+{
+"id": "Jeweled_Ring",
+"nome": "Anello Gemmato",
+"rar": "R",
+"tipo": "Piccolo"
+},
+{
+"id": "Pin_Doll",
+"nome": "Bambola con Spilli",
+"rar": "R",
+"tipo": "Piccolo"
+},
+{
+"id": "Potent_Herbs",
+"nome": "Erbe Potenti",
+"rar": "R",
+"tipo": "Piccolo"
+}
+]

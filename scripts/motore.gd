@@ -670,7 +670,7 @@ func _muovi_nemico():
 const PASSI2 := ["tempo_imposta", "tempo", "tempo_via", "se_giorni", "se_senza_tempo", "missione", "missione_via", "se_missione", "se_due",
 	"segnalini_via", "brill", "oggetto_casuale", "perde", "ottieni_carta", "se_ha", "se_piu", "se_luogo", "divinum", "pericolo_dado", "se_pericolo",
 	"campo", "campo_carte", "segreto", "segreti", "se_offerte_meno", "offerta", "tiro_div", "tiro_ciascuno", "ferite_divise", "perdi_pf", "cura_ferita",
-	"ora_imposta", "ora", "se_ora", "pista", "brill_succ"]
+	"ora_imposta", "ora", "se_ora", "pista", "brill_succ", "negozio", "vendi", "paga", "dai_oggetto"]
 
 func _passo2_conosce(p: Dictionary) -> bool:
 	for k in PASSI2:
@@ -711,6 +711,66 @@ func _carta_campo(en: String) -> String:
 		if Dati.CAMPO.has(c) and (Dati.CAMPO[c].get("en", "") == en or c == en):
 			return c
 	return ""
+
+func _possiede(nome: String) -> bool:
+	for g in vivi():
+		if g["zaino"].has(nome):
+			return true
+	return false
+
+func _dai_oggetto(nome: String) -> void:
+	var i := 0
+	if n_pg() > 1:
+		i = await chiedi({"tipo": "scelta", "titolo": "Oggetto ottenuto", "testo": "Ottenete: %s. Chi lo prende?" % nome, "opzioni": vivi().map(func(g): return {"e": g["nome"]})})
+	vivi()[i]["zaino"].append(nome)
+	nota("%s prende: %s." % [vivi()[i]["nome"], nome])
+	aggiornato.emit()
+
+## Negozio: si estrae un Oggetto a caso per ogni gruppo indicato [rarità, tipo]; si può comprare ognuno al prezzo dato.
+func _negozio(spec: Dictionary) -> void:
+	var merce := []
+	if spec.has("tutti"):
+		merce = Dati.pool(spec["tutti"][0], spec["tutti"][1]).filter(func(n): return not _possiede(n))
+	for gr in spec.get("estrai", []):
+		var cand: Array = Dati.pool(gr[0], gr[1]).filter(func(n): return not _possiede(n) and not merce.has(n))
+		if not cand.is_empty():
+			merce.append(cand[rng.randi() % cand.size()])
+	var prezzo: int = int(spec.get("prezzo", 2))
+	while not merce.is_empty():
+		var ops := []
+		for n in merce:
+			ops.append({"e": "Comprate: %s (%d brill)" % [n, prezzo], "attiva": brill_totali() >= prezzo})
+		ops.append({"e": "Non comprate altro"})
+		var i := await chiedi({"tipo": "scelta", "titolo": "Negozio", "testo": "Avete %d brill. Il resto della merce tornerà nella scatola." % brill_totali(), "opzioni": ops})
+		if i >= merce.size():
+			break
+		_paga(prezzo)
+		await _dai_oggetto(merce[i])
+		merce.remove_at(i)
+		if spec.get("una_volta", false):
+			break
+
+## Vendita: ogni Oggetto non base viene ceduto per 1 brill.
+func _vendi(valore: int) -> void:
+	while true:
+		var ops := []
+		var chi := []
+		for g in vivi():
+			for n in g["zaino"]:
+				if Dati.rarita(n) in ["C", "U", "R"]:
+					ops.append({"e": "%s vende: %s (+%d brill)" % [g["nome"], n, valore]})
+					chi.append([g, n])
+		ops.append({"e": "Non vendete altro"})
+		if chi.is_empty():
+			nota("Non avete Oggetti da vendere.")
+			return
+		var i := await chiedi({"tipo": "scelta", "titolo": "Vendita", "testo": "Oggetti non base e non di Missione.", "opzioni": ops})
+		if i >= chi.size():
+			return
+		chi[i][0]["zaino"].erase(chi[i][1])
+		chi[i][0]["brill"] += valore
+		nota("%s vende %s e guadagna %d brill." % [chi[i][0]["nome"], chi[i][1], valore])
+		aggiornato.emit()
 
 ## Avanza il segnalino Ora del giorno. All'Alba il tempo è scaduto e si va alla voce 700.
 func _ora(q: int) -> Variant:
@@ -769,6 +829,14 @@ func _passo2(p: Dictionary):
 	elif p.has("se_ora"):
 		if int(s.get("ora", -1)) >= int(p["se_ora"]):
 			return {"vai": p["vai"]}
+	elif p.has("paga"):
+		_paga(_costo(p["paga"]))
+	elif p.has("dai_oggetto"):
+		await _dai_oggetto(str(p["dai_oggetto"]))
+	elif p.has("negozio"):
+		await _negozio(p["negozio"])
+	elif p.has("vendi"):
+		await _vendi(int(p["vendi"]))
 	elif p.has("pista"):
 		if not s.has("piste"):
 			s["piste"] = []

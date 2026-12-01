@@ -32,4 +32,37 @@ MANO3={
  '123':[{'T':1},{'pista':'Dopo essere scesi nel pozzo, cercate tracce del figlio di Desmod.'},
         {'scelta':[_op('Stringetegli la mano',{'vai':120}),_ANTICIPO]}],
 }
+_F51=[_F5]
+_FINE_MERCATO=[{'se_segno':['F'],'non':1,'passi':[{'se_segnalino':'qui','vai':3001},{'vai':301}]},_F5]
+MANO3.update({
+ '293':[{'T':1},{'scelta':[_op('Accettate',{'vai':295}),_op('Rifiutate',{'vai':294})]}],
+ '294':[{'T':1},{'segna':'N'},_F5],
+ '295':[{'T':1},{'vai':296}],
+ '296':[{'scelta':[_op('Riferitele il crimine commesso da Valerius',{'vai':299}),
+        _op('Chiedetele perché non mandi i suoi Scudi di Luna a cercare nei corridoi',{'vai':297}),
+        _op('Andate via: accettate di tenere gli occhi aperti su qualsiasi cosa possa aiutare il suo ordine',{'segna':'N'},_F5)]}],
+ '297':[{'T':1},{'vai':296}],
+ '299':[{'T':1},{'vai':296}],
+ '300':[{'segreto':'Eredità','p':14},{'se_segno':['N'],'non':1,'passi':[{'se_chiave':['Scudo di Luna','Clero'],'vai':293}]},{'T':1},{'vai':3000}],
+ '3000':[{'scelta':[
+        _op('Comprate attrezzatura e provviste da speleologo: ricevete la Torcia (pagate 1 brill)',{'dai_oggetto':'Torcia'},{'vai':3000},paga=1),
+        _op('Comprate cianfrusaglie: prendete un Oggetto piccolo a vostra scelta (pagate 1 brill)',{'negozio':{'tutti':['C','Piccolo'],'prezzo':1,'una_volta':True}},{'vai':3000}),
+        _op('Cercate informazioni sull’altro gruppo (richiede il segno B)',{'vai':302},segno='B'),
+        _op('Raccogliete voci: il Tempo avanza di 1',{'ora':1},{'vai':303}),
+        _op('Comprate armature: il Tempo avanza di 1. Estraete un Oggetto casuale di Testa, uno di Torso e uno di Piedi: potete comprarli per 2 brill ciascuno',{'ora':1},{'negozio':{'estrai':[['C','Testa'],['C','Torso'],['C','Piedi']],'prezzo':2}},{'vai':3000}),
+        _op('Comprate armi: il Tempo avanza di 1. Estraete 2 Oggetti casuali di Mano: potete comprarli per 2 brill ciascuno',{'ora':1},{'negozio':{'estrai':[['C','Mano'],['C','Mano']],'prezzo':2}},{'vai':3000}),
+        _op('Vendete i vostri Oggetti: ogni Oggetto non base e non di Missione vale 1 brill',{'vendi':1},{'vai':3000}),
+        _op('Lasciate il mercato',*_FINE_MERCATO)]}],
+ '3001':[_F5],
+ '301':[_tiro(['INT'],7,chiavi('«Deception» «Investigation» «Vigilance»'),[_ok('C',{'vai':304}),_ko(_F5)])],
+ '302':[{'T':1},{'vai':3000}],
+ '303':[{'T':1},{'segna':'C'},{'pista':'Visitate il Distretto degli Artigiani per sapere che fine ha fatto il gruppo precedente.'},{'pista':'Fra alcuni giorni ci sarà una festa importante in Piazza.'},{'vai':3000}],
+ '304':[{'T':1},{'segnalino':'Mercato'},{'scelta':[_op('Seguite l’uomo: il Tempo avanza di 1',{'ora':1},{'vai':305}),_op('Andate via',_F5)]}],
+ '305':[{'T':1},_tiro(['AGI'],7,chiavi('«Investigation» «Sleight of Hand» «Stealth»'),[_ok('C',{'vai':551}),_ko({'vai':306})])],
+ '306':[{'T':1},{'gruppo':'Distretto degli Artigiani'},{'segnalino':'Distretto degli Artigiani'},_F5],
+ '307':[{'T':1},{'segnalino':'qui'},{'scelta':[_op('Affrontatelo',{'vai':309}),_op('Andate via',_F5)]}],
+ '309':[{'T':1},{'scelta':[_op('Stare al gioco',{'vai':312}),_op('Dirgli che lo trovate semplicemente sospetto',{'vai':317})]}],
+ '312':[{'T':1},{'scelta':[_op('Consegnate la tavoletta alle autorità e pretendete una ricompensa',{'brill':2},{'segna':'L'},_F5),_op('Lasciate la tavoletta nascosta nel vicolo',_F5)]}],
+ '317':[{'T':1},{'scelta':[_op('Consegnate lui e la tavoletta alla Graywatch e pretendete una ricompensa',{'brill':2},{'segna':'L'},_F5),_op('Lasciatelo andare',_F5)]}],
+})
 ETICHETTE3={}
