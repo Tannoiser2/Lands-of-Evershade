@@ -37,3 +37,8 @@ ETICHETTE={'Tackle the murderer':'Placcate l’assassino','Cry out for help':'Gr
 'Create a makeshift shield to cover your advance':'Costruite uno scudo di fortuna per coprire l’avanzata',
 'Break down the door!':'Sfondate la porta!','Grab a better weapon first':'Prima prendete un’arma migliore','Continue':'Continuate',
 'Stop and resume later':'Fermatevi e riprendete più tardi'}
+
+# Foglio 3, «Viaggio verso Whitewell»
+LUOGHI.update({'Foothills Camp':'Campo ai Piedi dei Monti','Mountain Pass':'Passo della Montagna','Abandoned Township':'Borgo Abbandonato',
+ 'Ruined Mansion':'Villa in Rovina','Bolgrim Grounds':'Terre dei Bolgrim','The Old Road':'Vecchia Strada','Decrepit Inn':'Locanda Decadente',
+ 'Lakeside Village':'Villaggio sul Lago','New Inn':'Locanda Nuova','Upper Riverland':'Alto Fiume','Lower Riverland':'Basso Fiume'})

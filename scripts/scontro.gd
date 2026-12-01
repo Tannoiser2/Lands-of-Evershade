@@ -1,4 +1,4 @@
-## Combattimento sulla Scheda 2: sacchetto dell'Iniziativa, attivazioni, carte Azione, Nemici automatici.
+## Combattimento. Foglio 2 (Atto 1, Assassino e Melmosi) e Fogli guidati dai dati (Dati.NEMICI, Dati.ATTIVAZIONI): sacchetto dell'Iniziativa, attivazioni, carte Azione, Nemici automatici.
 extends RefCounted
 
 var m                      # il motore
@@ -14,6 +14,15 @@ var pf_assassino_max := 0
 var round_n := 0
 var registro: Array = []   # per il replay: [{da, a, chi}] movimenti e colpi
 var ultimo := {}           # ultimo colpo, per gli effetti sul tavolo
+# Fogli guidati dai dati
+var generico := false
+var nx := 6
+var ny := 6
+var chiuse: Array = Dati.CHIUSE
+var celle_gruppo: Array = Dati.CELLE_GRUPPO
+var mazzi := {}            # id del Nemico -> carte di Attivazione ancora da pescare
+var ultima_carta := {}     # id del Nemico -> ultima carta di Attivazione rivelata
+var gettone = null         # casella del segnalino Effetto Nemico (Salva di Frecce)
 
 func _init(motore, c: Dictionary) -> void:
 	m = motore
@@ -35,7 +44,7 @@ func a_cella(c: Vector2i):
 	return null
 
 func dentro(c: Vector2i) -> bool:
-	return c.x >= 0 and c.y >= 0 and c.x < 6 and c.y < 6 and not Dati.CHIUSE.has(c)
+	return c.x >= 0 and c.y >= 0 and c.x < nx and c.y < ny and not chiuse.has(c)
 
 static func dist(a: Vector2i, b: Vector2i) -> int:
 	return abs(a.x - b.x) + abs(a.y - b.y)
@@ -80,7 +89,7 @@ func cammino(da: Vector2i) -> Dictionary:
 ## Copertura: il bersaglio è accanto a una casella chiusa e l'attaccante sta dall'altra parte.
 func coperto(bersaglio: Vector2i, attaccante: Vector2i) -> bool:
 	for v in DIR:
-		if Dati.CHIUSE.has(bersaglio + v):
+		if chiuse.has(bersaglio + v):
 			var rel: Vector2i = attaccante - bersaglio
 			if rel.x * v.x + rel.y * v.y >= 1:
 				return true
@@ -90,6 +99,13 @@ func coperto(bersaglio: Vector2i, attaccante: Vector2i) -> bool:
 
 func esegui() -> bool:
 	var c: int = m.n_pg()
+	if cfg.has("foglio"):
+		await _prepara_generico()
+		while true:
+			round_n += 1
+			var esito_g = await _round()
+			if esito_g != null:
+				return esito_g
 	pf_assassino_max = 6 * c
 	pf_assassino = max(1, pf_assassino_max - int(cfg.get("riduci", 0)))
 	unita.append({"tipo": "assassino", "cella": Dati.CELLA_ASSASSINO, "pf": pf_assassino})
@@ -101,7 +117,7 @@ func esegui() -> bool:
 		linea.append("raduno")
 	for g in m.vivi():
 		usate[g["nome"]] = []
-		var libere: Array = Dati.CELLE_GRUPPO.filter(func(x): return a_cella(x) == null)
+		var libere: Array = celle_gruppo.filter(func(x): return a_cella(x) == null)
 		var i: int = await m.chiedi({"tipo": "casella", "titolo": "Schieramento", "testo": "Dove parte %s? Scegliete una casella con il triangolo." % g["nome"],
 			"opzioni": libere.map(func(x): return {"e": "Colonna %d, riga %d" % [x.x + 1, x.y + 1], "cella": x})})
 		unita.append({"tipo": "pg", "pg": g, "cella": libere[i]})
@@ -115,6 +131,12 @@ func esegui() -> bool:
 	return false
 
 func _finito():
+	if generico:
+		if nemici().is_empty():
+			return true
+		if in_piedi().is_empty():
+			return false
+		return null
 	if pf_assassino <= 0:
 		return true
 	if in_piedi().is_empty():
@@ -127,7 +149,10 @@ func _round():
 	var sacca := []
 	for k in m.n_pg():
 		sacca.append("d")
-	sacca += ["b", "b", "n", "n"]
+	for k in int(cfg.get("bianchi", 2)):
+		sacca.append("b")
+	for k in int(cfg.get("neri", 2)):
+		sacca.append("n")
 	var bianchi := 0
 	var neri := 0
 	m.nota("Round %d." % round_n)
@@ -269,9 +294,15 @@ func _sposta(u: Dictionary, a: Vector2i) -> void:
 func _nome(u: Dictionary) -> String:
 	if u["tipo"] == "pg":
 		return u["pg"]["nome"]
+	if u["tipo"] == "nemico":
+		return Dati.NEMICI[u["id"]]["nome"] if not u.has("lettera") else "Scagnozzo %s" % u["lettera"]
+	if u["tipo"] == "ambiente":
+		return "Salva di Frecce"
 	return "Assassino" if u["tipo"] == "assassino" else "Melmoso %s" % u["lettera"]
 
 func _difficolta(n: Dictionary) -> int:
+	if n["tipo"] == "nemico":
+		return int(Dati.NEMICI[n["id"]]["diff"])
 	return 9 if n["tipo"] == "assassino" else 6
 
 func _supporti(u: Dictionary, reazione: bool) -> Array:
@@ -297,12 +328,15 @@ func _attacco(u: Dictionary, carta: String) -> void:
 	var g: Dictionary = u["pg"]
 	var k: Dictionary = Dati.CARTE[carta]
 	var n: Dictionary = await _scegli_nemico(u, _bersagli(u, carta), k["nome"])
-	var r: Dictionary = await m.tira({"chi": g, "att": [k["att"]], "diff": _difficolta(n), "bonus": [], "soglia": 1,
-		"titolo": "%s contro %s: %s, difficoltà %d. I danni sono pari ai successi%s." % [k["nome"], _nome(n), k["att"], _difficolta(n), ", +1 per la Clava" if k["arma"] == "mischia" else ""],
+	var atts := [k["att"]] + ([k["att2"]] if k.has("att2") else [])
+	var piu: int = (1 if k["arma"] == "mischia" else 0) + int(k.get("piu", 0))
+	var r: Dictionary = await m.tira({"chi": g, "att": atts, "diff": _difficolta(n), "bonus": [], "soglia": 1,
+		"titolo": "%s contro %s: %s, difficoltà %d. I danni sono pari ai successi%s%s." % [k["nome"], _nome(n), " o ".join(atts), _difficolta(n), " +%d" % piu if piu > 0 else "",
+			", meno l'Armatura %d" % _armatura(n) if _armatura(n) > 0 and not k.get("ignora", false) else ""],
 		"supporti": _supporti(u, false)})
 	if r["succ"] >= 1:
-		var danni: int = r["succ"] + (1 if k["arma"] == "mischia" else 0)
-		_ferisci_nemico(u, n, danni)
+		var danni: int = r["succ"] + piu
+		_ferisci_nemico(u, n, danni, false, k.get("ignora", false))
 	else:
 		m.nota("%s manca %s." % [g["nome"], _nome(n)])
 
@@ -316,14 +350,28 @@ func _divinum(u: Dictionary) -> void:
 	_ferisci_nemico(u, n, danni, true)
 	await m.terrore(g)
 
-func _ferisci_nemico(u: Dictionary, n: Dictionary, danni: int, divinum := false) -> void:
+func _armatura(n: Dictionary) -> int:
+	if n["tipo"] != "nemico":
+		return 0
+	var a = Dati.NEMICI[n["id"]]["arm"]
+	return int(ceil(m.n_pg() / 2.0)) if str(a) == "meta" else int(a)
+
+func _ferisci_nemico(u: Dictionary, n: Dictionary, danni: int, divinum := false, ignora := false) -> void:
 	if coperto(n["cella"], u["cella"]):
 		danni = max(0, danni - 2)
 		m.nota("%s è in copertura: 2 danni in meno." % _nome(n))
+	if not ignora and _armatura(n) > 0 and danni > 0:
+		danni = max(0, danni - _armatura(n))
+		m.nota("L'Armatura di %s assorbe %d danni." % [_nome(n), _armatura(n)])
 	ultimo = {"da": u["cella"], "a": n["cella"], "divinum": divinum, "t": Time.get_ticks_msec()}
 	registro.append({"chi": _nome(u), "colpo": n["cella"], "da": u["cella"]})
 	m.nota("%s infligge %d danni a %s." % [u["pg"]["nome"], danni, _nome(n)])
-	if n["tipo"] == "assassino":
+	if n["tipo"] == "nemico":
+		n["pf"] = int(n["pf"]) - danni
+		if n["pf"] <= 0:
+			unita.erase(n)
+			m.nota("%s è sconfitto." % _nome(n))
+	elif n["tipo"] == "assassino":
 		pf_assassino -= danni
 		n["pf"] = pf_assassino
 	elif danni > 0:
@@ -353,6 +401,9 @@ func _stabilizza(x: Dictionary) -> void:
 
 func _attiva_nemico(carta: String) -> void:
 	nemici_attivi.append(carta)
+	if generico:
+		await _attiva_generico(carta)
+		return
 	if carta == "assassino":
 		var a: Array = unita.filter(func(x): return x["tipo"] == "assassino")
 		if not a.is_empty():
@@ -454,7 +505,7 @@ func _colpisci(n: Dictionary, t: Dictionary, danni: int, diff: int, nome: String
 	var g: Dictionary = t["pg"]
 	if coperto(t["cella"], n["cella"]):
 		danni = max(0, danni - 2)
-	ultimo = {"da": n["cella"], "a": t["cella"], "divinum": n["tipo"] == "assassino", "t": Time.get_ticks_msec()}
+	ultimo = {"da": n["cella"], "a": t["cella"], "divinum": n["tipo"] == "assassino", "t": Time.get_ticks_msec() + registro.size()}
 	registro.append({"chi": _nome(n), "colpo": t["cella"], "da": n["cella"]})
 	var scure: Array = usate[g["nome"]]
 	while danni > 0:
@@ -477,6 +528,8 @@ func _colpisci(n: Dictionary, t: Dictionary, danni: int, diff: int, nome: String
 						d = "AGI, difficoltà %d: con %d successi previene %d danni" % [diff, k["soglia"], k["previene"]]
 					"fisso":
 						d = "previene %d danno, senza tiro" % k["previene"]
+				if k["modo"] == "soglia" and k["att"] == "FOR":
+					d = "FOR, difficoltà %d: con %d successo previene %d danno" % [diff, k["soglia"], k["previene"]]
 				ops.append({"e": "%s (%s)" % [k["nome"], d], "carta": c})
 				cosa.append(["usa", c])
 		ops.append({"e": "Nessuna reazione: subisce %d danni" % danni})
@@ -496,7 +549,7 @@ func _colpisci(n: Dictionary, t: Dictionary, danni: int, diff: int, nome: String
 			if k["modo"] == "fisso":
 				danni -= int(k["previene"])
 			else:
-				var r: Dictionary = await m.tira({"chi": g, "att": [k["att"]], "diff": diff, "bonus": [{"q": -1, "chiavi": ["Armatura"]}] if k["modo"] == "soglia" else [],
+				var r: Dictionary = await m.tira({"chi": g, "att": [k["att"]], "diff": diff, "bonus": [{"q": -1, "chiavi": ["Armatura"]}] if k.get("armatura", false) else [],
 					"soglia": int(k.get("soglia", 1)), "titolo": "%s di %s contro %s (difficoltà %d)." % [k["nome"], g["nome"], nome, diff], "supporti": _supporti(t, true)})
 				if k["modo"] == "successi" and r["succ"] >= 1:
 					danni -= r["succ"] + int(k["piu"])
@@ -511,4 +564,211 @@ func _colpisci(n: Dictionary, t: Dictionary, danni: int, diff: int, nome: String
 		g["fato"] = min(10, g["fato"] + 1)
 		g["ferite"] += 1
 		m.nota("%s è a terra: ottiene 1 Fato e una Ferita." % g["nome"])
+	m.aggiornato.emit()
+
+## ---------- Fogli guidati dai dati ----------
+
+func _prepara_generico() -> void:
+	generico = true
+	var c: int = m.n_pg()
+	var gr: Dictionary = Dati.griglia(int(cfg["foglio"]))
+	var f: Dictionary = Dati.FOGLIO4
+	nx = gr["nx"]
+	ny = gr["ny"]
+	chiuse = f["chiuse"]
+	celle_gruppo = f["gruppo"]
+	var tri: Array = f["triangoli"]
+	var capi: Array = f["rombi"] if cfg.get("capi", "rombi") == "rombi" else [tri[tri.size() - 1], tri[tri.size() - 2]]
+	var ids := ["canaglia", "capo"]
+	for k in 2:
+		var d: Dictionary = Dati.NEMICI[ids[k]]
+		var pf: int = max(1, int(d["pf_c"]) * c - int(cfg.get("riduci", 0)))
+		unita.append({"tipo": "nemico", "id": ids[k], "cella": capi[k], "pf": pf, "pfmax": int(d["pf_c"]) * c})
+		mazzi[ids[k]] = []
+	var lettere := "ABCDEF"
+	for k in min(6, c + int(cfg.get("goons", 2))):
+		unita.append({"tipo": "nemico", "id": "scagnozzo", "cella": tri[k], "pf": 1, "pfmax": 1, "lettera": lettere[k]})
+	linea = ["canaglia", "capo"]
+	if cfg.get("salva", true):
+		linea.append("salva")
+		gettone = f["effetto"]
+	linea.append("scagnozzo")
+	if c >= 4:
+		linea.append("sprone")
+	cfg["bianchi"] = 1
+	for g in m.vivi():
+		usate[g["nome"]] = []
+		var libere: Array = celle_gruppo.filter(func(x): return a_cella(x) == null)
+		var i: int = await m.chiedi({"tipo": "casella", "titolo": "Schieramento", "testo": "Dove parte %s? Scegliete una casella con il cerchio." % g["nome"],
+			"opzioni": libere.map(func(x): return {"e": "Colonna %d, riga %d" % [x.x + 1, x.y + 1], "cella": x})})
+		unita.append({"tipo": "pg", "pg": g, "cella": libere[i]})
+		m.aggiornato.emit()
+	m.nota("Inizia il Combattimento: Canaglia, Capo dei Fuorilegge e %d Scagnozzi." % (c + int(cfg.get("goons", 2))))
+
+func _meta() -> int:
+	return int(ceil(m.n_pg() / 2.0))
+
+## Icone di bersaglio che un Personaggio mostra sulle carte della Barra (lato chiaro o scuro).
+func icone(u: Dictionary, tipo: String) -> int:
+	var n := 0
+	var g: Dictionary = u["pg"]
+	for c in g["carte"]:
+		var k: Dictionary = Dati.CARTE.get(c, {})
+		if k.has(tipo):
+			n += int(k[tipo][1 if usate[g["nome"]].has(c) else 0])
+	return n
+
+## Personaggi ordinati per il criterio di bersaglio: più icone, poi più vicino, poi più PF.
+func _ordina(da: Vector2i, criterio: String, lista: Array) -> Array:
+	var l := lista.duplicate()
+	l.sort_custom(func(a, b):
+		if criterio != "vicino":
+			var ia := icone(a, criterio)
+			var ib := icone(b, criterio)
+			if ia != ib:
+				return ia > ib
+		var da_a := dist(a["cella"], da)
+		var da_b := dist(b["cella"], da)
+		if da_a != da_b:
+			return da_a < da_b
+		return a["pg"]["pf"] > b["pg"]["pf"])
+	return l
+
+func _attiva_generico(carta: String) -> void:
+	if in_piedi().is_empty():
+		return
+	if carta == "sprone":
+		m.nota("Sprone: i Nemici Élite si attivano di nuovo.")
+		for id in ["canaglia", "capo"]:
+			await _attiva_elite(id)
+		return
+	if carta == "salva":
+		await _salva_di_frecce()
+		return
+	if carta == "scagnozzo":
+		var ms: Array = unita.filter(func(x): return x["tipo"] == "nemico" and x["id"] == "scagnozzo")
+		ms.sort_custom(func(a, b): return a["lettera"] < b["lettera"])
+		for x in ms:
+			if in_piedi().is_empty():
+				return
+			await _esegui_carta(x, "A12")
+		return
+	await _attiva_elite(carta)
+
+func _attiva_elite(id: String) -> void:
+	var a: Array = unita.filter(func(x): return x["tipo"] == "nemico" and x["id"] == id)
+	if a.is_empty() or in_piedi().is_empty():
+		return
+	if mazzi[id].is_empty():
+		mazzi[id] = Dati.NEMICI[id]["mazzo"].duplicate()
+	var c: String = mazzi[id].pop_at(m.rng.randi() % mazzi[id].size())
+	ultima_carta[id] = c
+	m.nota("%s rivela la carta di Attivazione %s." % [Dati.NEMICI[id]["nome"], c])
+	m.aggiornato.emit()
+	await _esegui_carta(a[0], c)
+
+func _esegui_carta(x: Dictionary, carta: String) -> void:
+	for az in Dati.ATTIVAZIONI[carta]:
+		if in_piedi().is_empty() or not unita.has(x):
+			return
+		if az.has("muovi"):
+			var criterio: String = az.get("verso", az.get("via", "vicino"))
+			var b: Dictionary = _ordina(x["cella"], criterio, in_piedi())[0]
+			_muovi_nemico_gen(x, b["cella"], int(az["muovi"]), az.has("via"))
+		elif az.has("copertura"):
+			var b: Dictionary = _ordina(x["cella"], "vicino", in_piedi())[0]
+			var mosse := raggiungibili(x["cella"], 12, func(k): return k["tipo"] == "pg")
+			var best = null
+			var bd := 99
+			if not coperto(x["cella"], b["cella"]):
+				for c in mosse:
+					if coperto(c, b["cella"]) and mosse[c] < bd:
+						bd = mosse[c]
+						best = c
+			if best != null:
+				m.nota("%s si mette al riparo." % _nome(x))
+				_sposta(x, best)
+		elif az.has("att"):
+			await _attacco_nemico(x, az["att"])
+
+func _muovi_nemico_gen(x: Dictionary, verso: Vector2i, passi: int, via: bool) -> void:
+	if not via and dist(x["cella"], verso) <= 1:
+		return
+	var campo := cammino(verso)
+	var mosse := raggiungibili(x["cella"], passi, func(k): return k["tipo"] == "pg")
+	var best: Vector2i = x["cella"]
+	var bd: int = campo.get(x["cella"], 99)
+	var bp := 0
+	for c in mosse:
+		var d: int = campo.get(c, 99)
+		var meglio: bool = d > bd if via else (d < bd or (d == bd and mosse[c] < bp))
+		if meglio:
+			bd = d
+			bp = mosse[c]
+			best = c
+	if best != x["cella"]:
+		_sposta(x, best)
+
+func _danni(a: Dictionary) -> int:
+	return int(a["danni"]) + _meta()
+
+func _attacco_nemico(x: Dictionary, a: Dictionary) -> void:
+	var cand: Array = in_piedi()
+	if a.get("mischia", false):
+		cand = cand.filter(func(k): return dist(k["cella"], x["cella"]) == 1)
+	if cand.is_empty():
+		return
+	var ordinati := _ordina(x["cella"], a["bers"], cand)
+	var quanti: int = _meta() if str(a.get("quanti", "1")) == "meta" else 1
+	var diff: int = int(Dati.NEMICI[x["id"]]["diff"])
+	for t in ordinati.slice(0, quanti):
+		if not unita.has(x):
+			return
+		var danni := _danni(a)
+		if a.has("grande") and t["pg"]["chiavi"].has("Grande"):
+			danni += int(a["grande"])
+		var dov: Vector2i = t["cella"]
+		await _colpisci(x, t, danni, diff, "%s di %s" % [a["nome"], _nome(x)])
+		var area := []
+		if a.has("croce"):
+			for v in DIR:
+				area.append(dov + v)
+		if a.has("fronte"):
+			# le caselle ai lati del bersaglio e le tre dietro di lui, viste dall'attaccante
+			var avanti: Vector2i = dov - x["cella"]
+			var lato := Vector2i(avanti.y, avanti.x)
+			area = [dov + lato, dov - lato, dov + avanti, dov + avanti + lato, dov + avanti - lato]
+		for c in area:
+			var altro: Variant = a_cella(c)
+			if altro is Dictionary and altro.get("tipo", "") == "pg" and altro != t:
+				await _colpisci(x, altro, int(a.get("croce", a.get("fronte", 2))), diff, "%s di %s" % [a["nome"], _nome(x)])
+		if a.has("spinta") and not t.get("ko", false):
+			var via: Vector2i = dov - x["cella"]
+			var arrivo := dov
+			for k in int(a["spinta"]):
+				if dentro(arrivo + via) and a_cella(arrivo + via) == null:
+					arrivo += via
+			if arrivo != dov:
+				m.nota("%s viene spinto indietro." % t["pg"]["nome"])
+				_sposta(t, arrivo)
+
+## Salva di Frecce: colpisce chi è entro 2 caselle dal segnalino Effetto, che poi va accanto a chi mostra più lune.
+func _salva_di_frecce() -> void:
+	if gettone != null:
+		var da: Vector2i = gettone
+		var colpiti := in_piedi().filter(func(k): return dist(k["cella"], da) <= 2)
+		m.nota("Salva di Frecce sul segnalino Effetto: %d Personaggi a tiro." % colpiti.size())
+		for t in colpiti:
+			await _colpisci({"tipo": "ambiente", "cella": da}, t, _meta() + 3, 8, "Salva di Frecce")
+		gettone = null
+	if in_piedi().is_empty():
+		return
+	var b: Dictionary = _ordina(Vector2i(nx / 2, ny / 2), "luna", in_piedi())[0]
+	var campo := cammino(b["cella"])
+	var bd := 99
+	for c in campo:
+		if c != b["cella"] and a_cella(c) == null and campo[c] < bd:
+			bd = campo[c]
+			gettone = c
+	m.nota("Il segnalino Effetto Nemico va accanto a %s: lì cadrà la prossima salva." % b["pg"]["nome"])
 	m.aggiornato.emit()

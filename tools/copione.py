@@ -10,6 +10,7 @@ V=json.load(open(f'{base}/tools/libro/voci_itw.json'))
 D=json.load(open(f'{base}/data/libro_itw.json'))
 ATTO=int(sys.argv[1]) if len(sys.argv)>1 else 1
 IDS=json.load(open(f'{base}/tools/libro/atto{ATTO}_ids.json'))
+if ATTO==2: IDS+=[x for x in ['104','136','138','139','151','158','216','250','251','261','271'] if x not in IDS]
 TUTORIAL={'10','20','21','25','27','79','11'}
 ATT={'STR':'FOR','AGI':'AGI','INT':'INT','CHA':'CAR'}
 
@@ -68,6 +69,16 @@ def azione(s):
 
 
 def L(x): return LUOGHI.get(x,x)
+def etichetta(e):
+    """Toglie dall'etichetta di un'opzione le istruzioni di regole che il gioco esegue da solo."""
+    e=re.split(r'\. (?:Marca|Segna) ',e)[0]
+    e=re.split(r'[.,]? ?(?:Tira|Tirate|Lancia) su ',e)[0]
+    e=re.sub(r'^: Vai a \d+\. \*?','',e)
+    a,sep,b=e.partition(' – ')
+    if sep and re.search(r'Foglio|Fase \d|[Aa]zione|[Vv]ai a|Segna|Guadagn|Ottien',b):
+        b=re.split(r'\.? ?(?:Poi, )?(?:Prend\w+|Esegu\w+|Segna\w*|Guadagn\w+|Ottien\w+|[Vv]ai) ',b)[0].strip(' .–')
+        e=a+(': '+b[0].lower()+b[1:] if len(b)>12 else '')
+    return e.strip(' .–,:')
 def richiesta(req):
     """Condizione scritta fra parentesi davanti a un'opzione."""
     r={}
@@ -84,6 +95,8 @@ def richiesta(req):
     if 'Lose all brill' in req: r['paga']='tutto'
     m=re.search(r'\{M\+(\w)\}',req)
     if m: r['segno']=m.group(1)
+    m=re.search(r'requires _([^_]+)_ Camp card',req)
+    if m: r['carta']=m.group(1)
     if re.search(r'Requires no «',req): r['senza_chiavi']=chiavi(req)
     elif '«' in req: r['chiavi']=chiavi(req)
     return r
@@ -259,8 +272,9 @@ MANO={
  '70':[{'T':1},SCONTRO(1,2)],
  '75':[{'T':1},{'oggetto':'Noble’s Signet'},{'fine_scontro':1},{'effetto':'favori','q':2},{'vai':80}],
  '78':[{'T':1},{'fine_scontro':1},{'effetto':'cura','q':4},{'effetto':'favori','q':1},{'vai':80}],
- '85':[{'T':1},{'effetto':'esp','q':2},{'fine_atto':1}],
+ '85':[{'T':1},{'effetto':'esp','q':2},{'fine_atto':1,'vai':94}],
 }
+exec(open(os.path.join(os.path.dirname(__file__),'mano2.py')).read())
 def assegna(passi,testi):
     """Distribuisce i paragrafi italiani fra i punti narrativi in proporzione alla lunghezza inglese."""
     ts=[]
@@ -275,7 +289,9 @@ def assegna(passi,testi):
                 if 'tiro' in p:
                     for e in p['tiro']['esiti']: cerca(e['passi'])
     cerca(passi)
-    if not ts: return len(testi)
+    if not ts:
+        if testi and not any(isinstance(p,dict) and 't' in p for p in passi): passi.insert(0,{'t':testi}); return 0
+        return len(testi)
     if sum(x.get('k',1) for x in ts)==len(testi):
         i=0
         for x in ts:
@@ -308,9 +324,9 @@ out={}; avvisi=[]
 for n in IDS:
     if n in TUTORIAL: continue
     auto=struttura(n)
-    if ATTO==1 and n in MANO:
+    if n in (MANO if ATTO==1 else MANO2):
         passi=[]
-        for p in MANO[n]:
+        for p in (MANO if ATTO==1 else MANO2)[n]:
             if p=='TIRO': passi+=[x for x in auto if 'tiro' in x]
             else: passi.append(json.loads(json.dumps(p)))
     else: passi=auto
@@ -325,7 +341,7 @@ for n in IDS:
     avanzo=assegna(passi,testi)
     if avanzo: avvisi.append(f'voce {n}: {avanzo} paragrafi narrativi senza posto')
     # etichette italiane delle opzioni dalla bozza, quando il glossario non le ha
-    oi=opzioni_it(n); k=0
+    oi=[] if (ATTO==2 and n in MANO2) else opzioni_it(n); k=0
     for p in passi:
         if isinstance(p,dict) and 'scelta' in p:
             for o in p['scelta']:
@@ -336,7 +352,17 @@ for n in IDS:
     if ATTO==1 and n=='6': passi[-1]={'vai':19}
     for p in passi:
         if isinstance(p,dict) and 'scelta' in p:
-            for o in p['scelta']: o['e']=re.split(r'\. (?:Marca|Segna) ',o['e'])[0]
+            for o in p['scelta']: o['e']=etichetta(o['e'])
+    if ATTO==2 and n in ETICHETTE2:
+        lab=list(ETICHETTE2[n]); tutte=[]
+        def racc(ps):
+            for q in ps:
+                if isinstance(q,dict) and 'scelta' in q:
+                    for o in q['scelta']: tutte.append(o); racc(o['passi'])
+                if isinstance(q,dict) and 'passi' in q: racc(q['passi'])
+        racc(passi)
+        if len(tutte)!=len(lab): avvisi.append(f'voce {n}: {len(tutte)} opzioni ma {len(lab)} etichette a mano')
+        for o,e in zip(tutte,lab): o['e']=e
     for p in passi:
         if isinstance(p,dict) and '?' in p: avvisi.append(f'voce {n}: riga non interpretata: {p["?"]}')
     out[n]=passi

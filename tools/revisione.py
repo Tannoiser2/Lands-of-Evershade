@@ -1,7 +1,7 @@
 # Ripulisce la revisione italiana dello Storybook (voci estratte dal PDF con estrai_libro.py e paragrafi_libro.py)
 # e scrive data/libro_itw.json. Il testo narrativo non viene riscritto: si tolgono i difetti dell'impaginazione
 # e si uniformano i termini di gioco, che nella revisione compaiono in più varianti.
-#   python3 tools/revisione.py voci_revisione.json
+#   python3 tools/revisione.py voci_revisione.json [libro_xxx.json]
 import json,re,os,sys,collections
 sys.path.insert(0,os.path.dirname(__file__))
 from glossario import CHIAVI,LUOGHI
@@ -28,7 +28,7 @@ OVUNQUE=[(r'\bMudlings\b','Melmosi'),(r'\bMudling\b','Melmoso'),(r'\boutlaws\b',
 
 def pulisci(t):
     a=t
-    t=re.sub(r' ?\b\d{1,3} LANDS OF EVERSHADE\b ?',' ',t); t=re.sub(r' ?\bINTO THE WHITEWELL(?: \d{1,3})?\b ?',' ',t)   # intestazioni di pagina
+    t=re.sub(r' ?\b\d{1,3} LANDS OF EVERSHADE\b ?',' ',t); t=re.sub(r' ?\b(?:INTO THE WHITEWELL|ASHES OF HEAVENS|SONG OF LUADA)(?: \d{1,3})?\b ?',' ',t)   # intestazioni di pagina
     if t!=a: conta['intestazioni di pagina tolte']+=1
     a=t; t=t.replace('\u00ad','')
     if t!=a: conta['trattini morbidi tolti']+=1
@@ -73,7 +73,7 @@ if __name__=='__main__':
         for p in ps:
             w=re.findall(r"[a-zàèéìòù]+",re.sub(r'\{[^}]*\}','',p['t']).lower())
             if len(w)>6 and sum(x in EN for x in w)>sum(x in IT for x in w): p['en']=1; ing.append(k)
-    json.dump(out,open(f'{base}/data/libro_itw.json','w'),ensure_ascii=False,separators=(',',':'))
+    json.dump(out,open(f'{base}/data/'+(sys.argv[2] if len(sys.argv)>2 else 'libro_itw.json'),'w'),ensure_ascii=False,separators=(',',':'))
     print('voci',len(out),'paragrafi',sum(len(v) for v in out.values()),'di cui narrativi',sum(1 for v in out.values() for p in v if p.get('n')))
     for a,b in conta.most_common(): print(' ',b,a)
     print('  paragrafi ancora in inglese:',len(ing),'nelle voci',sorted(set(int(x) for x in ing)))

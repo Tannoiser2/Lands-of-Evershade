@@ -228,7 +228,7 @@ func _menu() -> void:
 	var t := _etichetta("Lands of Evershade", 54, Color("6b3d14"), f_titoli)
 	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	c.add_child(t)
-	var st := _etichetta("Into the Whitewell · Capitolo I, Atto 1", 26, INCHIOSTRO, f_corsivo)
+	var st := _etichetta("Into the Whitewell · Capitolo I, Atti 1 e 2", 26, INCHIOSTRO, f_corsivo)
 	st.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	c.add_child(st)
 	c.add_child(_etichetta("Scegliete da 2 a 5 Personaggi", 26, Color("6b3d14"), f_titoli))
@@ -312,8 +312,8 @@ func _riprendi(cod: String) -> void:
 	if not (dati is Dictionary):
 		messaggio.text = "Campagna non trovata."
 		return
-	if dati.get("finito", false):
-		messaggio.text = "Questa campagna ha già concluso l'Atto 1: l'Atto 2 non è ancora disponibile."
+	if dati.get("finito", false) and int(dati.get("atto", 1)) > 1:
+		messaggio.text = "Questa campagna ha già concluso l'Atto 2: l'Atto 3 non è ancora disponibile."
 		return
 	Motore.carica(dati, cod)
 	_parti()
@@ -425,7 +425,13 @@ func _stato() -> void:
 		barra.text = ""
 		return
 	var segni: Array = s["segni"]
-	barra.text = "Voce %d   ·   Tracciato della Storia: %s   ·   Campagna %s" % [s["voce"], ", ".join(segni) if not segni.is_empty() else "nessun segno", Motore.codice]
+	var pezzi := ["Voce %d" % s["voce"] if int(s["voce"]) >= 0 else "Foglio %d" % -int(s["voce"])]
+	if int(s.get("scheda", 0)) == 3:
+		pezzi.append("Tempo: Fine" if int(s.get("giorni", -1)) == 0 else ("Giorni: %d" % int(s["giorni"]) if int(s.get("giorni", -1)) > 0 else "Senza Tempo"))
+		pezzi.append("Brill: %d" % Motore.brill_totali())
+	pezzi.append("Segni: %s" % (", ".join(segni) if not segni.is_empty() else "nessuno"))
+	pezzi.append(Motore.codice)
+	barra.text = "   ·   ".join(pezzi)
 	var attivo: String = str(Motore.richiesta.get("attivo", ""))
 	for g in s["pg"]:
 		var p := PanelContainer.new()
@@ -461,7 +467,7 @@ func _stato() -> void:
 	if Motore.scontro != null:
 		var sc = Motore.scontro
 		for e in sc.linea:
-			var img: String = {"melmosi": "E02", "assassino": "E01", "raduno": "EC01"}[e]
+			var img: String = Dati.NEMICI[e]["carta"] if sc.generico else {"melmosi": "E02", "assassino": "E01", "raduno": "EC01"}[e]
 			var b := VBoxContainer.new()
 			b.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			var t := TextureRect.new()
@@ -474,7 +480,15 @@ func _stato() -> void:
 				t.modulate = Color(0.55, 0.55, 0.6)
 			b.add_child(t)
 			var d := ""
-			if e == "assassino":
+			if sc.generico:
+				var vivi_e: Array = sc.unita.filter(func(u): return u["tipo"] == "nemico" and u["id"] == e)
+				if Dati.NEMICI[e].get("elite", false):
+					d = "PF %d/%d" % [vivi_e[0]["pf"], vivi_e[0]["pfmax"]] if not vivi_e.is_empty() else "sconfitto"
+				elif e == "scagnozzo":
+					d = "in campo: %d" % vivi_e.size()
+				if e != "salva" and e != "sprone" and vivi_e.is_empty():
+					t.modulate = Color(0.35, 0.35, 0.38)
+			elif e == "assassino":
 				d = "PF %d di %d" % [max(0, sc.pf_assassino), sc.pf_assassino_max]
 			elif e == "melmosi":
 				d = "%d in campo" % sc.unita.filter(func(u): return u["tipo"] == "melmoso").size()

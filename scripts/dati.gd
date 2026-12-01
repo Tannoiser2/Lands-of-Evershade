@@ -13,11 +13,11 @@ const PERSONAGGI := [
 		"carte": ["B00", "B03", "B04", "B08", "B10", "B15"], "oggetti": ["Libro degli Incantesimi", "Amuleto Benedetto"]},
 	{"nome": "Borvik", "stirpe": "Dwerg", "prof": "Barbaro", "origine": "Cittadino delle Terre di Mezzo",
 		"att": {"FOR": 4, "AGI": 2, "INT": 2, "CAR": 1}, "mob": 4, "div": 4, "pf": 8, "brill": 3,
-		"chiavi": ["Dwerg", "Piccolo", "Sotterraneo", "Barbaro", "Atletica", "Corpo a Corpo", "Tiro", "Arte", "Cittadino", "Terre di Mezzo"],
+		"chiavi": ["Dwerg", "Piccolo", "Sotterraneo", "Barbaro", "Atletica", "Mischia", "Distanza", "Arte", "Cittadino", "Terre di Mezzo"],
 		"carte": ["B00", "B02", "B04", "B07", "B12", "B15"], "oggetti": ["Fischietto della Morte", "Poulaine Eleganti"]},
 	{"nome": "Kaida", "stirpe": "Umano", "prof": "Cacciatore", "origine": "Vagabonda",
 		"att": {"FOR": 2, "AGI": 3, "INT": 2, "CAR": 2}, "mob": 6, "div": 4, "pf": 6, "brill": 1,
-		"chiavi": ["Umano", "Cacciatore", "Tiro", "Natura", "Vigilanza", "Rurale", "Furtività", "Selvaggio", "Orientamento"],
+		"chiavi": ["Umano", "Cacciatore", "Distanza", "Natura", "Vigilanza", "Rurale", "Furtività", "Selvaggio", "Orientamento"],
 		"carte": ["B00", "B01", "B04", "B07", "B10", "B15"], "oggetti": ["Stivali Affidabili", "Campanella di Preghiera"]},
 	{"nome": "Oruhn", "stirpe": "Bolgrim", "prof": "Druido", "origine": "Orfanotrofio",
 		"att": {"FOR": 3, "AGI": 1, "INT": 2, "CAR": 2}, "mob": 6, "div": 6, "pf": 8, "brill": 1,
@@ -31,20 +31,23 @@ const PERSONAGGI := [
 
 ## Carte Azione di base. tipo: att = attacco, dif = reazione difensiva, sup = reazione di supporto, com = Comando.
 const CARTE := {
-	"B00": {"nome": "Colpo", "tipo": "att", "att": "FOR", "arma": "mischia"},
-	"B15": {"nome": "Tiro", "tipo": "att", "att": "AGI", "arma": "distanza"},
-	"B01": {"nome": "Resistenza", "tipo": "dif", "att": "FOR", "modo": "successi", "piu": 0},
-	"B02": {"nome": "Resistenza Eccezionale", "tipo": "dif", "att": "FOR", "modo": "successi", "piu": 1},
-	"B03": {"nome": "Resistenza Limitata", "tipo": "dif", "modo": "fisso", "previene": 1},
-	"B04": {"nome": "Schivata", "tipo": "dif", "att": "AGI", "modo": "soglia", "soglia": 1, "previene": 3},
-	"B05": {"nome": "Schivata Agile", "tipo": "dif", "att": "AGI", "modo": "soglia", "soglia": 1, "previene": 5},
-	"B06": {"nome": "Schivata Goffa", "tipo": "dif", "att": "AGI", "modo": "soglia", "soglia": 2, "previene": 3},
+	## sole e luna: icone di bersaglio sul lato chiaro e sul lato scuro (i Nemici scelgono chi ne mostra di più).
+	"B00": {"nome": "Colpo", "tipo": "att", "att": "FOR", "arma": "mischia", "sole": [1, 2]},
+	"B14": {"nome": "Colpo Possente", "tipo": "att", "att": "FOR", "arma": "mischia", "piu": 1, "ignora": true, "sole": [1, 2]},
+	"B15": {"nome": "Tiro", "tipo": "att", "att": "AGI", "arma": "distanza", "luna": [1, 2]},
+	"B16": {"nome": "Tiro Possente", "tipo": "att", "att": "AGI", "att2": "FOR", "arma": "distanza", "piu": 2, "luna": [1, 2]},
+	"B01": {"nome": "Resistenza", "tipo": "dif", "att": "FOR", "modo": "successi", "piu": 0, "sole": [2, 0]},
+	"B02": {"nome": "Resistenza Eccezionale", "tipo": "dif", "att": "FOR", "modo": "successi", "piu": 1, "sole": [2, 0]},
+	"B03": {"nome": "Resistenza Limitata", "tipo": "dif", "att": "FOR", "modo": "soglia", "soglia": 1, "previene": 1, "sole": [2, 0]},
+	"B04": {"nome": "Schivata", "tipo": "dif", "att": "AGI", "modo": "soglia", "soglia": 1, "previene": 3, "armatura": true, "luna": [2, 0]},
+	"B05": {"nome": "Schivata Agile", "tipo": "dif", "att": "AGI", "modo": "soglia", "soglia": 1, "previene": 5, "armatura": true, "luna": [2, 0]},
+	"B06": {"nome": "Schivata Goffa", "tipo": "dif", "att": "AGI", "modo": "soglia", "soglia": 2, "previene": 3, "armatura": true, "luna": [2, 0]},
 	"B07": {"nome": "Intuito in Combattimento", "tipo": "sup", "dadi": 1},
 	"B08": {"nome": "Intuito Cruciale", "tipo": "sup", "dadi": 2},
 	"B09": {"nome": "Intuito Minore", "tipo": "sup", "dadi": 1, "solo_reazioni": true},
-	"B10": {"nome": "Comando", "tipo": "com", "raggio": 4},
-	"B11": {"nome": "Comando Ispiratore", "tipo": "com", "raggio": 99},
-	"B12": {"nome": "Comando Pietoso", "tipo": "com", "raggio": 1},
+	"B10": {"sole": [0, 1], "luna": [0, 1], "nome": "Comando", "tipo": "com", "raggio": 4},
+	"B11": {"sole": [0, 1], "luna": [0, 1], "nome": "Comando Ispiratore", "tipo": "com", "raggio": 99},
+	"B12": {"sole": [0, 1], "luna": [0, 1], "nome": "Comando Pietoso", "tipo": "com", "raggio": 1},
 }
 
 ## Scheda 1, l'inseguimento: posizione di ogni spazio sull'immagine (frazioni di larghezza e altezza), simbolo e spazi adiacenti.
@@ -99,16 +102,117 @@ const TERRORE := [
 ]
 const OGGETTI_CASUALI := ["Catena con Ancora", "Incensiere", "Garrota", "Scudo Imperiale", "Incenso", "Lanterna", "Pomo Portafortuna", "Liuto", "Guanti da Ladro", "Pugnale da Lancio", "Rete Piombata"]
 
-func _ready() -> void:
-	var f := FileAccess.open("res://data/atto1.json", FileAccess.READ)
-	if f:
-		var j = JSON.parse_string(f.get_as_text())
-		if j is Dictionary:
-			copione = j
+## Foglio 3, «Viaggio verso Whitewell»: posizione, voce da leggere con Esplora, simbolo (t triangolo, c cerchio).
+const LUOGHI3 := {
+	"Nightbloom Crossing": {"p": Vector2(0.097, 0.70), "v": 160, "s": ""},
+	"Borgo Abbandonato": {"p": Vector2(0.087, 0.42), "v": 175, "s": ""},
+	"Villa in Rovina": {"p": Vector2(0.164, 0.31), "v": 185, "s": ""},
+	"Villaggio sul Lago": {"p": Vector2(0.384, 0.325), "v": 220, "s": ""},
+	"Campo ai Piedi dei Monti": {"p": Vector2(0.384, 0.635), "v": 165, "s": ""},
+	"Passo della Montagna": {"p": Vector2(0.364, 0.86), "v": 170, "s": ""},
+	"Terre dei Bolgrim": {"p": Vector2(0.533, 0.705), "v": 190, "s": ""},
+	"Bear Peak": {"p": Vector2(0.63, 0.585), "v": 180, "s": "c"},
+	"Crocevia": {"p": Vector2(0.591, 0.415), "v": 225, "s": "t"},
+	"Alto Fiume": {"p": Vector2(0.579, 0.262), "v": 240, "s": ""},
+	"Basso Fiume": {"p": Vector2(0.676, 0.14), "v": 245, "s": ""},
+	"Whitewell": {"p": Vector2(0.824, 0.14), "v": 130, "s": ""},
+	"Locanda Nuova": {"p": Vector2(0.791, 0.33), "v": 230, "s": "t"},
+	"Locanda Decadente": {"p": Vector2(0.868, 0.505), "v": 215, "s": "c"},
+	"Vecchia Strada": {"p": Vector2(0.763, 0.71), "v": 195, "s": ""},
+}
+## Collegamenti letti dall'immagine del Foglio: i confini sottili collegano, le linee dorate spesse no.
+const ADIACENZE3 := [
+	["Nightbloom Crossing", "Borgo Abbandonato"], ["Nightbloom Crossing", "Campo ai Piedi dei Monti"], ["Nightbloom Crossing", "Passo della Montagna"],
+	["Borgo Abbandonato", "Villa in Rovina"], ["Borgo Abbandonato", "Campo ai Piedi dei Monti"], ["Villa in Rovina", "Villaggio sul Lago"],
+	["Villaggio sul Lago", "Alto Fiume"], ["Villaggio sul Lago", "Crocevia"], ["Campo ai Piedi dei Monti", "Passo della Montagna"],
+	["Campo ai Piedi dei Monti", "Bear Peak"], ["Passo della Montagna", "Terre dei Bolgrim"], ["Terre dei Bolgrim", "Bear Peak"],
+	["Terre dei Bolgrim", "Vecchia Strada"], ["Bear Peak", "Crocevia"], ["Bear Peak", "Locanda Decadente"], ["Crocevia", "Alto Fiume"],
+	["Crocevia", "Locanda Nuova"], ["Alto Fiume", "Basso Fiume"], ["Alto Fiume", "Locanda Nuova"], ["Basso Fiume", "Whitewell"],
+	["Locanda Nuova", "Whitewell"], ["Locanda Nuova", "Locanda Decadente"], ["Locanda Decadente", "Vecchia Strada"],
+]
 
-func vicini(luogo: String) -> Array:
+## Griglie dei Fogli di combattimento.
+const GRIGLIE := {
+	2: {"x0": 0.264, "x1": 0.822, "y0": 0.212, "y1": 0.767, "nx": 6, "ny": 6},
+	4: {"x0": 0.2109, "x1": 0.962, "y0": 0.168, "y1": 0.822, "nx": 8, "ny": 7},
+}
+## Foglio 4, «I Fuorilegge di Bear Peak».
+const FOGLIO4 := {
+	"chiuse": [Vector2i(2, 0), Vector2i(7, 1), Vector2i(0, 3), Vector2i(1, 5)],
+	"rombi": [Vector2i(0, 0), Vector2i(3, 0)],
+	"triangoli": [Vector2i(3, 3), Vector2i(5, 3), Vector2i(1, 4), Vector2i(4, 2), Vector2i(7, 2), Vector2i(1, 2), Vector2i(7, 4), Vector2i(0, 5)],
+	"gruppo": [Vector2i(3, 5), Vector2i(5, 5), Vector2i(2, 6), Vector2i(4, 6), Vector2i(5, 6), Vector2i(6, 6)],
+	"effetto": Vector2i(4, 5),
+}
+## Nemici del Foglio 4. pf_c: PF per ogni Personaggio; arm: Armatura ("meta" = metà dei Personaggi, per eccesso).
+const NEMICI := {
+	"canaglia": {"nome": "Canaglia", "carta": "ItW_E03", "pf_c": 5, "arm": "meta", "diff": 8, "elite": true, "mazzo": ["A06", "A07", "A08"]},
+	"capo": {"nome": "Capo dei Fuorilegge", "carta": "ItW_E10", "pf_c": 6, "arm": 2, "diff": 8, "elite": true, "mazzo": ["A04", "A05", "A06"]},
+	"salva": {"nome": "Salva di Frecce", "carta": "ItW_E11", "ambiente": true},
+	"scagnozzo": {"nome": "Scagnozzi", "carta": "ItW_E05", "pf": 1, "arm": 1, "diff": 6, "mazzo": ["A12"]},
+	"sprone": {"nome": "Sprone", "carta": "EC02", "ambiente": true},
+}
+## Carte di Attivazione dei Nemici: azioni in ordine. danni: fissi, più metà dei Personaggi se "meta".
+## bers: "sole"/"luna" = chi mostra più icone di quel tipo, "vicino" = il più vicino.
+const ATTIVAZIONI := {
+	"A04": [{"att": {"nome": "Colpi Travolgenti", "mischia": true, "bers": "sole", "danni": 1, "spinta": 2}},
+		{"att": {"nome": "Tiro", "bers": "luna", "quanti": "meta", "danni": 2}}],
+	"A05": [{"muovi": 4, "via": "luna", "nome": "Ripiega"}, {"att": {"nome": "Pioggia di Frecce", "bers": "luna", "danni": 2, "croce": 2}}],
+	"A06": [{"copertura": 1, "nome": "Al Riparo"}, {"att": {"nome": "Tiro", "bers": "luna", "quanti": "meta", "danni": 2, "grande": 2}}],
+	"A07": [{"muovi": 6, "verso": "sole", "nome": "Scatto"}, {"att": {"nome": "Taglio Preciso", "mischia": true, "bers": "sole", "danni": 2}}, {"copertura": 1, "nome": "Al Riparo"}],
+	"A08": [{"muovi": 6, "verso": "sole", "nome": "Scatto"}, {"att": {"nome": "Turbine di Lame", "mischia": true, "bers": "sole", "danni": 2, "fronte": 2}}],
+	"A12": [{"muovi": 3, "verso": "sole", "nome": "Avanzata"}, {"att": {"nome": "Fendente Goffo", "mischia": true, "bers": "sole", "danni": 1}}],
+}
+
+## Carte Accampamento. posti: "meta" = fino a metà dei Personaggi (per eccesso).
+const CAMPO := {
+	"C01": {"nome": "Infermeria Improvvisata", "posti": "meta", "azioni": [{"e": "Cura", "tipo": "infermeria",
+		"d": "INT, difficoltà 8, +1 dado con Medicina o Sopravvivenza. Con 1 successo un Personaggio a scelta scarta una Ferita; altrimenti la scarta ma ottiene 1 Terrore."}]},
+	"C07": {"nome": "Riparo Semplice", "posti": "meta", "azioni": [{"e": "Cura", "tipo": "riparo", "d": "Tira un D6 e aggiungi la tua FOR: con 6 o più scarti una Ferita."}]},
+	"C10": {"nome": "Santuario Vuoto", "posti": "meta", "azioni": [{"e": "Prega", "tipo": "santuario",
+		"d": "INT o CAR, difficoltà 9, +1 dado con Sapere. Con 1 successo tu e un altro Personaggio guarite 1 Terrore; altrimenti solo tu."}]},
+	"C24": {"nome": "Falò", "posti": "meta", "azioni": [{"e": "Preparati", "tipo": "favore", "d": "Ottieni 1 Favore."},
+		{"e": "Guarda nelle fiamme", "tipo": "fiamme", "d": "Guarisci 1 Terrore."}]},
+	"ItW C01": {"nome": "Lioreth, l'Apprendista Ferita", "img": "ItW_C01", "posti": 1, "en": "Lioreth, the Wounded Apprentice", "azioni": [{"e": "Parla", "tipo": "voce", "voce": 250, "d": "Vai alla voce 250."}]},
+	"ItW C02": {"nome": "Ilsi, la Piccola Mendicante", "posti": 1, "en": "Ilsi, Child Beggar", "azioni": []},
+}
+
+## Avanzamenti: il primo spazio dell'albero Primario di ogni Professione dei pregenerati (Manuale del Giocatore, capitolo 9).
+const AVANZAMENTI := {
+	"Barbaro": [{"carte": ["Attacchi Furiosi (P19)", "Insulto (P20)"]}, {"att": ["AGI"], "pf": 2}, {"chiave": "Atletica", "carte": ["Due Armi (P21)"]}, {"att": ["INT"], "chiave": "Comando"}],
+	"Scudo di Luna": [{"carte": ["Contrattacco (P04)", "Preghiera di Battaglia (P05)"]}, {"att": ["FOR"], "chiave": "Vigilanza"}, {"pf": 2, "carte": ["Colpo Guidato (P06)"]}, {"att": ["INT", "CAR"], "chiave": "Diplomazia"}],
+	"Cacciatore": [{"carte": ["Nascondersi (P31)", "Concentrazione (P32)"]}, {"att": ["FOR"], "pf": 2}, {"chiave": "Sopravvivenza", "carte": ["Mimetizzarsi (P33)"]}, {"att": ["CAR"], "chiave": "Orientamento"}],
+	"Druido": [{"carte": ["Spine (P25)", "Pelle di Terra (P26)"]}, {"att": ["CAR"], "pf": 2}, {"chiave": "Alchimia", "carte": ["Calderone delle Meraviglie (P27)"]}, {"att": ["FOR"], "chiave": "Resilienza"}],
+	"Mago": [{"carte": ["Evoca Divling (P10)", "Dardi di Ghiaccio (P12)"]}, {"att": ["AGI"], "mob": 2}, {"att": ["INT"], "carte": ["Cerchio Magico (P11)"]}, {"att": ["FOR", "CAR"], "pf": 2, "chiave": "Sapere"}],
+}
+const SCALA_DIVINUM := [4, 6, 8, 10, 12, 16, 20, 26]   # D12+D4 e D20+D6 valgono come un dado da 16 e da 26
+const OGGETTI_COMUNI := ["Corda Robusta", "Otre", "Acciarino", "Coperta di Lana", "Bende Pulite", "Lanterna Cieca", "Razioni Secche", "Mantellina Cerata", "Coltello da Campo", "Borraccia di Liquore"]
+
+## Segreti Personali (Manuale del Giocatore, capitolo 10): parola chiave e introduzione.
+var SEGRETI := []
+
+func _ready() -> void:
+	for nome in ["atto1", "atto2"]:
+		var f := FileAccess.open("res://data/%s.json" % nome, FileAccess.READ)
+		if f:
+			var j = JSON.parse_string(f.get_as_text())
+			if j is Dictionary:
+				copione.merge(j)
+	var fs := FileAccess.open("res://data/segreti.json", FileAccess.READ)
+	if fs:
+		var js = JSON.parse_string(fs.get_as_text())
+		if js is Array:
+			SEGRETI = js
+
+func luoghi(scheda: int) -> Dictionary:
+	return LUOGHI3 if scheda == 3 else LUOGHI
+
+func griglia(scheda: int) -> Dictionary:
+	return GRIGLIE.get(scheda, GRIGLIE[2])
+
+func vicini(luogo: String, scheda := 1) -> Array:
 	var out := []
-	for a in ADIACENZE:
+	for a in (ADIACENZE3 if scheda == 3 else ADIACENZE):
 		if a[0] == luogo:
 			out.append(a[1])
 		elif a[1] == luogo:

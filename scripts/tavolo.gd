@@ -82,17 +82,18 @@ func _mondo(f: Vector2) -> Vector3:
 	return Vector3((f.x - 0.5) * LARGO, 0, (f.y - 0.5) * LARGO * rapporto)
 
 func _mondo_cella(c: Vector2i) -> Vector3:
-	var g: Dictionary = Dati.GRIGLIA
-	return _mondo(Vector2(g["x0"] + (c.x + 0.5) * (g["x1"] - g["x0"]) / 6.0, g["y0"] + (c.y + 0.5) * (g["y1"] - g["y0"]) / 6.0))
+	var g: Dictionary = Dati.griglia(scheda_vista)
+	return _mondo(Vector2(g["x0"] + (c.x + 0.5) * (g["x1"] - g["x0"]) / g["nx"], g["y0"] + (c.y + 0.5) * (g["y1"] - g["y0"]) / g["ny"]))
 
 func lato_cella() -> float:
-	return LARGO * (Dati.GRIGLIA["x1"] - Dati.GRIGLIA["x0"]) / 6.0
+	var g: Dictionary = Dati.griglia(scheda_vista)
+	return LARGO * (g["x1"] - g["x0"]) / g["nx"]
 
 func _metti_scheda(n: int) -> void:
 	if n == scheda_vista:
 		return
 	scheda_vista = n
-	var t := _tex("scheda2" if n == 2 else "scheda1")
+	var t := _tex("scheda%d" % n if n >= 2 else "scheda1")
 	rapporto = float(t.get_height()) / t.get_width()
 	var pm := PlaneMesh.new()
 	pm.size = Vector2(LARGO, LARGO * rapporto)
@@ -105,8 +106,9 @@ func _metti_scheda(n: int) -> void:
 	for k in pedine:
 		pedine[k].queue_free()
 	pedine.clear()
-	bersaglio = Vector3(0, 0, 0.3) if n == 2 else Vector3(0, 0, -0.6)
-	distanza = 11.5 if n == 2 else 12.5
+	var scontro: bool = n == 2 or n == 4
+	bersaglio = Vector3(0, 0, 0.3) if scontro else Vector3(0, 0, -0.6 if n <= 1 else 0.9)
+	distanza = (14.0 if n == 4 else 11.5) if scontro else (12.5 if n <= 1 else 16.5)
 	imbardata = 0.0
 	_camera()
 
@@ -197,6 +199,23 @@ func _pedina(nome: String, colore: Color, alta: float) -> Node3D:
 	n.add_child(l)
 	return n
 
+## Segnalino tondo con un colore (Missione, Effetto Nemico).
+func _gettone(colore: Color, raggio: float) -> Node3D:
+	var n := Node3D.new()
+	var b := MeshInstance3D.new()
+	var c := CylinderMesh.new()
+	c.top_radius = raggio
+	c.bottom_radius = raggio
+	c.height = 0.1
+	b.mesh = c
+	var m := StandardMaterial3D.new()
+	m.albedo_color = colore
+	m.roughness = 0.6
+	b.material_override = m
+	b.position.y = 0.05
+	n.add_child(b)
+	return n
+
 func _segnalino() -> Node3D:
 	var n := Node3D.new()
 	var b := MeshInstance3D.new()
@@ -220,7 +239,7 @@ func aggiorna() -> void:
 	var n: int = int(s.get("scheda", 0))
 	_metti_scheda(n)
 	var voluti := {}   # chiave -> {pos, crea: Callable, giu: bool}
-	if n == 2 and Motore.scontro != null:
+	if (n == 2 or n == 4) and Motore.scontro != null:
 		var sc = Motore.scontro
 		var alta: float = lato_cella() * 1.05
 		for u in sc.unita:
@@ -228,22 +247,38 @@ func aggiorna() -> void:
 			if u["tipo"] == "pg":
 				var g: Dictionary = u["pg"]
 				voluti["pg:" + g["nome"]] = {"pos": p, "giu": u.get("ko", false), "crea": _sagoma.bind("pg_" + g["nome"], alta * 1.05, Dati.COLORI[g["i"]])}
+			elif u["tipo"] == "nemico":
+				if u.has("lettera"):
+					voluti["scagnozzo:" + u["lettera"]] = {"pos": p, "crea": _sagoma.bind("scagnozzo_" + u["lettera"], alta, Color(0.4, 0.3, 0.2))}
+				else:
+					voluti["nemico:" + u["id"]] = {"pos": p, "crea": _sagoma.bind(u["id"], alta * 1.1, Color(0.5, 0.1, 0.1))}
 			elif u["tipo"] == "assassino":
 				voluti["assassino"] = {"pos": p, "crea": _sagoma.bind("assassino", alta * 1.15, Color(0.5, 0.1, 0.1))}
 			else:
 				voluti["melmoso:" + u["lettera"]] = {"pos": p, "crea": _sagoma.bind("melmoso_" + u["lettera"], alta, Color(0.35, 0.4, 0.2))}
-		if sc.ultimo.get("t", 0) != ultimo_colpo:
+		if sc.gettone != null:
+			voluti["effetto"] = {"pos": _mondo_cella(sc.gettone), "crea": _gettone.bind(Color(0.75, 0.15, 0.1), 0.3)}
+		if sc.ultimo.has("t") and sc.ultimo["t"] != ultimo_colpo:
 			ultimo_colpo = sc.ultimo["t"]
 			_colpo(_mondo_cella(sc.ultimo["da"]), _mondo_cella(sc.ultimo["a"]), sc.ultimo.get("divinum", false))
-	elif n <= 1:
-		if s.get("gruppo", "") != "":
-			var p := _mondo(Dati.LUOGHI[s["gruppo"]]["p"]) + Vector3(-0.3, 0, 0.42)
+	elif n <= 1 or n == 3:
+		var L: Dictionary = Dati.luoghi(n)
+		if L.has(s.get("gruppo", "")):
+			var p := _mondo(L[s["gruppo"]]["p"]) + Vector3(-0.3, 0, 0.42)
 			voluti["gruppo"] = {"pos": p, "crea": _miniatura.bind("gruppo", 1.0, Color(0.56, 0.46, 0.27))}
-		if s.get("pericolo", "") != "":
-			var p2 := _mondo(Dati.LUOGHI[s["pericolo"]]["p"]) + Vector3(0.32, 0, 0.42)
+		if L.has(s.get("pericolo", "")):
+			var p2 := _mondo(L[s["pericolo"]]["p"]) + Vector3(0.32, 0, 0.42)
 			voluti["pericolo"] = {"pos": p2, "crea": _miniatura.bind("pericolo", 0.9, Color(0.46, 0.13, 0.12))}
+		var contati := {}
 		for l in s.get("segnalini", []):
-			voluti["segn:" + l] = {"pos": _mondo(Dati.LUOGHI[l]["p"]) + Vector3(0, 0, 0.75), "crea": _segnalino}
+			if not L.has(l):
+				continue
+			var k: int = contati.get(l, 0)
+			contati[l] = k + 1
+			voluti["segn:%s:%d" % [l, k]] = {"pos": _mondo(L[l]["p"]) + Vector3(0.42 * k - 0.1, 0, 0.75 if n <= 1 else -0.25), "crea": _segnalino}
+		for l in s.get("missioni", []):
+			if L.has(l):
+				voluti["miss:" + l] = {"pos": _mondo(L[l]["p"]) + Vector3(-0.55, 0, -0.25), "crea": _gettone.bind(Color(0.25, 0.5, 0.8), 0.24)}
 	for k in pedine.keys():
 		if not voluti.has(k):
 			pedine[k].queue_free()
@@ -295,6 +330,23 @@ func _richiesta() -> void:
 	var lato := lato_cella()
 	var o: Array = r["opzioni"]
 	for i in o.size():
+		if o[i].has("luogo"):
+			var d := MeshInstance3D.new()
+			var cm := CylinderMesh.new()
+			cm.top_radius = 0.62
+			cm.bottom_radius = 0.62
+			cm.height = 0.02
+			d.mesh = cm
+			var dm := StandardMaterial3D.new()
+			dm.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+			dm.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+			dm.albedo_color = Color(0.4, 0.95, 0.55, 0.3)
+			d.material_override = dm
+			d.position = _mondo(Dati.luoghi(scheda_vista)[o[i]["luogo"]]["p"]) + Vector3(0, 0.015, 0.25)
+			add_child(d)
+			evidenze.append(d)
+			celle_attive.append({"punto": d.position, "i": i})
+			continue
 		if not o[i].has("cella"):
 			continue
 		var q := MeshInstance3D.new()
@@ -321,6 +373,11 @@ func _tocco(pos: Vector2) -> void:
 	var p := da + dir * (-da.y / dir.y)
 	var lato := lato_cella()
 	for c in celle_attive:
+		if c.has("punto"):
+			if Vector2(p.x - c["punto"].x, p.z - c["punto"].z).length() <= 0.75:
+				cella_scelta.emit(c["i"])
+				return
+			continue
 		var w := _mondo_cella(c["cella"])
 		if abs(p.x - w.x) <= lato / 2 and abs(p.z - w.z) <= lato / 2:
 			cella_scelta.emit(c["i"])

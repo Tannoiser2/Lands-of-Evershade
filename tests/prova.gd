@@ -29,6 +29,8 @@ func _avvia() -> void:
 		var i: int = ok[rnd.randi() % ok.size()]
 		if o[i]["e"].begins_with("Termina") and ok.size() > 1 and rnd.randf() < 0.85:
 			i = ok[rnd.randi() % (ok.size() - 1)]
+		if M.richiesta.get("titolo", "") == "Fine dell'Atto 1" and o.size() == 2:
+			i = 1   # ci si ferma alla fine dell'Atto 1: l'Atto 2 ha le sue prove
 		if M.richiesta.get("tipo", "") == "fine":
 			esiti["fine"] = esiti.get("fine", 0) + 1
 		M.rispondi.call_deferred(i))

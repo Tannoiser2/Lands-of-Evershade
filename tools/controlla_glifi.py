@@ -13,7 +13,8 @@ def raccogli(x,acc):
         for y in x: raccogli(y,acc)
     elif isinstance(x,dict):
         for y in x.values(): raccogli(y,acc)
-dati=set(); raccogli(json.load(open(f'{base}/data/atto1.json',encoding='utf-8')),dati)
+dati=set()
+for nome in ('atto1','atto2','segreti'): raccogli(json.load(open(f'{base}/data/{nome}.json',encoding='utf-8')),dati)
 ok=True
 for nome,usati,font in (('interfaccia (Cinzel)',usati_gd,titoli),('interfaccia (EB Garamond)',usati_gd,testo),('testi (EB Garamond)',dati,testo)):
     manca=sorted(c for c in usati if ord(c)>31 and ord(c) not in font)
