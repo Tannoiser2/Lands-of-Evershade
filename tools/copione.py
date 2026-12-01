@@ -8,7 +8,8 @@ from glossario import CHIAVI,LUOGHI
 base=os.path.join(os.path.dirname(__file__),'..')
 V=json.load(open(f'{base}/tools/libro/voci_itw.json'))
 D=json.load(open(f'{base}/data/libro_itw.json'))
-IDS=json.load(open(f'{base}/tools/libro/atto1_ids.json'))
+ATTO=int(sys.argv[1]) if len(sys.argv)>1 else 1
+IDS=json.load(open(f'{base}/tools/libro/atto{ATTO}_ids.json'))
 TUTORIAL={'10','20','21','25','27','79','11'}
 ATT={'STR':'FOR','AGI':'AGI','INT':'INT','CHA':'CAR'}
 
@@ -53,11 +54,111 @@ def azione(s):
     if m: p.append({'segnalino':LUOGHI.get(m.group(1),m.group(1))})
     if re.search(r'Move the Enemy twice',s): p.append({'nemico':2})
     elif re.search(r'Move the Enemy',s): p.append({'nemico':1})
+    for q in re.findall(r'Progress the Time token by (\d+)',s): p.append({'tempo':int(q)})
+    m=re.search(r'Place (?:one|a) marker in this space',s)
+    if m: p.append({'segnalino':'qui'})
     if re.search(r'[Cc]hoose again',s): p.append({'ancora':'scelta'})
     elif re.search(r'roll again',s): p.append({'ancora':'tiro'})
     m=re.search(r'[Gg]o to (\d+)',s)
     if m: p.append({'vai':int(m.group(1))})
+    else:
+        m=re.search(r'(?:[Tt]ake|Perform) an? ?(?:any )?Action from Sheet \*(\d+)\*',s)
+        if m: p.append({'foglio':int(m.group(1))})
     return p
+
+
+def L(x): return LUOGHI.get(x,x)
+def richiesta(req):
+    """Condizione scritta fra parentesi davanti a un'opzione."""
+    r={}
+    if 'Danger model in your space' in req: r['pericolo']=1
+    m=re.search(r'no marker (?:in|on) the _([^_]+)_',req)
+    if m: r['senza_segnalino']=L(m.group(1))
+    if 'only one marker in this space' in req: r['segnalini_qui']=[1,1]
+    m=re.search(r'at least (\d) markers? in this space',req)
+    if m: r['segnalini_qui']=[int(m.group(1)),9]
+    m=re.search(r'Quest model in the _([^_]+)_',req)
+    if m: r['missione']=L(m.group(1))
+    m=re.search(r'Pay (\d+) brill',req)
+    if m: r['paga']=int(m.group(1))
+    if 'Lose all brill' in req: r['paga']='tutto'
+    m=re.search(r'\{M\+(\w)\}',req)
+    if m: r['segno']=m.group(1)
+    if re.search(r'Requires no «',req): r['senza_chiavi']=chiavi(req)
+    elif '«' in req: r['chiavi']=chiavi(req)
+    return r
+def extra(s):
+    """Righe di regole oltre a quelle dell'Atto 1. Restituisce una lista di passi oppure None."""
+    s=re.sub(r'^\*?\w\)\*? ?','',s)
+    m=re.match(r'Place Sheet \*(\d+)\* in the left slot',s)
+    if m: return [{'scheda':int(m.group(1))}]
+    m=re.match(r'Place (?:the|a) Quest model in the _([^_]+)_',s)
+    if m: return [{'missione':L(m.group(1))}]
+    if re.match(r'Place a Quest model in this|If there’s no Quest model in this space, place one',s): return [{'missione':'qui'}]
+    m=re.match(r'Discard a Quest model from (?:this space|the _([^_]+)_)',s)
+    if m: return [{'missione_via':L(m.group(1)) if m.group(1) else 'qui'}]
+    m=re.match(r'If there’s a Quest model in this space, go to (\d+)',s)
+    if m: return [{'se_missione':'qui','vai':int(m.group(1))}]
+    m=re.match(r'Place a _Days_ Time token in the Story Tracker and set it to (\d+) days',s)
+    if m: return [{'tempo_imposta':int(m.group(1))}]
+    if re.match(r'Remove the Time token',s): return [{'tempo_via':1}]
+    m=re.match(r'If there’s no Time token in the Story Tracker, go to (\d+)\.?(?: Go to (\d+))?',s)
+    if m: return [{'se_senza_tempo':1,'vai':int(m.group(1))}]+([{'vai':int(m.group(2))}] if m.group(2) else [])
+    m=re.match(r'Check the number of days remaining on the Time token\. If the result is (\d+) or more, go to (\d+)',s)
+    if m: return [{'se_giorni':int(m.group(1)),'vai':int(m.group(2))}]
+    m=re.match(r'Reduce the Time token by (\d+)',s)
+    if m: return [{'tempo':-int(m.group(1))}]+azione(s[m.end():])
+    m=re.match(r'Place the Party model in the _([^_]+)_ space',s)
+    if m: return [{'gruppo':L(m.group(1))}]+azione(s[m.end():])
+    if re.match(r'If there’s no marker in (?:this|your) space, place one|If there’s no marker in this space, place one',s):
+        return [{'segnalino':'qui','se_zero':1}]+azione(re.sub(r'^[^.]*\.','',s))
+    m=re.match(r'If there’s no marker in the _([^_]+)_ space, place one',s)
+    if m: return [{'segnalino':L(m.group(1)),'se_zero':1}]+azione(re.sub(r'^[^.]*\.','',s))
+    if re.match(r'Place (?:a|one) marker in this space and the _',s):
+        return [{'segnalino':'qui','se_zero':1}]+[{'segnalino':L(x),'se_zero':1} for x in re.findall(r'_([^_]+)_',s)]+azione(re.sub(r'^[^.]*\.','',s))
+    if re.match(r'Place (?:a|one) marker in this space',s): return [{'segnalino':'qui'}]+azione(s[30:])
+    if re.match(r'If (?:there[’\']s no marker (?:in|on) any of the following spaces|any of the following spaces ha(?:ve|s) no markers?), place one there',s):
+        return [{'segnalino':L(x),'se_zero':1} for x in re.findall(r'_([^_]+)_',s)]
+    m=re.match(r'If there are two markers in this space[^.]*?(?:go to (\d+)|\. Take an Action from Sheet \*(\d+)\*)',s)
+    if m: return [{'se_due':'qui','passi':[{'vai':int(m.group(1))}] if m.group(1) else [{'foglio':int(m.group(2))}]}]
+    if re.match(r'Discard all tokens from this space',s): return [{'segnalini_via':'qui'}]
+    m=re.match(r'Gain (\d+) brill',s)
+    if m: return [{'brill':int(m.group(1))}]
+    m=re.match(r'Gain the _([^_]+)_ (Item|Achievement)',s)
+    if m: return [{'oggetto':m.group(1)}]
+    m=re.match(r'Each Character gains (\d+) \*Exp\*',s)
+    if m: return [{'effetto':'esp','q':int(m.group(1))}]
+    if re.match(r'Each Character gains an «Injury» Condition',s): return [{'effetto':'ferita','q':1}]
+    m=re.match(r'Each Character gains (\d+) chosen Boon',s)
+    if m: return [{'effetto':'favori','q':int(m.group(1))}]
+    m=re.match(r'Each Character heals (\d+) HP',s)
+    if m: return [{'effetto':'cura','q':int(m.group(1))}]
+    if re.match(r'Upgrade your Divinum die',s): return [{'divinum':1}]
+    m=re.match(r'If there’s more than one Character in play, go to (\d+)',s)
+    if m: return [{'se_piu':1,'vai':int(m.group(1))}]
+    m=re.match(r'If you’re in the _([^_]+)_ space, go to (\d+)',s)
+    if m: return [{'se_luogo':L(m.group(1)),'vai':int(m.group(2))}]
+    m=re.match(r'If you have the _([^_]+)_(?:, _([^_]+)_)? (?:Item|Camp card|Origin token)[^.]*?go to (\d+)',s)
+    if m: return [{'se_ha':m.group(1)+(', '+m.group(2) if m.group(2) else ''),'vai':int(m.group(3))}]
+    m=re.match(r'Discard the _([^_]+)_(?:, _([^_]+)_)? Camp card',s)
+    if m: return [{'perde':m.group(1)+(', '+m.group(2) if m.group(2) else '')}]+extra_coda(s)
+    if re.match(r'Discard the Danger model',s): return [{'pericolo':''}]
+    if re.match(r'(If there is a Danger model on the Sheet, roll|Roll) a \*D8\* and check the result below|\*1-5\* – Move the Danger model',s):
+        return [{'pericolo_dado':1}]+[{'se_pericolo':1,'vai':int(x)} for x in re.findall(r'Danger model in your space, go to (\d+)',s)]
+    if re.match(r'\*6-8\* – Move the Danger model',s): return []
+    if re.match(r'Move the Danger model to a connected space',s): return [{'pericolo_dado':1}]+azione(re.sub(r'^[^.]*\.','',s))
+    m=re.match(r'If there’s (?:now )?a Danger model in your space, go to (\d+)',s)
+    if m: return [{'se_pericolo':1,'vai':int(m.group(1))}]
+    if re.search(r'\*Camp Sheet\*.*(resolve|resolving) the Camp Phase',s): return [{'campo':1}]
+    m=re.match(r'(?:Once all Characters make their Rolls, t|T)ake (?:an|any) Action from Sheet \*(\d+)\*|Perform an Action from Sheet \*(\d+)\*',s)
+    if m: return [{'foglio':int(m.group(1) or m.group(2))}]
+    m=re.match(r'Otherwise, go to (\d+)',s)
+    if m: return [{'vai':int(m.group(1))}]
+    if re.match(r'If you have «[^»]+», go to \*P\d+\*',s): return [{'segreto':chiavi(s)[0]}]+azione(re.sub(r'^[^.]*\.','',s))
+    return None
+def extra_coda(s):
+    m=re.search(r'If there’s more than one Character in play, go to (\d+)',s)
+    return [{'se_piu':1,'vai':int(m.group(1))}] if m else []
 
 def struttura(n):
     passi=[]; scelta=None; opz=None; tr=None
@@ -80,6 +181,9 @@ def struttura(n):
                 if passi and isinstance(passi[-1],dict) and 'T' in passi[-1] and len(passi[-1])==2: passi[-1]['T']+=len(cut); passi[-1]['k']+=1
                 else: passi.append({'T':len(cut),'k':1})
             for ks,v in re.findall(r'If you have ((?:«[^»]+»(?:, | or )?)+), go to (\d+)',s): passi.append({'se_chiave':chiavi(ks),'vai':int(v)})
+            if opz is None:
+                for seg in re.findall(r'Mark \*(\w)\* in the Story Tracker',s): passi.append({'segna':seg})
+                if not t and re.search(r'[Gg]o to \d+\.?$',s) and not m: passi+=azione(s[-14:])
             if t: chiudi(); tr=t; passi.append({'tiro':t})
             continue
         if s.startswith('Choose') or s.startswith('Then, choose'):
@@ -88,9 +192,8 @@ def struttura(n):
             if scelta is None: scelta={'scelta':[]}; passi.append(scelta)
             opz={'e':'','passi':[]}; tr=None
             m=re.match(r'\*?[◆•]\*? ?(\([^)]*\))? ?',s); req=m.group(1) or ''; resto=s[m.end():]
-            if 'Danger model in your space' in req: opz['rich']={'pericolo':1}
-            elif 'no marker' in req: opz['rich']={'senza_segnalino':luogo(req)}
-            elif '«' in req: opz['rich']={'chiavi':chiavi(req)}
+            rq=richiesta(req)
+            if rq: opz['rich']=rq
             lab,_,act=resto.partition(' – ')
             lab=lab.replace('* *',' ').strip('* ')
             t,_r=formula('*'+lab+'*'+' –'); opz['e_en']=lab; opz['e']=t.strip('*– ')
@@ -108,13 +211,14 @@ def struttura(n):
         if scelta is not None and not s.startswith('{'): chiudi()
         t=tiro(s)
         if t: tr=t; passi.append({'tiro':t}); continue
-        m=re.match(r'\{M([+-])(\w)\}(?: or \{M\+(\w)\})? ?:? ?(.*)',s)
+        m=re.match(r'\{M([+-])(\w)\}(?: (or|and) \{M\+(\w)\})? ?:? ?(.*)',s)
         if m:
-            c={'se_segno':[m.group(2)]+([m.group(3)] if m.group(3) else []),'passi':[]}
+            c={'se_segno':[m.group(2)]+([m.group(4)] if m.group(4) else []),'passi':[]}
+            if m.group(3)=='and': c['tutti']=1
             if m.group(1)=='-': c['non']=1
-            for seg in re.findall(r'Mark \*(\w)\*',m.group(4)): c['passi'].append({'segna':seg})
-            c['passi']+=azione(m.group(4)); passi.append(c); continue
-        m=re.match(r'Mark \*(\w)\* in the Story Tracker',s)
+            for seg in re.findall(r'Mark \*(\w)\*',m.group(5)): c['passi'].append({'segna':seg})
+            c['passi']+=azione(m.group(5)); passi.append(c); continue
+        m=re.match(r'(?:\*\w\)\* )?Mark \*(\w)\* in the Story Tracker',s)
         if m: passi.append({'segna':m.group(1)}); continue
         m=re.match(r'(?:\*\w\)\* )?Place the Danger model in the _([^_]+)_',s)
         if m: passi.append({'pericolo':LUOGHI.get(m.group(1),m.group(1))}); continue
@@ -132,6 +236,8 @@ def struttura(n):
         m=re.match(r'Go to (\d+)',s)
         if m: passi.append({'vai':int(m.group(1))}); continue
         if s.startswith('On Sheet'): continue
+        x=extra(s)
+        if x is not None: passi+=x; continue
         passi.append({'?':s[:90]})
     return passi
 
@@ -202,14 +308,14 @@ out={}; avvisi=[]
 for n in IDS:
     if n in TUTORIAL: continue
     auto=struttura(n)
-    if n in MANO:
+    if ATTO==1 and n in MANO:
         passi=[]
         for p in MANO[n]:
             if p=='TIRO': passi+=[x for x in auto if 'tiro' in x]
             else: passi.append(json.loads(json.dumps(p)))
     else: passi=auto
     testi=narrativa_it(n)
-    if n=='9':
+    if ATTO==1 and n=='9':
         tutto=' '.join(pulisci(p['t']) for p in D[n])
         pezzi=re.split(r'Se (?:hai|siete|avete)[^:]{0,60}?(?:leggi|leggete): ?',tutto)[1:]
         prof=[['Barbaro','Cacciatore'],['Druido','Plasmavita'],['Esecutore','Guerriero'],['Bardo','Furfante'],['Custode','Mago'],['Scudo di Luna','Sacerdote di Omu']]
@@ -227,7 +333,7 @@ for n in IDS:
                 k+=1
                 if re.search(r'\b(the|you|your)\b',o['e']): avvisi.append(f'voce {n}: opzione in inglese: {o["e"][:50]}')
     passi=togli_vuoti(passi)
-    if n=='6': passi[-1]={'vai':19}
+    if ATTO==1 and n=='6': passi[-1]={'vai':19}
     for p in passi:
         if isinstance(p,dict) and 'scelta' in p:
             for o in p['scelta']: o['e']=re.split(r'\. (?:Marca|Segna) ',o['e'])[0]
@@ -249,8 +355,8 @@ def rimandi(ps,acc):
 for n,ps in out.items():
     acc=set(); rimandi(ps,acc)
     for v in acc:
-        if v not in out: avvisi.append(f'voce {n}: rimando a {v} che non è nell\'Atto 1')
+        if v not in out and not (ATTO==2 and v=='90'): avvisi.append(f'voce {n}: rimando a {v} che non è in questo Atto')
 en=sum(1 for n in out for p in D.get(n,[]) if p.get('en') and p.get('n'))
-json.dump(out,open(f'{base}/data/atto1.json','w'),ensure_ascii=False,separators=(',',':'))
+json.dump(out,open(f'{base}/data/atto{ATTO}.json','w'),ensure_ascii=False,separators=(',',':'))
 print('voci',len(out),'| paragrafi narrativi ancora in inglese nella bozza:',en)
 print('\n'.join(avvisi))
