@@ -104,4 +104,23 @@ MANO3.update({
  '553':[{'ora':1},{'scelta':[_op('Cercate ancora: ci vorrà del tempo!',_tiro(['INT'],9,chiavi('«Investigation» «Subterfuge» «Vigilance»'),[_ok(1,{'vai':552}),_ko({'vai':553})])),_op('Andate via',_F5)]}],
  '554':[{'T':1},_F5],
 })
+MANO3.update({
+ '600':[{'p_se_ha':'Fascia di Erid','p':27},{'T':1},
+        {'scelta':[_op('Ungete qualche mano per sapere le ultime voci (pagate 1 brill; richiede Cittadino o Terre di Mezzo)',{'vai':601},paga=1,chiavi=['Cittadino','Terre di Mezzo']),
+                   _op('Visitate il sopravvissuto della spedizione precedente (richiede D, e che M e S non siano segnati)',{'vai':603},segno='D',senza_segno=['M','S']),
+                   _op('Andate via',_F5)]}],
+ '601':[{'T':1},{'segna':'D'},
+        {'scelta':[_op('Visitate il sopravvissuto della spedizione precedente (richiede che M e S non siano segnati)',{'vai':603},senza_segno=['M','S']),_op('Andate via',_F5)]}],
+ '603':[{'T':1},{'scelta':[
+        _op('Convincetelo a deporre l’arma',_tiro(['INT','CAR'],8,chiavi('«Charm» «Cityborn» «Diplomacy»'),[_ok(1,{'vai':605}),_ko({'vai':606})])),
+        _op('Disarmatelo',_tiro(['FOR','AGI'],8,chiavi('«Intimidation» «Large» «Leadership»'),[_ok(1,{'vai':605}),_ko({'vai':606})])),
+        _op('Andate via',_F5)]}],
+ '605':[{'T':1},{'segna':'C'},{'scelta':[
+        _op('Riportate Sil alla villa di Cazad davanti al signore: ha tradito la fiducia del figlio di Cazad e ne ha probabilmente causato la morte, e un crimine va punito (il Tempo avanza di 1)',{'ora':1},{'vai':607}),
+        _op('Rifiutate la sua richiesta e lo lasciate: avete i vostri problemi e non potete essere visti ad aiutare un fuorilegge',_F5),
+        _op('Accettate e consegnate il messaggio: ha affrontato grandi pericoli per costruire un futuro per sé e per Brigi, e meritano di stare insieme (il Tempo avanza di 1)',{'ora':1},{'vai':608})]}],
+ '606':[{'T':1},{'perdi_pf_att':5,'meno':'CAR'},_F5],
+ '607':[{'T':1},{'gruppo':'Villa di Cazad'},{'se_segno':['O'],'passi':[{'togli_segno':'O'}]},{'segna':'S'},{'effetto':'brill','q':1},_F5],
+ '608':[{'T':1},{'gruppo':'Villa di Cazad'},{'effetto':'scarta_terrore','q':2},{'effetto':'favori','q':1},{'segna':'M'},_F5],
+})
 ETICHETTE3={}

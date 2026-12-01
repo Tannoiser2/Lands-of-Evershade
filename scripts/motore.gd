@@ -377,9 +377,12 @@ func _scelta(opzioni: Array):
 			if rq.has("segno") and not s["segni"].has(rq["segno"]):
 				attiva = false
 				perche = "richiede %s nel Tracciato della Storia" % rq["segno"]
-			if rq.has("senza_segno") and s["segni"].has(rq["senza_segno"]):
-				attiva = false
-				perche = "già fatto"
+			if rq.has("senza_segno"):
+				var elenco: Array = rq["senza_segno"] if rq["senza_segno"] is Array else [rq["senza_segno"]]
+				for sg in elenco:
+					if s["segni"].has(sg):
+						attiva = false
+						perche = "già fatto"
 			if rq.has("missione") and not s["missioni"].has(rq["missione"]):
 				attiva = false
 				perche = "richiede una Missione in %s" % rq["missione"]
@@ -611,6 +614,10 @@ func effetto(g: Dictionary, tipo: String, q: int) -> void:
 		"terrore":
 			for k in q:
 				await terrore(g)
+		"scarta_terrore":
+			var tolti: int = min(q, int(g["terrore"]))
+			g["terrore"] -= tolti
+			nota("%s scarta %d Terrore." % [g["nome"], tolti])
 
 func terrore(g: Dictionary) -> void:
 	if g["terrore"] >= 4:
@@ -673,7 +680,7 @@ func _muovi_nemico():
 const PASSI2 := ["tempo_imposta", "tempo", "tempo_via", "se_giorni", "se_senza_tempo", "missione", "missione_via", "se_missione", "se_due",
 	"segnalini_via", "brill", "oggetto_casuale", "perde", "ottieni_carta", "se_ha", "se_piu", "se_luogo", "divinum", "pericolo_dado", "se_pericolo",
 	"campo", "campo_carte", "segreto", "segreti", "se_offerte_meno", "offerta", "tiro_div", "tiro_ciascuno", "ferite_divise", "perdi_pf", "cura_ferita",
-	"ora_imposta", "ora", "se_ora", "pista", "brill_succ", "negozio", "vendi", "paga", "dai_oggetto", "se_segnalini_meno", "effetto_senza"]
+	"ora_imposta", "ora", "se_ora", "pista", "brill_succ", "negozio", "vendi", "paga", "dai_oggetto", "se_segnalini_meno", "effetto_senza", "p_se_ha", "perdi_pf_att", "togli_segno"]
 
 func _passo2_conosce(p: Dictionary) -> bool:
 	for k in PASSI2:
@@ -838,6 +845,11 @@ func _passo2(p: Dictionary):
 			if p.has("passi"):
 				return await _passi(p["passi"])
 			return {"vai": p["vai"]}
+	elif p.has("p_se_ha"):
+		if _possiede(p["p_se_ha"]):
+			await chiedi({"tipo": "leggi", "titolo": "Manuale del Giocatore, P%d" % int(p["p"]),
+				"testo": "Avete l'Oggetto %s: la storia prosegue al paragrafo P%d del Manuale del Giocatore. Quel capitolo non è ancora nel gioco: per ora leggetelo sul Manuale e poi continuate." % [p["p_se_ha"], int(p["p"])],
+				"opzioni": [{"e": "Continua"}]})
 	elif p.has("se_segnalini_meno"):
 		if s["segnalini"].count(s["gruppo"]) < int(p["se_segnalini_meno"]):
 			if p.has("passi"):
@@ -1010,6 +1022,14 @@ func _passo2(p: Dictionary):
 			g["pf"] = max(1, g["pf"] - q)
 		nota("Ogni Personaggio perde %d PF." % q)
 		aggiornato.emit()
+	elif p.has("perdi_pf_att"):
+		for g in vivi():
+			var q2: int = max(0, int(p["perdi_pf_att"]) - int(g["att"].get(p["meno"], 0)))
+			g["pf"] = max(1, g["pf"] - q2)
+			nota("%s perde %d PF." % [g["nome"], q2])
+		aggiornato.emit()
+	elif p.has("togli_segno"):
+		s["segni"].erase(p["togli_segno"])
 	elif p.has("cura_ferita"):
 		var feriti := vivi().filter(func(x): return x["ferite"] > 0)
 		if feriti.is_empty():
