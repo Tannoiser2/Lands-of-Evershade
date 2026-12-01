@@ -77,8 +77,13 @@ La campagna prosegue dalla fine dell'Atto 1 (voce 85: «Continuate» o «Fermate
 - Schermata del replay finale; Fogli e carte ancora con le scritte in inglese.
 
 ## Testi italiani
-- Into the Whitewell: revisione 03. La lingua della revisione ha ancora molti errori anche nel testo narrativo dell'Atto 2
-  (per esempio voce 144: «Vi tesi», «a un istante di notizia», «Oro vostro o vita vostro»): il gioco la mostra com'è. Va deciso se ritradurre dall'inglese.
+- Into the Whitewell, Atto 2: il testo narrativo è ritradotto dall'inglese da Claude (decisione di Stefano: più affidabile della revisione 03, piena di errori).
+  File `tools/libro/tr2_0.json` … `tr2_6.json` (id voce → paragrafi); `tools/copione.py 2` li usa al posto della revisione (una voce senza ritraduzione dà un avviso).
+  Criteri: voi plurale, nomi propri lasciati in inglese (Whitewell, Nightbloom Crossing, Bear Peak, Graywatch, Broken Sun, Grain Ring, Fadelands, Divinum), «Ora delle Streghe», Vecchia Strada, Campo ai Piedi dei Monti.
+  Nei paragrafi sono tenute solo le frasi di storia: le righe di regole (segna, scarta, guadagna, «vai a») le esegue il copione, non compaiono più nel testo.
+  I pezzi di testo spezzati a metà frase nelle opzioni (voci 131, 140, 141, 156, 159, 165, 196, 218, 221, 222, 251) restano nelle etichette scritte a mano in `tools/mano2.py`.
+  Corretti per strada: voce 100 (mancavano i 2 Favori ATT) e voce 124 (non scartava la carta Lioreth). Le etichette delle opzioni dell'Atto 2 sono ancora quelle scritte a mano la volta scorsa: da rileggere.
+- Into the Whitewell, Atto 1: ancora dalla revisione 03 (errori di lingua); da ritradurre allo stesso modo, poi gli altri Atti man mano che si collegano.
 - Ashes of Heavens (revisione 02) e Song of Luada (revisione 01): estratte e ripulite in `data/libro_aoh.json` (683 voci su 685; mancano 335 e 950) e `data/libro_sol.json` (630 su 632; mancano 140 e 320).
   Restano paragrafi in inglese: AoH voci 96, 102, 206, 281, 305, 564, 762, 813, 817, 895; SoL voci 72, 128, 161, 529, 543, 799. Non sono ancora collegate al gioco.
 - Manuale del Giocatore (revisione 02): usati i capitoli 9 e 10; il testo è stato corretto a mano dove entra nel gioco.

@@ -275,6 +275,9 @@ MANO={
  '85':[{'T':1},{'effetto':'esp','q':2},{'fine_atto':1,'vai':94}],
 }
 exec(open(os.path.join(os.path.dirname(__file__),'mano2.py')).read())
+import glob
+TR2={}
+for _f in sorted(glob.glob(os.path.join(os.path.dirname(__file__),'libro','tr2_*.json'))): TR2.update(json.load(open(_f)))
 def assegna(passi,testi):
     """Distribuisce i paragrafi italiani fra i punti narrativi in proporzione alla lunghezza inglese."""
     ts=[]
@@ -331,6 +334,8 @@ for n in IDS:
             else: passi.append(json.loads(json.dumps(p)))
     else: passi=auto
     testi=narrativa_it(n)
+    if ATTO==2 and n in TR2: testi=TR2[n]+TR2.get('+'+n,[])    # ritradotto dall'inglese (tools/libro/tr2_*.json)
+    elif ATTO==2 and testi: avvisi.append(f'voce {n}: narrativo dalla revisione, senza ritraduzione')
     if ATTO==1 and n=='9':
         tutto=' '.join(pulisci(p['t']) for p in D[n])
         pezzi=re.split(r'Se (?:hai|siete|avete)[^:]{0,60}?(?:leggi|leggete): ?',tutto)[1:]
