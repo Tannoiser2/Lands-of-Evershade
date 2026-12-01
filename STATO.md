@@ -102,3 +102,12 @@ La campagna prosegue dalla fine dell'Atto 1 (voce 85: «Continuate» o «Fermate
 - Ashes of Heavens (revisione 02) e Song of Luada (revisione 01): estratte e ripulite in `data/libro_aoh.json` (683 voci su 685; mancano 335 e 950) e `data/libro_sol.json` (630 su 632; mancano 140 e 320).
   Restano paragrafi in inglese: AoH voci 96, 102, 206, 281, 305, 564, 762, 813, 817, 895; SoL voci 72, 128, 161, 529, 543, 799. Non sono ancora collegate al gioco.
 - Manuale del Giocatore (revisione 02): usati i capitoli 9 e 10; il testo è stato corretto a mano dove entra nel gioco.
+
+
+## Atto 3 (Capitolo II): COMPLETO e giocabile
+- Voci: 90-123, 200-212, 229, 293-317, 350, 357-367, 400-403, 450-455, 500-506, 550-554, 600-608, 700 (voci 203/209 appartengono all'Atto 2 e non servono). 60 partite casuali (`tests/prova3.gd`) arrivano tutte alla voce 380 (inizio Atto 4, non ancora scritto: la partita si ferma con il codice di salvataggio).
+- Combattimento generico (`scripts/scontro.gd`): Foglio 6 «Magazzino» (Canaglia, Mago, Scagnozzi, Barili che esplodono a ogni attivazione, azione «Rovesciare le Casse»; vittoria quando cadono Canaglia e Mago) e Foglio 7 «Discesa» (due piattaforme con assi, vuoto = caduta, «Spingere giù», «Tagliare la catena», assi pericolanti -5 PF). Parametri passati dalle voci con il passo `tmp` (bianchi_piu, neri_piu, goons, goons_meno, barili_bloccati, pericolo_alto/basso).
+- Nuovi passi: `p_se_ha`, `perdi_pf_att`, `togli_segno`, `tmp`, `tmp_succ`, effetto `scarta_terrore`.
+- Da fare: azione «Accendere il Barile» (richiede Fuoco), pesi/resistenze del Mago, effetti degli Oggetti, voci P del Manuale (segnaposto), 122/454 (Brigi) poco coperte dai test; verificare ordine delle ore e termine «Demoniaco».
+- Prossimo: Atto 4 (da 380, Foglio 8), poi Atti 5 (800) e 6 (408, fine 999); poi Ashes of Heavens e Song of Luada.
+- Immagini nuove: `ItW_E04`, `ItW_E06`, sagoma `mago`. Screenshot: `tests/Schermate3b.tscn` con `LOE_VOCE`, `LOE_NOME`, `LOE_FOTO`.

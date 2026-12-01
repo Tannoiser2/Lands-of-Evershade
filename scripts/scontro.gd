@@ -22,6 +22,9 @@ var chiuse: Array = Dati.CHIUSE
 var celle_gruppo: Array = Dati.CELLE_GRUPPO
 var mazzi := {}            # id del Nemico -> carte di Attivazione ancora da pescare
 var ultima_carta := {}     # id del Nemico -> ultima carta di Attivazione rivelata
+var vuoti: Array = []
+var pericolose: Array = []
+var tagliate := 0
 var elite_ids: Array = ["canaglia", "capo"]
 var barili_bloccati := 0
 var casse_usate: Array = []
@@ -47,7 +50,7 @@ func a_cella(c: Vector2i):
 	return null
 
 func dentro(c: Vector2i) -> bool:
-	return c.x >= 0 and c.y >= 0 and c.x < nx and c.y < ny and not chiuse.has(c)
+	return c.x >= 0 and c.y >= 0 and c.x < nx and c.y < ny and not chiuse.has(c) and not vuoti.has(c)
 
 static func dist(a: Vector2i, b: Vector2i) -> int:
 	return abs(a.x - b.x) + abs(a.y - b.y)
@@ -238,6 +241,12 @@ func _attiva_pg(u: Dictionary) -> void:
 				var amici := _comandabili(u, k)
 				ops.append({"e": "%s (CAR, difficoltà 8: fa attivare subito un compagno)" % k["nome"], "attiva": not amici.is_empty() and not scure.has(c), "carta": c})
 				cosa.append(c)
+		if generico and int(cfg["foglio"]) == 7:
+			var vicini_n: Array = nemici().filter(func(n): return n["tipo"] == "nemico" and dist(n["cella"], u["cella"]) == 1)
+			ops.append({"e": "Spingere giù dalla piattaforma (FOR, difficoltà 9: spinge di tanti passi quanti i successi un Nemico accanto)", "attiva": not vicini_n.is_empty()})
+			cosa.append("spingi")
+			ops.append({"e": "Tagliare la catena (solo a distanza; AGI, difficoltà 11, +2 dadi con Tiro: con 3 successi una piattaforma precipita, con 1 oscilla)", "attiva": g["arma"] == "distanza" and tagliate < 2})
+			cosa.append("catena")
 		if generico and int(cfg["foglio"]) == 6:
 			var puo: bool = not Dati.FOGLIO6["casse"].filter(func(c): return not casse_usate.has(c) and dist(c, u["cella"]) <= 1 and not nemici().filter(func(n): return n["tipo"] == "nemico" and dist(n["cella"], c) <= 1).is_empty()).is_empty()
 			ops.append({"e": "Rovesciare le Casse (FOR, difficoltà 10: danni pari ai successi più 3 a un Nemico accanto a una cassa vicina)", "attiva": puo})
@@ -261,6 +270,10 @@ func _attiva_pg(u: Dictionary) -> void:
 			if j >= celle.size():
 				continue
 			_sposta(u, celle[j])
+		elif a == "spingi":
+			await _spingi_nemico(u)
+		elif a == "catena":
+			await _taglia_catena(u)
 		elif a == "casse":
 			await _rovescia_casse(u)
 		elif a == "divinum":
@@ -301,7 +314,43 @@ func _bersagli(u: Dictionary, carta: String) -> Array:
 func _sposta(u: Dictionary, a: Vector2i) -> void:
 	registro.append({"chi": _nome(u), "da": u["cella"], "a": a})
 	u["cella"] = a
+	if u["tipo"] == "pg" and pericolose.has(a):
+		var g: Dictionary = u["pg"]
+		g["pf"] = max(0, g["pf"] - 5)
+		m.nota("%s attraversa un'asse pericolante e perde 5 PF (%d PF)." % [g["nome"], g["pf"]])
+		if g["pf"] <= 0:
+			u["ko"] = true
+			g["fato"] = min(10, g["fato"] + 1)
+			g["ferite"] += 1
 	m.aggiornato.emit()
+
+## Caduta nel vuoto (Foglio 7): chi attraversa un bordo rosso è eliminato dal Combattimento.
+func _cade(u: Dictionary) -> void:
+	m.nota("%s precipita nel vuoto ed è eliminato dal Combattimento." % _nome(u))
+	if u["tipo"] == "pg":
+		u["ko"] = true
+		u["fuori"] = true
+		u["cella"] = Vector2i(-9, -9)
+		u["pg"]["fato"] = min(10, u["pg"]["fato"] + 1)
+	else:
+		unita.erase(u)
+	m.aggiornato.emit()
+
+## Spinge di `n` caselle nella direzione `v`; nel Foglio 7 vuoto e bordi rossi significano caduta.
+func _spingi(u: Dictionary, v: Vector2i, n: int) -> void:
+	var arrivo: Vector2i = u["cella"]
+	for k in n:
+		var next: Vector2i = arrivo + v
+		var fuori: bool = next.x < 0 or next.y < 0 or next.x >= nx or next.y >= ny or vuoti.has(next)
+		if int(cfg.get("foglio", 0)) == 7 and fuori:
+			_cade(u)
+			return
+		if dentro(next) and a_cella(next) == null:
+			arrivo = next
+		else:
+			break
+	if arrivo != u["cella"]:
+		_sposta(u, arrivo)
 
 func _nome(u: Dictionary) -> String:
 	if u["tipo"] == "pg":
@@ -585,22 +634,33 @@ func _prepara_generico() -> void:
 	var c: int = m.n_pg()
 	var gr: Dictionary = Dati.griglia(int(cfg["foglio"]))
 	var magazzino: bool = int(cfg["foglio"]) == 6
-	var f: Dictionary = Dati.FOGLIO6 if magazzino else Dati.FOGLIO4
+	var discesa: bool = int(cfg["foglio"]) == 7
+	var f: Dictionary = Dati.FOGLIO6 if magazzino else (Dati.FOGLIO7 if discesa else Dati.FOGLIO4)
+	if discesa:
+		vuoti = f["vuoti"].duplicate()
+		pericolose = []
+		if int(cfg.get("pericolo_alto", 0)) > 0:
+			pericolose.append(f["assi"][0])
+		if int(cfg.get("pericolo_basso", 0)) > 0:
+			pericolose.append(f["assi"][2])
 	nx = gr["nx"]
 	ny = gr["ny"]
 	chiuse = f["chiuse"]
 	celle_gruppo = f["gruppo"]
 	var tri: Array = f["triangoli"]
 	var capi: Array = f["rombi"] if cfg.get("capi", "rombi") == "rombi" else [tri[tri.size() - 1], tri[tri.size() - 2]]
-	var ids := ["canaglia", "mago"] if magazzino else ["canaglia", "capo"]
+	var ids := ["canaglia", "mago"] if (magazzino or discesa) else ["canaglia", "capo"]
 	elite_ids = ids
 	for k in 2:
 		var d: Dictionary = Dati.NEMICI[ids[k]]
-		var pf: int = max(1, int(d["pf_c"]) * c - int(cfg.get("riduci", 0)))
-		unita.append({"tipo": "nemico", "id": ids[k], "cella": capi[k], "pf": pf, "pfmax": int(d["pf_c"]) * c})
+		var extra: int = 5 if discesa else 0
+		var pf: int = max(1, int(d["pf_c"]) * c - int(cfg.get("riduci", 0)) + extra)
+		unita.append({"tipo": "nemico", "id": ids[k], "cella": capi[k], "pf": pf, "pfmax": int(d["pf_c"]) * c + extra})
 		mazzi[ids[k]] = []
 	var lettere := "ABCDEF"
 	var n_scag: int = max(0, min(6, c + int(cfg.get("goons", 2))) - int(cfg.get("goons_meno", 0)))
+	if discesa:
+		n_scag = min(6, _meta() + 3)
 	for k in n_scag:
 		unita.append({"tipo": "nemico", "id": "scagnozzo", "cella": tri[k], "pf": 1, "pfmax": 1, "lettera": lettere[k]})
 	linea = ids.duplicate()
@@ -786,14 +846,8 @@ func _attacco_nemico(x: Dictionary, a: Dictionary) -> void:
 				if a.has("terrore") and not altro.get("ko", false):
 					await m.terrore(altro["pg"])
 		if a.has("spinta") and not t.get("ko", false):
-			var via: Vector2i = dov - x["cella"]
-			var arrivo := dov
-			for k in int(a["spinta"]):
-				if dentro(arrivo + via) and a_cella(arrivo + via) == null:
-					arrivo += via
-			if arrivo != dov:
-				m.nota("%s viene spinto indietro." % t["pg"]["nome"])
-				_sposta(t, arrivo)
+			m.nota("%s viene spinto indietro." % t["pg"]["nome"])
+			_spingi(t, dov - x["cella"], int(a["spinta"]))
 
 ## Salva di Frecce: colpisce chi è entro 2 caselle dal segnalino Effetto, che poi va accanto a chi mostra più lune.
 func _salva_di_frecce() -> void:
@@ -851,3 +905,54 @@ func _rovescia_casse(u: Dictionary) -> void:
 	if r["succ"] >= 1:
 		casse_usate.append(cassa)
 		_ferisci_nemico(u, n, r["succ"] + 3, false, true)
+
+
+## Foglio 7, azione «Spingere giù dalla piattaforma».
+func _spingi_nemico(u: Dictionary) -> void:
+	var g: Dictionary = u["pg"]
+	var vic: Array = nemici().filter(func(n): return n["tipo"] == "nemico" and dist(n["cella"], u["cella"]) == 1)
+	if vic.is_empty():
+		return
+	var n: Dictionary = await _scegli_nemico(u, vic, "Spingere giù")
+	var elite: bool = Dati.NEMICI[n["id"]].get("elite", false)
+	var r: Dictionary = await m.tira({"chi": g, "att": ["FOR"], "diff": 9, "bonus": [{"q": 1, "chiavi": ["Atletica", "Grande"]}], "extra": -2 if elite else 0, "soglia": 1,
+		"titolo": "Spingere giù: FOR, difficoltà 9.%s Spinge di tanti passi quanti i successi; senza successi ottenete 1 Terrore." % (" Contro un Nemico Élite si tirano 2 dadi in meno." if elite else ""), "supporti": _supporti(u, false)})
+	if r["succ"] >= 1:
+		_spingi(n, n["cella"] - u["cella"], int(r["succ"]))
+	elif r["succ"] == 0:
+		await m.terrore(g)
+
+## Foglio 7, azione di Supporto «Tagliare la catena».
+func _taglia_catena(u: Dictionary) -> void:
+	var g: Dictionary = u["pg"]
+	var r: Dictionary = await m.tira({"chi": g, "att": ["AGI"], "diff": 11, "bonus": [{"q": 2, "chiavi": ["Tiro"]}], "soglia": 1,
+		"titolo": "Tagliare la catena: AGI, difficoltà 11, +2 dadi con Tiro. 3 successi: la piattaforma precipita; 1: oscilla.", "supporti": _supporti(u, false)})
+	if r["succ"] < 1:
+		m.nota("%s manca la catena." % g["nome"])
+		return
+	var i: int = await m.chiedi({"tipo": "scelta", "titolo": "Quale piattaforma?", "testo": "Scegliete la piattaforma da colpire (le assi di mezzo sono sempre coinvolte).",
+		"opzioni": [{"e": "La piattaforma di sinistra (colonne 1-3)"}, {"e": "La piattaforma di destra (colonne 5-7)"}], "attivo": g["nome"]})
+	var cols: Array = [0, 1, 2] if i == 0 else [4, 5, 6]
+	var assi: Array = Dati.FOGLIO7["assi"]
+	var coinvolti: Array = unita.filter(func(x): return x["cella"].x in cols or assi.has(x["cella"]))
+	if r["succ"] >= 3:
+		m.nota("La catena si spezza: la piattaforma precipita nell'abisso con tutto quello che porta.")
+		for x in coinvolti:
+			_cade(x)
+		for y in 5:
+			for c in cols:
+				var cc := Vector2i(c, y)
+				if not vuoti.has(cc):
+					vuoti.append(cc)
+		for a in assi:
+			if not vuoti.has(a):
+				vuoti.append(a)
+		tagliate = 2
+	else:
+		m.nota("La catena si danneggia e la piattaforma sbanda: chi è sull'asse o su di essa viene spinto di 2 caselle a nord.")
+		coinvolti.sort_custom(func(a, b): return a["cella"].y < b["cella"].y)
+		for x in coinvolti:
+			if unita.has(x):
+				_spingi(x, Vector2i(0, -1), 2)
+		tagliate += 1
+	m.aggiornato.emit()

@@ -139,4 +139,22 @@ MANO3.update({
         {'pista':'Non vi resta che prepararvi alla discesa ed essere all’Area di Raduno al momento giusto.'},{'segreto':'Patto','p':9},_F5],
  '212':_DOPO+[{'T':1},{'effetto':'fato','q':2},{'brill':'via'},{'gruppo':'Distretto Squallido'},{'ora':1},_F5],
 })
+MANO3.update({
+ '350':[{'se_ora':2,'passi':[{'vai':357}]},{'T':1},{'segreto':'Sweetheart','p':10},
+        {'scelta':[_op('Aspettate… (il Tempo avanza di 1)',{'ora':1},{'vai':350}),_op('Andate via',_F5)]}],
+ '700':[{'T':1},{'vai':357}],
+ '357':[{'T':1},{'gruppo':'Area di Raduno'},{'se_segno':['M'],'passi':[{'se_segno':['F'],'passi':[{'vai':367}]}]},{'T':2},{'vai':360}],
+ '360':[{'T':1},{'scheda':7},{'scelta':[
+        _op('Gettatevi nella mischia',{'tmp':{'bianchi_piu':1}},{'vai':361}),
+        _op('Correte verso le assi dell’abbordaggio e provate a respingerle',
+            _tiro(['FOR'],9,chiavi('«Athletics» «Close Combat» «Large»'),[_ok(2,{'vai':363}),_ok(1,{'vai':364}),_ko({'vai':365})]))]}],
+ '363':[{'tmp':{'pericolo_alto':1,'pericolo_basso':1,'bianchi_piu':1}},{'vai':361}],
+ '364':[{'tmp':{'pericolo_alto':1}},{'vai':361}],
+ '365':[{'tmp':{'neri_piu':1}},{'vai':361}],
+ '361':[{'combatti':{'foglio':7,'bianchi':1,'neri':3,'vittoria':362,'sconfitta':229}}],
+ '362':_DOPO+[{'T':1},{'oggetto_casuale':1},{'effetto':'esp','q':1},{'vai':366}],
+ '229':_DOPO+[{'T':1},{'effetto':'fato','q':1},{'vai':366}],
+ '367':[{'T':1},{'vai':366}],
+ '366':[{'effetto':'esp','q':1},{'T':1},{'fine_atto':3,'vai':380}],
+})
 ETICHETTE3={}

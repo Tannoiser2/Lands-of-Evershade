@@ -13,7 +13,7 @@ func _ready() -> void:
 	main.scelti = [0, 1, 2, 3]
 	Motore.rng.seed = 11
 	Motore.nuova(main.scelti, 11)
-	Motore.s["voce"] = 201
+	Motore.s["voce"] = int(OS.get_environment("LOE_VOCE")) if OS.get_environment("LOE_VOCE") != "" else 201
 	Motore.s["atto"] = 3
 	Motore.s["scheda"] = 5
 	main._parti()
@@ -24,10 +24,10 @@ func _ready() -> void:
 			continue
 		passi += 1
 		var tipo: String = r.get("tipo", "")
-		if Motore.scontro != null and tipo == "scelta" and r.get("mano", false) and not fatte.has("m1") and Motore.scontro.round_n >= 1 and Motore.scontro.unita.size() > 8:
+		if Motore.scontro != null and tipo == "scelta" and r.get("mano", false) and not fatte.has("m1") and Motore.scontro.round_n >= 1 and Motore.scontro.unita.size() > 6:
 			fatte["m1"] = true
 			await get_tree().create_timer(0.8).timeout
-			await _foto("magazzino")
+			await _foto(OS.get_environment("LOE_NOME"))
 		if fatte.has("m1") or passi > 150 or tipo == "fine":
 			break
 		var o: Array = r["opzioni"]

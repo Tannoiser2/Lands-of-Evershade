@@ -106,9 +106,9 @@ func _metti_scheda(n: int) -> void:
 	for k in pedine:
 		pedine[k].queue_free()
 	pedine.clear()
-	var scontro: bool = n == 2 or n == 4 or n == 6
+	var scontro: bool = n == 2 or n == 4 or n == 6 or n == 7
 	bersaglio = Vector3(0, 0, 0.3) if scontro else Vector3(0, 0, -0.6 if n <= 1 else 0.9)
-	distanza = (14.0 if n == 4 or n == 6 else 11.5) if scontro else (12.5 if n <= 1 else 16.5)
+	distanza = (14.0 if n == 4 or n == 6 else (13.0 if n == 7 else 11.5)) if scontro else (12.5 if n <= 1 else 16.5)
 	imbardata = 0.0
 	_camera()
 
@@ -239,10 +239,12 @@ func aggiorna() -> void:
 	var n: int = int(s.get("scheda", 0))
 	_metti_scheda(n)
 	var voluti := {}   # chiave -> {pos, crea: Callable, giu: bool}
-	if (n == 2 or n == 4 or n == 6) and Motore.scontro != null:
+	if (n == 2 or n == 4 or n == 6 or n == 7) and Motore.scontro != null:
 		var sc = Motore.scontro
 		var alta: float = lato_cella() * 1.05
 		for u in sc.unita:
+			if u.get("fuori", false):
+				continue
 			var p := _mondo_cella(u["cella"])
 			if u["tipo"] == "pg":
 				var g: Dictionary = u["pg"]

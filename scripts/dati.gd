@@ -152,6 +152,7 @@ const ORE := ["Mattina", "Mezzogiorno", "Pomeriggio", "Sera", "Notte", "Alba"]
 const GRIGLIE := {
 	2: {"x0": 0.264, "x1": 0.822, "y0": 0.212, "y1": 0.767, "nx": 6, "ny": 6},
 	4: {"x0": 0.2109, "x1": 0.962, "y0": 0.168, "y1": 0.822, "nx": 8, "ny": 7},
+	7: {"x0": 0.1916, "x1": 0.8441, "y0": 0.2381, "y1": 0.7039, "nx": 7, "ny": 5},
 	6: {"x0": 0.1838, "x1": 0.9296, "y0": 0.1190, "y1": 0.7712, "nx": 8, "ny": 7},
 }
 ## Foglio 6, «Magazzino». Botti numerate 1-4, casse; rombi = Canaglia e Mago, triangoli = Scagnozzi, cerchi 1-6 = Gruppo.
@@ -172,6 +173,16 @@ const FOGLIO4 := {
 	"triangoli": [Vector2i(3, 3), Vector2i(5, 3), Vector2i(1, 4), Vector2i(4, 2), Vector2i(7, 2), Vector2i(1, 2), Vector2i(7, 4), Vector2i(0, 5)],
 	"gruppo": [Vector2i(3, 5), Vector2i(5, 5), Vector2i(2, 6), Vector2i(4, 6), Vector2i(5, 6), Vector2i(6, 6)],
 	"effetto": Vector2i(4, 5),
+}
+## Foglio 7, «Discesa»: due piattaforme (colonne 0-2 e 4-6) unite da tre assi sulla colonna 3; il resto è il vuoto.
+const FOGLIO7 := {
+	"chiuse": [Vector2i(0, 1), Vector2i(5, 2), Vector2i(1, 4)],
+	"vuoti": [Vector2i(3, 1), Vector2i(3, 3)],
+	"assi": [Vector2i(3, 0), Vector2i(3, 2), Vector2i(3, 4)],
+	"rombi": [Vector2i(1, 1), Vector2i(1, 3)],
+	"triangoli": [Vector2i(5, 0), Vector2i(5, 1), Vector2i(6, 1), Vector2i(5, 3), Vector2i(6, 3), Vector2i(6, 4)],
+	"gruppo": [Vector2i(4, 1), Vector2i(4, 3), Vector2i(1, 2), Vector2i(0, 0), Vector2i(4, 0), Vector2i(2, 4)],
+	"effetto": Vector2i(-1, -1),
 }
 ## Nemici del Foglio 4. pf_c: PF per ogni Personaggio; arm: Armatura ("meta" = metà dei Personaggi, per eccesso).
 const NEMICI := {
