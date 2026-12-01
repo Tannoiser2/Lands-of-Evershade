@@ -39,6 +39,11 @@ Comandi: `python3 tools/revisione.py tools/libro/voci_itw_rev03.json`; `python3 
 - Solitario con il Compagno (voce 17), Atto 3 e seguenti.
 - Pubblicazione: `pages.yml` è solo manuale e non è stato lanciato; scheda in `ludoteca/`.
 
+## Struttura del libro (verificata sul testo inglese)
+- 6 Atti in 3 Capitoli, 733 voci. Capitolo I: Atto 1 (fine voce 85) e Atto 2 (fine voce 83). Capitolo II: Atto 3 (fine voce 366) e Atto 4 (fine voce 95). Capitolo III: Atto 5 (fine voce 393) e Atto 6 (fine voce 999, fine dell'avventura).
+- Fatti: Atti 1 e 2 (197 voci). Restano circa 536 voci per gli Atti 3-6, con le regole nuove (Fogli 4-8, Missioni, altri combattimenti).
+- Etichette delle opzioni dell'Atto 2 riviste contro l'inglese: corrette.
+
 ## Dati dell'Atto 1
 Vedi `scripts/dati.gd` (Personaggi, carte, Schede, tabella del Terrore).
 
