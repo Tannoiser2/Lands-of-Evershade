@@ -426,9 +426,9 @@ func _stato() -> void:
 		return
 	var segni: Array = s["segni"]
 	var pezzi := ["Voce %d" % s["voce"] if int(s["voce"]) >= 0 else "Foglio %d" % -int(s["voce"])]
-	if int(s.get("scheda", 0)) == 5:
+	if int(s.get("scheda", 0)) == 5 or int(s.get("scheda", 0)) == 8:
 		if int(s.get("ora", -1)) >= 0:
-			pezzi.append("Ora: %s" % Dati.ORE[clampi(int(s["ora"]), 0, 5)])
+			pezzi.append("Ora: %s" % Dati.ORE[clampi(int(s["ora"]), 0, 6)])
 		pezzi.append("Brill: %d" % Motore.brill_totali())
 	elif int(s.get("scheda", 0)) == 3:
 		pezzi.append("Tempo: Fine" if int(s.get("giorni", -1)) == 0 else ("Giorni: %d" % int(s["giorni"]) if int(s.get("giorni", -1)) > 0 else "Senza Tempo"))

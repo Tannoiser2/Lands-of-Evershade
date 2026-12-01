@@ -106,9 +106,9 @@ func _metti_scheda(n: int) -> void:
 	for k in pedine:
 		pedine[k].queue_free()
 	pedine.clear()
-	var scontro: bool = n == 2 or n == 4 or n == 6 or n == 7
+	var scontro: bool = n == 2 or n == 4 or n == 6 or n == 7 or n == 10
 	bersaglio = Vector3(0, 0, 0.3) if scontro else Vector3(0, 0, -0.6 if n <= 1 else 0.9)
-	distanza = (14.0 if n == 4 or n == 6 else (13.0 if n == 7 else 11.5)) if scontro else (12.5 if n <= 1 else 16.5)
+	distanza = (14.0 if n == 4 or n == 6 or n == 10 else (13.0 if n == 7 else 11.5)) if scontro else (12.5 if n <= 1 else 16.5)
 	imbardata = 0.0
 	_camera()
 
@@ -239,7 +239,7 @@ func aggiorna() -> void:
 	var n: int = int(s.get("scheda", 0))
 	_metti_scheda(n)
 	var voluti := {}   # chiave -> {pos, crea: Callable, giu: bool}
-	if (n == 2 or n == 4 or n == 6 or n == 7) and Motore.scontro != null:
+	if (n == 2 or n == 4 or n == 6 or n == 7 or n == 10) and Motore.scontro != null:
 		var sc = Motore.scontro
 		var alta: float = lato_cella() * 1.05
 		for u in sc.unita:
@@ -263,7 +263,7 @@ func aggiorna() -> void:
 		if sc.ultimo.has("t") and sc.ultimo["t"] != ultimo_colpo:
 			ultimo_colpo = sc.ultimo["t"]
 			_colpo(_mondo_cella(sc.ultimo["da"]), _mondo_cella(sc.ultimo["a"]), sc.ultimo.get("divinum", false))
-	elif n <= 1 or n == 3 or n == 5:
+	elif n <= 1 or n == 3 or n == 5 or n == 8:
 		var L: Dictionary = Dati.luoghi(n)
 		if L.has(s.get("gruppo", "")):
 			var p := _mondo(L[s["gruppo"]]["p"]) + Vector3(-0.3, 0, 0.42)

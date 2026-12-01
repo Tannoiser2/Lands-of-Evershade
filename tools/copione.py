@@ -276,6 +276,7 @@ MANO={
 }
 exec(open(os.path.join(os.path.dirname(__file__),'mano2.py')).read())
 exec(open(os.path.join(os.path.dirname(__file__),'mano3.py')).read())
+exec(open(os.path.join(os.path.dirname(__file__),'mano4.py')).read())
 import glob
 TR2={}
 for _f in sorted(glob.glob(os.path.join(os.path.dirname(__file__),'libro','tr2_*.json'))): TR2.update(json.load(open(_f)))
@@ -288,6 +289,8 @@ ETICHETTE1={
   'Per il bene di Blackridge: questa terra è stata la vostra casa per molti mesi e capite quanti uomini, donne e bambini morirebbero di mali che un guaritore con abbastanza Divinum potrebbe curare con facilità. Lioreth deve vivere',
   'Per il potere personale: Inid era un’alleata, e utile per giunta. Non l’avreste mai uccisa per prenderne il potere. Ma questo evento… offre un’occasione unica. Non potete uccidere qualcuno per prendere il Divinum di proposito. Ma se uccidete per errore un fuggitivo, nessuno vi negherà il potere che ne ricavate. E quello era MOLTO potere. Abbastanza per farvi finalmente un nome']}
 TR3={}
+TR4={}
+for _f in sorted(glob.glob(os.path.join(os.path.dirname(__file__),'libro','tr4_*.json'))): TR4.update(json.load(open(_f)))
 for _f in sorted(glob.glob(os.path.join(os.path.dirname(__file__),'libro','tr3_*.json'))): TR3.update(json.load(open(_f)))
 TR1={}
 for _f in sorted(glob.glob(os.path.join(os.path.dirname(__file__),'libro','tr1_*.json'))): TR1.update(json.load(open(_f)))
@@ -336,11 +339,13 @@ def togli_vuoti(ps):
         out.append(p)
     return out
 
-MANOX={1:MANO,2:MANO2,3:MANO3}[ATTO]
+MANOX={1:MANO,2:MANO2,3:MANO3,4:MANO4}[ATTO]
 if ATTO==3: IDS=list(IDS)+[k for k in MANO3 if k not in IDS]
+if ATTO==4: IDS=list(IDS)+[k for k in MANO4 if k not in IDS]
 out={}; avvisi=[]
 for n in IDS:
     if n in TUTORIAL: continue
+    if ATTO==4 and n not in TR4 and n not in MANO4: continue
     if ATTO==3 and n not in TR3 and n not in MANO3: continue    # solo le voci già riviste e tradotte
     auto=struttura(n)
     if n in MANOX:
@@ -350,7 +355,7 @@ for n in IDS:
             else: passi.append(json.loads(json.dumps(p)))
     else: passi=auto
     testi=narrativa_it(n)
-    TR={1:TR1,2:TR2,3:TR3}[ATTO]
+    TR={1:TR1,2:TR2,3:TR3,4:TR4}[ATTO]
     if n in TR and not (ATTO==1 and n=='9'): testi=TR[n]+TR.get('+'+n,[])    # ritradotto dall'inglese (tools/libro/tr*_*.json)
     elif testi and n!='9': avvisi.append(f'voce {n}: narrativo dalla revisione, senza ritraduzione')
     if ATTO==1 and n=='9':

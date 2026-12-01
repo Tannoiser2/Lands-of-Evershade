@@ -138,7 +138,7 @@ func esegui() -> bool:
 
 func _finito():
 	if generico:
-		if int(cfg["foglio"]) == 6:
+		if int(cfg["foglio"]) in [6, 10]:
 			if unita.filter(func(u): return u["tipo"] == "nemico" and elite_ids.has(u["id"])).is_empty():
 				return true
 		elif nemici().is_empty():
@@ -635,7 +635,8 @@ func _prepara_generico() -> void:
 	var gr: Dictionary = Dati.griglia(int(cfg["foglio"]))
 	var magazzino: bool = int(cfg["foglio"]) == 6
 	var discesa: bool = int(cfg["foglio"]) == 7
-	var f: Dictionary = Dati.FOGLIO6 if magazzino else (Dati.FOGLIO7 if discesa else Dati.FOGLIO4)
+	var archivio: bool = int(cfg["foglio"]) == 10
+	var f: Dictionary = Dati.FOGLIO10 if archivio else (Dati.FOGLIO6 if magazzino else (Dati.FOGLIO7 if discesa else Dati.FOGLIO4))
 	if discesa:
 		vuoti = f["vuoti"].duplicate()
 		pericolose = []
@@ -650,8 +651,10 @@ func _prepara_generico() -> void:
 	var tri: Array = f["triangoli"]
 	var capi: Array = f["rombi"] if cfg.get("capi", "rombi") == "rombi" else [tri[tri.size() - 1], tri[tri.size() - 2]]
 	var ids := ["canaglia", "mago"] if (magazzino or discesa) else ["canaglia", "capo"]
+	if archivio:
+		ids = ["archivista"]
 	elite_ids = ids
-	for k in 2:
+	for k in ids.size():
 		var d: Dictionary = Dati.NEMICI[ids[k]]
 		var extra: int = 5 if discesa else 0
 		var pf: int = max(1, int(d["pf_c"]) * c - int(cfg.get("riduci", 0)) + extra)
@@ -661,6 +664,8 @@ func _prepara_generico() -> void:
 	var n_scag: int = max(0, min(6, c + int(cfg.get("goons", 2))) - int(cfg.get("goons_meno", 0)))
 	if discesa:
 		n_scag = min(6, _meta() + 3)
+	if archivio:
+		n_scag = min(6, c + 2)
 	for k in n_scag:
 		unita.append({"tipo": "nemico", "id": "scagnozzo", "cella": tri[k], "pf": 1, "pfmax": 1, "lettera": lettere[k]})
 	linea = ids.duplicate()
@@ -668,7 +673,7 @@ func _prepara_generico() -> void:
 		barili_bloccati = int(cfg.get("barili_bloccati", 0))
 		casse_usate = []
 		gettone = null
-	elif cfg.get("salva", true):
+	elif not archivio and cfg.get("salva", true):
 		linea.append("salva")
 		gettone = f["effetto"]
 	linea.append("scagnozzo")
@@ -685,7 +690,10 @@ func _prepara_generico() -> void:
 			"opzioni": libere.map(func(x): return {"e": "Colonna %d, riga %d" % [x.x + 1, x.y + 1], "cella": x})})
 		unita.append({"tipo": "pg", "pg": g, "cella": libere[i]})
 		m.aggiornato.emit()
-	m.nota("Inizia il Combattimento: %s, %s e %d Scagnozzi." % [Dati.NEMICI[ids[0]]["nome"], Dati.NEMICI[ids[1]]["nome"], n_scag])
+	if archivio:
+		m.nota("Inizia il Combattimento: %s e %d Piccoli Vestigiali." % [Dati.NEMICI[ids[0]]["nome"], n_scag])
+	else:
+		m.nota("Inizia il Combattimento: %s, %s e %d Scagnozzi." % [Dati.NEMICI[ids[0]]["nome"], Dati.NEMICI[ids[1]]["nome"], n_scag])
 
 func _meta() -> int:
 	return int(ceil(m.n_pg() / 2.0))

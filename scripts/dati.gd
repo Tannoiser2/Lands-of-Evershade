@@ -146,13 +146,27 @@ const ADIACENZE5 := [
 	["Villa di Cazad", "Area di Raduno"], ["Area di Raduno", "Piazza"], ["Piazza", "Ricovero del Marciume Fioco"], ["Ricovero del Marciume Fioco", "Distretto Squallido"],
 	["Distretto Squallido", "Magazzini"], ["Magazzini", "Distretto degli Artigiani"], ["Distretto degli Artigiani", "Mercato"], ["Mercato", "Villa di Cazad"],
 ]
-const ORE := ["Mattina", "Mezzogiorno", "Pomeriggio", "Sera", "Notte", "Alba"]
+const ORE := ["Mattina", "Mezzogiorno", "Pomeriggio", "Sera", "Notte", "Alba", "Mattina (il giorno dopo)"]
+## Foglio 8, «Sotterranei»: dodici spazi, ognuno con la voce da leggere quando ci si entra.
+const LUOGHI8 := {
+	"A": {"p": Vector2(0.70, 0.17), "v": 650, "s": ""}, "B": {"p": Vector2(0.53, 0.17), "v": 655, "s": ""},
+	"C": {"p": Vector2(0.36, 0.17), "v": 655, "s": ""}, "D": {"p": Vector2(0.19, 0.17), "v": 655, "s": ""},
+	"E": {"p": Vector2(0.70, 0.35), "v": 670, "s": ""}, "F": {"p": Vector2(0.53, 0.35), "v": 652, "s": ""},
+	"G": {"p": Vector2(0.36, 0.35), "v": 675, "s": ""}, "H": {"p": Vector2(0.19, 0.35), "v": 685, "s": ""},
+	"I": {"p": Vector2(0.55, 0.55), "v": 696, "s": ""}, "J": {"p": Vector2(0.36, 0.55), "v": 692, "s": ""},
+	"K": {"p": Vector2(0.65, 0.76), "v": 725, "s": ""}, "L": {"p": Vector2(0.30, 0.76), "v": 720, "s": ""},
+}
+const ADIACENZE8 := [
+	["A", "B"], ["B", "C"], ["C", "D"], ["D", "H"], ["C", "G"], ["B", "F"], ["A", "E"], ["H", "G"], ["G", "F"], ["F", "E"],
+	["G", "J"], ["F", "I"], ["J", "I"], ["J", "L"], ["I", "K"], ["L", "K"],
+]
 
 ## Griglie dei Fogli di combattimento.
 const GRIGLIE := {
 	2: {"x0": 0.264, "x1": 0.822, "y0": 0.212, "y1": 0.767, "nx": 6, "ny": 6},
 	4: {"x0": 0.2109, "x1": 0.962, "y0": 0.168, "y1": 0.822, "nx": 8, "ny": 7},
 	7: {"x0": 0.1916, "x1": 0.8441, "y0": 0.2381, "y1": 0.7039, "nx": 7, "ny": 5},
+	10: {"x0": 0.10, "x1": 0.90, "y0": 0.12, "y1": 0.88, "nx": 8, "ny": 6},
 	6: {"x0": 0.1838, "x1": 0.9296, "y0": 0.1190, "y1": 0.7712, "nx": 8, "ny": 7},
 }
 ## Foglio 6, «Magazzino». Botti numerate 1-4, casse; rombi = Canaglia e Mago, triangoli = Scagnozzi, cerchi 1-6 = Gruppo.
@@ -184,6 +198,14 @@ const FOGLIO7 := {
 	"gruppo": [Vector2i(4, 1), Vector2i(4, 3), Vector2i(1, 2), Vector2i(0, 0), Vector2i(4, 0), Vector2i(2, 4)],
 	"effetto": Vector2i(-1, -1),
 }
+## Foglio 10, «Archivio» (arena astratta: scaffali = caselle chiuse, la Figura è a est, i Piccoli Vestigiali la circondano).
+const FOGLIO10 := {
+	"chiuse": [Vector2i(2, 1), Vector2i(2, 2), Vector2i(3, 4), Vector2i(4, 1), Vector2i(5, 4)],
+	"rombi": [Vector2i(6, 2)],
+	"triangoli": [Vector2i(5, 1), Vector2i(6, 0), Vector2i(7, 3), Vector2i(6, 4), Vector2i(7, 1), Vector2i(5, 3)],
+	"gruppo": [Vector2i(0, 1), Vector2i(0, 2), Vector2i(0, 3), Vector2i(1, 4), Vector2i(1, 0), Vector2i(0, 5)],
+	"effetto": Vector2i(-1, -1),
+}
 ## Nemici del Foglio 4. pf_c: PF per ogni Personaggio; arm: Armatura ("meta" = metà dei Personaggi, per eccesso).
 const NEMICI := {
 	"canaglia": {"nome": "Canaglia", "carta": "ItW_E03", "pf_c": 5, "arm": "meta", "diff": 8, "elite": true, "mazzo": ["A06", "A07", "A08"]},
@@ -192,6 +214,7 @@ const NEMICI := {
 	"mago": {"nome": "Mago", "carta": "ItW_E04", "pf_c": 5, "arm": 0, "diff": 8, "elite": true, "mazzo": ["A09", "A10", "A11"]},
 	"barili": {"nome": "Barili", "carta": "ItW_E06", "ambiente": true},
 	"scagnozzo": {"nome": "Scagnozzi", "carta": "ItW_E05", "pf": 1, "arm": 1, "diff": 6, "mazzo": ["A12"]},
+	"archivista": {"nome": "Figmento dell'Archivista", "carta": "ItW_E08", "pf_c": 7, "arm": 1, "diff": 10, "elite": true, "mazzo": ["A13", "A14", "A15"]},
 	"sprone": {"nome": "Sprone", "carta": "EC02", "ambiente": true},
 }
 ## Carte di Attivazione dei Nemici: azioni in ordine. danni: fissi, più metà dei Personaggi se "meta".
@@ -206,6 +229,9 @@ const ATTIVAZIONI := {
 	"A09": [{"copertura": 1, "nome": "Nascondersi"}, {"att": {"nome": "Dardo Magico", "bers": "sole", "danni": 3}}],
 	"A10": [{"copertura": 1, "nome": "Nascondersi"}, {"att": {"nome": "Palla di Fuoco", "bers": "sole", "danni": 2, "croce": 2, "terrore": 1}}],
 	"A11": [{"copertura": 1, "nome": "Passo d'Ombra"}, {"tutti": 2, "terrore": 1, "nome": "Presenza Terrificante"}],
+	"A13": [{"muovi": 6, "via": "sole", "nome": "Mantiene la Distanza"}, {"tutti": 1, "terrore": 2, "nome": "Urlo"}],
+	"A14": [{"muovi": 6, "via": "sole", "nome": "Mantiene la Distanza"}, {"att": {"nome": "Sguardo Terrificante", "bers": "luna", "danni": 2, "terrore": 1}}],
+	"A15": [{"muovi": 6, "via": "sole", "nome": "Mantiene la Distanza"}, {"att": {"nome": "Esplosione", "bers": "sole", "danni": 3, "croce": 2, "terrore": 1}}],
 	"A12": [{"muovi": 3, "verso": "sole", "nome": "Avanzata"}, {"att": {"nome": "Fendente Goffo", "mischia": true, "bers": "sole", "danni": 1}}],
 }
 
@@ -258,7 +284,7 @@ func _ready() -> void:
 		var jo = JSON.parse_string(fo.get_as_text())
 		if jo is Array:
 			OGGETTI = jo
-	for nome in ["atto1", "atto2", "atto3"]:
+	for nome in ["atto1", "atto2", "atto3", "atto4"]:
 		var f := FileAccess.open("res://data/%s.json" % nome, FileAccess.READ)
 		if f:
 			var j = JSON.parse_string(f.get_as_text())
@@ -271,6 +297,8 @@ func _ready() -> void:
 			SEGRETI = js
 
 func luoghi(scheda: int) -> Dictionary:
+	if scheda == 8:
+		return LUOGHI8
 	if scheda == 5:
 		return LUOGHI5
 	return LUOGHI3 if scheda == 3 else LUOGHI
@@ -280,7 +308,7 @@ func griglia(scheda: int) -> Dictionary:
 
 func vicini(luogo: String, scheda := 1) -> Array:
 	var out := []
-	for a in (ADIACENZE5 if scheda == 5 else (ADIACENZE3 if scheda == 3 else ADIACENZE)):
+	for a in (ADIACENZE8 if scheda == 8 else (ADIACENZE5 if scheda == 5 else (ADIACENZE3 if scheda == 3 else ADIACENZE))):
 		if a[0] == luogo:
 			out.append(a[1])
 		elif a[1] == luogo:
