@@ -278,6 +278,16 @@ exec(open(os.path.join(os.path.dirname(__file__),'mano2.py')).read())
 import glob
 TR2={}
 for _f in sorted(glob.glob(os.path.join(os.path.dirname(__file__),'libro','tr2_*.json'))): TR2.update(json.load(open(_f)))
+ETICHETTE1={
+ '8':['Inseguite l’assassino e gridate al guardiano di curare le ferite di Lioreth: avete le migliori possibilità di raggiungere presto il fuggitivo. Il goffo guardiano farà il possibile per tenere in vita la ragazza, ma nessuno darà l’allarme alla città',
+  'Inseguite l’assassino e gridate al guardiano di dare l’allarme nel villaggio: avete le migliori possibilità di raggiungere presto il fuggitivo. L’intera città sarà presto allertata, ma la ragazza ferita resterà nelle mani inesperte degli altri avventori',
+  'Curate le ferite di Lioreth e mandate il guardiano dietro l’assassino: la ragazza ha le migliori possibilità di sopravvivere e il vecchio guardiano almeno rallenterà l’assassino prima che riusciate a unirvi all’inseguimento. Purtroppo nessuno darà l’allarme nel villaggio',
+  'Curate le ferite di Lioreth e gridate al guardiano di dare l’allarme: la ragazza ha le migliori possibilità di sopravvivere e l’intera città sarà presto allertata. Purtroppo il fuggitivo avrà un notevole vantaggio quando potrete unirvi all’inseguimento'],
+ '80':['Per giustizia e vendetta: Inid era vostra amica, e la persona più altruista che abbiate mai conosciuto. Non potete lasciare impunito questo crimine né permettere che Valerius si goda il suo nuovo potere senza conseguenze',
+  'Per il bene di Blackridge: questa terra è stata la vostra casa per molti mesi e capite quanti uomini, donne e bambini morirebbero di mali che un guaritore con abbastanza Divinum potrebbe curare con facilità. Lioreth deve vivere',
+  'Per il potere personale: Inid era un’alleata, e utile per giunta. Non l’avreste mai uccisa per prenderne il potere. Ma questo evento… offre un’occasione unica. Non potete uccidere qualcuno per prendere il Divinum di proposito. Ma se uccidete per errore un fuggitivo, nessuno vi negherà il potere che ne ricavate. E quello era MOLTO potere. Abbastanza per farvi finalmente un nome']}
+TR1={}
+for _f in sorted(glob.glob(os.path.join(os.path.dirname(__file__),'libro','tr1_*.json'))): TR1.update(json.load(open(_f)))
 def assegna(passi,testi):
     """Distribuisce i paragrafi italiani fra i punti narrativi in proporzione alla lunghezza inglese."""
     ts=[]
@@ -334,11 +344,13 @@ for n in IDS:
             else: passi.append(json.loads(json.dumps(p)))
     else: passi=auto
     testi=narrativa_it(n)
-    if ATTO==2 and n in TR2: testi=TR2[n]+TR2.get('+'+n,[])    # ritradotto dall'inglese (tools/libro/tr2_*.json)
-    elif ATTO==2 and testi: avvisi.append(f'voce {n}: narrativo dalla revisione, senza ritraduzione')
+    TR=TR2 if ATTO==2 else TR1
+    if n in TR and not (ATTO==1 and n=='9'): testi=TR[n]+TR.get('+'+n,[])    # ritradotto dall'inglese (tools/libro/tr*_*.json)
+    elif testi and n!='9': avvisi.append(f'voce {n}: narrativo dalla revisione, senza ritraduzione')
     if ATTO==1 and n=='9':
         tutto=' '.join(pulisci(p['t']) for p in D[n])
         pezzi=re.split(r'Se (?:hai|siete|avete)[^:]{0,60}?(?:leggi|leggete): ?',tutto)[1:]
+        if '9' in TR1: pezzi=TR1['9']
         prof=[['Barbaro','Cacciatore'],['Druido','Plasmavita'],['Esecutore','Guerriero'],['Bardo','Furfante'],['Custode','Mago'],['Scudo di Luna','Sacerdote di Omu']]
         if len(pezzi)!=6: avvisi.append('voce 9: %d brani di professione invece di 6'%len(pezzi))
         passi[0]={'professione':[{'chiavi':prof[i],'t':re.sub(r' Vai a 5\.?$','',pezzi[i]).strip()} for i in range(min(6,len(pezzi)))]}
@@ -358,8 +370,8 @@ for n in IDS:
     for p in passi:
         if isinstance(p,dict) and 'scelta' in p:
             for o in p['scelta']: o['e']=etichetta(o['e'])
-    if ATTO==2 and n in ETICHETTE2:
-        lab=list(ETICHETTE2[n]); tutte=[]
+    if (ATTO==2 and n in ETICHETTE2) or (ATTO==1 and n in ETICHETTE1):
+        lab=list((ETICHETTE2 if ATTO==2 else ETICHETTE1)[n]); tutte=[]
         def racc(ps):
             for q in ps:
                 if isinstance(q,dict) and 'scelta' in q:

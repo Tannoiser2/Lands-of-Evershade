@@ -82,8 +82,9 @@ La campagna prosegue dalla fine dell'Atto 1 (voce 85: «Continuate» o «Fermate
   Criteri: voi plurale, nomi propri lasciati in inglese (Whitewell, Nightbloom Crossing, Bear Peak, Graywatch, Broken Sun, Grain Ring, Fadelands, Divinum), «Ora delle Streghe», Vecchia Strada, Campo ai Piedi dei Monti.
   Nei paragrafi sono tenute solo le frasi di storia: le righe di regole (segna, scarta, guadagna, «vai a») le esegue il copione, non compaiono più nel testo.
   I pezzi di testo spezzati a metà frase nelle opzioni (voci 131, 140, 141, 156, 159, 165, 196, 218, 221, 222, 251) restano nelle etichette scritte a mano in `tools/mano2.py`.
-  Corretti per strada: voce 100 (mancavano i 2 Favori ATT) e voce 124 (non scartava la carta Lioreth). Le etichette delle opzioni dell'Atto 2 sono ancora quelle scritte a mano la volta scorsa: da rileggere.
-- Into the Whitewell, Atto 1: ancora dalla revisione 03 (errori di lingua); da ritradurre allo stesso modo, poi gli altri Atti man mano che si collegano.
+  Corretti per strada: voce 100 (mancavano i 2 Favori ATT) e voce 124 (non scartava la carta Lioreth). Le etichette delle opzioni dell'Atto 2 sono ancora quelle scritte a mano la volta scorsa: da rileggere (quelle dell'Atto 1 vengono dal glossario, tranne 8 e 80).
+- Into the Whitewell, Atto 1: ritradotto allo stesso modo (`tools/libro/tr1_0.json` … `tr1_4.json`, voce 9 con i sei brani di Professione in «tu», le etichette delle voci 8 e 80 in `ETICHETTE1` di `copione.py`). Il guardiano di Inid (housecarl) è «il guardiano».
+  Gli Atti successivi vanno ritradotti allo stesso modo quando li si collega al gioco.
 - Ashes of Heavens (revisione 02) e Song of Luada (revisione 01): estratte e ripulite in `data/libro_aoh.json` (683 voci su 685; mancano 335 e 950) e `data/libro_sol.json` (630 su 632; mancano 140 e 320).
   Restano paragrafi in inglese: AoH voci 96, 102, 206, 281, 305, 564, 762, 813, 817, 895; SoL voci 72, 128, 161, 529, 543, 799. Non sono ancora collegate al gioco.
 - Manuale del Giocatore (revisione 02): usati i capitoli 9 e 10; il testo è stato corretto a mano dove entra nel gioco.
