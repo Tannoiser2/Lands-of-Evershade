@@ -425,7 +425,7 @@ func _stato() -> void:
 		barra.text = ""
 		return
 	var segni: Array = s["segni"]
-	barra.text = "Voce %d   ·   Registro della Storia: %s   ·   Campagna %s" % [s["voce"], ", ".join(segni) if not segni.is_empty() else "nessun segno", Motore.codice]
+	barra.text = "Voce %d   ·   Tracciato della Storia: %s   ·   Campagna %s" % [s["voce"], ", ".join(segni) if not segni.is_empty() else "nessun segno", Motore.codice]
 	var attivo: String = str(Motore.richiesta.get("attivo", ""))
 	for g in s["pg"]:
 		var p := PanelContainer.new()

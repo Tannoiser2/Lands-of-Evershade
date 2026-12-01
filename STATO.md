@@ -9,11 +9,13 @@ Storybook, tiri, inseguimento sulla Scheda 1, combattimento sulla Scheda 2, da 2
 - `scripts/tavolo.gd`: tavolo 3D con la Scheda, sagome ferme sul tavolo, caselle da toccare; mouse e tocco (un dito sposta, due dita zoom e rotazione).
 - `scripts/main.gd`: interfaccia in una pagina senza scorrimento (testo impaginato, corpo che si adatta), menu, diario.
 - `scripts/net.gd`: salvataggi su Firebase, radice `evershade/campagne` (regole in `firebase/regole_evershade.json`, da caricare nella console); in più salvataggio locale a ogni voce.
-- `data/atto1.json`: il copione, costruito da `tools/copione.py` (struttura dalla fonte inglese, testo narrativo dalla bozza italiana).
+- `data/atto1.json`: il copione, costruito da `tools/copione.py` (struttura dalla fonte inglese, testo narrativo dalla revisione 03).
 - `tests/prova.gd`: 60 partite automatiche complete; `tests/Schermate.tscn`: gioca con l'interfaccia vera e salva le schermate.
 - `tools/controlla_glifi.py`: ogni carattere usato esiste nei font (Cinzel, EB Garamond).
 
-Comandi: `godot --headless --path . -s tests/prova.gd`; `python3 tools/copione.py`; `python3 tools/controlla_glifi.py`.
+Termini del gioco allineati alla revisione: Foglio, Tracciato della Storia, Nemico.
+
+Comandi: `python3 tools/revisione.py tools/libro/voci_itw_rev03.json`; `godot --headless --path . -s tests/prova.gd`; `python3 tools/copione.py`; `python3 tools/controlla_glifi.py`.
 
 ## Pedine
 - Personaggi: sagome in piedi con i ritratti del modulo (`assets/img/pg_*.webp`, ritagliati dalle texture dei segnalini Personaggio; ci sono anche Nal, Havra, Thoga, Daglar, Vylnir, Alaric, Droana, Raalan, Chiri, Ekket, Sylphael).
@@ -28,7 +30,8 @@ Comandi: `godot --headless --path . -s tests/prova.gd`; `python3 tools/copione.p
 - Favori: usati come +1 dado in un tiro.
 
 ## Non ancora fatto
-- Testi: la bozza italiana è usata così com'è (solo ripulitura dei segni di corsivo e ricucitura dei paragrafi spezzati); 4 paragrafi dell'Atto 1 sono ancora in inglese nella bozza. I paragrafi narrativi sono distribuiti nei punti giusti in proporzione alla lunghezza: da rileggere nelle voci con più blocchi.
+- Testi: lo Storybook viene dalla revisione 03 (`Into_the_Whitewell_revisione_03.pdf`), estratta in `tools/libro/voci_itw_rev03.json` e ripulita da `tools/revisione.py` in `data/libro_itw.json` (733 voci). Nel PDF della revisione le icone delle righe di regole (difficoltà, esiti, numero di Personaggi) non ci sono: per questo tiri, scelte e rimandi si prendono dalla fonte inglese e dalla revisione solo il testo narrativo. Restano 13 paragrafi in parte in inglese (voci 13, 182, 402, 421, 468, 479, 603, 681, 755, 906, 999) e, nel testo narrativo, 11 paragrafi senza punteggiatura finale e 9 con virgolette spaiate.
+- Libro intero: il motore interpreta per ora solo l'Atto 1 (71 voci). Sulle 733 voci, 345 non hanno righe sconosciute; le altre contengono 1.125 righe di regole in 652 forme che il motore non conosce ancora (azioni dei Fogli 3-8, segnalino Tempo, oggetti, Missioni, altri combattimenti).
 - Voci di tutorial (10, 20, 21, 25, 27, 79) saltate: il gioco fa da solo quello che spiegano.
 - Schede con le scritte in inglese (nomi dei luoghi, regole speciali); carte mostrate in originale.
 - Carte di Professione (PP) e oggetti senza effetto; segnalino Decisione solo annotato.

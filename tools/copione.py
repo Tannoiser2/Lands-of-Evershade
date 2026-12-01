@@ -23,17 +23,8 @@ def pulisci(t):
 REGOLA=re.compile(r"^(?:◆|•|►|■|–|-|\{|[a-m]\)|\d\)|Vai a|Vai all|Scegliete|Tira su|Segna |Sulla |Su Foglio|Sul Foglio|Metti |Posiziona |Colloca |Ogni Personaggio|Ogni giocatore|"
  r"Tutorial|Importante|Lanciate|Tiro tutorial|Se ci sono solo|Se avete|Se hai|Con |Prendi|Esegui|L’AVVENTURA|Stai per)",re.I)
 def narrativa_it(n):
-    """Paragrafi narrativi della bozza per la voce n, ripuliti e ricuciti."""
-    out=[]
-    for p in D.get(n,[]):
-        t=pulisci(p['t'])
-        if not t: continue
-        regola=bool(REGOLA.match(t)) or re.search(r'\{[A-Z@]|[Vv]ai a \d+\.?$',t) is not None
-        if regola and not p.get('n'):
-            out.append(None); continue
-        if out and out[-1] and not re.search(r'[.!?»”:…]$',out[-1]) : out[-1]+=' '+t   # paragrafo spezzato
-        else: out.append(t)
-    return [x for x in out if x]
+    """Paragrafi narrativi della revisione italiana per la voce n (già ripuliti da tools/revisione.py)."""
+    return [x for x in (pulisci(p['t']) for p in D.get(n,[]) if p.get('n')) if x]
 def opzioni_it(n):
     out=[]
     for p in D.get(n,[]):
@@ -86,7 +77,8 @@ def struttura(n):
             if m: cut=s[:m.start()]
             if cut.strip():
                 if scelta is not None: chiudi()
-                passi.append({'T':len(cut)})
+                if passi and isinstance(passi[-1],dict) and 'T' in passi[-1] and len(passi[-1])==2: passi[-1]['T']+=len(cut); passi[-1]['k']+=1
+                else: passi.append({'T':len(cut),'k':1})
             for ks,v in re.findall(r'If you have ((?:«[^»]+»(?:, | or )?)+), go to (\d+)',s): passi.append({'se_chiave':chiavi(ks),'vai':int(v)})
             if t: chiudi(); tr=t; passi.append({'tiro':t})
             continue
@@ -178,6 +170,12 @@ def assegna(passi,testi):
                     for e in p['tiro']['esiti']: cerca(e['passi'])
     cerca(passi)
     if not ts: return len(testi)
+    if sum(x.get('k',1) for x in ts)==len(testi):
+        i=0
+        for x in ts:
+            k=x.pop('k',1); x['t']=testi[i:i+k]; i+=k; del x['T']
+        return 0
+    for x in ts: x.pop('k',None)
     tot=sum(t['T'] for t in ts) or 1; lt=sum(len(x) for x in testi) or 1
     lim=[]; a=0
     for t in ts: a+=t['T']/tot; lim.append(a); t['t']=[]

@@ -182,7 +182,7 @@ func _passo(p: Dictionary):
 	elif p.has("segna"):
 		if not s["segni"].has(p["segna"]):
 			s["segni"].append(p["segna"])
-			nota("Segnate %s nel Registro della Storia." % p["segna"])
+			nota("Segnate %s nel Tracciato della Storia." % p["segna"])
 			aggiornato.emit()
 	elif p.has("se_segnalino"):
 		var l: String = s["gruppo"] if p["se_segnalino"] == "qui" else p["se_segnalino"]
