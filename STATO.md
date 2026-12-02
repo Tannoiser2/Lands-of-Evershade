@@ -143,4 +143,4 @@ La campagna prosegue dalla fine dell'Atto 1 (voce 85: «Continuate» o «Fermate
 - 999: passo `fine_avventura` (+2 Esp, scarta Terrore/Favori/Condizioni, PF al massimo, scarta gli Oggetti di Whitewell, cancella i segni) e schermata finale.
 - Passi nuovi: `div_piu` (migliora il dado Divinum), `fine_avventura`. Le Imprese (Achievement) sono registrate come segni «Impresa: ...».
 - Test: `LOE_START=961` e `LOE_DEBOLE=1` (Valerius con 3 PF) per provare la vittoria; tutte le partite arrivano a 999.
-- Da fare: voci 747 (Archivista fase 2) e 750 (Cancello), collegamento 330 → 805 già attivo.
+- Voce 747: Figmento Ritornato (E17: 8 PF per PG, Armatura 2, Terrore extra) implementato nel motore dello scontro (Foglio 10). Voce 750 (Cancello, Foglio 13) non implementata: manca la scheda.

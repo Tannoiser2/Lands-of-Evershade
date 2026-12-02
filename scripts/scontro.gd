@@ -155,6 +155,8 @@ func _finito():
 			if fase2 and marcatori <= 0:
 				return true
 		elif int(cfg["foglio"]) in [6, 10]:
+			if in_piedi().is_empty():
+				return false
 			if unita.filter(func(u): return u["tipo"] == "nemico" and elite_ids.has(u["id"])).is_empty():
 				return true
 		elif nemici().is_empty():
@@ -392,6 +394,8 @@ func _nome(u: Dictionary) -> String:
 	if u["tipo"] == "pg":
 		return u["pg"]["nome"]
 	if u["tipo"] == "nemico":
+		if u.get("ritornato", false):
+			return "Figmento Ritornato"
 		return Dati.NEMICI[u["id"]]["nome"] if not u.has("lettera") else ("Divling %s" if u["id"] == "divling" else "Scagnozzo %s") % u["lettera"]
 	if u["tipo"] == "ambiente":
 		return "Salva di Frecce"
@@ -445,11 +449,20 @@ func _divinum(u: Dictionary) -> void:
 		"supporti": _supporti(u, false)})
 	var danni: int = r["div"] + 1 if r["succ"] >= 2 else int(ceil(r["div"] / 2.0))
 	_ferisci_nemico(u, n, danni, true)
+	await _terrore(g)
+
+func _terrore(g: Dictionary) -> void:
 	await m.terrore(g)
+	for u in unita:
+		if u.get("ritornato", false):
+			await m.terrore(g)
+			break
 
 func _armatura(n: Dictionary) -> int:
 	if n["tipo"] != "nemico":
 		return 0
+	if n.get("ritornato", false):
+		return 2
 	var a = Dati.NEMICI[n["id"]]["arm"]
 	return int(ceil(m.n_pg() / 2.0)) if str(a) == "meta" else int(a)
 
@@ -472,6 +485,11 @@ func _ferisci_nemico(u: Dictionary, n: Dictionary, danni: int, divinum := false,
 			m.nota("Valerius è sconfitto... ma non è finita.")
 			n["pf"] = 0
 			da_fase2 = n
+		elif n["pf"] <= 0 and n["id"] == "archivista" and not n.get("ritornato", false):
+			n["ritornato"] = true
+			n["pf"] = 8 * m.n_pg()
+			n["pfmax"] = n["pf"]
+			m.nota("Il corpo danneggiato dell'Archivista si deforma, poi si ricompone con un urlo di rabbia: è il Figmento Ritornato (PF %d, Armatura 2). Nuovo obiettivo: sconfiggete il Figmento per la seconda volta. Ogni volta che un membro del Gruppo guadagna Terrore ne guadagna 1 in più." % n["pf"])
 		elif n["pf"] <= 0:
 			unita.erase(n)
 			m.nota("%s è sconfitto." % _nome(n))
@@ -867,7 +885,7 @@ func _esegui_carta(x: Dictionary, carta: String) -> void:
 					m.nota("%s è a terra." % g2["nome"])
 				else:
 					for k in int(az.get("terrore", 0)):
-						await m.terrore(g2)
+						await _terrore(g2)
 			m.aggiornato.emit()
 		elif az.has("spingi"):
 			m.nota("%s: ogni Personaggio viene spinto di %d verso %s." % [az["nome"], int(az["spingi"][1]), az["spingi"][0]])
@@ -997,7 +1015,7 @@ func _blocca_valerius(u: Dictionary) -> void:
 		marcatori = max(0, marcatori - 1)
 		m.nota("Valerius è bloccato: marcatori rimasti %d." % marcatori)
 	elif r["succ"] == 0:
-		await m.terrore(g)
+		await _terrore(g)
 
 ## Sedersi sul Trono (voce 965).
 func _siedi_trono(u: Dictionary) -> void:
@@ -1090,7 +1108,7 @@ func _spingi_nemico(u: Dictionary) -> void:
 	if r["succ"] >= 1:
 		_spingi(n, n["cella"] - u["cella"], int(r["succ"]))
 	elif r["succ"] == 0:
-		await m.terrore(g)
+		await _terrore(g)
 
 ## Foglio 7, azione di Supporto «Tagliare la catena».
 func _taglia_catena(u: Dictionary) -> void:

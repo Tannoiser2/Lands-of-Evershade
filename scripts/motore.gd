@@ -146,6 +146,10 @@ func gioca() -> void:
 	in_corso = true
 	pausa = false
 	while not s["finito"] and not pausa:
+		if vivi().is_empty():
+			s["finito"] = true
+			s["tutti_morti"] = true
+			break
 		var istantanea: Dictionary = s.duplicate(true)
 		await _salva(istantanea)
 		var prossima
@@ -162,6 +166,9 @@ func gioca() -> void:
 		aggiornato.emit()
 	await _salva(s.duplicate(true))
 	in_corso = false
+	if s.get("tutti_morti", false):
+		await chiedi({"tipo": "fine", "titolo": "La fine", "testo": "Tutti i Personaggi sono caduti. La vostra storia si conclude qui.\n\nPotete ricaricare un salvataggio precedente per riprovare.", "opzioni": [{"e": "Torna al menu"}]})
+		return
 	if s.get("fine_avventura", false):
 		await chiedi({"tipo": "fine", "titolo": "Into the Whitewell: avventura completata", "testo": "COMPLIMENTI! Avete completato l'Avventura Into the Whitewell.\n\nOgni Personaggio ha ottenuto 2 Esperienza, ha scartato Terrore, Favori e Condizioni, ha recuperato tutti i PF e ha lasciato gli Oggetti di Whitewell. Chi ha un Avanzamento può applicarlo. Quando siete pronti, continuate con un'Avventura Avanzata.\n\nGrazie per aver giocato!", "opzioni": [{"e": "Torna al menu"}]})
 		return
