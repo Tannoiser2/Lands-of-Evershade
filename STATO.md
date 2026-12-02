@@ -151,3 +151,8 @@ La campagna prosegue dalla fine dell'Atto 1 (voce 85: «Continuate» o «Fermate
 - Regole: Approccio violento (963, rinforzi di Guardie), porta sigillata (958, segno H, esplosione dei glifi spinge verso ovest), azione «Rovesciare il Vaso». Vittoria: tutti i Personaggi in piedi a 1 casella da un'uscita e segno H → 951; sconfitta → 955.
 - Interpretazioni: ☾ = Personaggio con più icone luna, ☼ = più icone sole; i Servitori vanno verso l'uscita più vicina; le statue sono caselle chiuse, i vasi percorribili finché non si rovesciano; i rinforzi compaiono sui triangoli più vicini alle uscite.
 - Test: `LOE_START=953`, con `LOE_DEBOLE=1` i Personaggi partono accanto alle uscite.
+
+## Semplificazioni risolte (Foglio 15 e finale)
+- Trono: accanto al Trono si può guadagnare 1 Terrore per +2 dadi o 3 Terrore per il Divinum D12; reazione «Tenere la Posizione» contro le spinte; Valerius debole all'Oscurità (+3), attraversa i Personaggi; icona segnalibro = numero di Personaggi (danni e Divling), Colpo Maldestro con difficoltà +2, Pugnalata Potente ignora l'Armatura.
+- Imprese vere (passi `impresa`, `se_impresa`), elencate nella schermata finale.
+- Restano: mappa del Foglio 14 dedotta dalle linee bianche; «Favori» per i Boons.

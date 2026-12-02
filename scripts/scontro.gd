@@ -39,6 +39,7 @@ var danno_pericolo := 5
 var fuga := false          # Fogli 13 e 16, Fuga dal Palazzo
 var vasi: Array = []       # Vasi non ancora rovesciati
 var uscite: Array = []
+var ign_arm := false      # l'attacco ignora l'Armatura del bersaglio
 var da_porta = null        # un Personaggio è entrato in una casella di uscita
 var prossima_etichetta := 1
 var mazzo_servitori: Array = []
@@ -340,7 +341,7 @@ func _attiva_pg(u: Dictionary) -> void:
 			divinum_usato = true
 			await _divinum(u)
 		elif a == "soccorso":
-			var r: Dictionary = await m.tira({"chi": g, "att": ["AGI", "INT"], "diff": 6, "bonus": [{"q": 1, "chiavi": ["Medicina", "Sopravvivenza"]}],
+			var r: Dictionary = await _tira({"chi": g, "att": ["AGI", "INT"], "diff": 6, "bonus": [{"q": 1, "chiavi": ["Medicina", "Sopravvivenza"]}],
 				"soglia": 1, "titolo": "Primo Soccorso: AGI o INT, difficoltà 6.", "supporti": _supporti(u, false)})
 			if r["succ"] >= 1:
 				_stabilizza(caduti[0])
@@ -349,7 +350,7 @@ func _attiva_pg(u: Dictionary) -> void:
 			scure.append(a)
 		elif Dati.CARTE[a]["tipo"] == "com":
 			scure.append(a)
-			var r: Dictionary = await m.tira({"chi": g, "att": ["CAR"], "diff": 8, "bonus": [{"q": 1, "chiavi": ["Comando"]}], "soglia": 2,
+			var r: Dictionary = await _tira({"chi": g, "att": ["CAR"], "diff": 8, "bonus": [{"q": 1, "chiavi": ["Comando"]}], "soglia": 2,
 				"titolo": "Comando: CAR, difficoltà 8, servono 2 successi.", "supporti": _supporti(u, false)})
 			if r["succ"] >= 2:
 				var amici := _comandabili(u, Dati.CARTE[a])
@@ -459,7 +460,7 @@ func _attacco(u: Dictionary, carta: String) -> void:
 	var n: Dictionary = await _scegli_nemico(u, _bersagli(u, carta), k["nome"])
 	var atts := [k["att"]] + ([k["att2"]] if k.has("att2") else [])
 	var piu: int = (1 if k["arma"] == "mischia" else 0) + int(k.get("piu", 0))
-	var r: Dictionary = await m.tira({"chi": g, "att": atts, "diff": _difficolta(n), "bonus": [], "soglia": 1,
+	var r: Dictionary = await _tira({"chi": g, "att": atts, "diff": _difficolta(n), "bonus": [], "soglia": 1,
 		"titolo": "%s contro %s: %s, difficoltà %d. I danni sono pari ai successi%s%s." % [k["nome"], _nome(n), " o ".join(atts), _difficolta(n), " +%d" % piu if piu > 0 else "",
 			", meno l'Armatura %d" % _armatura(n) if _armatura(n) > 0 and not k.get("ignora", false) else ""],
 		"supporti": _supporti(u, false)})
@@ -472,12 +473,33 @@ func _attacco(u: Dictionary, carta: String) -> void:
 func _divinum(u: Dictionary) -> void:
 	var g: Dictionary = u["pg"]
 	var n: Dictionary = await _scegli_nemico(u, nemici(), "Esplosione di Divinum")
-	var r: Dictionary = await m.tira({"chi": g, "att": ["INT"], "diff": 10, "bonus": [], "soglia": 2, "div": true,
+	var r: Dictionary = await _tira({"chi": g, "att": ["INT"], "diff": 10, "bonus": [], "soglia": 2, "div": true,
 		"titolo": "Esplosione di Divinum contro %s: INT, difficoltà 10. Con 2 successi: dado Divinum +1 danni. Altrimenti: metà del dado." % _nome(n),
 		"supporti": _supporti(u, false)})
 	var danni: int = r["div"] + 1 if r["succ"] >= 2 else int(ceil(r["div"] / 2.0))
 	_ferisci_nemico(u, n, danni, true)
 	await _terrore(g)
+
+## Tiro con le regole speciali del Foglio 15: vicino al Trono si può guadagnare Terrore per più dadi o per il Divinum D12.
+func _tira(spec: Dictionary) -> Dictionary:
+	if trono:
+		var u: Variant = null
+		for x in pgs():
+			if x["pg"] == spec["chi"]:
+				u = x
+		if u != null and dist(u["cella"], Dati.FOGLIO15["trono"]) <= 1 and not u.get("ko", false):
+			var opz := [{"e": "No"}, {"e": "Guadagna 1 Terrore: tira 2 dadi in più"}]
+			if spec.get("div", false) and int(spec["chi"]["div"]) < 12:
+				opz.append({"e": "Guadagna 3 Terrore: il dado Divinum vale D12"})
+			var i: int = await m.chiedi({"tipo": "scelta", "titolo": "Il Trono", "testo": "%s è accanto al Trono: può attingere al suo potere per questo tiro." % spec["chi"]["nome"], "opzioni": opz, "attivo": spec["chi"]["nome"]})
+			if i == 1:
+				await _terrore(spec["chi"])
+				spec["extra"] = int(spec.get("extra", 0)) + 2
+			elif i == 2:
+				for k in 3:
+					await _terrore(spec["chi"])
+				spec["div_dado"] = 12
+	return await m.tira(spec)
 
 func _terrore(g: Dictionary) -> void:
 	await m.terrore(g)
@@ -498,6 +520,9 @@ func _ferisci_nemico(u: Dictionary, n: Dictionary, danni: int, divinum := false,
 	if divinum and n.get("id", "") == "valerius":
 		danni = max(0, danni - 3)
 		m.nota("Valerius resiste al Divinum: 3 danni in meno.")
+	if n.get("id", "") == "valerius" and u["pg"]["chiavi"].has("Oscurità"):
+		danni += 3
+		m.nota("Valerius è debole all'Oscurità: 3 danni in più.")
 	if coperto(n["cella"], u["cella"]):
 		danni = max(0, danni - 2)
 		m.nota("%s è in copertura: 2 danni in meno." % _nome(n))
@@ -702,7 +727,7 @@ func _colpisci(n: Dictionary, t: Dictionary, danni: int, diff: int, nome: String
 			if k["modo"] == "fisso":
 				danni -= int(k["previene"])
 			else:
-				var r: Dictionary = await m.tira({"chi": g, "att": [k["att"]], "diff": diff, "bonus": [{"q": -1, "chiavi": ["Armatura"]}] if k.get("armatura", false) else [],
+				var r: Dictionary = await _tira({"chi": g, "att": [k["att"]], "diff": diff, "bonus": [{"q": -1, "chiavi": ["Armatura"]}] if (k.get("armatura", false) and not ign_arm) else [],
 					"soglia": int(k.get("soglia", 1)), "titolo": "%s di %s contro %s (difficoltà %d)." % [k["nome"], g["nome"], nome, diff], "supporti": _supporti(t, true)})
 				if k["modo"] == "successi" and r["succ"] >= 1:
 					danni -= r["succ"] + int(k["piu"])
@@ -867,7 +892,7 @@ func _attiva_generico(carta: String) -> void:
 	if carta == "spinta":
 		spinte += 1
 		m.nota("Spinta di Forza: %d marcatori sulla carta, tutti i Personaggi vengono spinti a sud di %d." % [spinte, spinte])
-		_spingi_tutti("S", spinte)
+		await _spingi_tutti("S", spinte)
 		return
 	if carta == "frenesia":
 		m.nota("Frenesia: il Boss si attiva di nuovo.")
@@ -935,9 +960,9 @@ func _esegui_azioni(x: Dictionary, azioni: Array) -> void:
 			m.aggiornato.emit()
 		elif az.has("spingi"):
 			m.nota("%s: ogni Personaggio viene spinto di %d verso %s." % [az["nome"], int(az["spingi"][1]), az["spingi"][0]])
-			_spingi_tutti(az["spingi"][0], int(az["spingi"][1]))
+			await _spingi_tutti(az["spingi"][0], int(az["spingi"][1]))
 		elif az.has("evoca"):
-			_evoca(x, _meta() + int(az["evoca"][0]), az["evoca"][1])
+			_evoca(x, m.n_pg() + int(az["evoca"][0]), az["evoca"][1])
 		elif az.has("att"):
 			await _attacco_nemico(x, az["att"])
 
@@ -945,7 +970,8 @@ func _muovi_nemico_gen(x: Dictionary, verso: Vector2i, passi: int, via: bool) ->
 	if not via and dist(x["cella"], verso) <= 1:
 		return
 	var campo := cammino(verso)
-	var mosse := raggiungibili(x["cella"], passi, func(k): return k["tipo"] == "pg")
+	var attraversa: bool = x.get("id", "") == "valerius" or x.get("id", "") == "valerius2"
+	var mosse := raggiungibili(x["cella"], passi, func(k): return k["tipo"] == "pg" and not attraversa)
 	var best: Vector2i = x["cella"]
 	var bd: int = campo.get(x["cella"], 99)
 	var bp := 0
@@ -972,7 +998,8 @@ func _attacco_nemico(x: Dictionary, a: Dictionary) -> void:
 		return
 	var ordinati := _ordina(x["cella"], a["bers"], cand)
 	var quanti: int = _meta() if str(a.get("quanti", "1")) == "meta" else 1
-	var diff: int = int(Dati.NEMICI[x["id"]]["diff"])
+	var diff: int = int(Dati.NEMICI[x["id"]]["diff"]) + int(a.get("diff_piu", 0))
+	ign_arm = a.get("ignora", 0) > 0
 	for t in ordinati.slice(0, quanti):
 		if not unita.has(x):
 			return
@@ -1007,12 +1034,26 @@ func _attacco_nemico(x: Dictionary, a: Dictionary) -> void:
 ## ---------- Sala del Trono (Foglio 15) ----------
 
 func _spingi_tutti(dir: String, n: int) -> void:
+	await _spingi_tutti_a(dir, n)
+
+## Reazione di Supporto «Tenere la Posizione» (Foglio 15): FOR o AGI D8, +1 dado con Tempra; ogni successo riduce la spinta.
+func _tieni_posizione(t: Dictionary, n: int) -> int:
+	var i: int = await m.chiedi({"tipo": "scelta", "titolo": "%s viene spinto" % t["pg"]["nome"], "testo": "Spinta di %d caselle. Reazione di Supporto: Tenere la Posizione." % n,
+		"opzioni": [{"e": "Tenere la Posizione (FOR o AGI, difficoltà 8, +1 dado con Tempra)"}, {"e": "Nessuna reazione"}], "attivo": t["pg"]["nome"]})
+	if i == 1:
+		return n
+	var r: Dictionary = await _tira({"chi": t["pg"], "att": ["FOR", "AGI"], "diff": 8, "bonus": [{"q": 1, "chiavi": ["Tempra"]}], "soglia": 1,
+		"titolo": "Tenere la Posizione: FOR o AGI, difficoltà 8. Ogni successo riduce la spinta di 1.", "supporti": _supporti(t, true)})
+	return max(0, n - int(r["succ"]))
+
+func _spingi_tutti_a(dir: String, n: int) -> void:
 	var v := {"N": Vector2i(0, -1), "S": Vector2i(0, 1), "E": Vector2i(1, 0), "O": Vector2i(-1, 0)}[dir] as Vector2i
 	var lista: Array = in_piedi()
 	# chi sta più avanti nella direzione della spinta si muove per primo
 	lista.sort_custom(func(a, b): return (a["cella"].x * v.x + a["cella"].y * v.y) > (b["cella"].x * v.x + b["cella"].y * v.y))
 	for t in lista:
-		_spingi(t, v, n)
+		var passi: int = await _tieni_posizione(t, n) if trono else n
+		_spingi(t, v, passi)
 
 func _libera_lettera() -> String:
 	for L in "ABCDEF":
@@ -1056,7 +1097,7 @@ func _inizia_fase2(v: Dictionary) -> void:
 func _blocca_valerius(u: Dictionary) -> void:
 	var g: Dictionary = u["pg"]
 	var n_div: int = unita.filter(func(x): return x.get("id", "") == "divling").size()
-	var r: Dictionary = await m.tira({"chi": g, "att": ["FOR", "AGI"], "diff": 8, "bonus": [{"q": 1, "chiavi": ["Atletica", "Divinum"]}], "extra": -n_div, "soglia": 2,
+	var r: Dictionary = await _tira({"chi": g, "att": ["FOR", "AGI"], "diff": 8, "bonus": [{"q": 1, "chiavi": ["Atletica", "Divinum"]}], "extra": -n_div, "soglia": 2,
 		"titolo": "Immobilizzare Valerius: FOR o AGI, difficoltà 8, +1 dado con Atletica o Divinum, -1 dado per ogni Divling sul Foglio. Con 2 successi togliete 1 marcatore; altrimenti 1 Terrore.",
 		"supporti": _supporti(u, false)})
 	if r["succ"] >= 2:
@@ -1069,7 +1110,7 @@ func _blocca_valerius(u: Dictionary) -> void:
 func _siedi_trono(u: Dictionary) -> void:
 	var g: Dictionary = u["pg"]
 	await m.chiedi({"tipo": "leggi", "titolo": "Il Trono", "testo": cfg.get("testo965", "Vi sedete sul Trono."), "opzioni": [{"e": "Continua"}]})
-	var r: Dictionary = await m.tira({"chi": g, "att": ["INT"], "diff": 10, "bonus": [{"q": 1, "chiavi": ["Splendore", "Forestiero", "Tempra"]}], "soglia": 2,
+	var r: Dictionary = await _tira({"chi": g, "att": ["INT"], "diff": 10, "bonus": [{"q": 1, "chiavi": ["Splendore", "Forestiero", "Tempra"]}], "soglia": 2,
 		"titolo": "Il Trono: INT, difficoltà 10, +1 dado con Splendore, Forestiero o Tempra. Con 2 successi vi spostate di 1 casella; altrimenti l'energia vi incenerisce."})
 	if r["succ"] >= 2:
 		var celle := raggiungibili(u["cella"], 1, func(x): return true).keys()
@@ -1136,7 +1177,7 @@ func _rovescia_casse(u: Dictionary) -> void:
 			"opzioni": cand.map(func(x): return {"e": "%s (cassa in colonna %d, riga %d)" % [_nome(x[1]), x[0].x + 1, x[0].y + 1]})})
 	var cassa: Vector2i = cand[i][0]
 	var n: Dictionary = cand[i][1]
-	var r: Dictionary = await m.tira({"chi": g, "att": ["FOR"], "diff": 10, "bonus": [{"q": 1, "chiavi": ["Atletica", "Grande"]}], "soglia": 1,
+	var r: Dictionary = await _tira({"chi": g, "att": ["FOR"], "diff": 10, "bonus": [{"q": 1, "chiavi": ["Atletica", "Grande"]}], "soglia": 1,
 		"titolo": "Rovesciare le Casse: FOR, difficoltà 10. Danni pari ai successi più 3.", "supporti": _supporti(u, false)})
 	if r["succ"] >= 1:
 		casse_usate.append(cassa)
@@ -1151,7 +1192,7 @@ func _spingi_nemico(u: Dictionary) -> void:
 		return
 	var n: Dictionary = await _scegli_nemico(u, vic, "Spingere giù")
 	var elite: bool = Dati.NEMICI[n["id"]].get("elite", false)
-	var r: Dictionary = await m.tira({"chi": g, "att": ["FOR"], "diff": 9, "bonus": [{"q": 1, "chiavi": ["Atletica", "Grande"]}], "extra": -2 if elite else 0, "soglia": 1,
+	var r: Dictionary = await _tira({"chi": g, "att": ["FOR"], "diff": 9, "bonus": [{"q": 1, "chiavi": ["Atletica", "Grande"]}], "extra": -2 if elite else 0, "soglia": 1,
 		"titolo": "Spingere giù: FOR, difficoltà 9.%s Spinge di tanti passi quanti i successi; senza successi ottenete 1 Terrore." % (" Contro un Nemico Élite si tirano 2 dadi in meno." if elite else ""), "supporti": _supporti(u, false)})
 	if r["succ"] >= 1:
 		_spingi(n, n["cella"] - u["cella"], int(r["succ"]))
@@ -1161,7 +1202,7 @@ func _spingi_nemico(u: Dictionary) -> void:
 ## Foglio 7, azione di Supporto «Tagliare la catena».
 func _taglia_catena(u: Dictionary) -> void:
 	var g: Dictionary = u["pg"]
-	var r: Dictionary = await m.tira({"chi": g, "att": ["AGI"], "diff": 11, "bonus": [{"q": 2, "chiavi": ["Tiro"]}], "soglia": 1,
+	var r: Dictionary = await _tira({"chi": g, "att": ["AGI"], "diff": 11, "bonus": [{"q": 2, "chiavi": ["Tiro"]}], "soglia": 1,
 		"titolo": "Tagliare la catena: AGI, difficoltà 11, +2 dadi con Tiro. 3 successi: la piattaforma precipita; 1: oscilla.", "supporti": _supporti(u, false)})
 	if r["succ"] < 1:
 		m.nota("%s manca la catena." % g["nome"])
@@ -1280,7 +1321,7 @@ func _cattura() -> void:
 		var accanto: int = unita.filter(func(x): return x["tipo"] == "nemico" and dist(x["cella"], t["cella"]) <= 1).size()
 		if accanto < 1:
 			continue
-		var r: Dictionary = await m.tira({"chi": t["pg"], "att": ["FOR", "AGI"], "diff": 9, "bonus": [], "extra": -accanto, "soglia": 1,
+		var r: Dictionary = await _tira({"chi": t["pg"], "att": ["FOR", "AGI"], "diff": 9, "bonus": [], "extra": -accanto, "soglia": 1,
 			"titolo": "Tentativo di Cattura su %s: FOR o AGI, difficoltà 9, -1 dado per ogni Nemico accanto (%d). Senza successi siete eliminati." % [t["pg"]["nome"], accanto], "supporti": _supporti(t, true)})
 		if r["succ"] < 1:
 			m.nota("%s è stato catturato: eliminato dalla fuga." % t["pg"]["nome"])
@@ -1329,10 +1370,10 @@ func _porta(u: Dictionary) -> bool:
 		"opzioni": [{"e": "Sabotare la serratura (AGI, difficoltà 11, +1 dado con Arcana, Ingegneria o Furtività di mano)"}, {"e": "Sabotare i glifi di protezione (INT, difficoltà 8, +1 dado con Arcana o Magia di Supporto)"}], "attivo": g["nome"]})
 	var r: Dictionary
 	if i == 0:
-		r = await m.tira({"chi": g, "att": ["AGI"], "diff": 11, "bonus": [{"q": 1, "chiavi": ["Arcano", "Ingegneria", "Destrezza di Mano"]}], "soglia": 2,
+		r = await _tira({"chi": g, "att": ["AGI"], "diff": 11, "bonus": [{"q": 1, "chiavi": ["Arcano", "Ingegneria", "Destrezza di Mano"]}], "soglia": 2,
 			"titolo": "Sabotare la serratura: AGI, difficoltà 11. Servono 2 successi.", "supporti": _supporti(u, false)})
 	else:
-		r = await m.tira({"chi": g, "att": ["INT"], "diff": 8, "bonus": [{"q": 1, "chiavi": ["Arcano", "Magia di Supporto"]}], "soglia": 2,
+		r = await _tira({"chi": g, "att": ["INT"], "diff": 8, "bonus": [{"q": 1, "chiavi": ["Arcano", "Magia di Supporto"]}], "soglia": 2,
 			"titolo": "Sabotare i glifi: INT, difficoltà 8. Servono 2 successi.", "supporti": _supporti(u, false)})
 	m.s["segni"].append("H")
 	m.nota("Segnate H nel Tracciato della Storia.")
@@ -1359,7 +1400,7 @@ func _rovescia_vaso(u: Dictionary) -> void:
 		var j: int = await m.chiedi({"tipo": "casella", "titolo": "Rovesciare il Vaso", "testo": "Quale vaso?",
 			"opzioni": vicini.map(func(x): return {"e": "Colonna %d, riga %d" % [x.x + 1, x.y + 1], "cella": x}), "attivo": g["nome"]})
 		vaso = vicini[j]
-	var r: Dictionary = await m.tira({"chi": g, "att": ["FOR"], "diff": 8, "bonus": [{"q": 1, "chiavi": ["Atletica", "Grande"]}], "soglia": 1,
+	var r: Dictionary = await _tira({"chi": g, "att": ["FOR"], "diff": 8, "bonus": [{"q": 1, "chiavi": ["Atletica", "Grande"]}], "soglia": 1,
 		"titolo": "Rovesciare il Vaso: FOR, difficoltà 8. 3 successi sconfiggono tutti i Nemici accanto al vaso, 1 successo ne sconfigge uno.", "supporti": _supporti(u, false)})
 	if r["succ"] < 1:
 		m.nota("%s non riesce a smuovere il vaso." % g["nome"])

@@ -344,14 +344,14 @@ const ATTIVAZIONI := {
 	"A20": [{"muovi": 2, "via": "vicino", "nome": "Ripiega"}, {"spingi": ["O", 2], "nome": "Spinta di Forza"}, {"evoca": [1, "triangoli"], "nome": "Evocazione"}],
 	"A21": [{"muovi": 2, "via": "vicino", "nome": "Ripiega"}, {"spingi": ["E", 2], "nome": "Spinta di Forza"}, {"evoca": [1, "triangoli"], "nome": "Evocazione"}],
 	"A22": [{"spingi": ["N", 2], "nome": "Spinta di Forza"}, {"muovi": 6, "verso": "sole", "nome": "Avanzata"},
-		{"att": {"nome": "Colpo Potente", "mischia": true, "bers": "sole", "danni": 4, "piccolo": 2}}],
-	"A23": [{"muovi": 8, "verso": "sole", "nome": "Avanzata Improvvisa"}, {"att": {"nome": "Pugnalata Potente", "mischia": true, "bers": "sole", "danni": 4}}],
+		{"att": {"nome": "Colpo Potente", "mischia": true, "bers": "sole", "danni": 4, "piccolo": 2, "perC": true}}],
+	"A23": [{"muovi": 8, "verso": "sole", "nome": "Avanzata Improvvisa"}, {"att": {"nome": "Pugnalata Potente", "mischia": true, "bers": "sole", "danni": 4, "perC": true, "ignora": 3}}],
 	"A24": [{"spingi": ["O", 3], "nome": "Spinta di Forza"}, {"evoca": [2, "cerchi"], "nome": "Evocazione"}],
 	"A25": [{"spingi": ["E", 3], "nome": "Spinta di Forza"}, {"evoca": [2, "cerchi"], "nome": "Evocazione"}],
 	"A17": [{"se_r2": 2, "si": [{"muovi": 4, "verso": "luna"}], "no": [{"muovi": 2, "verso": "uscita"}]}],
 	"A18": [{"se_r2": 2, "si": [{"muovi": 4, "verso": "uscita"}], "no": [{"muovi": 2, "verso": "luna"}]}],
 	"A19": [{"att": {"nome": "Colpo", "bers": "sole", "mischia": true, "danni": 2, "perC": true}}, {"muovi": 3, "verso": "sole"}, {"att": {"nome": "Colpo", "bers": "sole", "mischia": true, "danni": 2, "perC": true}}],
-	"A26": [{"muovi": 3, "verso": "vicino", "nome": "Avanzata"}, {"att": {"nome": "Colpo Maldestro", "mischia": true, "bers": "vicino", "danni": 3}}],
+	"A26": [{"muovi": 3, "verso": "vicino", "nome": "Avanzata"}, {"att": {"nome": "Colpo Maldestro", "mischia": true, "bers": "vicino", "danni": 3, "perC": true, "diff_piu": 2}}],
 	"A12": [{"muovi": 3, "verso": "sole", "nome": "Avanzata"}, {"att": {"nome": "Fendente Goffo", "mischia": true, "bers": "sole", "danni": 1}}],
 }
 
