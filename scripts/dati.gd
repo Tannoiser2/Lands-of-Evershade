@@ -186,6 +186,21 @@ const ADIACENZE11 := [
 ]
 
 ## Griglie dei Fogli di combattimento.
+const LUOGHI12 := {
+	"Atrio": {"p": Vector2(0.41, 0.67), "v": 877, "s": ""},
+	"Cucina": {"p": Vector2(0.20, 0.67), "v": 897, "s": ""},
+	"Sala del Banchetto": {"p": Vector2(0.18, 0.42), "v": 902, "s": ""},
+	"Sala da Ballo": {"p": Vector2(0.41, 0.42), "v": 912, "s": ""},
+	"Salotto": {"p": Vector2(0.635, 0.42), "v": 922, "s": ""},
+	"Biblioteca": {"p": Vector2(0.62, 0.67), "v": 937, "s": ""},
+	"Terrazza": {"p": Vector2(0.41, 0.16), "v": 947, "s": ""},
+}
+const ADIACENZE12 := [
+	["Atrio", "Cucina"], ["Atrio", "Biblioteca"], ["Atrio", "Sala da Ballo"],
+	["Cucina", "Sala del Banchetto"], ["Biblioteca", "Salotto"],
+	["Sala del Banchetto", "Sala da Ballo"], ["Sala da Ballo", "Salotto"], ["Sala da Ballo", "Terrazza"],
+]
+
 const GRIGLIE := {
 	2: {"x0": 0.264, "x1": 0.822, "y0": 0.212, "y1": 0.767, "nx": 6, "ny": 6},
 	4: {"x0": 0.2109, "x1": 0.962, "y0": 0.168, "y1": 0.822, "nx": 8, "ny": 7},
@@ -322,6 +337,8 @@ func _ready() -> void:
 			SEGRETI = js
 
 func luoghi(scheda: int) -> Dictionary:
+	if scheda == 12:
+		return LUOGHI12
 	if scheda == 11:
 		return LUOGHI11
 	if scheda == 8:
@@ -335,7 +352,7 @@ func griglia(scheda: int) -> Dictionary:
 
 func vicini(luogo: String, scheda := 1) -> Array:
 	var out := []
-	for a in (ADIACENZE11 if scheda == 11 else ADIACENZE8 if scheda == 8 else (ADIACENZE5 if scheda == 5 else (ADIACENZE3 if scheda == 3 else ADIACENZE))):
+	for a in (ADIACENZE12 if scheda == 12 else ADIACENZE11 if scheda == 11 else ADIACENZE8 if scheda == 8 else (ADIACENZE5 if scheda == 5 else (ADIACENZE3 if scheda == 3 else ADIACENZE))):
 		if a[0] == luogo:
 			out.append(a[1])
 		elif a[1] == luogo:

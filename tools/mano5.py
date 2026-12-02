@@ -119,3 +119,132 @@ MANO5={
  '425':[{'T':1},{'se_brill_max':4,'vai':440},{'vai':432}],
  '435':[{'T':1},{'perdi_pf_att':4,'meno':'AGI','piu_pg':1},{'segna':'E'},_F11],
 }
+
+# ---------- Palazzo (Foglio 12) ----------
+_T6=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'libro','tr5_6.json')))
+def LB(n,i): return _T6['E%s'%n][i]
+_S=lambda x:{'segna':x}
+_D=lambda x:{'togli_segno':x}
+_TP={'tempo':1}
+_V={'servitori_verso':1}
+_F12={'foglio':12}
+_MAPPA='Mappa Vestigiale'; _SIG='Noble’s Signet'
+_SQ=lambda a=1,b=9:{'segnalini_qui':[a,b]}
+_NO='senza_segnalino'
+def _nob2(t):
+    t['tiro']['bonus'].insert(0,{'q':2,'chiavi':_CK('«Noble»')}); return t
+def _tirocheck(d):
+    return {'se_servitori_qui':2,'passi':[_nob2(_tiro(['CAR'],d,chiavi_nob(),[_ok(1),_ko({'vai':956})]))]}
+def chiavi_nob(): return _CK('«Deception» «Intimidation»')
+def _festa(extra_cand, d, ridist=True, tempo_candele=True):
+    r=[{'T':1}]
+    if tempo_candele: r.append({'candele':3})
+    r+= [_V, _tirocheck(d)]
+    r.append({'servitori_ridistribuisci':1})
+    r.append(_F12); return r
+_NOB=_CK('«Noble»')
+MANO5.update({
+ '877':[{'T':1},{'scelta':[_op(LB(877,0),{'vai':847},**_SQ()),_op(LB(877,1),{'vai':887},senza_segnalino='qui'),_op(LB(877,2),{'vai':882}),
+        _op(LB(877,3),{'t':['Nota: riorganizzate l’Equipaggiamento di ciascun Personaggio.']},{'ancora':'scelta'}),_op(LB(877,4),_F12)]}],
+ '878':[{'T':1},{'se_segno':['S'],'passi':[{'se_dado':{'facce':6,'min':5,'vai':881}}]},{'scelta':[
+        _op(LB(878,0),{'vai':829},paga=1),
+        _op(LB(878,1),_tiro(['AGI'],8,_CK('«Sleight of Hand» «Thiefcraft»'),[_ok(3,{'brill':1}),_ok(1,{'brill':1},_TP),_ko(_TP,_V)])),
+        _op(LB(878,2),_F12)]}],
+ '879':[{'T':1},_tiro(['CAR'],8,_CK('«Clergy»'),[_ok('C',{'vai':884}),_ko(_TP,{'vai':884})])],
+ '880':[{'T':1},_S('2'),_TP,_V,_F12],
+ '881':[{'T':1},{'perdi_pf_att':4,'meno':'AGI','piu_pg':1},_F12],
+ '882':[{'T':1},{'scelta':[_op(LB(882,0),{'vai':888}),_op(LB(882,1),{'vai':861},senza_segnalino='qui'),_op(LB(882,2),{'vai':878},**_SQ()),_op(LB(882,3),_F12)]}],
+ '883':[{'T':1},{'scelta':[_op(LB(883,0),_tiro(['AGI'],8,_CK('«Charm» «Leadership»'),[_ok(2,{'gruppo_adiacente':1},{'vai':886}),_ko({'servitori_raccogli':1})])),_op(LB(883,1))]},_F12],
+ '884':[{'T':1},{'scelta':[_op(LB(884,0),_S('B'),_TP,_F12),_op(LB(884,1),{'vai':899})]}],
+ '885':[{'T':1},_tiro(['CAR'],8,_CK('«Diplomacy» «Intimidation»'),[_ok('C',_S('2'),_TP),_ko({'vai':956})]),_V,_F12],
+ '886':[{'T':1},_F12],
+ '887':[{'se_chiave':_CK('«Arcana»'),'vai':892},{'T':1},{'scelta':[_op(LB(887,0)if False else 'Scassinate con discrezione il portone d’ingresso',_tiro(['AGI'],11,_CK('«Reach» «Sleight of Hand» «Thiefcraft»'),[_ok(3,_S('H')),_ok(2,_S('H'),_V),_ko({'vai':950})])),_op('Andate via')]},_F12],
+ '888':[{'T':1},{'oggetto':'Erbe'},_F12],
+ '889':[{'T':1},{'scelta':[_op(LB(889,0),{'vai':894},oggetto='Berretto di Pelliccia Cerimoniale'),_op(LB(889,1),_F12)]}],
+ '890':[{'T':1},_S('2'),_S('7'),_TP,_V,_F12],
+ '891':[{'T':1},{'scelta':[_op(LB(891,0),_tiro(['AGI'],11,_CK('«Engineering» «Sleight of Hand» «Thiefcraft»'),[_ok(2,{'brill':5},{'missione':'Biblioteca'},_TP),_ko({'vai':950})]),senza_missione='qui'),_op(LB(891,1))]},_F12],
+ '892':[{'T':1},{'scelta':[
+        _op(LB(892,0),_tiro(['AGI'],11,_CK('«Arcana» «Artistry» «Engineering»'),[_ok(3,_S('H')),_ok(2,_S('H'),_V),_ko({'vai':950})])),
+        _op(LB(892,1),_tiro(['INT'],8,_CK('«Arcana» «Fiendish» «Support Magic»'),[_ok(3,_S('H')),_ok(2,_S('H'),_V),_ko(_V,_TP)])),
+        _op(LB(892,2))]},_F12],
+ '893':[{'T':1},{'scelta':[
+        _op(LB(893,0),{'vendi':0},{'oggetto_casuale':1},_TP),
+        _op(LB(893,1),_tiro(['CAR'],9,_CK('«Alf» «Investigation»'),[_ok(1,{'vai':896}),_ko(_TP)])),
+        _op(LB(893,2))]},_F12],
+ '894':[{'T':1},_S('5'),_TP,_V,_F12],
+ '895':[{'T':1},_F12],
+ '896':[{'T':1},_S('L'),_F12],
+ '897':[{'T':1},{'scelta':[_op(LB(897,0),{'vai':943},segno='A'),_op(LB(897,1),_F12)]}],
+ '898':[{'T':1},{'scelta':[_op(LB(898,0),{'effetto':'fato','q':1},_TP,_F12),_op(LB(898,1),_F12)]}],
+ '899':[{'T':1},{'scelta':[_op(LB(899,0),_S('B'),_TP,_F12),_op(LB(899,1),{'vai':904}),_op(LB(899,2),{'vai':956})]}],
+ '900':[{'T':1},_F12],
+ '901':[{'se_servitori_tot':{'3':908,'4':921,'5':928,'6':931,'altro':931}}],
+ '902':[{'T':1},{'scelta':[
+        _op(LB(902,0),{'vai':835},alt=[{'chiavi':_CK('«Scholarship»')},{'oggetto':'Insegne Preziose'},{'segno':'8'}]),
+        _op(LB(902,1),{'vai':875},segnalini_qui=[2,9]),
+        _op(LB(902,2),{'vai':933},**_SQ()),
+        _op(LB(902,3),{'vai':907}),_op(LB(902,4),_F12)]}],
+ '903':[{'se_segno':['10'],'passi':[{'vai':916}]},{'T':1},{'scelta':[_op(LB(903,0),{'vai':906}),_op(LB(903,1),{'vai':916}),_op(LB(903,2),_F12)]}],
+ '904':[{'T':1},_tiro(['FOR'],9,_CK('«Athletics» «Large» «Reach»'),[_ok(2,_S('C'),_TP,_F12),_ko({'vai':956})])],
+ '905':[{'T':1},{'scelta':[_op(LB(905,0),_tiro(['INT'],9,_CK('«Deception» «Diplomacy»'),[_ok(2,{'vai':910}),_ko(_TP,{'vai':910})])),_op(LB(905,1),{'vai':910},chiavi=_CK('«Artistry» «Investigation»'))]}],
+ '906':[{'T':1,'k':2},{'scelta':[_op(LB(906,0),{'vai':913},oggetto=_SIG),_op(LB(906,1),_S('J'),{'vai':913}),
+        _op(LB(906,2),_tiro(['CAR'],10,_CK('«Diplomacy» «Intimidation»'),[_ok('C',{'vai':913}),_ko(_TP)])),_op(LB(906,3))]},_F12],
+ '907':[{'T':1},{'scelta':[_op(LB(907,0),{'vai':861},senza_segnalino='qui'),_op(LB(907,1),{'vai':878},**_SQ()),_op(LB(907,2),{'vai':898})]}],
+ '908':_festa(0,8)[:0]+[{'se_chiave':_CK('«Scholarship»'),'vai':911}]+_festa(0,8),
+ '909':[{'T':1},_S('5'),_TP,_V,_F12],
+ '910':[{'T':1},{'scelta':[_op(LB(910,0),{'vai':880},segno='P',oggetto=_MAPPA),_op(LB(910,1),{'vai':885},oggetto=_SIG),_op(LB(910,2),{'vai':890},segno='B'),_op(LB(910,3),{'vai':895}),_op(LB(910,4),_F12)]}],
+ '911':[{'T':1},{'candele':3},{'scelta':[_op(LB(911,0),{'vai':918},chiavi=_CK('«Arcana»')),
+        _op(LB(911,1),_tiro(['INT'],8,_CK('«Diplomacy» «Lore»'),[_ok(2,{'vai':918}),_ko(_TP,_F12)])),
+        _op(LB(911,2),_tiro(['AGI'],10,_CK('«Deception» «Stealth»'),[_ok(2,{'vai':918}),_ko({'vai':956})]))]}],
+ '912':[{'T':1},{'scelta':[_op(LB(912,0),{'vai':915},alt=[{'chiavi':_NOB},{'segno':'8'}]),_op(LB(912,1),{'vai':883},**_SQ()),_op(LB(912,2),{'vai':917}),
+        _op(LB(912,3),{'effetto':'terrore','q':-1},_TP,_F12),_op(LB(912,4),_F12)]}],
+ '913':[{'T':1},_S('10'),_TP,_F12],
+ '914':[{'se_ha':'Scarpe Eleganti','vai':919},{'T':1},_F12],
+ '915':[{'se_segno':['3'],'passi':[{'vai':940}]},{'T':1},{'scelta':[_op(LB(915,0),{'vai':930},missione='qui'),_op(LB(915,1),{'vai':925},segno='P',oggetto=_MAPPA),
+        _op(LB(915,2),{'vai':920},oggetto=_SIG),_op(LB(915,3),{'vai':930},att_min=['DIV',8]),_op(LB(915,4),{'vai':935}),_op(LB(915,5),_F12)]}],
+ '916':[{'T':1},_F12],
+ '917':[{'T':1},{'scelta':[_op(LB(917,0),{'vai':868},senza_segnalino='qui'),_op(LB(917,1),{'vai':878},**_SQ()),_op(LB(917,2),{'vai':848})]}],
+ '918':[{'T':1},_V,_tirocheck(8),{'servitori_ridistribuisci':1},_F12],
+ '919':[{'T':1},{'scelta':[_op(LB(919,0),{'vai':924}),_op(LB(919,1),_F12)]}],
+ '920':[{'T':1},{'scelta':[_op(LB(920,0),_S('3'),segni_tra={'tra':['1','2','4','5','6'],'min':2}),_op(LB(920,1))]},_V,_F12],
+ '921':_festa(0,9),
+ '922':[{'T':1},{'scelta':[_op(LB(922,0),{'vai':866},chiavi=_CK('«Elder» «Leadership»')),_op(LB(922,1),{'vai':934}),_op(LB(922,2),{'vai':815}),_op(LB(922,3),{'vai':927}),_op(LB(922,4),{'vai':932}),_op(LB(922,5),_F12)]}],
+ '923':[{'vai':913}],'926':[{'vai':913}],
+ '924':[{'T':1},{'scelta':[_op(LB(924,0),{'perdi_oggetto':_MAPPA},_S('R'),{'vai':852},oggetto=_MAPPA),_op(LB(924,1),{'vai':929}),_op(LB(924,2),_F12)]}],
+ '925':[{'T':1},{'vai':930}],
+ '927':[{'T':1},{'scelta':[_op(LB(927,0),{'vai':878},**_SQ()),_op(LB(927,1),{'vai':888}),_op(LB(927,2),{'vai':858}),_op(LB(927,3),{'vai':848})]}],
+ '928':_festa(0,10),
+ '929':[{'T':1},_D('5'),{'vai':852}],
+ '930':[{'T':1},{'missione':'qui'},{'scelta':[_op(LB(930,0),{'missione_via':'qui'},_S('3'),oggetto='Draining Dagger'),_op(LB(930,1))]},_V,_F12],
+ '931':[{'se_ha':'Veste Formale','vai':938},{'T':1,'k':1},{'se_segno':['H'],'passi':[{'se_segno':['F'],'non':1,'passi':[{'vai':948}]}]},{'T':1,'k':1},{'vai':941}],
+ '932':[{'T':1},{'scelta':[_op(LB(932,0),{'vai':852}),_op(LB(932,1),_F12)]}],
+ '933':[{'se_chiave':_CK('«Cityborn»'),'vai':936},{'T':1},{'scelta':[
+        _op(LB(933,0),_tiro(['CAR'],10,_CK('«Leadership» «Noble»'),[_ok(1,{'servitori_in':{'n':1,'verso':['Cucina','Sala del Banchetto']}},_TP),_ko(_TP)])),
+        _op(LB(933,1),_tiro(['FOR'],6,_CK('«Large» «Resilience»'),[_ok(3,{'servitori_in':{'n':1,'verso':['Cucina','Sala del Banchetto']}},_TP),_ko({'effetto':'terrore','q':1})])),
+        _op(LB(933,2),_tiro(['AGI'],8,_CK('«Deception» «Sleight of Hand»'),[_ok(2,{'servitori_in':{'n':2,'verso':['Cucina','Sala del Banchetto']}},_TP),_ko(_TP)])),
+        _op(LB(933,3))]},_F12],
+ '934':[{'se_segno':['6'],'passi':[{'vai':939}]},{'se_segno':['D'],'passi':[{'vai':944}]},{'se_segno':['X'],'passi':[{'vai':949}]},{'T':1},{'scelta':[_op(LB(934,0),{'vai':846}),_op(LB(934,1),_F12)]}],
+ '935':[{'T':1},_F12],
+ '936':[{'T':1},{'servitori_in':{'n':2,'verso':['Cucina','Sala del Banchetto']}},_TP,_F12],
+ '937':[{'T':1},{'scelta':[_op(LB(937,0),{'vai':945},senza_segnalino='qui'),_op(LB(937,1),{'vai':893},alt=[{'chiavi':_CK('«Arcana»')},{'senza_segnalino':'qui'}]),_op(LB(937,2),{'vai':903},senza_chiavi=_CK('«Scholarship»')),_op(LB(937,3),{'vai':942}),_op(LB(937,4),_F12)]}],
+ '938':[{'T':1,'k':1},{'se_segno':['H'],'passi':[{'se_segno':['F'],'non':1,'passi':[{'t':[_T6['938'][1]]},{'effetto':'ferita','q':1},{'vai':959}]}]},
+        {'se_segno':['H'],'passi':[{'t':[_T6['938'][2]]},{'effetto':'ferita','q':1},{'vai':959}]},{'se_segno':['H'],'non':1,'passi':[{'se_segno':['F'],'non':1,'passi':[{'t':[_T6['938'][2]]},{'effetto':'ferita','q':1},{'vai':959}]}]},
+        {'t':[_T6['938'][3]]},{'vai':941}],
+ '939':[{'se_ha':'Cerchietto alla Moda','vai':863},{'T':1},_F12],
+ '940':[{'T':1},_F12],
+ '941':[{'T':1},{'vai':852}],
+ '942':[{'T':1},{'scelta':[_op(LB(942,0),{'vai':891},senza_segnalino='qui'),_op(LB(942,1),{'vai':878},**_SQ()),_op(LB(942,2),{'vai':858})]}],
+ '943':[{'se_segno':['N'],'passi':[{'t':['La cameriera non è più in cucina.']},_F12]},{'se_segno':['S'],'passi':[{'vai':946}]},{'T':1},{'scelta':[_op(LB(943,0),{'vai':832}),_op(LB(943,1),{'vai':842}),_op(LB(943,2),_F12)]}],
+ '944':[{'T':1},{'scelta':[_op(LB(944,0),{'perdi_oggetto':_MAPPA},_S('6'),_S('R'),_TP,_V,_F12,oggetto=_MAPPA),_op(LB(944,1),{'vai':833})]}],
+ '945':[{'se_segno':['4'],'passi':[{'vai':864}]},{'T':1},{'se_segno':['N'],'passi':[{'vai':859}]},{'scelta':[_op(LB(945,0),{'vai':834}),_op(LB(945,1),{'vai':839},segno='8'),_op(LB(945,2),{'vai':849},segno='A'),_op(LB(945,3),{'vai':844},oggetto='Veste Formale'),_op(LB(945,4),_F12)]}],
+ '946':[{'T':1},_tiro(['FOR'],9,_CK('«Athletics» «Vigilance»'),[_ok(4,_D('S'),_TP,_F12),_ok(2,_TP,_F12),_ko({'vai':956})])],
+ '947':[{'se_segno':['C'],'passi':[{'vai':841}]},{'T':1},{'scelta':[_op(LB(947,0),{'vai':869},segnalini_in=['Sala del Banchetto',2]),_op(LB(947,1),{'vai':838}),_op(LB(947,2),_F12)]}],
+ '948':[{'T':1},{'se_luogo':'Atrio','passi':[{'effetto':'ferita','q':1}]},{'vai':941}],
+ '949':[{'T':1},{'scelta':[_op(LB(949,0),{'vai':836}),_op(LB(949,1),_F12)]}],
+ '950':[{'se_segno':['8'],'passi':[{'vai':952}]},{'T':1},{'scelta':[
+        _op(LB(950,0),_nob2(_tiro(['AGI'],10,_CK('«Small» «Stealth»'),[_ok(1,{'vai':954}),_ko({'vai':956})]))),
+        _op(LB(950,1),_tiro(['CAR'],8,_CK('«Deception» «Diplomacy»'),[_ok(2,{'vai':954}),_ko({'vai':956})]))]}],
+ '952':[{'T':1},_TP,_F12],
+ '954':[{'servitori_ridistribuisci':0},_F12],
+ '956':[{'T':1},{'scelta':[_op(LB(956,0),{'vai':862}),_op(LB(956,1),{'vai':953})]}],
+})

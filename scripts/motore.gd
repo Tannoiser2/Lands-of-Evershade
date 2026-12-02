@@ -191,8 +191,8 @@ func _voce(n: int):
 			nota("Questa parte dell'Atto 3 non è ancora disponibile: si torna alle Azioni del Foglio 5.")
 			return -5
 		nota("Voce %d non presente in questo Atto." % n)
-		if int(s.get("scheda", 0)) == 11:
-			return -11
+		if int(s.get("scheda", 0)) in [11, 12]:
+			return -int(s["scheda"])
 		return null
 	nota("Voce %d" % n)
 	var r = await _passi(passi)
@@ -202,7 +202,7 @@ func _voce(n: int):
 		return -int(r["foglio"])
 	if r is Dictionary and r.has("fine"):
 		return null
-	if int(s.get("scheda", 0)) in [3, 5, 11]:
+	if int(s.get("scheda", 0)) in [3, 5, 11, 12]:
 		# una voce senza seguito sul Foglio 3: si torna alle Azioni del Foglio
 		buchi.append(n)
 		return -int(s["scheda"])
@@ -408,6 +408,42 @@ func _scelta(opzioni: Array):
 				if quanti < int(rq["segnalini_qui"][0]) or quanti > int(rq["segnalini_qui"][1]):
 					attiva = false
 					perche = "non con %d segnalini in questo spazio" % quanti
+			if rq.has("senza_missione") and s["missioni"].has(_qui(rq["senza_missione"])):
+				attiva = false
+				perche = "c'è già una Missione qui"
+			if rq.has("att_min"):
+				var okm := false
+				for g in vivi():
+					if int(g["att"].get(rq["att_min"][0], 0)) >= int(rq["att_min"][1]):
+						okm = true
+				if not okm:
+					attiva = false
+					perche = "richiede %s %d o più" % [rq["att_min"][0], rq["att_min"][1]]
+			if rq.has("segni_tra"):
+				var cnt := 0
+				for sg in rq["segni_tra"]["tra"]:
+					if s["segni"].has(sg):
+						cnt += 1
+				if cnt < int(rq["segni_tra"]["min"]):
+					attiva = false
+					perche = "servono più sostenitori"
+			if rq.has("segnalini_in") and s["segnalini"].count(rq["segnalini_in"][0]) < int(rq["segnalini_in"][1]):
+				attiva = false
+				perche = "servono più servitori in %s" % rq["segnalini_in"][0]
+			if rq.has("alt"):
+				var una := false
+				for a in rq["alt"]:
+					if a.has("chiavi") and _gruppo_ha(a["chiavi"]):
+						una = true
+					if a.has("oggetto") and _possiede(a["oggetto"]):
+						una = true
+					if a.has("segno") and s["segni"].has(a["segno"]):
+						una = true
+					if a.has("senza_segnalino") and not s["segnalini"].has(_qui(a["senza_segnalino"])):
+						una = true
+				if not una:
+					attiva = false
+					perche = "requisiti non soddisfatti"
 			if rq.has("carta") and _carta_campo(rq["carta"]) == "":
 				attiva = false
 				perche = "richiede la carta %s" % rq["carta"]
@@ -708,7 +744,7 @@ func _muovi_nemico():
 const PASSI2 := ["tempo_imposta", "tempo", "tempo_via", "se_giorni", "se_senza_tempo", "missione", "missione_via", "se_missione", "se_due",
 	"segnalini_via", "brill", "oggetto_casuale", "perde", "ottieni_carta", "se_ha", "se_piu", "se_luogo", "divinum", "pericolo_dado", "se_pericolo",
 	"campo", "campo_carte", "segreto", "segreti", "se_offerte_meno", "offerta", "tiro_div", "tiro_ciascuno", "ferite_divise", "perdi_pf", "cura_ferita",
-	"ora_imposta", "ora", "se_ora", "pista", "brill_succ", "negozio", "vendi", "paga", "dai_oggetto", "se_segnalini_meno", "effetto_senza", "p_se_ha", "perdi_pf_att", "togli_segno", "tmp", "tmp_succ", "perdi_oggetto", "oggetto_unico", "scarta_scelto", "rapido", "dado_mob", "ferita_tiratore", "cunicolo", "cunicolo_vai", "togli_segni", "terrore_senza", "foglio9", "se_oggetto", "cunicolo_azzera", "manuale_p", "viaggio11", "se_uno", "vola11", "segnalini_via_qui", "segnalini_due_se_zero", "se_senza_pericolo", "se_brill_max", "pericoli_sposta", "pericoli", "pericolo_via_qui", "se_pericolo_foglio"]
+	"ora_imposta", "ora", "se_ora", "pista", "brill_succ", "negozio", "vendi", "paga", "dai_oggetto", "se_segnalini_meno", "effetto_senza", "p_se_ha", "perdi_pf_att", "togli_segno", "tmp", "tmp_succ", "perdi_oggetto", "oggetto_unico", "scarta_scelto", "rapido", "dado_mob", "ferita_tiratore", "cunicolo", "cunicolo_vai", "togli_segni", "terrore_senza", "foglio9", "se_oggetto", "cunicolo_azzera", "manuale_p", "viaggio11", "se_uno", "vola11", "se_dado", "gruppo_adiacente", "servitori_raccogli", "se_servitori_qui", "se_servitori_tot", "candele", "servitori_verso", "servitori_muovi", "servitori_ridistribuisci", "servitori_pone", "servitori_in", "segnalini_via_qui", "segnalini_due_se_zero", "se_senza_pericolo", "se_brill_max", "pericoli_sposta", "pericoli", "pericolo_via_qui", "se_pericolo_foglio"]
 
 func _passo2_conosce(p: Dictionary) -> bool:
 	for k in PASSI2:
@@ -824,6 +860,11 @@ func _ora(q: int) -> Variant:
 	return null
 
 func _tempo(q: int) -> void:
+	if int(s.get("candele", -1)) >= 0:
+		s["candele"] = clampi(int(s["candele"]) - q, 0, 9)
+		nota("Il Gettone Tempo avanza: restano %d candele." % s["candele"])
+		aggiornato.emit()
+		return
 	if int(s["giorni"]) < 0:
 		return
 	s["giorni"] = clampi(int(s["giorni"]) - q, 0, 12)
@@ -838,6 +879,7 @@ func _fine_atto(n: int, poi: int):
 	s["gruppo"] = ""
 	s["pericolo"] = ""
 	s["pericoli"] = []
+	s["candele"] = -1
 	s["riposi"] = 0
 	s["segnalini"] = []
 	s["missioni"] = []
@@ -980,6 +1022,49 @@ func _passo2(p: Dictionary):
 			s["segnalini"].append(s["gruppo"])
 			s["segnalini"].append(s["gruppo"])
 			aggiornato.emit()
+	elif p.has("candele"):
+		s["candele"] = int(p["candele"])
+		nota("Gettone Tempo impostato a %d candele." % s["candele"])
+		aggiornato.emit()
+	elif p.has("servitori_verso"):
+		_servitori_verso()
+	elif p.has("servitori_muovi"):
+		await _servitori_muovi(int(p["servitori_muovi"]["n"]), int(p["servitori_muovi"]["k"]))
+	elif p.has("servitori_ridistribuisci"):
+		_servitori_ridistribuisci(int(p["servitori_ridistribuisci"]))
+	elif p.has("servitori_pone"):
+		for l in p["servitori_pone"].keys():
+			for k in int(p["servitori_pone"][l]):
+				s["segnalini"].append(l)
+		aggiornato.emit()
+	elif p.has("servitori_in"):
+		await _servitori_in(int(p["servitori_in"]["n"]), p["servitori_in"]["verso"])
+	elif p.has("se_dado"):
+		var dd := rng.randi_range(1, int(p["se_dado"]["facce"]))
+		nota("Tiro di un D%d: %d." % [p["se_dado"]["facce"], dd])
+		if dd >= int(p["se_dado"]["min"]):
+			return {"vai": p["se_dado"]["vai"]}
+	elif p.has("gruppo_adiacente"):
+		var vic12: Array = Dati.vicini(s["gruppo"], 12)
+		var ops12: Array = vic12.map(func(l): return {"e": l, "luogo": l})
+		var j12 := await chiedi({"tipo": "casella", "titolo": "Spostatevi", "testo": "Toccate uno spazio adiacente.", "opzioni": ops12})
+		s["gruppo"] = vic12[j12]
+		aggiornato.emit()
+	elif p.has("servitori_raccogli"):
+		var qui12: String = s["gruppo"]
+		var nuovi12 := []
+		for l in s["segnalini"]:
+			nuovi12.append(qui12 if Dati.vicini(qui12, 12).has(l) else l)
+		s["segnalini"] = nuovi12
+		aggiornato.emit()
+	elif p.has("se_servitori_qui"):
+		if s["segnalini"].count(s["gruppo"]) >= int(p["se_servitori_qui"]):
+			return await _passi(p["passi"])
+	elif p.has("se_servitori_tot"):
+		var tot12: int = s["segnalini"].size()
+		if p["se_servitori_tot"].has(str(tot12)):
+			return {"vai": int(p["se_servitori_tot"][str(tot12)])}
+		return {"vai": int(p["se_servitori_tot"]["altro"])}
 	elif p.has("se_uno"):
 		if s["segnalini"].count(_qui(p["se_uno"])) == 1:
 			return {"vai": p["vai"]}
@@ -1040,6 +1125,8 @@ func _passo2(p: Dictionary):
 		if n_pg() > 1:
 			return {"vai": p["vai"]}
 	elif p.has("se_luogo"):
+		if s["gruppo"] == p["se_luogo"] and p.has("passi"):
+			return await _passi(p["passi"])
 		if s["gruppo"] == p["se_luogo"]:
 			return {"vai": p["vai"]}
 	elif p.has("divinum"):
@@ -1270,6 +1357,8 @@ func _azione_foglio(n: int):
 		return await _azione_foglio8()
 	if n == 11:
 		return await _azione_foglio11()
+	if n == 12:
+		return await _azione_foglio12()
 	while true:
 		var qui: String = s["gruppo"]
 		if not Dati.LUOGHI3.has(qui):
@@ -1433,6 +1522,127 @@ func _azione_foglio11():
 			aggiornato.emit()
 		else:
 			nota("Le strade sono vuote e silenziose (D10: %d). Non succede nulla." % d10)
+
+## ---------- Foglio 12, il Palazzo ----------
+
+func _dist12(a: String, b: String) -> int:
+	if a == b:
+		return 0
+	var vist := {a: 0}
+	var coda := [a]
+	while not coda.is_empty():
+		var c: String = coda.pop_front()
+		for v in Dati.vicini(c, 12):
+			if not vist.has(v):
+				vist[v] = vist[c] + 1
+				if v == b:
+					return vist[v]
+				coda.append(v)
+	return 99
+
+## Ogni segnalino (servitore) si sposta di uno spazio verso il Gruppo.
+func _servitori_verso() -> void:
+	var qui: String = s["gruppo"]
+	var nuovi := []
+	for l in s["segnalini"]:
+		if l == qui:
+			nuovi.append(l)
+			continue
+		var best: String = l
+		var bd := _dist12(l, qui)
+		for v in Dati.vicini(l, 12):
+			var d := _dist12(v, qui)
+			if d < bd:
+				bd = d
+				best = v
+		nuovi.append(best)
+	s["segnalini"] = nuovi
+	aggiornato.emit()
+
+## Il giocatore sposta n servitori di k spazi (a scelta, scegliendo la destinazione).
+func _servitori_muovi(n: int, k: int) -> void:
+	for t in n:
+		var cand: Array = []
+		for l in s["segnalini"]:
+			if not cand.has(l):
+				cand.append(l)
+		if cand.is_empty():
+			return
+		var ops: Array = cand.map(func(l): return {"e": "%s (%d)" % [l, s["segnalini"].count(l)]})
+		var i := await chiedi({"tipo": "scelta", "titolo": "Servitori", "testo": "Quale segnalino spostate? (%d di %d, di %d spazi)" % [t + 1, n, k], "opzioni": ops})
+		var da: String = cand[i]
+		var dest: String = da
+		for passo in k:
+			var vic: Array = Dati.vicini(dest, 12)
+			var ops2: Array = vic.map(func(l): return {"e": l, "luogo": l})
+			var j := await chiedi({"tipo": "casella", "titolo": "Servitori", "testo": "Toccate lo spazio di arrivo.", "opzioni": ops2})
+			dest = vic[j]
+		s["segnalini"].erase(da)
+		s["segnalini"].append(dest)
+		nota("Un segnalino passa da %s a %s." % [da, dest])
+		aggiornato.emit()
+
+## Sposta n segnalini da qualunque spazio verso la Cucina o la Sala del Banchetto (a scelta).
+func _servitori_in(n: int, verso: Array) -> void:
+	for t in n:
+		var cand: Array = []
+		for l in s["segnalini"]:
+			if not verso.has(l) and not cand.has(l):
+				cand.append(l)
+		if cand.is_empty():
+			return
+		var ops: Array = cand.map(func(l): return {"e": "Da %s" % l})
+		var i := await chiedi({"tipo": "scelta", "titolo": "Servitori", "testo": "Quale segnalino spostate verso %s?" % " o ".join(verso), "opzioni": ops})
+		var dest: String = verso[0]
+		if verso.size() > 1:
+			var k2 := await chiedi({"tipo": "scelta", "titolo": "Destinazione", "testo": "Dove lo mettete?", "opzioni": verso.map(func(l): return {"e": l})})
+			dest = verso[k2]
+		s["segnalini"].erase(cand[i])
+		s["segnalini"].append(dest)
+		aggiornato.emit()
+
+## Raccoglie tutti i segnalini, ne aggiunge 'extra' e li rimette uno alla volta
+## sugli spazi, a partire dal numero di voce più basso.
+func _servitori_ridistribuisci(extra: int) -> void:
+	var tot: int = s["segnalini"].size() + extra
+	var ordine: Array = Dati.LUOGHI12.keys()
+	ordine.sort_custom(func(a, b): return int(Dati.LUOGHI12[a]["v"]) < int(Dati.LUOGHI12[b]["v"]))
+	s["segnalini"] = []
+	for k in tot:
+		s["segnalini"].append(ordine[k % ordine.size()])
+	nota("I servitori si ridistribuiscono nel palazzo.")
+	aggiornato.emit()
+
+func _azione_foglio12():
+	while true:
+		var qui: String = s["gruppo"]
+		if not Dati.LUOGHI12.has(qui):
+			return null
+		if int(s.get("candele", -1)) == 0:
+			nota("L'ultima candela si spegne: succede qualcosa di inatteso alla festa.")
+			s["candele"] = -1
+			return 901
+		var n_qui: int = s["segnalini"].count(qui)
+		var soglia := 3
+		for g in vivi():
+			if not g["chiavi"].has("Noble"):
+				soglia = 2
+		if n_qui >= soglia:
+			nota("Troppi servitori attorno a voi: vi hanno riconosciuti!")
+			return 950
+		var opz := [{"e": "Esplora: leggete la voce di %s" % qui}, {"e": "Muovi: spostate il Gruppo in un altro spazio"}]
+		var i := await chiedi({"tipo": "scelta", "titolo": "Palazzo dell'Accordo", "testo": "Siete in: %s. Servitori qui: %d. Candele: %s. Obiettivo: convincete i patrizi ad appoggiare l'accusa contro Valerius." % [qui, n_qui, str(s.get("candele", -1)) if int(s.get("candele", -1)) >= 0 else "il Tempo non è ancora iniziato"], "opzioni": opz})
+		if i == 0:
+			nota("Azione: Esplora %s." % qui)
+			return Dati.LUOGHI12[qui]["v"]
+		var ops: Array = []
+		for l in Dati.LUOGHI12.keys():
+			ops.append({"e": l, "luogo": l})
+		var j := await chiedi({"tipo": "casella", "titolo": "Muovi", "testo": "Toccate lo spazio di arrivo.", "opzioni": ops})
+		s["gruppo"] = ops[j]["e"]
+		nota("Azione: Muovi verso %s." % s["gruppo"])
+		_servitori_verso()
+		aggiornato.emit()
 
 ## Foglio 8: Viaggia (1 di Tempo senza Fuoco, Luce o Sotterraneo), Viaggio rapido verso uno spazio con segnalino, Riposa.
 func _azione_foglio8():
