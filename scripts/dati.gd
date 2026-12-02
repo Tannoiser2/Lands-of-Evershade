@@ -133,17 +133,17 @@ const ADIACENZE3 := [
 
 ## Foglio 5, «Città di Whitewell»: gli spazi formano un anello; «v» è la voce che si legge con Esplora (0: nessuna).
 const LUOGHI5 := {
-	"Villa di Cazad": {"p": Vector2(0.583, 0.24), "v": 0, "s": ""},
+	"Villa di Cazad": {"p": Vector2(0.593, 0.24), "v": 0, "s": ""},
 	"Area di Raduno": {"p": Vector2(0.69, 0.32), "v": 350, "s": ""},
 	"Piazza": {"p": Vector2(0.78, 0.53), "v": 450, "s": ""},
-	"Ricovero del Marciume Fioco": {"p": Vector2(0.525, 0.69), "v": 500, "s": ""},
+	"Manicomio di Dimrot": {"p": Vector2(0.525, 0.69), "v": 500, "s": ""},
 	"Distretto Squallido": {"p": Vector2(0.267, 0.66), "v": 600, "s": ""},
 	"Magazzini": {"p": Vector2(0.125, 0.52), "v": 550, "s": ""},
 	"Distretto degli Artigiani": {"p": Vector2(0.19, 0.32), "v": 400, "s": ""},
-	"Mercato": {"p": Vector2(0.397, 0.24), "v": 300, "s": ""},
+	"Mercato": {"p": Vector2(0.38, 0.256), "v": 300, "s": ""},
 }
 const ADIACENZE5 := [
-	["Villa di Cazad", "Area di Raduno"], ["Area di Raduno", "Piazza"], ["Piazza", "Ricovero del Marciume Fioco"], ["Ricovero del Marciume Fioco", "Distretto Squallido"],
+	["Villa di Cazad", "Area di Raduno"], ["Area di Raduno", "Piazza"], ["Piazza", "Manicomio di Dimrot"], ["Manicomio di Dimrot", "Distretto Squallido"],
 	["Distretto Squallido", "Magazzini"], ["Magazzini", "Distretto degli Artigiani"], ["Distretto degli Artigiani", "Mercato"], ["Mercato", "Villa di Cazad"],
 ]
 const ORE := ["Mattina", "Mezzogiorno", "Pomeriggio", "Sera", "Notte", "Alba", "Mattina (il giorno dopo)"]
