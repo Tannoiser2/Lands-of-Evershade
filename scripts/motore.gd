@@ -230,7 +230,9 @@ func _passo(p: Dictionary):
 	elif p.has("ancora"):
 		return p
 	elif p.has("se_chiave"):
-		if _gruppo_ha(p["se_chiave"]):
+		if _gruppo_ha(p["se_chiave"]) != p.has("non"):
+			if p.has("passi"):
+				return await _passi(p["passi"])
 			return {"vai": p["vai"]}
 	elif p.has("se_segno"):
 		var ha := false
@@ -427,6 +429,9 @@ func _scelta(opzioni: Array):
 				if cnt < int(rq["segni_tra"]["min"]):
 					attiva = false
 					perche = "servono più sostenitori"
+			if rq.has("segnalini_in_max") and s["segnalini"].count(rq["segnalini_in_max"][0]) > int(rq["segnalini_in_max"][1]):
+				attiva = false
+				perche = "troppi servitori in %s" % rq["segnalini_in_max"][0]
 			if rq.has("segnalini_in") and s["segnalini"].count(rq["segnalini_in"][0]) < int(rq["segnalini_in"][1]):
 				attiva = false
 				perche = "servono più servitori in %s" % rq["segnalini_in"][0]
@@ -744,7 +749,7 @@ func _muovi_nemico():
 const PASSI2 := ["tempo_imposta", "tempo", "tempo_via", "se_giorni", "se_senza_tempo", "missione", "missione_via", "se_missione", "se_due",
 	"segnalini_via", "brill", "oggetto_casuale", "perde", "ottieni_carta", "se_ha", "se_piu", "se_luogo", "divinum", "pericolo_dado", "se_pericolo",
 	"campo", "campo_carte", "segreto", "segreti", "se_offerte_meno", "offerta", "tiro_div", "tiro_ciascuno", "ferite_divise", "perdi_pf", "cura_ferita",
-	"ora_imposta", "ora", "se_ora", "pista", "brill_succ", "negozio", "vendi", "paga", "dai_oggetto", "se_segnalini_meno", "effetto_senza", "p_se_ha", "perdi_pf_att", "togli_segno", "tmp", "tmp_succ", "perdi_oggetto", "oggetto_unico", "scarta_scelto", "rapido", "dado_mob", "ferita_tiratore", "cunicolo", "cunicolo_vai", "togli_segni", "terrore_senza", "foglio9", "se_oggetto", "cunicolo_azzera", "manuale_p", "viaggio11", "se_uno", "vola11", "se_dado", "gruppo_adiacente", "servitori_raccogli", "se_servitori_qui", "se_servitori_tot", "candele", "servitori_verso", "servitori_muovi", "servitori_ridistribuisci", "servitori_pone", "servitori_in", "segnalini_via_qui", "segnalini_due_se_zero", "se_senza_pericolo", "se_brill_max", "pericoli_sposta", "pericoli", "pericolo_via_qui", "se_pericolo_foglio"]
+	"ora_imposta", "ora", "se_ora", "pista", "brill_succ", "negozio", "vendi", "paga", "dai_oggetto", "se_segnalini_meno", "effetto_senza", "p_se_ha", "perdi_pf_att", "togli_segno", "tmp", "tmp_succ", "perdi_oggetto", "oggetto_unico", "scarta_scelto", "rapido", "dado_mob", "ferita_tiratore", "cunicolo", "cunicolo_vai", "togli_segni", "terrore_senza", "foglio9", "se_oggetto", "cunicolo_azzera", "manuale_p", "viaggio11", "se_uno", "vola11", "ter12", "servitori_via", "se_sostegno", "se_dado", "gruppo_adiacente", "servitori_raccogli", "se_servitori_qui", "se_servitori_tot", "candele", "servitori_verso", "servitori_muovi", "servitori_ridistribuisci", "servitori_pone", "servitori_in", "segnalini_via_qui", "segnalini_due_se_zero", "se_senza_pericolo", "se_brill_max", "pericoli_sposta", "pericoli", "pericolo_via_qui", "se_pericolo_foglio"]
 
 func _passo2_conosce(p: Dictionary) -> bool:
 	for k in PASSI2:
@@ -880,6 +885,7 @@ func _fine_atto(n: int, poi: int):
 	s["pericolo"] = ""
 	s["pericoli"] = []
 	s["candele"] = -1
+	s["ter12"] = []
 	s["riposi"] = 0
 	s["segnalini"] = []
 	s["missioni"] = []
@@ -1065,6 +1071,28 @@ func _passo2(p: Dictionary):
 		if p["se_servitori_tot"].has(str(tot12)):
 			return {"vai": int(p["se_servitori_tot"][str(tot12)])}
 		return {"vai": int(p["se_servitori_tot"]["altro"])}
+	elif p.has("ter12"):
+		s["ter12"] = p["ter12"].duplicate()
+		nota("I sostegni %s non contano più." % ", ".join(p["ter12"]))
+	elif p.has("servitori_via"):
+		s["segnalini"] = []
+		aggiornato.emit()
+	elif p.has("se_sostegno"):
+		var ter12: Array = s.get("ter12", [])
+		var disp := 0
+		var marcati := 0
+		for sg in ["1", "2", "3", "4", "5", "6"]:
+			if ter12.has(sg):
+				continue
+			disp += 1
+			if s["segni"].has(sg):
+				marcati += 1
+		nota("Sostegno dei patrizi: %d su %d." % [marcati, disp])
+		if marcati * 2 >= disp:
+			if not s["segni"].has("K"):
+				s["segni"].append("K")
+			return {"vai": int(p["se_sostegno"]["ok"])}
+		return {"vai": int(p["se_sostegno"]["no"])}
 	elif p.has("se_uno"):
 		if s["segnalini"].count(_qui(p["se_uno"])) == 1:
 			return {"vai": p["vai"]}
