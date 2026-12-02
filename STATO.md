@@ -124,3 +124,9 @@ La campagna prosegue dalla fine dell'Atto 1 (voce 85: «Continuate» o «Fermate
 - Traduzioni: tools/libro/tr5_0..5.json; override a mano: tools/mano5.py; test: tests/prova5.gd (60 partite senza errori).
 - DA FARE: Palazzo (393-408, 847-956, Foglio 12 con marcatori-servitori, Tempo Candele, 10 spazi di sostegno ai patrizi), Atto 6 (torre di Valerius 803-809, 815, 817, 824, 829, 957-999; Sala del Trono Foglio 15), poi Ashes of Heavens e Song of Luada.
 - Approssimazioni da verificare giocando: adiacenze Foglio 11 dedotte dalla mappa; voce 541 (tiro per ciascuno semplificato a una Ferita); voci P del Manuale come segnaposto; "Lascia" al Cancello deve andare alla 750.
+
+## Aggiornamento: Palazzo (Foglio 12) e fine Atto 5
+- Foglio 12 implementato: spazi (Atrio, Cucina, Sala del Banchetto, Sala da Ballo, Salotto, Biblioteca, Terrazza), servitori come segnalini, Muovi/Esplora, Gettone Tempo a candele (0 candele -> voce 901), regola 3/2 servitori -> voce 950, sostegni dei patrizi 1-10 come segni, calcolo del sostegno (se_sostegno) per 862/959/872.
+- Voci 393-408 e 815-960 tradotte e codificate (273 voci in data/atto5.json). 393 chiude l'Atto 5 e porta alla 408 (inizio Atto 6).
+- Semplificazioni: il Gruppo si muove unito (non i singoli modelli); la fuga armata dal palazzo (953, Fogli 13/16) è una prova di gruppo che porta a 951 o 955.
+- DA FARE (Atto 6): voci 255-275 e Foglio 14 (palazzo che crolla, serve l'immagine del Foglio 14), torre di Valerius (803-809, 957-958), Sala del Trono (Foglio 15, 960-999), 747 (Archivista fase 2), 750 (Cancello: Lascia). Poi Ashes of Heavens e Song of Luada.
