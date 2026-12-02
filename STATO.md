@@ -117,3 +117,10 @@ La campagna prosegue dalla fine dell'Atto 1 (voce 85: «Continuate» o «Fermate
 - Foglio 9 (portone a rilievi, codice Offerta-Penitenza-Esercizio-Cura dell'orto) e Foglio 10 (Archivista, scheda10.webp è il Foglio 10 reale (Archivio, 9x8 caselle, Mosaico A-D); carte A13-A15 semplificate).
 - Test: `godot --headless --path . -s tests/prova4.gd` (LOE_START=voce, LOE_N=partite): 120 partite arrivano tutte alla voce 800.
 - Da fare: seconda fase Figmento Ritornato (voce 747), Mosaico/Anomalia di Canale/Frenzy, debolezza Luce e resistenza Oscurità del boss, Atto 5 (da 800) e Atto 6.
+
+## Atto 5 — Città in rivolta (Foglio 11), stato al 2 dicembre
+- Motore del Foglio 11 (Esplora/Viaggia/Riposa, modelli Pericolo, Tempo a riposi, voce 432), passi nuovi: pericoli, pericoli_sposta, se_brill_max, viaggio11, vola11, se_uno, segnalini_via_qui, segnalini_due_se_zero, manuale_p.
+- Voci tradotte e codificate: prologo 800-830, 340-344, 370-378, 390-392, 410-447, 460-499, 507-513, 521-522, 530-549, 561-566 (135 voci in data/atto5.json). Fogli originali 5, 9 integrati.
+- Traduzioni: tools/libro/tr5_0..5.json; override a mano: tools/mano5.py; test: tests/prova5.gd (60 partite senza errori).
+- DA FARE: Palazzo (393-408, 847-956, Foglio 12 con marcatori-servitori, Tempo Candele, 10 spazi di sostegno ai patrizi), Atto 6 (torre di Valerius 803-809, 815, 817, 824, 829, 957-999; Sala del Trono Foglio 15), poi Ashes of Heavens e Song of Luada.
+- Approssimazioni da verificare giocando: adiacenze Foglio 11 dedotte dalla mappa; voce 541 (tiro per ciascuno semplificato a una Ferita); voci P del Manuale come segnaposto; "Lascia" al Cancello deve andare alla 750.
