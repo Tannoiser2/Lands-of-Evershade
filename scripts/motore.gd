@@ -708,7 +708,7 @@ func _muovi_nemico():
 const PASSI2 := ["tempo_imposta", "tempo", "tempo_via", "se_giorni", "se_senza_tempo", "missione", "missione_via", "se_missione", "se_due",
 	"segnalini_via", "brill", "oggetto_casuale", "perde", "ottieni_carta", "se_ha", "se_piu", "se_luogo", "divinum", "pericolo_dado", "se_pericolo",
 	"campo", "campo_carte", "segreto", "segreti", "se_offerte_meno", "offerta", "tiro_div", "tiro_ciascuno", "ferite_divise", "perdi_pf", "cura_ferita",
-	"ora_imposta", "ora", "se_ora", "pista", "brill_succ", "negozio", "vendi", "paga", "dai_oggetto", "se_segnalini_meno", "effetto_senza", "p_se_ha", "perdi_pf_att", "togli_segno", "tmp", "tmp_succ", "perdi_oggetto", "oggetto_unico", "scarta_scelto", "rapido", "dado_mob", "ferita_tiratore", "cunicolo", "cunicolo_vai", "togli_segni", "terrore_senza", "foglio9", "se_oggetto", "cunicolo_azzera", "manuale_p", "viaggio11", "se_senza_pericolo", "se_brill_max", "pericoli_sposta", "pericoli", "pericolo_via_qui", "se_pericolo_foglio"]
+	"ora_imposta", "ora", "se_ora", "pista", "brill_succ", "negozio", "vendi", "paga", "dai_oggetto", "se_segnalini_meno", "effetto_senza", "p_se_ha", "perdi_pf_att", "togli_segno", "tmp", "tmp_succ", "perdi_oggetto", "oggetto_unico", "scarta_scelto", "rapido", "dado_mob", "ferita_tiratore", "cunicolo", "cunicolo_vai", "togli_segni", "terrore_senza", "foglio9", "se_oggetto", "cunicolo_azzera", "manuale_p", "viaggio11", "se_uno", "vola11", "segnalini_via_qui", "segnalini_due_se_zero", "se_senza_pericolo", "se_brill_max", "pericoli_sposta", "pericoli", "pericolo_via_qui", "se_pericolo_foglio"]
 
 func _passo2_conosce(p: Dictionary) -> bool:
 	for k in PASSI2:
@@ -970,8 +970,27 @@ func _passo2(p: Dictionary):
 		s["missioni"].erase(_qui(p["missione_via"]))
 		aggiornato.emit()
 	elif p.has("se_missione"):
-		if s["missioni"].has(_qui(p["se_missione"])):
+		if s["missioni"].has(_qui(p["se_missione"])) != p.has("non"):
 			return {"vai": p["vai"]}
+	elif p.has("segnalini_via_qui"):
+		s["segnalini"].erase(s["gruppo"])
+		aggiornato.emit()
+	elif p.has("segnalini_due_se_zero"):
+		if not s["segnalini"].has(s["gruppo"]):
+			s["segnalini"].append(s["gruppo"])
+			s["segnalini"].append(s["gruppo"])
+			aggiornato.emit()
+	elif p.has("se_uno"):
+		if s["segnalini"].count(_qui(p["se_uno"])) == 1:
+			return {"vai": p["vai"]}
+	elif p.has("vola11"):
+		var ops11 := []
+		for l in Dati.LUOGHI11.keys():
+			ops11.append({"e": l, "luogo": l})
+		var j11 := await chiedi({"tipo": "casella", "titolo": "Macchina volante", "testo": "Toccate lo spazio di arrivo.", "opzioni": ops11})
+		s["gruppo"] = ops11[j11]["e"]
+		nota("Il Gruppo atterra in %s." % s["gruppo"])
+		aggiornato.emit()
 	elif p.has("se_due"):
 		if s["segnalini"].count(_qui(p["se_due"])) >= 2:
 			return await _passi(p["passi"])
