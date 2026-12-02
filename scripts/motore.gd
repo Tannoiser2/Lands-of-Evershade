@@ -1341,8 +1341,8 @@ func _azione_foglio8():
 	return null
 
 ## Foglio 9: il portone dell'archivio con otto rilievi; premendone quattro nell'ordine giusto si apre.
-const RILIEVI := [["Offerta", 0], ["Preghiera", 1], ["Cura dell'orto", 2], ["Copiatura", 3], ["Esercizio", 4], ["Pasto", 5], ["Riposo", 6], ["Penitenza", 7]]
-const CODICE_PORTONE := ["Offerta", "Penitenza", "Esercizio", "Cura dell'orto"]
+const RILIEVI := [["Offerta", 0], ["Meditazione", 1], ["Cura", 2], ["Canto", 3], ["Esercizio", 4], ["Abluzioni", 5], ["Studio", 6], ["Penitenza", 7]]
+const CODICE_PORTONE := ["Offerta", "Penitenza", "Esercizio", "Cura"]
 
 func _foglio9():
 	var premuti: Array = []
@@ -1356,7 +1356,7 @@ func _foglio9():
 			ops.append({"e": "Premete «%s» (numero %d)%s" % [r[0], r[1], " - collegato all'albero centrale" if coll else ""]})
 			nomi.append(r[0])
 		ops.append({"e": "Andate via"})
-		var testo := "Otto rilievi quadrati, ognuno con un numero. Premendone quattro la macchina si blocca e suona un allarme. Premuti finora: %s." % (", ".join(premuti) if not premuti.is_empty() else "nessuno")
+		var testo := "Otto rilievi quadrati, ognuno con un numero. Premete «Offerta» e poi tre rilievi diversi: le tre cifre formano il numero di una voce; se la voce non comincia con «Giusto!», il Tempo avanza di 1 e si riprova. Premuti finora: %s." % (", ".join(premuti) if not premuti.is_empty() else "nessuno")
 		var i := await chiedi({"tipo": "scelta", "titolo": "Il portone di ferro", "testo": testo, "opzioni": ops})
 		if i >= nomi.size():
 			return {"foglio": 8}
