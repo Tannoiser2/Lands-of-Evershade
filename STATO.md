@@ -143,7 +143,7 @@ La campagna prosegue dalla fine dell'Atto 1 (voce 85: «Continuate» o «Fermate
 - 999: passo `fine_avventura` (+2 Esp, scarta Terrore/Favori/Condizioni, PF al massimo, scarta gli Oggetti di Whitewell, cancella i segni) e schermata finale.
 - Passi nuovi: `div_piu` (migliora il dado Divinum), `fine_avventura`. Le Imprese (Achievement) sono registrate come segni «Impresa: ...».
 - Test: `LOE_START=961` e `LOE_DEBOLE=1` (Valerius con 3 PF) per provare la vittoria; tutte le partite arrivano a 999.
-- Voce 747: Figmento Ritornato (E17: 8 PF per PG, Armatura 2, Terrore extra) implementato nel motore dello scontro (Foglio 10). Voce 750 (Cancello, Foglio 13) non implementata: manca la scheda.
+- Voce 747: Figmento Ritornato (E17: 8 PF per PG, Armatura 2, Terrore extra) implementato nel motore dello scontro (Foglio 10). Voce 750 (Cancello): uscita dal portone con costo di Tempo, poi mappa del Foglio 8.
 
 ## Fuga dal Palazzo (Fogli 13 e 16, voce 953)
 - Tavolo unico 16x9 (`assets/img/scheda13.webp`, Fogli 16+13 affiancati); Dati.FOGLIO13: caselle chiuse (colonne, statue), vasi, triangoli 1-9 (Guardie), rombi 1-6 (Servitori), uscite, partenza.

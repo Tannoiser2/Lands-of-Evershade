@@ -158,6 +158,7 @@ MANO4={
         _op('Andate via',{'vai':611})]}],
  '736':[{'T':1},{'cunicolo_vai':1,'dest':[737,727]}],
  '737':[{'T':1},{'scelta':[_op('Entrate nella stanza',{'vai':755}),_op('Andate via',{'vai':727})]}],
+ '750':[{'t':['Andate via dal portone. Senza Fuoco, Luce o Sotterraneo il Tempo avanza di 1.']},{'se_chiave':_CK('«Fire» «Light» «Subterranean»'),'non':1,'passi':[{'tempo':1}]},_F8],
  '742':[{'T':1},{'segna':'K'},{'effetto':'esp','q':1},{'vai':722}],
  '753':[{'T':1},{'vai':722}],
  '755':[{'se_segno':['R',_S2],'passi':[{'vai':753}]},{'T':1},{'terrore_senza':_CK('«Arcana» «Scholarship»')},{'combatti':{'foglio':10,'bianchi':1,'neri':3,'vittoria':760,'sconfitta':768}}],

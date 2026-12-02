@@ -1991,7 +1991,7 @@ func _foglio9():
 		var testo := "Otto rilievi quadrati, ognuno con un numero. Premete «Offerta» e poi tre rilievi diversi: le tre cifre formano il numero di una voce; se la voce non comincia con «Giusto!», il Tempo avanza di 1 e si riprova. Premuti finora: %s." % (", ".join(premuti) if not premuti.is_empty() else "nessuno")
 		var i := await chiedi({"tipo": "scelta", "titolo": "Il portone di ferro", "testo": testo, "opzioni": ops})
 		if i >= nomi.size():
-			return {"foglio": 8}
+			return {"vai": 750}
 		premuti.append(nomi[i])
 		if premuti.size() == 4:
 			if premuti == CODICE_PORTONE:
