@@ -312,6 +312,9 @@ func _riprendi(cod: String) -> void:
 	if not (dati is Dictionary):
 		messaggio.text = "Campagna non trovata."
 		return
+	if dati.get("fine_avventura", false):
+		messaggio.text = "Questa campagna ha già concluso l'avventura Into the Whitewell."
+		return
 	if dati.get("finito", false) and int(dati.get("atto", 1)) > 1:
 		messaggio.text = "Questa campagna ha già concluso l'Atto 2: l'Atto 3 non è ancora disponibile."
 		return
@@ -488,11 +491,15 @@ func _stato() -> void:
 				var vivi_e: Array = sc.unita.filter(func(u): return u["tipo"] == "nemico" and u["id"] == e)
 				if e == "barili":
 					d = "barili usati: %d di 4" % sc.barili_bloccati
+				elif e == "valerius2":
+					d = "marcatori: %d" % sc.marcatori
 				elif Dati.NEMICI[e].get("elite", false):
 					d = "PF %d/%d" % [vivi_e[0]["pf"], vivi_e[0]["pfmax"]] if not vivi_e.is_empty() else "sconfitto"
-				elif e == "scagnozzo":
+				elif e == "scagnozzo" or e == "divling":
 					d = "in campo: %d" % vivi_e.size()
-				if e != "salva" and e != "sprone" and e != "barili" and vivi_e.is_empty():
+				elif e == "spinta":
+					d = "marcatori: %d" % sc.spinte
+				if not Dati.NEMICI[e].get("ambiente", false) and vivi_e.is_empty():
 					t.modulate = Color(0.35, 0.35, 0.38)
 			elif e == "assassino":
 				d = "PF %d di %d" % [max(0, sc.pf_assassino), sc.pf_assassino_max]

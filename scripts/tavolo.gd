@@ -106,7 +106,7 @@ func _metti_scheda(n: int) -> void:
 	for k in pedine:
 		pedine[k].queue_free()
 	pedine.clear()
-	var scontro: bool = n == 2 or n == 4 or n == 6 or n == 7 or n == 10
+	var scontro: bool = n == 2 or n == 4 or n == 6 or n == 7 or n == 10 or n == 15
 	bersaglio = Vector3(0, 0, 0.3) if scontro else Vector3(0, 0, -0.6 if n <= 1 else 0.9)
 	distanza = (14.0 if n == 4 or n == 6 or n == 10 else (13.0 if n == 7 else 11.5)) if scontro else (12.5 if n <= 1 else 16.5)
 	imbardata = 0.0
@@ -239,7 +239,7 @@ func aggiorna() -> void:
 	var n: int = int(s.get("scheda", 0))
 	_metti_scheda(n)
 	var voluti := {}   # chiave -> {pos, crea: Callable, giu: bool}
-	if (n == 2 or n == 4 or n == 6 or n == 7 or n == 10) and Motore.scontro != null:
+	if (n == 2 or n == 4 or n == 6 or n == 7 or n == 10 or n == 15) and Motore.scontro != null:
 		var sc = Motore.scontro
 		var alta: float = lato_cella() * 1.05
 		for u in sc.unita:
@@ -251,9 +251,9 @@ func aggiorna() -> void:
 				voluti["pg:" + g["nome"]] = {"pos": p, "giu": u.get("ko", false), "crea": _sagoma.bind("pg_" + g["nome"], alta * 1.05, Dati.COLORI[g["i"]])}
 			elif u["tipo"] == "nemico":
 				if u.has("lettera"):
-					voluti["scagnozzo:" + u["lettera"]] = {"pos": p, "crea": _sagoma.bind("scagnozzo_" + u["lettera"], alta, Color(0.4, 0.3, 0.2))}
+					voluti["scagnozzo:" + u["lettera"]] = {"pos": p, "crea": _sagoma.bind(("divling_" if u["id"] == "divling" else "scagnozzo_") + u["lettera"], alta, Color(0.4, 0.3, 0.2))}
 				else:
-					voluti["nemico:" + u["id"]] = {"pos": p, "crea": _sagoma.bind(u["id"], alta * 1.1, Color(0.5, 0.1, 0.1))}
+					voluti["nemico:" + u["id"]] = {"pos": p, "crea": _sagoma.bind("valerius" if u["id"] == "valerius2" else u["id"], alta * 1.1, Color(0.5, 0.1, 0.1))}
 			elif u["tipo"] == "assassino":
 				voluti["assassino"] = {"pos": p, "crea": _sagoma.bind("assassino", alta * 1.15, Color(0.5, 0.1, 0.1))}
 			else:

@@ -162,6 +162,9 @@ func gioca() -> void:
 		aggiornato.emit()
 	await _salva(s.duplicate(true))
 	in_corso = false
+	if s.get("fine_avventura", false):
+		await chiedi({"tipo": "fine", "titolo": "Into the Whitewell: avventura completata", "testo": "COMPLIMENTI! Avete completato l'Avventura Into the Whitewell.\n\nOgni Personaggio ha ottenuto 2 Esperienza, ha scartato Terrore, Favori e Condizioni, ha recuperato tutti i PF e ha lasciato gli Oggetti di Whitewell. Chi ha un Avanzamento può applicarlo. Quando siete pronti, continuate con un'Avventura Avanzata.\n\nGrazie per aver giocato!", "opzioni": [{"e": "Torna al menu"}]})
+		return
 	var fatto: int = int(s["atto"]) - 1
 	if int(s["atto"]) == 3 and int(s["voce"]) != 90:
 		await chiedi({"tipo": "fine", "titolo": "Atto 3 in corso", "testo": "Il resto dell'Atto 3 non è ancora disponibile. La campagna è salvata con il codice %s e riprenderà da qui." % codice, "opzioni": [{"e": "Torna al menu"}]})
@@ -751,7 +754,7 @@ func _muovi_nemico():
 const PASSI2 := ["tempo_imposta", "tempo", "tempo_via", "se_giorni", "se_senza_tempo", "missione", "missione_via", "se_missione", "se_due",
 	"segnalini_via", "brill", "oggetto_casuale", "perde", "ottieni_carta", "se_ha", "se_piu", "se_luogo", "divinum", "pericolo_dado", "se_pericolo",
 	"campo", "campo_carte", "segreto", "segreti", "se_offerte_meno", "offerta", "tiro_div", "tiro_ciascuno", "ferite_divise", "perdi_pf", "cura_ferita",
-	"ora_imposta", "ora", "se_ora", "pista", "brill_succ", "negozio", "vendi", "paga", "dai_oggetto", "se_segnalini_meno", "effetto_senza", "p_se_ha", "perdi_pf_att", "togli_segno", "tmp", "tmp_succ", "perdi_oggetto", "oggetto_unico", "scarta_scelto", "rapido", "dado_mob", "ferita_tiratore", "cunicolo", "cunicolo_vai", "togli_segni", "terrore_senza", "foglio9", "se_oggetto", "cunicolo_azzera", "manuale_p", "viaggio11", "se_uno", "vola11", "ter12", "servitori_via", "se_sostegno", "se_dado", "gruppo_adiacente", "servitori_raccogli", "se_servitori_qui", "se_servitori_tot", "candele", "servitori_verso", "servitori_muovi", "servitori_ridistribuisci", "servitori_pone", "servitori_in", "segnalini_via_qui", "segnalini_due_se_zero", "se_senza_pericolo", "se_brill_max", "pericoli_sposta", "pericoli", "pericolo_via_qui", "se_pericolo_foglio", "setup14", "sopr_pool", "sopr_pool_chiedi", "sopr_perdi", "vuoto_qui", "se_vuoto_qui", "bordo_apri", "gruppo_oltre", "collisione14", "crolla14", "se_sopr_tot"]
+	"ora_imposta", "ora", "se_ora", "pista", "brill_succ", "negozio", "vendi", "paga", "dai_oggetto", "se_segnalini_meno", "effetto_senza", "p_se_ha", "perdi_pf_att", "togli_segno", "tmp", "tmp_succ", "perdi_oggetto", "oggetto_unico", "scarta_scelto", "rapido", "dado_mob", "ferita_tiratore", "cunicolo", "cunicolo_vai", "togli_segni", "terrore_senza", "foglio9", "se_oggetto", "cunicolo_azzera", "manuale_p", "viaggio11", "se_uno", "vola11", "ter12", "servitori_via", "se_sostegno", "se_dado", "gruppo_adiacente", "servitori_raccogli", "se_servitori_qui", "se_servitori_tot", "candele", "servitori_verso", "servitori_muovi", "servitori_ridistribuisci", "servitori_pone", "servitori_in", "segnalini_via_qui", "segnalini_due_se_zero", "se_senza_pericolo", "se_brill_max", "pericoli_sposta", "pericoli", "pericolo_via_qui", "se_pericolo_foglio", "setup14", "sopr_pool", "sopr_pool_chiedi", "sopr_perdi", "vuoto_qui", "se_vuoto_qui", "bordo_apri", "gruppo_oltre", "collisione14", "crolla14", "se_sopr_tot", "div_piu", "fine_avventura"]
 
 func _passo2_conosce(p: Dictionary) -> bool:
 	for k in PASSI2:
@@ -1034,6 +1037,25 @@ func _passo2(p: Dictionary):
 			s["segnalini"].append(s["gruppo"])
 			s["segnalini"].append(s["gruppo"])
 			aggiornato.emit()
+	elif p.has("div_piu"):
+		for g in vivi():
+			for k in int(p["div_piu"]):
+				_migliora_divinum(g)
+	elif p.has("fine_avventura"):
+		for g in vivi():
+			await effetto(g, "esp", 2)
+			g["terrore"] = 0
+			g["favori"] = 0
+			g["ferite"] = 0
+			g["traumi"] = 0
+			g["pf"] = g["pfmax"]
+			for o in ["Mappa Vestigiale", "Berretto di Pelliccia Cerimoniale", "Cerchietto alla Moda", "Veste Formale", "Scarpe Eleganti", "Insegne Preziose"]:
+				g["zaino"].erase(o)
+		s["segni"] = []
+		s["fine_avventura"] = true
+		s["finito"] = true
+		aggiornato.emit()
+		return {"fine": 1}
 	elif p.has("setup14"):
 		_setup14(int(p["setup14"]))
 	elif p.has("sopr_pool"):

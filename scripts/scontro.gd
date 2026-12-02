@@ -29,6 +29,14 @@ var elite_ids: Array = ["canaglia", "capo"]
 var barili_bloccati := 0
 var casse_usate: Array = []
 var gettone = null         # casella del segnalino Effetto Nemico (Salva di Frecce)
+var trono := false         # Foglio 15, Sala del Trono
+var fase2 := false         # Valerius sconfitto: bisogna resistere finché si calma
+var marcatori := 0         # marcatori sulla carta Valerius Sconfitto
+var spinte := 0            # marcatori sulla carta Spinta di Forza
+var celle_minion: Array = []
+var celle_cerchi: Array = []
+var danno_pericolo := 5
+var da_fase2 = null        # Valerius è a 0 PF: la fase 2 comincia al prossimo punto sicuro
 
 func _init(motore, c: Dictionary) -> void:
 	m = motore
@@ -41,7 +49,7 @@ func in_piedi() -> Array:
 	return unita.filter(func(u): return u["tipo"] == "pg" and not u.get("ko", false))
 
 func nemici() -> Array:
-	return unita.filter(func(u): return u["tipo"] != "pg")
+	return unita.filter(func(u): return u["tipo"] != "pg" and u.get("id", "") != "valerius2")
 
 func a_cella(c: Vector2i):
 	for u in unita:
@@ -112,6 +120,11 @@ func esegui() -> bool:
 			var esito_g = await _round()
 			if esito_g != null:
 				return esito_g
+			if trono and fase2:
+				marcatori -= 1
+				m.nota("Fine del Round: Valerius si calma un poco (marcatori %d)." % marcatori)
+				if marcatori <= 0:
+					return true
 	pf_assassino_max = 6 * c
 	pf_assassino = max(1, pf_assassino_max - int(cfg.get("riduci", 0)))
 	unita.append({"tipo": "assassino", "cella": Dati.CELLA_ASSASSINO, "pf": pf_assassino})
@@ -138,7 +151,10 @@ func esegui() -> bool:
 
 func _finito():
 	if generico:
-		if int(cfg["foglio"]) in [6, 10]:
+		if trono:
+			if fase2 and marcatori <= 0:
+				return true
+		elif int(cfg["foglio"]) in [6, 10]:
 			if unita.filter(func(u): return u["tipo"] == "nemico" and elite_ids.has(u["id"])).is_empty():
 				return true
 		elif nemici().is_empty():
@@ -180,12 +196,16 @@ func _round():
 			if nemici_attivi.size() >= linea.size():
 				break
 			await _attiva_nemico(linea[nemici_attivi.size()])
+		if da_fase2 != null:
+			await _inizia_fase2(da_fase2)
 		var f = _finito()
 		if f != null:
 			return f
 	# chi non si è ancora attivato si attiva ora, da sinistra a destra
 	while nemici_attivi.size() < linea.size():
 		await _attiva_nemico(linea[nemici_attivi.size()])
+		if da_fase2 != null:
+			await _inizia_fase2(da_fase2)
 		var f = _finito()
 		if f != null:
 			return f
@@ -194,6 +214,8 @@ func _round():
 		if resto.is_empty():
 			break
 		await _attiva_scelto(resto)
+		if da_fase2 != null:
+			await _inizia_fase2(da_fase2)
 		var f = _finito()
 		if f != null:
 			return f
@@ -226,6 +248,8 @@ func _attiva_pg(u: Dictionary) -> void:
 	var azioni := 2
 	var divinum_usato := false
 	while azioni > 0 and not u.get("ko", false) and _finito() == null:
+		if da_fase2 != null:
+			await _inizia_fase2(da_fase2)
 		var ops := []
 		var cosa := []
 		var mosse := raggiungibili(u["cella"], g["mob"], func(x): return x["tipo"] != "pg")
@@ -247,6 +271,14 @@ func _attiva_pg(u: Dictionary) -> void:
 			cosa.append("spingi")
 			ops.append({"e": "Tagliare la catena (solo a distanza; AGI, difficoltà 11, +2 dadi con Tiro: con 3 successi una piattaforma precipita, con 1 oscilla)", "attiva": g["arma"] == "distanza" and tagliate < 2})
 			cosa.append("catena")
+		if trono:
+			var qui_trono: bool = u["cella"] == Dati.FOGLIO15["trono"]
+			ops.append({"e": "Sedersi sul Trono (INT, difficoltà 10: il Trono scotta)", "attiva": qui_trono})
+			cosa.append("trono")
+			if fase2:
+				var v2: Array = unita.filter(func(x): return x.get("id", "") == "valerius2" and dist(x["cella"], u["cella"]) <= 1)
+				ops.append({"e": "Immobilizzare Valerius (FOR o AGI, difficoltà 8: con 2 successi togliete un marcatore)", "attiva": not v2.is_empty()})
+				cosa.append("blocca")
 		if generico and int(cfg["foglio"]) == 6:
 			var puo: bool = not Dati.FOGLIO6["casse"].filter(func(c): return not casse_usate.has(c) and dist(c, u["cella"]) <= 1 and not nemici().filter(func(n): return n["tipo"] == "nemico" and dist(n["cella"], c) <= 1).is_empty()).is_empty()
 			ops.append({"e": "Rovesciare le Casse (FOR, difficoltà 10: danni pari ai successi più 3 a un Nemico accanto a una cassa vicina)", "attiva": puo})
@@ -274,6 +306,10 @@ func _attiva_pg(u: Dictionary) -> void:
 			await _spingi_nemico(u)
 		elif a == "catena":
 			await _taglia_catena(u)
+		elif a == "trono":
+			await _siedi_trono(u)
+		elif a == "blocca":
+			await _blocca_valerius(u)
 		elif a == "casse":
 			await _rovescia_casse(u)
 		elif a == "divinum":
@@ -316,8 +352,8 @@ func _sposta(u: Dictionary, a: Vector2i) -> void:
 	u["cella"] = a
 	if u["tipo"] == "pg" and pericolose.has(a):
 		var g: Dictionary = u["pg"]
-		g["pf"] = max(0, g["pf"] - 5)
-		m.nota("%s attraversa un'asse pericolante e perde 5 PF (%d PF)." % [g["nome"], g["pf"]])
+		g["pf"] = max(0, g["pf"] - danno_pericolo)
+		m.nota("%s entra in uno spazio pericoloso e perde %d PF (%d PF)." % [g["nome"], danno_pericolo, g["pf"]])
 		if g["pf"] <= 0:
 			u["ko"] = true
 			g["fato"] = min(10, g["fato"] + 1)
@@ -356,7 +392,7 @@ func _nome(u: Dictionary) -> String:
 	if u["tipo"] == "pg":
 		return u["pg"]["nome"]
 	if u["tipo"] == "nemico":
-		return Dati.NEMICI[u["id"]]["nome"] if not u.has("lettera") else "Scagnozzo %s" % u["lettera"]
+		return Dati.NEMICI[u["id"]]["nome"] if not u.has("lettera") else ("Divling %s" if u["id"] == "divling" else "Scagnozzo %s") % u["lettera"]
 	if u["tipo"] == "ambiente":
 		return "Salva di Frecce"
 	return "Assassino" if u["tipo"] == "assassino" else "Melmoso %s" % u["lettera"]
@@ -418,6 +454,9 @@ func _armatura(n: Dictionary) -> int:
 	return int(ceil(m.n_pg() / 2.0)) if str(a) == "meta" else int(a)
 
 func _ferisci_nemico(u: Dictionary, n: Dictionary, danni: int, divinum := false, ignora := false) -> void:
+	if divinum and n.get("id", "") == "valerius":
+		danni = max(0, danni - 3)
+		m.nota("Valerius resiste al Divinum: 3 danni in meno.")
 	if coperto(n["cella"], u["cella"]):
 		danni = max(0, danni - 2)
 		m.nota("%s è in copertura: 2 danni in meno." % _nome(n))
@@ -429,7 +468,11 @@ func _ferisci_nemico(u: Dictionary, n: Dictionary, danni: int, divinum := false,
 	m.nota("%s infligge %d danni a %s." % [u["pg"]["nome"], danni, _nome(n)])
 	if n["tipo"] == "nemico":
 		n["pf"] = int(n["pf"]) - danni
-		if n["pf"] <= 0:
+		if n["pf"] <= 0 and n["id"] == "valerius" and trono and not fase2:
+			m.nota("Valerius è sconfitto... ma non è finita.")
+			n["pf"] = 0
+			da_fase2 = n
+		elif n["pf"] <= 0:
 			unita.erase(n)
 			m.nota("%s è sconfitto." % _nome(n))
 	elif n["tipo"] == "assassino":
@@ -518,7 +561,8 @@ func _assassino(x: Dictionary) -> void:
 	carta_assassino = 1 - carta_assassino
 	var passi := 4 if seconda else 2
 	var b := _piu_vicino(x["cella"])
-	var mosse := raggiungibili(x["cella"], passi, func(k): return k["tipo"] == "pg")
+	var boss: bool = x.get("id", "") == "valerius" or x.get("id", "") == "valerius2"
+	var mosse := raggiungibili(x["cella"], passi, func(k): return k["tipo"] == "pg" and not boss)
 	var best: Vector2i = x["cella"]
 	var bd := dist(b["cella"], x["cella"])
 	for c in mosse:
@@ -636,7 +680,8 @@ func _prepara_generico() -> void:
 	var magazzino: bool = int(cfg["foglio"]) == 6
 	var discesa: bool = int(cfg["foglio"]) == 7
 	var archivio: bool = int(cfg["foglio"]) == 10
-	var f: Dictionary = Dati.FOGLIO10 if archivio else (Dati.FOGLIO6 if magazzino else (Dati.FOGLIO7 if discesa else Dati.FOGLIO4))
+	trono = int(cfg["foglio"]) == 15
+	var f: Dictionary = Dati.FOGLIO15 if trono else Dati.FOGLIO10 if archivio else (Dati.FOGLIO6 if magazzino else (Dati.FOGLIO7 if discesa else Dati.FOGLIO4))
 	if discesa:
 		vuoti = f["vuoti"].duplicate()
 		pericolose = []
@@ -653,11 +698,19 @@ func _prepara_generico() -> void:
 	var ids := ["canaglia", "mago"] if (magazzino or discesa) else ["canaglia", "capo"]
 	if archivio:
 		ids = ["archivista"]
+	if trono:
+		ids = ["valerius"]
+		danno_pericolo = 8
+		pericolose = f["pericolose"].duplicate()
+		celle_minion = f["triangoli"].duplicate()
+		celle_cerchi = f["gruppo"].duplicate()
 	elite_ids = ids
 	for k in ids.size():
 		var d: Dictionary = Dati.NEMICI[ids[k]]
 		var extra: int = 5 if discesa else 0
 		var pf: int = max(1, int(d["pf_c"]) * c - int(cfg.get("riduci", 0)) + extra)
+		if OS.get_environment("LOE_DEBOLE") != "" and ids[k] == "valerius":
+			pf = 3
 		unita.append({"tipo": "nemico", "id": ids[k], "cella": capi[k], "pf": pf, "pfmax": int(d["pf_c"]) * c + extra})
 		mazzi[ids[k]] = []
 	var lettere := "ABCDEF"
@@ -666,20 +719,28 @@ func _prepara_generico() -> void:
 		n_scag = min(6, _meta() + 3)
 	if archivio:
 		n_scag = min(6, c + 2)
+	if trono:
+		n_scag = min(6, c + 1)
+	var minion := "divling" if trono else "scagnozzo"
 	for k in n_scag:
-		unita.append({"tipo": "nemico", "id": "scagnozzo", "cella": tri[k], "pf": 1, "pfmax": 1, "lettera": lettere[k]})
+		unita.append({"tipo": "nemico", "id": minion, "cella": tri[k], "pf": 1, "pfmax": 1, "lettera": lettere[k]})
 	linea = ids.duplicate()
 	if magazzino:
 		barili_bloccati = int(cfg.get("barili_bloccati", 0))
 		casse_usate = []
 		gettone = null
-	elif not archivio and cfg.get("salva", true):
+	elif not archivio and not trono and cfg.get("salva", true):
 		linea.append("salva")
 		gettone = f["effetto"]
-	linea.append("scagnozzo")
+	if trono:
+		linea = ["divling", "valerius", "spinta"]
+		if c >= 4:
+			linea.append("frenesia")
+	else:
+		linea.append("scagnozzo")
 	if magazzino:
 		linea.append("barili")
-	if c >= 4:
+	if c >= 4 and not trono:
 		linea.append("sprone")
 	cfg["bianchi"] = int(cfg.get("bianchi", 1)) + int(cfg.get("bianchi_piu", 0))
 	cfg["neri"] = int(cfg.get("neri", 2)) + int(cfg.get("neri_piu", 0))
@@ -690,7 +751,9 @@ func _prepara_generico() -> void:
 			"opzioni": libere.map(func(x): return {"e": "Colonna %d, riga %d" % [x.x + 1, x.y + 1], "cella": x})})
 		unita.append({"tipo": "pg", "pg": g, "cella": libere[i]})
 		m.aggiornato.emit()
-	if archivio:
+	if trono:
+		m.nota("Inizia il Combattimento: Valerius Oldenbah e %d Divling Sovraccarichi." % n_scag)
+	elif archivio:
 		m.nota("Inizia il Combattimento: %s e %d Piccoli Vestigiali." % [Dati.NEMICI[ids[0]]["nome"], n_scag])
 	else:
 		m.nota("Inizia il Combattimento: %s, %s e %d Scagnozzi." % [Dati.NEMICI[ids[0]]["nome"], Dati.NEMICI[ids[1]]["nome"], n_scag])
@@ -738,13 +801,22 @@ func _attiva_generico(carta: String) -> void:
 	if carta == "barili":
 		await _barili()
 		return
-	if carta == "scagnozzo":
-		var ms: Array = unita.filter(func(x): return x["tipo"] == "nemico" and x["id"] == "scagnozzo")
+	if carta == "scagnozzo" or carta == "divling":
+		var ms: Array = unita.filter(func(x): return x["tipo"] == "nemico" and x["id"] == carta)
 		ms.sort_custom(func(a, b): return a["lettera"] < b["lettera"])
 		for x in ms:
 			if in_piedi().is_empty():
 				return
-			await _esegui_carta(x, "A12")
+			await _esegui_carta(x, Dati.NEMICI[carta]["mazzo"][0])
+		return
+	if carta == "spinta":
+		spinte += 1
+		m.nota("Spinta di Forza: %d marcatori sulla carta, tutti i Personaggi vengono spinti a sud di %d." % [spinte, spinte])
+		_spingi_tutti("S", spinte)
+		return
+	if carta == "frenesia":
+		m.nota("Frenesia: il Boss si attiva di nuovo.")
+		await _attiva_elite("valerius2" if fase2 else "valerius")
 		return
 	await _attiva_elite(carta)
 
@@ -754,6 +826,8 @@ func _attiva_elite(id: String) -> void:
 		return
 	if mazzi[id].is_empty():
 		mazzi[id] = Dati.NEMICI[id]["mazzo"].duplicate()
+		if id == "valerius" and m._possiede("Draining Dagger"):
+			mazzi[id].erase("A23")
 	var c: String = mazzi[id].pop_at(m.rng.randi() % mazzi[id].size())
 	ultima_carta[id] = c
 	m.nota("%s rivela la carta di Attivazione %s." % [Dati.NEMICI[id]["nome"], c])
@@ -795,6 +869,11 @@ func _esegui_carta(x: Dictionary, carta: String) -> void:
 					for k in int(az.get("terrore", 0)):
 						await m.terrore(g2)
 			m.aggiornato.emit()
+		elif az.has("spingi"):
+			m.nota("%s: ogni Personaggio viene spinto di %d verso %s." % [az["nome"], int(az["spingi"][1]), az["spingi"][0]])
+			_spingi_tutti(az["spingi"][0], int(az["spingi"][1]))
+		elif az.has("evoca"):
+			_evoca(x, _meta() + int(az["evoca"][0]), az["evoca"][1])
 		elif az.has("att"):
 			await _attacco_nemico(x, az["att"])
 
@@ -834,6 +913,8 @@ func _attacco_nemico(x: Dictionary, a: Dictionary) -> void:
 		var danni := _danni(a)
 		if a.has("grande") and t["pg"]["chiavi"].has("Grande"):
 			danni += int(a["grande"])
+		if a.has("piccolo") and t["pg"]["chiavi"].has("Piccolo"):
+			danni += int(a["piccolo"])
 		var dov: Vector2i = t["cella"]
 		await _colpisci(x, t, danni, diff, "%s di %s" % [a["nome"], _nome(x)])
 		if a.has("terrore") and not t.get("ko", false):
@@ -856,6 +937,87 @@ func _attacco_nemico(x: Dictionary, a: Dictionary) -> void:
 		if a.has("spinta") and not t.get("ko", false):
 			m.nota("%s viene spinto indietro." % t["pg"]["nome"])
 			_spingi(t, dov - x["cella"], int(a["spinta"]))
+
+## ---------- Sala del Trono (Foglio 15) ----------
+
+func _spingi_tutti(dir: String, n: int) -> void:
+	var v := {"N": Vector2i(0, -1), "S": Vector2i(0, 1), "E": Vector2i(1, 0), "O": Vector2i(-1, 0)}[dir] as Vector2i
+	var lista: Array = in_piedi()
+	# chi sta più avanti nella direzione della spinta si muove per primo
+	lista.sort_custom(func(a, b): return (a["cella"].x * v.x + a["cella"].y * v.y) > (b["cella"].x * v.x + b["cella"].y * v.y))
+	for t in lista:
+		_spingi(t, v, n)
+
+func _libera_lettera() -> String:
+	for L in "ABCDEF":
+		if unita.filter(func(u): return u.get("id", "") == "divling" and u.get("lettera", "") == L).is_empty():
+			return L
+	return ""
+
+func _evoca(x: Dictionary, quanti: int, dove: String) -> void:
+	var cand: Array = (celle_minion if dove == "triangoli" else celle_cerchi).filter(func(c): return a_cella(c) == null)
+	if dove == "triangoli":
+		cand.sort_custom(func(a, b): return dist(a, x["cella"]) < dist(b, x["cella"]))
+	var fatti := 0
+	for c in cand:
+		if fatti >= quanti:
+			break
+		var L := _libera_lettera()
+		if L == "":
+			break
+		unita.append({"tipo": "nemico", "id": "divling", "cella": c, "pf": 1, "pfmax": 1, "lettera": L})
+		fatti += 1
+	m.nota("%d Divling Sovraccarichi compaiono sul Foglio." % fatti)
+	m.aggiornato.emit()
+
+func _inizia_fase2(v: Dictionary) -> void:
+	da_fase2 = null
+	fase2 = true
+	var cella: Vector2i = v["cella"]
+	unita.erase(v)
+	unita.append({"tipo": "nemico", "id": "valerius2", "cella": cella, "pf": 99, "pfmax": 99})
+	mazzi["valerius2"] = []
+	linea = linea.map(func(e): return "valerius2" if e == "valerius" else e)
+	elite_ids = ["valerius2"]
+	marcatori = m.n_pg()
+	for t in cfg.get("testo2", []):
+		await m.chiedi({"tipo": "leggi", "titolo": "Valerius è a terra", "testo": t, "opzioni": [{"e": "Continua"}]})
+	_evoca(unita[-1], m.n_pg() + 1, "cerchi")
+	m.nota("Nuovo obiettivo: resistere finché i poteri di Valerius si calmano (%d marcatori)." % marcatori)
+	m.aggiornato.emit()
+
+## Immobilizzare Valerius Sconfitto (azione R02).
+func _blocca_valerius(u: Dictionary) -> void:
+	var g: Dictionary = u["pg"]
+	var n_div: int = unita.filter(func(x): return x.get("id", "") == "divling").size()
+	var r: Dictionary = await m.tira({"chi": g, "att": ["FOR", "AGI"], "diff": 8, "bonus": [{"q": 1, "chiavi": ["Atletica", "Divinum"]}], "extra": -n_div, "soglia": 2,
+		"titolo": "Immobilizzare Valerius: FOR o AGI, difficoltà 8, +1 dado con Atletica o Divinum, -1 dado per ogni Divling sul Foglio. Con 2 successi togliete 1 marcatore; altrimenti 1 Terrore.",
+		"supporti": _supporti(u, false)})
+	if r["succ"] >= 2:
+		marcatori = max(0, marcatori - 1)
+		m.nota("Valerius è bloccato: marcatori rimasti %d." % marcatori)
+	elif r["succ"] == 0:
+		await m.terrore(g)
+
+## Sedersi sul Trono (voce 965).
+func _siedi_trono(u: Dictionary) -> void:
+	var g: Dictionary = u["pg"]
+	await m.chiedi({"tipo": "leggi", "titolo": "Il Trono", "testo": cfg.get("testo965", "Vi sedete sul Trono."), "opzioni": [{"e": "Continua"}]})
+	var r: Dictionary = await m.tira({"chi": g, "att": ["INT"], "diff": 10, "bonus": [{"q": 1, "chiavi": ["Splendore", "Forestiero", "Tempra"]}], "soglia": 2,
+		"titolo": "Il Trono: INT, difficoltà 10, +1 dado con Splendore, Forestiero o Tempra. Con 2 successi vi spostate di 1 casella; altrimenti l'energia vi incenerisce."})
+	if r["succ"] >= 2:
+		var celle := raggiungibili(u["cella"], 1, func(x): return true).keys()
+		if not celle.is_empty():
+			var j: int = await m.chiedi({"tipo": "casella", "titolo": "Spostatevi di 1", "testo": "Toccate la casella di arrivo.",
+				"opzioni": celle.map(func(x): return {"e": "Colonna %d, riga %d" % [x.x + 1, x.y + 1], "cella": x}), "attivo": g["nome"]})
+			_sposta(u, celle[j])
+	else:
+		g["pf"] = 0
+		u["ko"] = true
+		g["fato"] = min(10, g["fato"] + 1)
+		g["ferite"] += 1
+		m.nota("L'energia del Trono incenerisce %s: perde tutti i PF." % g["nome"])
+	m.aggiornato.emit()
 
 ## Salva di Frecce: colpisce chi è entro 2 caselle dal segnalino Effetto, che poi va accanto a chi mostra più lune.
 func _salva_di_frecce() -> void:

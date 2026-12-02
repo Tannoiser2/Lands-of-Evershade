@@ -386,3 +386,65 @@ MANO5.update({
  '331':[{'se_vuoto_qui':321},_t14(331),{'scelta':[_LEAVE(),_op('Aiutate la medica',_tiro(['INT'],10,_CK('«Alchemy» «Medicine» «Survival»'),[
         _ok(2,{'scelta':[_op('Aggiungete 2 Sopravvissuti alla riserva',{'sopr_pool':2}),_op('Ogni Personaggio scarta 1 Ferita',{'effetto':'scarta_condizione'})]},_VUOTO),_ko(_VUOTO)]))]},_F14],
 })
+
+# ---- Torre, Sala del Trono ed epilogo (803-999) ----
+_T10=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'libro','tr5_10.json')))
+def _k10(n): return len(_T10[str(n)])
+def _t10(n): return {'T':1,'k':_k10(n)}
+_RIPOSA=lambda: _op('Riposate',{'vai':804},segno='B')
+_SU=lambda: _op('Salite al piano di sopra',{'vai':961})
+_GIU=lambda e: _op(e,{'vai':806})
+_IJ=[{'togli_segno':'IJ'},{'se_segno':['I'],'non':1,'passi':[{'segna':'IJ'}]},{'se_segno':['J'],'non':1,'passi':[{'segna':'IJ'}]}]
+_AX=lambda n:{'segna':n}
+_DIV1={'div_piu':1}
+_DIV2={'div_piu':2}
+_ESP=lambda q:{'effetto':'esp','q':q}
+MANO5.update({
+ '803':[_t10(803),{'vai':961}],
+ '804':[_t10(804),{'segna':'B'},{'campo':1},{'se_segno':['M','A'],'passi':[{'vai':809}]},{'vai':806}],
+ '805':[_t10(805),{'T':1,'k':3},{'togli_segno':'A'},{'togli_segno':'B'},{'togli_segno':'C'},{'vai':806}],
+ '806':[_t10(806),{'scelta':[_RIPOSA(),_op('Esplorate la villa',{'vai':807}),_SU()]}],
+ '807':[_t10(807),{'scelta':[
+        _op('Usate il pugnale di Valerius per aprire la porta segreta',{'vai':808},oggetto='Draining Dagger'),
+        _op('Provate a scassinare la serratura',_tiro(['AGI'],10,_CK('«Engineering» «Sleight of Hand» «Subterranean»'),[_ok(1,{'vai':808}),_ko({'vai':803})])),
+        _op('Ignorate la porta e andate via',{'vai':806})]}],
+ '808':[_t10(808),{'segna':'A'},_ESP(1),{'vai':809}],
+ '809':[_t10(809),{'scelta':[_SU(),_RIPOSA()]}],
+ '961':[_t10(961),{'scheda':15},{'combatti':{'foglio':15,'bianchi':1,'neri':3,'vittoria':966,'sconfitta':967,'testo2':_T10['960'],'testo965':_T10['965'],'testo962':_T10['962']}}],
+ '966':[_t10(966),{'oggetto_casuale':1},{'vai':975}],
+ '967':[_t10(967),{'se_segno':['M','K'],'passi':[{'vai':970}]},{'vai':978}],
+ '968':[{'T':1,'k':1},{'tiro':{'att':['CAR'],'diff':10,'bonus':[{'q':1,'chiavi':_CK('«Diplomacy» «Intimidation»')}],'esiti':[_ok(3,{'vai':969}),_ko({'vai':971})]}}],
+ '969':[_t10(969),_DIV2,{'vai':995}],
+ '970':[_t10(970),_ESP(2),{'vai':990}],
+ '971':[_t10(971),{'vai':984}],
+ '972':[{'se_segno':['Y'],'passi':[{'vai':974}]},{'se_segno':['Z'],'passi':[{'vai':977}]},_t10(972),{'vai':983}],
+ '973':[{'se_segno':['Terrore di Valerius'],'passi':[{'vai':999}]},_t10(973),{'segna':'Gratitudine di Ilsi'},{'vai':999}],
+ '974':[_t10(974),{'vai':983}],
+ '975':[_t10(975),{'scelta':[_op('Finitelo',{'vai':972}),_op('Fatelo processare per i suoi crimini',{'vai':976})]}],
+ '976':[{'se_segno':['Y'],'passi':[{'vai':979}]},{'se_segno':['Z'],'passi':[{'vai':981}]},_t10(976),_ESP(2),{'vai':985}],
+ '977':[_t10(977),_ESP(2),_DIV1,{'segna':'Q'},{'vai':985}],
+ '978':[_t10(978),{'segna':'Impresa: Distruttore delle Terre di Mezzo'},{'segna':'Impresa: Terrore di Valerius'},{'segna':'Terrore di Valerius'},{'vai':999}],
+ '979':[_t10(979),_ESP(2),{'vai':985}],
+ '981':[_t10(981),_ESP(2),{'vai':985}],
+ '982':[_t10(982),{'segna':'V'},_DIV1,{'vai':995}],
+ '983':[_t10(983),_DIV2,{'se_segno':['T'],'passi':[{'vai':996}]},{'vai':993}],
+ '984':[_t10(984),_DIV1,{'vai':995}],
+ '985':[_t10(985),{'se_segno':['Q'],'non':1,'passi':[{'vai':990}]},{'vai':995}],
+ '986':[_t10(986),{'vai':988}],
+ '987':[_t10(987),{'segna':'Impresa: Agente dei Livellatori'},{'vai':988}],
+ '988':[_t10(988),{'se_segno':['U'],'passi':[{'vai':973}]},{'vai':999}],
+ '989':[_t10(989),{'segna':'Impresa: Alleato degli Scudi della Luna'},{'se_segno':['U'],'passi':[{'vai':973}]},{'vai':999}],
+ '990':[_t10(990),{'se_segno':['K'],'passi':[{'se_segno':['O'],'passi':[{'vai':992}]}]},{'vai':994}],
+ '991':[_t10(991)]+_IJ+[{'scelta':[
+        _op('Chiedete di procedere con l’esecuzione',{'vai':984}),
+        _op('Chiedete che il Divinum di Valerius torni a Blackridge',{'vai':982},segno='T'),
+        _op('Pretendete il Divinum di Valerius per voi',{'vai':968},segno='IJ')]}],
+ '992':[_t10(992),{'vai':991}],
+ '993':[_t10(993),{'segna':'Impresa: Rovina delle Terre di Mezzo'},{'se_segno':['K'],'passi':[{'se_segno':['O'],'passi':[{'vai':997}]}]},{'vai':998}],
+ '994':[_t10(994),{'vai':991}],
+ '995':[_t10(995),{'se_segno':['V'],'passi':[{'vai':996}]},{'vai':993}],
+ '996':[_t10(996),{'segna':'Impresa: Salvatore delle Terre di Mezzo'},{'se_segno':['O'],'passi':[{'vai':997}]},{'vai':998}],
+ '997':[_t10(997),{'se_segno':['K'],'passi':[{'se_segno':['M'],'passi':[{'vai':987}]}]},{'se_segno':['O'],'passi':[{'se_ha':'Berretto di Pelliccia Cerimoniale','vai':989}]},{'vai':986}],
+ '998':[_t10(998),{'se_segno':['K'],'passi':[{'se_segno':['M'],'passi':[{'vai':987}]}]},{'se_segno':['O'],'passi':[{'se_ha':'Berretto di Pelliccia Cerimoniale','vai':989}]},{'vai':986}],
+ '999':[_t10(999),{'fine_avventura':1}],
+})

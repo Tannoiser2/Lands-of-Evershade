@@ -243,6 +243,7 @@ const GRIGLIE := {
 	4: {"x0": 0.2109, "x1": 0.962, "y0": 0.168, "y1": 0.822, "nx": 8, "ny": 7},
 	7: {"x0": 0.1916, "x1": 0.8441, "y0": 0.2381, "y1": 0.7039, "nx": 7, "ny": 5},
 	10: {"x0": 0.048, "x1": 0.948, "y0": 0.1283, "y1": 0.928, "nx": 9, "ny": 8},
+	15: {"x0": 0.23, "x1": 0.87, "y0": 0.165, "y1": 0.7205, "nx": 7, "ny": 6},
 	6: {"x0": 0.1838, "x1": 0.9296, "y0": 0.1190, "y1": 0.7712, "nx": 8, "ny": 7},
 }
 ## Foglio 6, «Magazzino». Botti numerate 1-4, casse; rombi = Canaglia e Mago, triangoli = Scagnozzi, cerchi 1-6 = Gruppo.
@@ -283,6 +284,16 @@ const FOGLIO10 := {
 	"mosaico": {"A": [Vector2i(2, 1), Vector2i(2, 2)], "B": [Vector2i(6, 4), Vector2i(6, 5)], "C": [Vector2i(6, 1), Vector2i(6, 2)], "D": [Vector2i(2, 4), Vector2i(2, 5)]},
 	"effetto": Vector2i(-1, -1),
 }
+## Foglio 15, «Sala del Trono». Il Trono è anche la partenza di Valerius; i cerchi numerati 1-6 sono la partenza del Gruppo e dei Divlings in fase 2.
+const FOGLIO15 := {
+	"chiuse": [],
+	"rombi": [Vector2i(3, 0)],
+	"triangoli": [Vector2i(1, 4), Vector2i(2, 4), Vector2i(0, 5), Vector2i(1, 5), Vector2i(2, 5), Vector2i(3, 5)],
+	"gruppo": [Vector2i(4, 4), Vector2i(3, 3), Vector2i(2, 1), Vector2i(5, 1), Vector2i(1, 3), Vector2i(0, 2)],
+	"pericolose": [Vector2i(1, 0), Vector2i(2, 2), Vector2i(4, 3), Vector2i(0, 3), Vector2i(6, 1), Vector2i(6, 4), Vector2i(6, 5)],
+	"trono": Vector2i(3, 0),
+	"effetto": Vector2i(-1, -1),
+}
 ## Nemici del Foglio 4. pf_c: PF per ogni Personaggio; arm: Armatura ("meta" = metà dei Personaggi, per eccesso).
 const NEMICI := {
 	"canaglia": {"nome": "Canaglia", "carta": "ItW_E03", "pf_c": 5, "arm": "meta", "diff": 8, "elite": true, "mazzo": ["A06", "A07", "A08"]},
@@ -293,6 +304,11 @@ const NEMICI := {
 	"scagnozzo": {"nome": "Scagnozzi", "carta": "ItW_E05", "pf": 1, "arm": 1, "diff": 6, "mazzo": ["A12"]},
 	"archivista": {"nome": "Figmento dell'Archivista", "carta": "ItW_E08", "pf_c": 7, "arm": 1, "diff": 10, "elite": true, "mazzo": ["A13", "A14", "A15"]},
 	"sprone": {"nome": "Sprone", "carta": "EC02", "ambiente": true},
+	"valerius": {"nome": "Valerius Oldenbah", "carta": "ItW_E15", "pf_c": 9, "arm": "meta", "diff": 10, "elite": true, "mazzo": ["A20", "A21", "A22", "A23"]},
+	"valerius2": {"nome": "Valerius Sconfitto", "carta": "ItW_E18", "pf_c": 0, "arm": 0, "diff": 10, "elite": true, "mazzo": ["A24", "A25"]},
+	"divling": {"nome": "Divling Sovraccarichi", "carta": "ItW_E19", "pf": 1, "arm": 2, "diff": 6, "mazzo": ["A26"]},
+	"spinta": {"nome": "Spinta di Forza", "carta": "ItW_E16", "ambiente": true},
+	"frenesia": {"nome": "Frenesia", "carta": "EC03", "ambiente": true},
 }
 ## Carte di Attivazione dei Nemici: azioni in ordine. danni: fissi, più metà dei Personaggi se "meta".
 ## bers: "sole"/"luna" = chi mostra più icone di quel tipo, "vicino" = il più vicino.
@@ -309,6 +325,14 @@ const ATTIVAZIONI := {
 	"A13": [{"muovi": 6, "via": "sole", "nome": "Mantiene la Distanza"}, {"tutti": 1, "terrore": 2, "nome": "Urlo"}],
 	"A14": [{"muovi": 6, "via": "sole", "nome": "Mantiene la Distanza"}, {"att": {"nome": "Sguardo Terrificante", "bers": "luna", "danni": 2, "terrore": 1}}],
 	"A15": [{"muovi": 6, "via": "sole", "nome": "Mantiene la Distanza"}, {"att": {"nome": "Esplosione", "bers": "sole", "danni": 3, "croce": 2, "terrore": 1}}],
+	"A20": [{"muovi": 2, "via": "vicino", "nome": "Ripiega"}, {"spingi": ["O", 2], "nome": "Spinta di Forza"}, {"evoca": [1, "triangoli"], "nome": "Evocazione"}],
+	"A21": [{"muovi": 2, "via": "vicino", "nome": "Ripiega"}, {"spingi": ["E", 2], "nome": "Spinta di Forza"}, {"evoca": [1, "triangoli"], "nome": "Evocazione"}],
+	"A22": [{"spingi": ["N", 2], "nome": "Spinta di Forza"}, {"muovi": 6, "verso": "sole", "nome": "Avanzata"},
+		{"att": {"nome": "Colpo Potente", "mischia": true, "bers": "sole", "danni": 4, "piccolo": 2}}],
+	"A23": [{"muovi": 8, "verso": "sole", "nome": "Avanzata Improvvisa"}, {"att": {"nome": "Pugnalata Potente", "mischia": true, "bers": "sole", "danni": 4}}],
+	"A24": [{"spingi": ["O", 3], "nome": "Spinta di Forza"}, {"evoca": [2, "cerchi"], "nome": "Evocazione"}],
+	"A25": [{"spingi": ["E", 3], "nome": "Spinta di Forza"}, {"evoca": [2, "cerchi"], "nome": "Evocazione"}],
+	"A26": [{"muovi": 3, "verso": "vicino", "nome": "Avanzata"}, {"att": {"nome": "Colpo Maldestro", "mischia": true, "bers": "vicino", "danni": 3}}],
 	"A12": [{"muovi": 3, "verso": "sole", "nome": "Avanzata"}, {"att": {"nome": "Fendente Goffo", "mischia": true, "bers": "sole", "danni": 1}}],
 }
 
