@@ -42,3 +42,8 @@ ETICHETTE={'Tackle the murderer':'Placcate l’assassino','Cry out for help':'Gr
 LUOGHI.update({'Foothills Camp':'Campo ai Piedi dei Monti','Mountain Pass':'Passo della Montagna','Abandoned Township':'Borgo Abbandonato',
  'Ruined Mansion':'Villa in Rovina','Bolgrim Grounds':'Terre dei Bolgrim','The Old Road':'Vecchia Strada','Decrepit Inn':'Locanda Decadente',
  'Lakeside Village':'Villaggio sul Lago','New Inn':'Locanda Nuova','Upper Riverland':'Alto Fiume','Lower Riverland':'Basso Fiume'})
+
+LUOGHI.update({'Temple District':'Distretto dei Templi','Market':'Mercato','Grand Library':'Grande Biblioteca','Cazad’s Mansion':'Villa di Cazad',
+ 'Staging Ground':'Area di Raduno','Staging Grounds':'Area di Raduno','Midtown':'Quartiere Centrale','Plaza':'Piazza','Artisan District':'Distretto degli Artigiani',
+ 'Warehouses':'Magazzini','Industrial Area':'Zona Industriale','Squalid District':'Distretto Squallido','Dimrot Asylum':'Manicomio di Dimrot','Mud Terraces':'Terrazze di Fango'})
+LUOGHI['Map Vestigial']='Mappa Vestigiale'

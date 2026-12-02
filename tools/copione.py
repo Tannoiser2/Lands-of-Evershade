@@ -1,7 +1,7 @@
 # Costruisce data/atto1.json: il copione dell'Atto 1 che il gioco esegue.
 # La struttura (tiri, scelte, rimandi, segni) viene dalla fonte inglese, che ha la marcatura affidabile;
 # il testo narrativo viene dalla bozza italiana (data/libro_itw.json) senza riscriverlo.
-import json,re,os,sys
+import json,re,os,sys,glob
 sys.path.insert(0,os.path.dirname(__file__))
 from traduci import formula
 from glossario import CHIAVI,LUOGHI
@@ -121,6 +121,14 @@ def extra(s):
     if m: return [{'se_giorni':int(m.group(1)),'vai':int(m.group(2))}]
     m=re.match(r'Reduce the Time token by (\d+)',s)
     if m: return [{'tempo':-int(m.group(1))}]+azione(s[m.end():])
+    m=re.match(r'Any Character has the _([^_]+)_ Item ?:? ?Go to (\d+)',s)
+    if m: return [{'se_ha':LUOGHI.get(m.group(1),m.group(1)),'vai':int(m.group(2))}]
+    m=re.match(r'Place a brill token in the _([^_]+)_ space',s)
+    if m: return [{'segnalino':LUOGHI.get(m.group(1),m.group(1)),'se_zero':1}]
+    m=re.match(r'Place (?:a|one) Danger model in the _([^_]+)_ space(?:, and one in the _([^_]+)_ space| on Sheet \*11\*)?\.(.*)',s)
+    if m:
+        lp=[LUOGHI.get(m.group(1),m.group(1))]+([LUOGHI.get(m.group(2),m.group(2))] if m.group(2) else [])
+        return [{'pericoli':lp}]+(extra(m.group(3).strip()) or [] if m.group(3).strip() else [])
     m=re.match(r'Place the Party model in the _([^_]+)_ space',s)
     if m: return [{'gruppo':L(m.group(1))}]+azione(s[m.end():])
     if re.match(r'If there’s no marker in (?:this|your) space, place one|If there’s no marker in this space, place one',s):
@@ -182,6 +190,8 @@ def struttura(n):
         narr=par.startswith('n '); s=par[2:] if narr else par
         s=re.sub(r' ?\d+ LANDS OF EVERSHADE ?',' ',s).replace('INTO THE WHITEWELL','').strip()
         if not s: continue
+        if ATTO==5 and s.startswith('*Note') and re.search(r'Go to (\d+)\.?$',s):
+            passi.append({'vai':int(re.search(r'Go to (\d+)\.?$',s).group(1))}); continue
         if re.match(r'\*?\w?\)?\*? ?\*?Tutorial',s) or s.startswith('*Important') or s.startswith('*Note') or s.startswith('►'): continue
         if narr:
             if opz is not None and not opz['passi'] and re.search(r'[Gg]o to \d+',s):
@@ -194,6 +204,8 @@ def struttura(n):
                 if passi and isinstance(passi[-1],dict) and 'T' in passi[-1] and len(passi[-1])==2: passi[-1]['T']+=len(cut); passi[-1]['k']+=1
                 else: passi.append({'T':len(cut),'k':1})
             for ks,v in re.findall(r'If you have ((?:«[^»]+»(?:, | or )?)+), go to (\d+)',s): passi.append({'se_chiave':chiavi(ks),'vai':int(v)})
+            for blocco in re.findall(r'Quest models? in the ((?:_[^_]+_ ?)+)space',s): passi.append({'missione':LUOGHI.get(blocco.replace('_','').strip().replace('  ',' '),blocco.replace('_','').strip())})
+            for blocco in re.findall(r'(?:, | and )one Quest model in the ((?:_[^_]+_ ?)+)space',s): passi.append({'missione':LUOGHI.get(blocco.replace('_','').strip(),blocco.replace('_','').strip())})
             if opz is None:
                 for seg in re.findall(r'Mark \*(\w)\* in the Story Tracker',s): passi.append({'segna':seg})
                 if not t and re.search(r'[Gg]o to \d+\.?$',s) and not m: passi+=azione(s[-14:])
@@ -229,6 +241,9 @@ def struttura(n):
             c={'se_segno':[m.group(2)]+([m.group(4)] if m.group(4) else []),'passi':[]}
             if m.group(3)=='and': c['tutti']=1
             if m.group(1)=='-': c['non']=1
+            mi=re.match(r'and (?:any Character has|you have) the _([^_]+)_ Item ?:? ?(.*)',m.group(5))
+            if mi:
+                c['passi']=[{'se_ha':LUOGHI.get(mi.group(1),mi.group(1)),'vai':int(re.search(r'[Gg]o to (\d+)',mi.group(2)).group(1))}]; passi.append(c); continue
             for seg in re.findall(r'Mark \*(\w)\*',m.group(5)): c['passi'].append({'segna':seg})
             c['passi']+=azione(m.group(5)); passi.append(c); continue
         m=re.match(r'(?:\*\w\)\* )?Mark \*(\w)\* in the Story Tracker',s)
@@ -277,6 +292,9 @@ MANO={
 exec(open(os.path.join(os.path.dirname(__file__),'mano2.py')).read())
 exec(open(os.path.join(os.path.dirname(__file__),'mano3.py')).read())
 exec(open(os.path.join(os.path.dirname(__file__),'mano4.py')).read())
+exec(open(os.path.join(os.path.dirname(__file__),'mano5.py')).read())
+TR5={}
+for _f in sorted(glob.glob(os.path.join(os.path.dirname(__file__),'libro','tr5_*.json'))): TR5.update(json.load(open(_f)))
 import glob
 TR2={}
 for _f in sorted(glob.glob(os.path.join(os.path.dirname(__file__),'libro','tr2_*.json'))): TR2.update(json.load(open(_f)))
@@ -339,13 +357,15 @@ def togli_vuoti(ps):
         out.append(p)
     return out
 
-MANOX={1:MANO,2:MANO2,3:MANO3,4:MANO4}[ATTO]
+MANOX={1:MANO,2:MANO2,3:MANO3,4:MANO4,5:MANO5}[ATTO]
 if ATTO==3: IDS=list(IDS)+[k for k in MANO3 if k not in IDS]
 if ATTO==4: IDS=list(IDS)+[k for k in MANO4 if k not in IDS]
+if ATTO==5: IDS=list(IDS)+[k for k in MANO5 if k not in IDS]
 out={}; avvisi=[]
 for n in IDS:
     if n in TUTORIAL: continue
     if ATTO==4 and n not in TR4 and n not in MANO4: continue
+    if ATTO==5 and n not in TR5 and n not in MANO5: continue
     if ATTO==3 and n not in TR3 and n not in MANO3: continue    # solo le voci già riviste e tradotte
     auto=struttura(n)
     if n in MANOX:
@@ -355,7 +375,7 @@ for n in IDS:
             else: passi.append(json.loads(json.dumps(p)))
     else: passi=auto
     testi=narrativa_it(n)
-    TR={1:TR1,2:TR2,3:TR3,4:TR4}[ATTO]
+    TR={1:TR1,2:TR2,3:TR3,4:TR4,5:TR5}[ATTO]
     if n in TR and not (ATTO==1 and n=='9'): testi=TR[n]+TR.get('+'+n,[])    # ritradotto dall'inglese (tools/libro/tr*_*.json)
     elif testi and n!='9': avvisi.append(f'voce {n}: narrativo dalla revisione, senza ritraduzione')
     if ATTO==1 and n=='9':
@@ -377,6 +397,10 @@ for n in IDS:
                 k+=1
                 if re.search(r'\b(the|you|your)\b',o['e']): avvisi.append(f'voce {n}: opzione in inglese: {o["e"][:50]}')
     passi=togli_vuoti(passi)
+    if ATTO==5 and ('N'+n) in TR5:
+        nota={'t':['Nota: '+TR5['N'+n]]}
+        if passi and isinstance(passi[-1],dict) and ('vai' in passi[-1] or 'foglio' in passi[-1]) and len(passi[-1])==1: passi.insert(len(passi)-1,nota)
+        else: passi.append(nota)
     if ATTO==1 and n=='6': passi[-1]={'vai':19}
     for p in passi:
         if isinstance(p,dict) and 'scelta' in p:

@@ -263,7 +263,7 @@ func aggiorna() -> void:
 		if sc.ultimo.has("t") and sc.ultimo["t"] != ultimo_colpo:
 			ultimo_colpo = sc.ultimo["t"]
 			_colpo(_mondo_cella(sc.ultimo["da"]), _mondo_cella(sc.ultimo["a"]), sc.ultimo.get("divinum", false))
-	elif n <= 1 or n == 3 or n == 5 or n == 8:
+	elif n <= 1 or n == 3 or n == 5 or n == 8 or n == 11:
 		var L: Dictionary = Dati.luoghi(n)
 		if L.has(s.get("gruppo", "")):
 			var p := _mondo(L[s["gruppo"]]["p"]) + Vector3(-0.3, 0, 0.42)
@@ -271,6 +271,10 @@ func aggiorna() -> void:
 		if L.has(s.get("pericolo", "")):
 			var p2 := _mondo(L[s["pericolo"]]["p"]) + Vector3(0.32, 0, 0.42)
 			voluti["pericolo"] = {"pos": p2, "crea": _miniatura.bind("pericolo", 0.9, Color(0.46, 0.13, 0.12))}
+		for pi in s.get("pericoli", []).size():
+			var lp: String = s["pericoli"][pi]
+			if L.has(lp):
+				voluti["pericolo%d" % pi] = {"pos": _mondo(L[lp]["p"]) + Vector3(0.32 + 0.3 * pi, 0, 0.42), "crea": _miniatura.bind("pericolo", 0.9, Color(0.46, 0.13, 0.12))}
 		var contati := {}
 		for l in s.get("segnalini", []):
 			if not L.has(l):

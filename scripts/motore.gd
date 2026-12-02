@@ -191,6 +191,8 @@ func _voce(n: int):
 			nota("Questa parte dell'Atto 3 non è ancora disponibile: si torna alle Azioni del Foglio 5.")
 			return -5
 		nota("Voce %d non presente in questo Atto." % n)
+		if int(s.get("scheda", 0)) == 11:
+			return -11
 		return null
 	nota("Voce %d" % n)
 	var r = await _passi(passi)
@@ -200,7 +202,7 @@ func _voce(n: int):
 		return -int(r["foglio"])
 	if r is Dictionary and r.has("fine"):
 		return null
-	if int(s.get("scheda", 0)) == 3 or int(s.get("scheda", 0)) == 5:
+	if int(s.get("scheda", 0)) in [3, 5, 11]:
 		# una voce senza seguito sul Foglio 3: si torna alle Azioni del Foglio
 		buchi.append(n)
 		return -int(s["scheda"])
@@ -699,7 +701,7 @@ func _muovi_nemico():
 const PASSI2 := ["tempo_imposta", "tempo", "tempo_via", "se_giorni", "se_senza_tempo", "missione", "missione_via", "se_missione", "se_due",
 	"segnalini_via", "brill", "oggetto_casuale", "perde", "ottieni_carta", "se_ha", "se_piu", "se_luogo", "divinum", "pericolo_dado", "se_pericolo",
 	"campo", "campo_carte", "segreto", "segreti", "se_offerte_meno", "offerta", "tiro_div", "tiro_ciascuno", "ferite_divise", "perdi_pf", "cura_ferita",
-	"ora_imposta", "ora", "se_ora", "pista", "brill_succ", "negozio", "vendi", "paga", "dai_oggetto", "se_segnalini_meno", "effetto_senza", "p_se_ha", "perdi_pf_att", "togli_segno", "tmp", "tmp_succ", "perdi_oggetto", "oggetto_unico", "scarta_scelto", "rapido", "dado_mob", "ferita_tiratore", "cunicolo", "cunicolo_vai", "togli_segni", "terrore_senza", "foglio9", "se_oggetto", "cunicolo_azzera"]
+	"ora_imposta", "ora", "se_ora", "pista", "brill_succ", "negozio", "vendi", "paga", "dai_oggetto", "se_segnalini_meno", "effetto_senza", "p_se_ha", "perdi_pf_att", "togli_segno", "tmp", "tmp_succ", "perdi_oggetto", "oggetto_unico", "scarta_scelto", "rapido", "dado_mob", "ferita_tiratore", "cunicolo", "cunicolo_vai", "togli_segni", "terrore_senza", "foglio9", "se_oggetto", "cunicolo_azzera", "pericoli", "pericolo_via_qui", "se_pericolo_foglio"]
 
 func _passo2_conosce(p: Dictionary) -> bool:
 	for k in PASSI2:
@@ -828,6 +830,8 @@ func _fine_atto(n: int, poi: int):
 	s["scheda"] = 0
 	s["gruppo"] = ""
 	s["pericolo"] = ""
+	s["pericoli"] = []
+	s["riposi"] = 0
 	s["segnalini"] = []
 	s["missioni"] = []
 	s["offerte"] = 0
@@ -999,8 +1003,21 @@ func _passo2(p: Dictionary):
 	elif p.has("pericolo_dado"):
 		_pericolo_dado()
 	elif p.has("se_pericolo"):
-		if s["pericolo"] != "" and s["pericolo"] == s["gruppo"]:
+		if (s["pericolo"] != "" and s["pericolo"] == s["gruppo"]) or s.get("pericoli", []).has(s["gruppo"]):
 			return {"vai": p["vai"]}
+	elif p.has("pericoli"):
+		s["pericoli"] = p["pericoli"].duplicate()
+		nota("Modelli Pericolo in: %s." % ", ".join(s["pericoli"]) if not s["pericoli"].is_empty() else "I modelli Pericolo lasciano il Foglio.")
+		aggiornato.emit()
+	elif p.has("pericolo_via_qui"):
+		var pr: Array = s.get("pericoli", [])
+		if pr.has(s["gruppo"]):
+			pr.erase(s["gruppo"])
+			nota("Il modello Pericolo di questo spazio è rimosso.")
+			aggiornato.emit()
+	elif p.has("se_pericolo_foglio"):
+		if not s.get("pericoli", []).is_empty():
+			return {"vai": p["se_pericolo_foglio"]}
 	elif p.has("campo_carte"):
 		s["carte_campo"] = p["campo_carte"].duplicate()
 	elif p.has("campo"):
@@ -1200,6 +1217,8 @@ func _azione_foglio(n: int):
 		return await _azione_foglio5()
 	if n == 8:
 		return await _azione_foglio8()
+	if n == 11:
+		return await _azione_foglio11()
 	while true:
 		var qui: String = s["gruppo"]
 		if not Dati.LUOGHI3.has(qui):
@@ -1294,6 +1313,71 @@ func _azione_foglio5():
 		if r2 != null:
 			return r2["vai"]
 	return null
+
+## Foglio 11, la città in rivolta. Esplora (il Pericolo si muove sul d10), Viaggia (d10 degli incontri), Riposa (3 posti).
+func _azione_foglio11():
+	while true:
+		var qui: String = s["gruppo"]
+		if not Dati.LUOGHI11.has(qui):
+			return null
+		var pers: Array = s.get("pericoli", [])
+		var usati := int(s.get("riposi", 0))
+		var opz := [{"e": "Esplora: leggete la voce di %s" % qui},
+			{"e": "Viaggia: spostate il Gruppo in uno spazio collegato"},
+			{"e": "Riposa: fate un Accampamento (posti usati: %d su 3)" % usati, "attiva": usati < 3}]
+		var testo := "Siete in: %s. %s" % [qui, "Modelli Pericolo in: %s." % ", ".join(pers) if not pers.is_empty() else "Nessun modello Pericolo sul Foglio."]
+		var i := await chiedi({"tipo": "scelta", "titolo": "Città di Whitewell", "testo": testo + " Obiettivo: esplorate i luoghi segnati e trovate alleati contro Valerius.", "opzioni": opz})
+		if i == 2:
+			nota("Azione: Riposa.")
+			s["riposi"] = usati + 1
+			await _campo()
+			continue
+		if i == 0:
+			nota("Azione: Esplora %s." % qui)
+			if not pers.is_empty():
+				for k in pers.size():
+					var d := rng.randi_range(1, 10)
+					var cand: Array = Dati.vicini(pers[k], 11).filter(func(l): return Dati.LUOGHI11[l].get("pericolo", false))
+					cand.sort_custom(func(a, b): return int(Dati.LUOGHI11[a]["v"]) < int(Dati.LUOGHI11[b]["v"]))
+					if cand.is_empty():
+						continue
+					var nuovo: String = cand[cand.size() - 1] if d <= 4 else cand[0]
+					nota("Il Pericolo si sposta (D10: %d): da %s a %s." % [d, pers[k], nuovo])
+					pers[k] = nuovo
+				s["pericoli"] = pers
+				aggiornato.emit()
+				if pers.has(qui):
+					return 432
+			return Dati.LUOGHI11[qui]["v"]
+		var vic: Array = Dati.vicini(qui, 11)
+		var ops := []
+		for l in vic:
+			ops.append({"e": l, "luogo": l})
+		ops.append({"e": "Annulla"})
+		var j := await chiedi({"tipo": "casella", "titolo": "Viaggia", "testo": "Toccate lo spazio di arrivo.", "opzioni": ops})
+		if j >= vic.size():
+			continue
+		s["gruppo"] = vic[j]
+		nota("Azione: Viaggia verso %s." % vic[j])
+		aggiornato.emit()
+		if pers.has(vic[j]):
+			return 432
+		var d10 := rng.randi_range(1, 10)
+		if d10 <= 2:
+			nota("Una banda di sciacalli vi tende un agguato (D10: %d): ogni Personaggio subisce 4 danni meno la sua FOR o AGI." % d10)
+			for g in vivi():
+				var rid: int = max(int(g["att"].get("FOR", 0)), int(g["att"].get("AGI", 0)))
+				var q: int = max(0, 4 - rid)
+				g["pf"] = max(1, g["pf"] - q)
+				nota("%s perde %d PF." % [g["nome"], q])
+			aggiornato.emit()
+		elif d10 <= 5:
+			nota("Scene di strage e caos (D10: %d): ogni Personaggio riceve 1 Terrore." % d10)
+			for g in vivi():
+				await effetto(g, "terrore", 1)
+			aggiornato.emit()
+		else:
+			nota("Le strade sono vuote e silenziose (D10: %d). Non succede nulla." % d10)
 
 ## Foglio 8: Viaggia (1 di Tempo senza Fuoco, Luce o Sotterraneo), Viaggio rapido verso uno spazio con segnalino, Riposa.
 func _azione_foglio8():

@@ -309,7 +309,7 @@ func _ready() -> void:
 		var jo = JSON.parse_string(fo.get_as_text())
 		if jo is Array:
 			OGGETTI = jo
-	for nome in ["atto1", "atto2", "atto3", "atto4"]:
+	for nome in ["atto1", "atto2", "atto3", "atto4", "atto5"]:
 		var f := FileAccess.open("res://data/%s.json" % nome, FileAccess.READ)
 		if f:
 			var j = JSON.parse_string(f.get_as_text())
