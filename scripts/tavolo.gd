@@ -5,6 +5,8 @@ extends Node3D
 signal cella_scelta(i: int)
 
 const LARGO := 10.0
+func larg() -> float:
+	return LARGO * (1.8 if scheda_vista == 13 else 1.0)
 var cam: Camera3D
 var bersaglio := Vector3(0, 0, 0.4)
 var imbardata := 0.0
@@ -79,7 +81,7 @@ func _camera() -> void:
 	cam.look_at(bersaglio, Vector3.UP)
 
 func _mondo(f: Vector2) -> Vector3:
-	return Vector3((f.x - 0.5) * LARGO, 0, (f.y - 0.5) * LARGO * rapporto)
+	return Vector3((f.x - 0.5) * larg(), 0, (f.y - 0.5) * larg() * rapporto)
 
 func _mondo_cella(c: Vector2i) -> Vector3:
 	var g: Dictionary = Dati.griglia(scheda_vista)
@@ -87,7 +89,7 @@ func _mondo_cella(c: Vector2i) -> Vector3:
 
 func lato_cella() -> float:
 	var g: Dictionary = Dati.griglia(scheda_vista)
-	return LARGO * (g["x1"] - g["x0"]) / g["nx"]
+	return larg() * (g["x1"] - g["x0"]) / g["nx"]
 
 func _metti_scheda(n: int) -> void:
 	if n == scheda_vista:
@@ -96,7 +98,7 @@ func _metti_scheda(n: int) -> void:
 	var t := _tex("scheda%d" % n if n >= 2 else "scheda1")
 	rapporto = float(t.get_height()) / t.get_width()
 	var pm := PlaneMesh.new()
-	pm.size = Vector2(LARGO, LARGO * rapporto)
+	pm.size = Vector2(larg(), larg() * rapporto)
 	scheda_mesh.mesh = pm
 	var m := StandardMaterial3D.new()
 	m.albedo_texture = t
@@ -106,9 +108,9 @@ func _metti_scheda(n: int) -> void:
 	for k in pedine:
 		pedine[k].queue_free()
 	pedine.clear()
-	var scontro: bool = n == 2 or n == 4 or n == 6 or n == 7 or n == 10 or n == 15
+	var scontro: bool = n == 2 or n == 4 or n == 6 or n == 7 or n == 10 or n == 13 or n == 15
 	bersaglio = Vector3(0, 0, 0.3) if scontro else Vector3(0, 0, -0.6 if n <= 1 else 0.9)
-	distanza = (14.0 if n == 4 or n == 6 or n == 10 else (13.0 if n == 7 else 11.5)) if scontro else (12.5 if n <= 1 else 16.5)
+	distanza = (19.0 if n == 13 else (14.0 if n == 4 or n == 6 or n == 10 else (13.0 if n == 7 else 11.5))) if scontro else (12.5 if n <= 1 else 16.5)
 	imbardata = 0.0
 	_camera()
 
@@ -239,7 +241,7 @@ func aggiorna() -> void:
 	var n: int = int(s.get("scheda", 0))
 	_metti_scheda(n)
 	var voluti := {}   # chiave -> {pos, crea: Callable, giu: bool}
-	if (n == 2 or n == 4 or n == 6 or n == 7 or n == 10 or n == 15) and Motore.scontro != null:
+	if (n == 2 or n == 4 or n == 6 or n == 7 or n == 10 or n == 13 or n == 15) and Motore.scontro != null:
 		var sc = Motore.scontro
 		var alta: float = lato_cella() * 1.05
 		for u in sc.unita:
@@ -250,7 +252,9 @@ func aggiorna() -> void:
 				var g: Dictionary = u["pg"]
 				voluti["pg:" + g["nome"]] = {"pos": p, "giu": u.get("ko", false), "crea": _sagoma.bind("pg_" + g["nome"], alta * 1.05, Dati.COLORI[g["i"]])}
 			elif u["tipo"] == "nemico":
-				if u.has("lettera"):
+				if u["id"] == "servitore" or u["id"] == "guardia":
+					voluti["fuga:" + u["id"] + u["lettera"]] = {"pos": p, "crea": _sagoma.bind("servo" if u["id"] == "servitore" else "guardia", alta * 0.9, Color(0.5, 0.35, 0.15) if u["id"] == "servitore" else Color(0.3, 0.3, 0.4))}
+				elif u.has("lettera"):
 					voluti["scagnozzo:" + u["lettera"]] = {"pos": p, "crea": _sagoma.bind(("divling_" if u["id"] == "divling" else "scagnozzo_") + u["lettera"], alta, Color(0.4, 0.3, 0.2))}
 				else:
 					voluti["nemico:" + u["id"]] = {"pos": p, "crea": _sagoma.bind("valerius" if u["id"] == "valerius2" else u["id"], alta * 1.1, Color(0.5, 0.1, 0.1))}

@@ -144,3 +144,10 @@ La campagna prosegue dalla fine dell'Atto 1 (voce 85: «Continuate» o «Fermate
 - Passi nuovi: `div_piu` (migliora il dado Divinum), `fine_avventura`. Le Imprese (Achievement) sono registrate come segni «Impresa: ...».
 - Test: `LOE_START=961` e `LOE_DEBOLE=1` (Valerius con 3 PF) per provare la vittoria; tutte le partite arrivano a 999.
 - Voce 747: Figmento Ritornato (E17: 8 PF per PG, Armatura 2, Terrore extra) implementato nel motore dello scontro (Foglio 10). Voce 750 (Cancello, Foglio 13) non implementata: manca la scheda.
+
+## Fuga dal Palazzo (Fogli 13 e 16, voce 953)
+- Tavolo unico 16x9 (`assets/img/scheda13.webp`, Fogli 16+13 affiancati); Dati.FOGLIO13: caselle chiuse (colonne, statue), vasi, triangoli 1-9 (Guardie), rombi 1-6 (Servitori), uscite, partenza.
+- Nemici: Servitori (A17/A18), Guardie (A19, danni C+2), Tentativi di Cattura (tiro FOR/AGI D9, altrimenti eliminati; compare un Servitore), Raduno con 4+ Personaggi.
+- Regole: Approccio violento (963, rinforzi di Guardie), porta sigillata (958, segno H, esplosione dei glifi spinge verso ovest), azione «Rovesciare il Vaso». Vittoria: tutti i Personaggi in piedi a 1 casella da un'uscita e segno H → 951; sconfitta → 955.
+- Interpretazioni: ☾ = Personaggio con più icone luna, ☼ = più icone sole; i Servitori vanno verso l'uscita più vicina; le statue sono caselle chiuse, i vasi percorribili finché non si rovesciano; i rinforzi compaiono sui triangoli più vicini alle uscite.
+- Test: `LOE_START=953`, con `LOE_DEBOLE=1` i Personaggi partono accanto alle uscite.

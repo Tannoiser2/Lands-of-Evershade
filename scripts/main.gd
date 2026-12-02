@@ -495,7 +495,7 @@ func _stato() -> void:
 					d = "marcatori: %d" % sc.marcatori
 				elif Dati.NEMICI[e].get("elite", false):
 					d = "PF %d/%d" % [vivi_e[0]["pf"], vivi_e[0]["pfmax"]] if not vivi_e.is_empty() else "sconfitto"
-				elif e == "scagnozzo" or e == "divling":
+				elif e == "scagnozzo" or e == "divling" or e == "servitore" or e == "guardia":
 					d = "in campo: %d" % vivi_e.size()
 				elif e == "spinta":
 					d = "marcatori: %d" % sc.spinte

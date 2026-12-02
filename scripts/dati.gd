@@ -243,6 +243,7 @@ const GRIGLIE := {
 	4: {"x0": 0.2109, "x1": 0.962, "y0": 0.168, "y1": 0.822, "nx": 8, "ny": 7},
 	7: {"x0": 0.1916, "x1": 0.8441, "y0": 0.2381, "y1": 0.7039, "nx": 7, "ny": 5},
 	10: {"x0": 0.048, "x1": 0.948, "y0": 0.1283, "y1": 0.928, "nx": 9, "ny": 8},
+	13: {"x0": 0.0699, "x1": 0.8463, "y0": 0.0619, "y1": 0.9327, "nx": 16, "ny": 9},
 	15: {"x0": 0.23, "x1": 0.87, "y0": 0.165, "y1": 0.7205, "nx": 7, "ny": 6},
 	6: {"x0": 0.1838, "x1": 0.9296, "y0": 0.1190, "y1": 0.7712, "nx": 8, "ny": 7},
 }
@@ -294,6 +295,17 @@ const FOGLIO15 := {
 	"trono": Vector2i(3, 0),
 	"effetto": Vector2i(-1, -1),
 }
+## Fogli 13 e 16 uniti: «Fuga dal Palazzo». 16 colonne x 9 righe; colonne 0-8 = Foglio 16, colonne 9-15 = Foglio 13.
+const FOGLIO13 := {
+	"chiuse": [Vector2i(0, 0), Vector2i(0, 8), Vector2i(15, 0), Vector2i(15, 8),
+		Vector2i(3, 0), Vector2i(6, 0), Vector2i(3, 8), Vector2i(6, 8), Vector2i(9, 0), Vector2i(12, 0), Vector2i(9, 8), Vector2i(12, 8),
+		Vector2i(1, 2), Vector2i(1, 6), Vector2i(14, 2), Vector2i(14, 6)],
+	"vasi": [Vector2i(3, 2), Vector2i(6, 2), Vector2i(3, 6), Vector2i(6, 6), Vector2i(9, 2), Vector2i(12, 2), Vector2i(9, 6), Vector2i(12, 6)],
+	"triangoli": [Vector2i(13, 2), Vector2i(13, 6), Vector2i(10, 8), Vector2i(0, 5), Vector2i(5, 0), Vector2i(5, 8), Vector2i(2, 6), Vector2i(2, 2), Vector2i(0, 3)],
+	"rombi": [Vector2i(5, 5), Vector2i(6, 1), Vector2i(10, 4), Vector2i(13, 7), Vector2i(12, 3), Vector2i(14, 4)],
+	"uscite": [Vector2i(15, 3), Vector2i(15, 4), Vector2i(15, 5)],
+	"gruppo": [Vector2i(0, 2), Vector2i(1, 3), Vector2i(0, 4), Vector2i(1, 4), Vector2i(1, 5), Vector2i(0, 6)],
+}
 ## Nemici del Foglio 4. pf_c: PF per ogni Personaggio; arm: Armatura ("meta" = metà dei Personaggi, per eccesso).
 const NEMICI := {
 	"canaglia": {"nome": "Canaglia", "carta": "ItW_E03", "pf_c": 5, "arm": "meta", "diff": 8, "elite": true, "mazzo": ["A06", "A07", "A08"]},
@@ -308,6 +320,10 @@ const NEMICI := {
 	"valerius2": {"nome": "Valerius Sconfitto", "carta": "ItW_E18", "pf_c": 0, "arm": 0, "diff": 10, "elite": true, "mazzo": ["A24", "A25"]},
 	"divling": {"nome": "Divling Sovraccarichi", "carta": "ItW_E19", "pf": 1, "arm": 2, "diff": 6, "mazzo": ["A26"]},
 	"spinta": {"nome": "Spinta di Forza", "carta": "ItW_E16", "ambiente": true},
+	"servitore": {"nome": "Servitori", "carta": "ItW_E13", "pf": 1, "arm": 1, "diff": 6, "mazzo": ["A17", "A18"]},
+	"guardia": {"nome": "Guardie", "carta": "ItW_E12", "pf": 1, "arm": 3, "diff": 9, "mazzo": ["A19"]},
+	"cattura": {"nome": "Tentativi di Cattura", "carta": "ItW_E14", "ambiente": true},
+	"raduno13": {"nome": "Raduno", "carta": "EC01", "ambiente": true},
 	"frenesia": {"nome": "Frenesia", "carta": "EC03", "ambiente": true},
 }
 ## Carte di Attivazione dei Nemici: azioni in ordine. danni: fissi, più metà dei Personaggi se "meta".
@@ -332,6 +348,9 @@ const ATTIVAZIONI := {
 	"A23": [{"muovi": 8, "verso": "sole", "nome": "Avanzata Improvvisa"}, {"att": {"nome": "Pugnalata Potente", "mischia": true, "bers": "sole", "danni": 4}}],
 	"A24": [{"spingi": ["O", 3], "nome": "Spinta di Forza"}, {"evoca": [2, "cerchi"], "nome": "Evocazione"}],
 	"A25": [{"spingi": ["E", 3], "nome": "Spinta di Forza"}, {"evoca": [2, "cerchi"], "nome": "Evocazione"}],
+	"A17": [{"se_r2": 2, "si": [{"muovi": 4, "verso": "luna"}], "no": [{"muovi": 2, "verso": "uscita"}]}],
+	"A18": [{"se_r2": 2, "si": [{"muovi": 4, "verso": "uscita"}], "no": [{"muovi": 2, "verso": "luna"}]}],
+	"A19": [{"att": {"nome": "Colpo", "bers": "sole", "mischia": true, "danni": 2, "perC": true}}, {"muovi": 3, "verso": "sole"}, {"att": {"nome": "Colpo", "bers": "sole", "mischia": true, "danni": 2, "perC": true}}],
 	"A26": [{"muovi": 3, "verso": "vicino", "nome": "Avanzata"}, {"att": {"nome": "Colpo Maldestro", "mischia": true, "bers": "vicino", "danni": 3}}],
 	"A12": [{"muovi": 3, "verso": "sole", "nome": "Avanzata"}, {"att": {"nome": "Fendente Goffo", "mischia": true, "bers": "sole", "danni": 1}}],
 }
