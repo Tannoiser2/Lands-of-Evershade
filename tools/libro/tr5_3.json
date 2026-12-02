@@ -1,0 +1,101 @@
+{
+"460": [
+"La zona fra il distretto industriale e il pozzo è occupata soprattutto da magazzini di mercanti e depositi. Molti sono stati saccheggiati o divorati dalle fiamme. Gli incendi bloccano la strada verso l’altra parte della città. Attraversarli sarà pericoloso, ma forse c’è un’altra via..."
+],
+"461": [
+"Fra i dwerg circolano storie di mercanti di Whitewell che li assunsero per scavare tunnel sotterranei segreti, per passare in sicurezza fra i loro depositi e le loro case."
+],
+"462": [],
+"463": [
+"Stringendovi fra travi bruciate e cumuli di macerie, cercate nei magazzini un passaggio sotterraneo."
+],
+"464": [
+"Gli incendi e il fumo incessanti finiscono per respingervi: nauseati e coperti di ustioni."
+],
+"465": [
+"Alla fine trovate un piccolo corridoio che dal deposito saccheggiato scende nelle profondità oscure sotto la città."
+],
+"466": [
+"Percorrete i tunnel fino al Distretto degli Artigiani."
+],
+"467": [
+"Vi aprite un varco fra le fiamme fino al Distretto degli Artigiani."
+],
+"468": [
+"La ricerca è vana e le rovine si rivelano pericolose."
+],
+"469": [
+"Fra le rovine annerite del magazzino, una figura solitaria trotterella da un cumulo di cenere all’altro, ispezionando con cura ogni dettaglio. Mentre vi avvicinate, la creatura alza il muso corto e peloso e annusa il vento.",
+"È un investigatore shrewick! Sembra cercare di capire che cosa sia successo qui. Potrebbe essere prezioso sapere chi l’ha assunto, ma parlargli rischia di rivelare il vostro coinvolgimento negli eventi."
+],
+"470": [
+"Il distretto ospita manifatture e botteghe, il cui frastuono e i cui odori sarebbero insopportabili per altri residenti. Ora, con le rivolte e l’imminente anniversario dell’Accordo, tacciono."
+],
+"471": [
+"Raggiungete il nascondiglio, nel seminterrato di una delle botteghe. Là sorprendete un gruppo di Livellatori che trama su un tavolo con una mappa della città. Un’occhiata alla mappa conferma i vostri sospetti: questo è il vero centro di comando delle rivolte, da cui i Livellatori orchestrano gli eventi nella Whitewell meridionale.",
+"Vedendovi, afferrano le armi. Altri compaiono alle vostre spalle: troppi per combattere. Tuttavia non sembrano nemmeno ansiosi di attaccare. Quando capiscono che siete venuti qui da soli, si rilassano un poco e il loro capo si fa avanti."
+],
+"472": [
+"Il loro capo rivela che avevano ideato il piano perfetto per minare il potere dei patrizi in città. Poi hanno ingaggiato un gruppo di duri mercenari per eseguirlo. Purtroppo qualcuno li ha attaccati e uccisi mentre scendevano nel pozzo.",
+"Ora l’organizzazione cerca disperatamente un piano B e qualcuno di sconosciuto in città. Hanno una grande scorta di polvere esplosiva dwergen e il modo di farla entrare di nascosto nel palazzo dove si terrà l’anniversario dell’Accordo. Però serve qualcuno dentro al palazzo che prenda la polvere, piazzi le cariche accanto alle porte e in altri punti, e poi la faccia detonare al momento giusto, permettendo ai Livellatori di irrompere.",
+"Una volta catturati i patrizi, intendono costringerli a dividere con il popolo il governo della città.",
+"All’improvviso uno dei Livellatori, uno shrewick silenzioso e acuto con un solo occhio, si china e sussurra qualcosa al capo. L’uomo vi scruta e chiede se siete stati voi ad attaccare la sua squadra."
+],
+"473": [
+"I Livellatori vi consegnano un invito e un completo di abiti."
+],
+"N473": "Ora potete entrare nei festeggiamenti dell’anniversario nel palazzo accanto alla Piazza.",
+"474": [
+"Il loro capo dice che avevano il piano perfetto per minare il potere dei patrizi in città. Avevano ingaggiato una squadra di furfanti esperti per il lavoro e radunato una scorta di polvere esplosiva dwergen. Purtroppo gli agenti dei patrizi hanno fatto irruzione nel loro magazzino e ucciso la squadra.",
+"Ora i Livellatori cercano disperatamente un piano B e qualcuno che in città sia sconosciuto. Questa persona dovrà infiltrarsi nei festeggiamenti dell’anniversario dell’Accordo e aiutarli a entrare. Poi i Livellatori cattureranno i patrizi e li costringeranno a condividere il loro potere con il popolo.",
+"All’improvviso uno dei Livellatori, uno shrewick silenzioso e attento con un solo occhio, si china e sussurra qualcosa al capo. L’uomo vi scruta e chiede se siete stati voi ad attaccare la sua squadra."
+],
+"475": [],
+"476": [
+"Siete aggrediti e catturati da figure misteriose. Con dei sacchi gettati sulla testa, vi conducono per un’eternità in una nebbia soffocante di fumo. Quando finalmente vi tolgono il sacco, vi trovate nel centro di comando sotterraneo da cui i Livellatori orchestrano le rivolte nella Whitewell meridionale. Il loro capo vi spiega lo scopo dell’organizzazione, mentre cercate di riprendervi dalla brusca esperienza."
+],
+"477": [
+"Non eravate nemmeno là. E anche se c’eravate, non sapevate nulla di tutto questo."
+],
+"478": [
+"Il vostro ragionamento è solido: siete certi che capiranno le vostre ragioni."
+],
+"479": [
+"Non mostrate debolezza. Gonfiate il petto. Devono vedere che fate sul serio."
+],
+"E460": [
+"Aprirvi un varco fra le fiamme per raggiungere il Distretto degli Artigiani",
+"Visitate il magazzino dove avete combattuto",
+"Andate via"
+],
+"E461": [
+"Cercate fra i magazzini in rovina l’ingresso dei tunnel",
+"Aprirvi un varco fra le fiamme per raggiungere il Distretto degli Artigiani",
+"Usate il passaggio segreto",
+"Visitate il magazzino dove avete combattuto",
+"Andate via"
+],
+"E465": [
+"Seguite il corridoio",
+"Andate via"
+],
+"E469": [
+"Parlategli",
+"Esplorate il resto del distretto",
+"Andate via"
+],
+"E470": [
+"Cercate il nascondiglio dei Livellatori",
+"Andate via"
+],
+"E472": [
+"Fingete che non siate stati voi",
+"Ammettete che siete stati voi, ma spiegate che non avevate scelta",
+"Ammettete che siete stati voi e dite loro che ucciderete anche loro, se ve ne daranno motivo"
+],
+"E474": [
+"Fingete che non siate stati voi",
+"Ammettete che siete stati voi, ma spiegate che non avevate scelta",
+"Ammettete che siete stati voi e dite loro che ucciderete anche loro, se ve ne daranno motivo"
+]
+}

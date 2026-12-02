@@ -37,7 +37,9 @@ def opzioni_it(n):
             out.append(t.strip(' .–'))
     return out
 
-def chiavi(s): return [CHIAVI.get(k,k) for k in re.findall(r'«([^»]+)»',s)]
+def chiavi(s):
+    s=s.replace('«Close» «Combat»','«Close Combat»').replace('«Support» «Magic»','«Support Magic»').replace('«Battle» «Magic»','«Battle Magic»')
+    return [CHIAVI.get(k,k) for k in re.findall(r'«([^»]+)»',s)]
 def luogo(s):
     m=re.search(r'_([^_]+)_',s); return LUOGHI.get(m.group(1),m.group(1)) if m else ''
 def tiro(s):
@@ -53,6 +55,7 @@ def azione(s):
     if m: p.append({'se_mob':int(m.group(1)),'passi':[{'nemico':1}]}); s=s[m.end():]
     m=re.search(r'Place a marker in the _([^_]+)_ space',s)
     if m: p.append({'segnalino':LUOGHI.get(m.group(1),m.group(1))})
+    if re.search(r'Discard a Quest model from this (?:space|Location)',s): p.append({'missione_via':'qui'})
     mg=re.search(r'Place the Party model in the _([^_]+)_ space',s)
     if mg: p.append({'gruppo':LUOGHI.get(mg.group(1),mg.group(1))})
     if re.search(r'Move the Enemy twice',s): p.append({'nemico':2})
@@ -95,8 +98,8 @@ def richiesta(req):
     if m: r['segnalini_qui']=[int(m.group(1)),9]
     m=re.search(r'Quest model in the _([^_]+)_',req)
     if m: r['missione']=L(m.group(1))
-    if 'Quest model in this space' in req: r['missione']='qui'
-    m=re.search(r'Requires _([^_]+)_( Item)?',req)
+    if re.search(r'Quest model in this (?:space|Location)',req): r['missione']='qui'
+    m=re.search(r'Requires (?:the )?_([^_]+)_( Item)?',req)
     if m and m.group(2): r['oggetto']=L(m.group(1))
     elif m: r['chiavi']=[CHIAVI.get(m.group(1),m.group(1))]
     m=re.search(r'Pay (\d+) brill',req)
@@ -134,7 +137,7 @@ def extra(s):
     if m: return [{'missione':LUOGHI.get(m.group(1),m.group(1))}]
     m=re.match(r'If there’s a Danger model on Sheet \*11\*, go to (\d+)',s)
     if m: return [{'se_pericolo_foglio':int(m.group(1))}]
-    m=re.match(r'Each Character receives (\d+) \{dan\},? reduced by their \*(\w+)\*',s)
+    m=re.match(r'Each Character (?:receives|loses) (\d+) (?:\{dan\}|HP),? reduced by their \*(\w+)\*',s)
     if m: return [{'perdi_pf_att':int(m.group(1)),'meno':ATT[m.group(2)]}]+azione(s[m.end():])
     if re.match(r'Discard any Danger models',s): return [{'pericoli':[]}]
     m=re.match(r'If there’s no Danger model on Sheet \*11\*, go to (\d+)',s)
@@ -225,8 +228,12 @@ def struttura(n):
                 if passi and isinstance(passi[-1],dict) and 'T' in passi[-1] and len(passi[-1])==2: passi[-1]['T']+=len(cut); passi[-1]['k']+=1
                 else: passi.append({'T':len(cut),'k':1})
             for ks,v in re.findall(r'If you have ((?:«[^»]+»(?:, | or )?)+), go to (\d+)',s): passi.append({'se_chiave':chiavi(ks),'vai':int(v)})
-            for dn,at in re.findall(r'Each Character receives (\d+) \{dan\},? reduced by their \*(\w+)\*',s): passi.append({'perdi_pf_att':int(dn),'meno':ATT[at]})
+            for dn,at in re.findall(r'Each Character (?:receives|loses) (\d+) (?:\{dan\}|HP),? reduced by their \*(\w+)\*',s): passi.append({'perdi_pf_att':int(dn),'meno':ATT[at]})
             if re.search(r'Each Character restores their HP and discards one Condition token',s): passi+=[{'effetto':'cura','q':99},{'effetto':'scarta_condizione','q':1}]
+            for lg in re.findall(r'Place the Party model in the _([^_]+)_ space',s): passi.append({'gruppo':LUOGHI.get(lg,lg)})
+            for ks in re.findall(r'If you have «([^»]+)», go to \*P\d+\*',s):
+                st={'segreto':CHIAVI.get(ks,ks)}
+                if st not in passi: passi.append(st)
             for blocco in re.findall(r'Quest models? in the ((?:_[^_]+_ ?)+)space',s): passi.append({'missione':LUOGHI.get(blocco.replace('_','').strip().replace('  ',' '),blocco.replace('_','').strip())})
             for blocco in re.findall(r'(?:, | and )one Quest model in the ((?:_[^_]+_ ?)+)space',s): passi.append({'missione':LUOGHI.get(blocco.replace('_','').strip(),blocco.replace('_','').strip())})
             if opz is None:
@@ -239,7 +246,7 @@ def struttura(n):
         if s[:1] in '◆•' or s.startswith('*•'):
             if scelta is None: scelta={'scelta':[]}; passi.append(scelta)
             opz={'e':'','passi':[]}; tr=None
-            m=re.match(r'\*?[◆•]\*? ?(\([^)]*\))? ?',s); req=m.group(1) or ''; resto=s[m.end():]
+            m=re.match(r'\*?[◆•]\*? ?(?:\) ?)?(\([^)*]*\)?)? ?',s); req=m.group(1) or ''; resto=s[m.end():]
             rq=richiesta(req)
             if rq: opz['rich']=rq
             lab,_,act=resto.partition(' – ')
