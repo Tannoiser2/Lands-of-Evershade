@@ -202,7 +202,7 @@ func _voce(n: int):
 		return -int(r["foglio"])
 	if r is Dictionary and r.has("fine"):
 		return null
-	if int(s.get("scheda", 0)) in [3, 5, 11, 12]:
+	if int(s.get("scheda", 0)) in [3, 5, 11, 12, 14]:
 		# una voce senza seguito sul Foglio 3: si torna alle Azioni del Foglio
 		buchi.append(n)
 		return -int(s["scheda"])
@@ -536,7 +536,9 @@ func _tiro_storia(t: Dictionary):
 	return null
 
 func _soglia(m) -> int:
-	return n_pg() if str(m) == "C" else int(m)
+	if str(m).begins_with("C"):
+		return n_pg() * (int(str(m).substr(1)) if str(m).length() > 1 else 1)
+	return int(m)
 
 func _mod(g: Dictionary, bonus: Array) -> int:
 	var n := 0
@@ -749,7 +751,7 @@ func _muovi_nemico():
 const PASSI2 := ["tempo_imposta", "tempo", "tempo_via", "se_giorni", "se_senza_tempo", "missione", "missione_via", "se_missione", "se_due",
 	"segnalini_via", "brill", "oggetto_casuale", "perde", "ottieni_carta", "se_ha", "se_piu", "se_luogo", "divinum", "pericolo_dado", "se_pericolo",
 	"campo", "campo_carte", "segreto", "segreti", "se_offerte_meno", "offerta", "tiro_div", "tiro_ciascuno", "ferite_divise", "perdi_pf", "cura_ferita",
-	"ora_imposta", "ora", "se_ora", "pista", "brill_succ", "negozio", "vendi", "paga", "dai_oggetto", "se_segnalini_meno", "effetto_senza", "p_se_ha", "perdi_pf_att", "togli_segno", "tmp", "tmp_succ", "perdi_oggetto", "oggetto_unico", "scarta_scelto", "rapido", "dado_mob", "ferita_tiratore", "cunicolo", "cunicolo_vai", "togli_segni", "terrore_senza", "foglio9", "se_oggetto", "cunicolo_azzera", "manuale_p", "viaggio11", "se_uno", "vola11", "ter12", "servitori_via", "se_sostegno", "se_dado", "gruppo_adiacente", "servitori_raccogli", "se_servitori_qui", "se_servitori_tot", "candele", "servitori_verso", "servitori_muovi", "servitori_ridistribuisci", "servitori_pone", "servitori_in", "segnalini_via_qui", "segnalini_due_se_zero", "se_senza_pericolo", "se_brill_max", "pericoli_sposta", "pericoli", "pericolo_via_qui", "se_pericolo_foglio"]
+	"ora_imposta", "ora", "se_ora", "pista", "brill_succ", "negozio", "vendi", "paga", "dai_oggetto", "se_segnalini_meno", "effetto_senza", "p_se_ha", "perdi_pf_att", "togli_segno", "tmp", "tmp_succ", "perdi_oggetto", "oggetto_unico", "scarta_scelto", "rapido", "dado_mob", "ferita_tiratore", "cunicolo", "cunicolo_vai", "togli_segni", "terrore_senza", "foglio9", "se_oggetto", "cunicolo_azzera", "manuale_p", "viaggio11", "se_uno", "vola11", "ter12", "servitori_via", "se_sostegno", "se_dado", "gruppo_adiacente", "servitori_raccogli", "se_servitori_qui", "se_servitori_tot", "candele", "servitori_verso", "servitori_muovi", "servitori_ridistribuisci", "servitori_pone", "servitori_in", "segnalini_via_qui", "segnalini_due_se_zero", "se_senza_pericolo", "se_brill_max", "pericoli_sposta", "pericoli", "pericolo_via_qui", "se_pericolo_foglio", "setup14", "sopr_pool", "sopr_pool_chiedi", "sopr_perdi", "vuoto_qui", "se_vuoto_qui", "bordo_apri", "gruppo_oltre", "collisione14", "crolla14", "se_sopr_tot"]
 
 func _passo2_conosce(p: Dictionary) -> bool:
 	for k in PASSI2:
@@ -885,6 +887,10 @@ func _fine_atto(n: int, poi: int):
 	s["pericolo"] = ""
 	s["pericoli"] = []
 	s["candele"] = -1
+	s["crolli"] = []
+	s["vuoti"] = []
+	s["bordi"] = []
+	s["pool"] = 0
 	s["ter12"] = []
 	s["riposi"] = 0
 	s["segnalini"] = []
@@ -1028,6 +1034,52 @@ func _passo2(p: Dictionary):
 			s["segnalini"].append(s["gruppo"])
 			s["segnalini"].append(s["gruppo"])
 			aggiornato.emit()
+	elif p.has("setup14"):
+		_setup14(int(p["setup14"]))
+	elif p.has("sopr_pool"):
+		s["pool"] = int(s.get("pool", 0)) + int(p["sopr_pool"])
+		nota("Riserva dei Sopravvissuti: %d." % s["pool"])
+		aggiornato.emit()
+	elif p.has("sopr_pool_chiedi"):
+		var ops14: Array = []
+		for k in 6:
+			ops14.append({"e": "%d" % k})
+		var i14 := await chiedi({"tipo": "scelta", "titolo": "Carte Incantesimo", "testo": "Il Personaggio scelto capovolge le proprie carte Azione «Incantesimo»: quante sono?", "opzioni": ops14})
+		s["pool"] = int(s.get("pool", 0)) + i14
+		nota("Aggiungete %d Sopravvissuti alla riserva (ora %d)." % [i14, s["pool"]])
+		aggiornato.emit()
+	elif p.has("sopr_perdi"):
+		s["pool"] = max(0, int(s.get("pool", 0)) - int(p["sopr_perdi"]))
+		aggiornato.emit()
+	elif p.has("vuoto_qui"):
+		if not s["vuoti"].has(s["gruppo"]):
+			s["vuoti"].append(s["gruppo"])
+		nota("Segnalino Spazio Vuoto in: %s." % s["gruppo"])
+		aggiornato.emit()
+	elif p.has("se_vuoto_qui"):
+		if s["vuoti"].has(s["gruppo"]):
+			return {"vai": p["se_vuoto_qui"]}
+	elif p.has("bordo_apri"):
+		if not s["bordi"].has(int(p["bordo_apri"])):
+			s["bordi"].append(int(p["bordo_apri"]))
+		nota("Segnalino Spazio Vuoto sulla linea tratteggiata: il passaggio è aperto.")
+		aggiornato.emit()
+	elif p.has("gruppo_oltre"):
+		for b in Dati.BORDI14:
+			if int(b[2]) == int(p["gruppo_oltre"]):
+				s["gruppo"] = b[1] if s["gruppo"] == b[0] else b[0]
+		nota("Il Gruppo passa dall'altra parte: %s." % s["gruppo"])
+		aggiornato.emit()
+	elif p.has("collisione14"):
+		await _collisione14(p["collisione14"] == "sempre")
+	elif p.has("crolla14"):
+		await _crolla14()
+	elif p.has("se_sopr_tot"):
+		var tot14: int = int(s.get("pool", 0))
+		nota("Sopravvissuti salvati: %d." % tot14)
+		for r14 in p["se_sopr_tot"]:
+			if tot14 >= int(r14["da"]) and tot14 <= int(r14["a"]):
+				return await _passi(r14["passi"])
 	elif p.has("candele"):
 		s["candele"] = int(p["candele"])
 		nota("Gettone Tempo impostato a %d candele." % s["candele"])
@@ -1387,6 +1439,8 @@ func _azione_foglio(n: int):
 		return await _azione_foglio11()
 	if n == 12:
 		return await _azione_foglio12()
+	if n == 14:
+		return await _azione_foglio14()
 	while true:
 		var qui: String = s["gruppo"]
 		if not Dati.LUOGHI3.has(qui):
@@ -1640,6 +1694,178 @@ func _servitori_ridistribuisci(extra: int) -> void:
 		s["segnalini"].append(ordine[k % ordine.size()])
 	nota("I servitori si ridistribuiscono nel palazzo.")
 	aggiornato.emit()
+
+## ---------- Foglio 14, il Palazzo che Crolla ----------
+
+func _setup14(attivo: int) -> void:
+	if attivo == 0:
+		s["candele"] = -1
+		s["crolli"] = []
+		s["vuoti"] = []
+		s["bordi"] = []
+		s["pool"] = 0
+		s["segnalini"] = []
+		s["gruppo"] = ""
+		s["scheda"] = 0
+		aggiornato.emit()
+		return
+	s["candele"] = 3
+	s["pool"] = 1
+	s["crolli"] = ["Balcone"]
+	s["vuoti"] = []
+	s["bordi"] = []
+	s["segnalini"] = []
+	for l in ["Cucina", "Corridoio", "Ufficio", "Studio est", "Salone SE", "Guardie est", "Sala da Ballo N", "Sala da Ballo S"]:
+		s["segnalini"].append(l)
+	s["segnalini"].append_array(["Dispensa", "Dispensa", "Giardino", "Giardino", "Giardino"])
+	s["gruppo"] = "Sala da Ballo"
+	nota("Sopravvissuti sul Foglio: %d, nella riserva: 1." % s["segnalini"].size())
+	aggiornato.emit()
+
+func _vicini14(l: String) -> Array:
+	var out: Array = Dati.vicini(l, 14).duplicate()
+	for b in Dati.BORDI14:
+		if s["bordi"].has(int(b[2])):
+			if b[0] == l:
+				out.append(b[1])
+			elif b[1] == l:
+				out.append(b[0])
+	return out
+
+func _libero14(l: String) -> bool:
+	return not s["crolli"].has(l)
+
+## Lo spazio senza marcatore più vicino a 'da' (passando per qualsiasi bordo).
+func _piu_vicino_libero14(da: String) -> String:
+	var vist := {da: 0}
+	var coda := [da]
+	var tutti: Array = Dati.LUOGHI14.keys()
+	var adj := {}
+	for l in tutti:
+		adj[l] = Dati.vicini(l, 14).duplicate()
+	for b in Dati.BORDI14:
+		adj[b[0]].append(b[1])
+		adj[b[1]].append(b[0])
+	while not coda.is_empty():
+		var c: String = coda.pop_front()
+		if _libero14(c):
+			return c
+		for v in adj[c]:
+			if not vist.has(v):
+				vist[v] = vist[c] + 1
+				coda.append(v)
+	return ""
+
+func _collisione14(sempre: bool) -> void:
+	if not sempre and not s["crolli"].has(s["gruppo"]):
+		return
+	nota("Il pavimento cede: ogni Personaggio deve schivare le macerie.")
+	for g in vivi():
+		var r: Dictionary = await tira({"chi": g, "att": ["AGI"], "diff": 10, "bonus": [{"q": 1, "chiavi": ["Atletica", "Intrattenitore", "Sopravvivenza"]}], "soglia": 4, "titolo": "%s schiva le macerie (4 successi: niente; 2: 2 Terrore; meno: Ferita e 1 Terrore)." % g["nome"]})
+		if r["succ"] >= 4:
+			continue
+		elif r["succ"] >= 2:
+			await effetto(g, "terrore", 2)
+		else:
+			await effetto(g, "ferita", 1)
+			await effetto(g, "terrore", 1)
+	var dove := _piu_vicino_libero14(s["gruppo"])
+	if dove == "":
+		s["gruppo"] = ""
+		return
+	s["gruppo"] = dove
+	nota("Il Gruppo si porta in: %s." % dove)
+	aggiornato.emit()
+
+func _crolla14() -> void:
+	s["candele"] = 3
+	var nuovi := []
+	for b in s["crolli"]:
+		nuovi.append(b)
+	for l in Dati.LUOGHI14.keys():
+		if s["crolli"].has(l):
+			continue
+		var vic: Array = Dati.vicini(l, 14).duplicate()
+		for bd in Dati.BORDI14:
+			if bd[0] == l:
+				vic.append(bd[1])
+			elif bd[1] == l:
+				vic.append(bd[0])
+		for v in vic:
+			if s["crolli"].has(v):
+				nuovi.append(l)
+				break
+	s["crolli"] = nuovi
+	for l in nuovi:
+		s["segnalini"] = s["segnalini"].filter(func(x): return x != l)
+		s["vuoti"].erase(l)
+	nota("Un'altra parte del palazzo scivola nel pozzo. Candele: 3.")
+	aggiornato.emit()
+
+func _voci14(qui: String) -> Array:
+	var voci: Array = []
+	var v0: int = int(Dati.LUOGHI14[qui]["v"])
+	if v0 != 0:
+		voci.append(v0)
+	for b in Dati.BORDI14:
+		if b[0] == qui or b[1] == qui:
+			voci.append(int(b[2]))
+	return voci
+
+func _azione_foglio14():
+	while true:
+		if int(s.get("candele", -1)) == 0:
+			return 265
+		var qui: String = s["gruppo"]
+		if qui == "":
+			return 330
+		var n_sopr: int = s["segnalini"].count(qui)
+		var opz := [{"e": "Muovi: il Gruppo avanza di 2 spazi (il Tempo avanza di 1)"}, {"e": "Interagisci: una voce nel vostro spazio o su un bordo vicino", "attiva": _voci14(qui).size() > 0},
+			{"e": "Aiuta i Sopravvissuti qui (%d)" % n_sopr, "attiva": n_sopr > 0}, {"e": "Uscite dal palazzo: andate al 330", "attiva": qui == "Cortile"}]
+		var i := await chiedi({"tipo": "scelta", "titolo": "Il Palazzo che Crolla", "testo": "Siete in: %s. Candele: %d. Sopravvissuti salvati: %d. Portate in salvo più persone possibile prima che il palazzo crolli." % [qui, int(s["candele"]), int(s.get("pool", 0))], "opzioni": opz})
+		if i == 3:
+			return 330
+		if i == 0:
+			var corrente: String = qui
+			var fermato := false
+			for passo in 2:
+				var vic: Array = _vicini14(corrente)
+				var ops: Array = []
+				for l in vic:
+					ops.append({"e": l, "luogo": l})
+				if ops.is_empty():
+					break
+				var j := await chiedi({"tipo": "casella", "titolo": "Muovi", "testo": "Spazio di arrivo (passo %d di 2)." % (passo + 1), "opzioni": ops})
+				corrente = vic[j]
+				s["gruppo"] = corrente
+				aggiornato.emit()
+				if s["crolli"].has(corrente):
+					fermato = true
+					break
+			nota("Azione: Muovi verso %s." % s["gruppo"])
+			_tempo(1)
+			if fermato:
+				return 260
+			continue
+		if i == 1:
+			var voci: Array = _voci14(qui)
+			var ops2: Array = voci.map(func(v): return {"e": "Voce %d" % v})
+			ops2.append({"e": "Annulla"})
+			var k := await chiedi({"tipo": "scelta", "titolo": "Interagisci", "testo": "Quale voce leggete?", "opzioni": ops2})
+			if k < voci.size():
+				return voci[k]
+			continue
+		var capo: Dictionary = vivi()[0]
+		var r: Dictionary = await tira({"chi": capo, "att": ["FOR", "CAR"], "diff": 8, "bonus": [{"q": 1, "chiavi": ["Fascino", "Diplomazia", "Comando"]}], "soglia": 1, "aiuti": true, "titolo": "Aiutare i Sopravvissuti (FOR o CAR, difficoltà 8)."})
+		if r["succ"] >= 1:
+			s["pool"] = int(s.get("pool", 0)) + n_sopr
+			s["segnalini"] = s["segnalini"].filter(func(x): return x != qui)
+			nota("%d Sopravvissuti passano nella riserva." % n_sopr)
+			if r["succ"] < 3:
+				_tempo(1)
+		else:
+			_tempo(1)
+		aggiornato.emit()
 
 func _azione_foglio12():
 	while true:

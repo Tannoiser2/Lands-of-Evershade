@@ -342,3 +342,47 @@ MANO5.update({
  '951':[{'T':1,'k':2},{'effetto':'esp','q':1},{'vai':805}],
  '959':[{'T':1},_S('M'),_SOST],
 })
+
+
+# ---------- Foglio 14, il Palazzo che Crolla ----------
+_T9=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'libro','tr5_9.json')))
+_F14={'foglio':14}
+_B=lambda n:{'bordo_apri':n}
+_VUOTO={'vuoto_qui':1}
+_OLTRE=lambda n:{'gruppo_oltre':n}
+_LASCIA='Andate via'
+def _k(n): return len(_T9[str(n)])
+def _t14(n): return {'T':1,'k':_k(n)}
+_LEAVE=lambda: _op(_LASCIA)
+MANO5.update({
+ '255':[_t14(255),{'servitori_via':1},{'setup14':1},{'scheda':14},_F14],
+ '256':[_t14(256),{'effetto':'favori','q':2},{'vai':255}],
+ '257':[_t14(257),{'scelta':[_op('Arrampicatevi lungo il muro esterno',_tiro(['AGI'],9,_CK('«Athletics» «Pathfinding» «Wild»'),[_ok(4,_OLTRE(257)),_ok(2,_OLTRE(257),_TP),_ko(_TP)])),_LEAVE()]},_F14],
+ '259':[_t14(259),{'scelta':[_op('Uccidetelo e usate la corda',{'sopr_perdi':1},_OLTRE(259),_B(259)),
+        _op('Convincetelo a lasciarvi usare la corda',_tiro(['CAR'],9,_CK('«Charm» «Elder» «Performer»'),[_ok(2,_B(259)),_ko(_TP)])),_LEAVE()]},_F14],
+ '260':[{'collisione14':'sempre'},_F14],
+ '262':[_t14(262),{'scelta':[_op('Passate attraverso le fiamme',_tiro(['AGI'],8,_CK('«Athletics» «Fiendish» «Resilience»'),[_ok(4,_OLTRE(262)),_ok(2,_OLTRE(262),_TP),_ko(_TP)])),_LEAVE()]},_F14],
+ '264':[_t14(264),{'scelta':[_op('Superate le guardie ed entrate nei giardini',_tiro(['INT'],9,_CK('«Cityborn» «Subterfuge»'),[_ok(3,_B(264)),_ok(2,_B(264),_TP),_ko(_TP)])),_LEAVE()]},_F14],
+ '265':[_t14(265),{'crolla14':1},{'collisione14':'se'},_F14],
+ '266':[_t14(266),{'scelta':[_op('Neutralizzate il fuoco alchemico',_tiro(['INT'],9,_CK('«Alchemy» «Arcana» «Scholarship»'),[_ok(3,_B(266)),_ok(2,_B(266),_TP),_ko({'effetto':'terrore','q':2},_B(266),_TP)])),_LEAVE()]},_F14],
+ '267':[_t14(267),{'tiro_ciascuno':{'att':['FOR'],'diff':8,'bonus':[{'q':1,'chiavi':_CK('«Athletics» «Large»')}],'soglia':2,'ferita':1}},_TP,_F14],
+ '268':[_t14(268),{'scelta':[_op('Disperdete i curiosi',_tiro(['FOR'],9,_CK('«Intimidation» «Leadership» «Outlandish»'),[_ok(3,_B(268)),_ok(2,_B(268),_TP),_ko(_TP)])),_LEAVE()]},_F14],
+ '273':[_t14(273),{'scelta':[_op('Costruite una rampa con le macerie e salite',_tiro(['AGI','INT'],9,_CK('«Craftsmanship» «Engineering» «Rural»'),[_ok(3,_B(273)),_ok(2,_B(273),_TP),_ko(_TP)])),_LEAVE()]},_F14],
+ '275':[_t14(275),{'scelta':[_op('Risolvete l’enigma',_tiro(['CAR','INT'],9,_CK('«Cityborn» «Lore» «Midlands»'),[_ok(3,_B(275)),_ok(2,_B(275),_TP),_ko({'vai':267})])),_LEAVE()]},_F14],
+ '320':[{'se_vuoto_qui':321},_t14(320),{'scelta':[_LEAVE(),_op('Aiutate il mago a riparare la struttura',_tiro(['INT'],9,_CK('«Arcana» «Artistry» «Engineering»'),[_ok(2,{'vai':322}),_ko(_TP)]))]},_F14],
+ '321':[_t14(321),_F14],
+ '322':[_t14(322),{'sopr_pool_chiedi':1},{'tempo':-1},_VUOTO,_F14],
+ '325':[{'se_vuoto_qui':321},_t14(325),{'scelta':[_LEAVE(),_op('Cercate di riportare un po’ di ordine',_tiro(['CAR'],10,_CK('«Leadership» «Noble» «Performer»'),[_ok('C2',{'vai':326}),_ko(_VUOTO,_TP)]))]},_F14],
+ '326':[_t14(326),{'sopr_pool':3},_VUOTO,_TP,_F14],
+ '330':[_t14(330),{'se_sopr_tot':[
+        {'da':0,'a':2,'passi':[{'effetto':'ferita','q':1},{'effetto':'terrore','q':2}]},
+        {'da':3,'a':4,'passi':[{'effetto':'terrore','q':2}]},
+        {'da':5,'a':7,'passi':[]},
+        {'da':8,'a':9,'passi':[{'effetto':'fato','q':1}]},
+        {'da':10,'a':11,'passi':[{'effetto':'favori','q':1},{'effetto':'fato','q':1}]},
+        {'da':12,'a':14,'passi':[{'effetto':'favori','q':2},{'effetto':'fato','q':1}]},
+        {'da':15,'a':99,'passi':[{'effetto':'favori','q':2},{'effetto':'fato','q':1},{'oggetto_casuale':1}]}]},
+        {'setup14':0},{'vai':805}],
+ '331':[{'se_vuoto_qui':321},_t14(331),{'scelta':[_LEAVE(),_op('Aiutate la medica',_tiro(['INT'],10,_CK('«Alchemy» «Medicine» «Survival»'),[
+        _ok(2,{'scelta':[_op('Aggiungete 2 Sopravvissuti alla riserva',{'sopr_pool':2}),_op('Ogni Personaggio scarta 1 Ferita',{'effetto':'scarta_condizione'})]},_VUOTO),_ko(_VUOTO)]))]},_F14],
+})

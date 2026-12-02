@@ -130,3 +130,10 @@ La campagna prosegue dalla fine dell'Atto 1 (voce 85: «Continuate» o «Fermate
 - Voci 393-408 e 815-960 tradotte e codificate (273 voci in data/atto5.json). 393 chiude l'Atto 5 e porta alla 408 (inizio Atto 6).
 - Semplificazioni: il Gruppo si muove unito (non i singoli modelli); la fuga armata dal palazzo (953, Fogli 13/16) è una prova di gruppo che porta a 951 o 955.
 - DA FARE (Atto 6): voci 255-275 e Foglio 14 (palazzo che crolla, serve l'immagine del Foglio 14), torre di Valerius (803-809, 957-958), Sala del Trono (Foglio 15, 960-999), 747 (Archivista fase 2), 750 (Cancello: Lascia). Poi Ashes of Heavens e Song of Luada.
+
+## Foglio 14 (Il Palazzo che Crolla, ItW 6)
+- Voci 255-275 e 320-331 tradotte (tools/libro/tr5_9.json) e codificate (tools/mano5.py). 255 prepara il Foglio, 330 conta i Sopravvissuti, applica gli esiti e porta al 805.
+- Motore: Dati.LUOGHI14 (20 spazi), ADIACENZE14 (passaggi aperti), BORDI14 (8 bordi tratteggiati: si aprono con un segnalino Spazio Vuoto); `_azione_foglio14` (Muovi di 2 + Tempo, Interagisci, Aiuta i Sopravvissuti, uscita dal Cortile), candele a 0 -> 265 (crollo), regola dei marcatori -> 260.
+- Semplificazioni: lo spazio-modello deriva dalle linee bianche dell'immagine; 322 chiede quante carte Incantesimo ha il Personaggio; i Benefici sono resi con i Favori.
+- Prova: `LOE_START=255 LOE_N=40 godot --headless --path . -s tests/prova5.gd` (tutte le partite arrivano a 805).
+- DA FARE: torre di Valerius (805-809, 957-958), Sala del Trono (Foglio 15), 747, 750, poi Ashes of Heavens e Song of Luada.

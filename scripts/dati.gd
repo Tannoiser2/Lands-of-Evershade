@@ -201,6 +201,43 @@ const ADIACENZE12 := [
 	["Sala del Banchetto", "Sala da Ballo"], ["Sala da Ballo", "Salotto"], ["Sala da Ballo", "Terrazza"],
 ]
 
+## Foglio 14, «Il Palazzo che Crolla». Posizioni come frazione dell'immagine (1600 x 1585).
+const LUOGHI14 := {
+	"Dispensa": {"p": Vector2(0.10, 0.107), "v": 0, "s": ""},
+	"Cortile": {"p": Vector2(0.094, 0.284), "v": 0, "s": ""},
+	"Cucina": {"p": Vector2(0.30, 0.183), "v": 0, "s": ""},
+	"Giardino anteriore": {"p": Vector2(0.094, 0.46), "v": 0, "s": ""},
+	"Corridoio": {"p": Vector2(0.31, 0.353), "v": 0, "s": ""},
+	"Infermeria": {"p": Vector2(0.31, 0.46), "v": 331, "s": ""},
+	"Ufficio": {"p": Vector2(0.30, 0.612), "v": 0, "s": ""},
+	"Giardino": {"p": Vector2(0.094, 0.63), "v": 0, "s": ""},
+	"Studio dell'Arcimago": {"p": Vector2(0.48, 0.164), "v": 320, "s": ""},
+	"Studio est": {"p": Vector2(0.60, 0.164), "v": 0, "s": ""},
+	"Salone NO": {"p": Vector2(0.48, 0.341), "v": 0, "s": ""},
+	"Salone NE": {"p": Vector2(0.60, 0.341), "v": 0, "s": ""},
+	"Salone SO": {"p": Vector2(0.48, 0.46), "v": 0, "s": ""},
+	"Salone SE": {"p": Vector2(0.60, 0.46), "v": 0, "s": ""},
+	"Sala delle Guardie": {"p": Vector2(0.50, 0.606), "v": 325, "s": ""},
+	"Guardie est": {"p": Vector2(0.612, 0.63), "v": 0, "s": ""},
+	"Sala da Ballo N": {"p": Vector2(0.83, 0.246), "v": 0, "s": ""},
+	"Sala da Ballo": {"p": Vector2(0.78, 0.404), "v": 0, "s": ""},
+	"Sala da Ballo S": {"p": Vector2(0.83, 0.543), "v": 0, "s": ""},
+	"Balcone": {"p": Vector2(0.925, 0.404), "v": 0, "s": ""},
+}
+## Bordi aperti (senza linea tratteggiata).
+const ADIACENZE14 := [
+	["Dispensa", "Cucina"], ["Cucina", "Corridoio"], ["Cucina", "Studio dell'Arcimago"], ["Giardino anteriore", "Infermeria"], ["Giardino anteriore", "Ufficio"],
+	["Corridoio", "Salone NO"], ["Infermeria", "Salone SO"], ["Studio dell'Arcimago", "Studio est"],
+	["Salone NO", "Salone NE"], ["Salone NO", "Salone SO"], ["Salone NE", "Salone SE"], ["Salone SO", "Salone SE"],
+	["Salone SO", "Sala delle Guardie"], ["Salone SE", "Sala delle Guardie"], ["Salone SE", "Guardie est"], ["Sala delle Guardie", "Guardie est"],
+	["Sala da Ballo N", "Sala da Ballo"], ["Sala da Ballo", "Sala da Ballo S"], ["Sala da Ballo N", "Balcone"], ["Sala da Ballo", "Balcone"], ["Sala da Ballo S", "Balcone"],
+]
+## Bordi tratteggiati: [spazio, spazio, voce]. Si attraversano solo con un segnalino Spazio Vuoto sulla linea.
+const BORDI14 := [
+	["Dispensa", "Cortile", 266], ["Cortile", "Giardino anteriore", 268], ["Corridoio", "Infermeria", 273], ["Giardino", "Ufficio", 264],
+	["Ufficio", "Sala delle Guardie", 275], ["Studio est", "Sala da Ballo N", 257], ["Salone SE", "Sala da Ballo", 259], ["Guardie est", "Sala da Ballo S", 262],
+]
+
 const GRIGLIE := {
 	2: {"x0": 0.264, "x1": 0.822, "y0": 0.212, "y1": 0.767, "nx": 6, "ny": 6},
 	4: {"x0": 0.2109, "x1": 0.962, "y0": 0.168, "y1": 0.822, "nx": 8, "ny": 7},
@@ -337,6 +374,8 @@ func _ready() -> void:
 			SEGRETI = js
 
 func luoghi(scheda: int) -> Dictionary:
+	if scheda == 14:
+		return LUOGHI14
 	if scheda == 12:
 		return LUOGHI12
 	if scheda == 11:
@@ -352,7 +391,7 @@ func griglia(scheda: int) -> Dictionary:
 
 func vicini(luogo: String, scheda := 1) -> Array:
 	var out := []
-	for a in (ADIACENZE12 if scheda == 12 else ADIACENZE11 if scheda == 11 else ADIACENZE8 if scheda == 8 else (ADIACENZE5 if scheda == 5 else (ADIACENZE3 if scheda == 3 else ADIACENZE))):
+	for a in (ADIACENZE14 if scheda == 14 else ADIACENZE12 if scheda == 12 else ADIACENZE11 if scheda == 11 else ADIACENZE8 if scheda == 8 else (ADIACENZE5 if scheda == 5 else (ADIACENZE3 if scheda == 3 else ADIACENZE))):
 		if a[0] == luogo:
 			out.append(a[1])
 		elif a[1] == luogo:

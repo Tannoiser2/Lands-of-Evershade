@@ -263,7 +263,7 @@ func aggiorna() -> void:
 		if sc.ultimo.has("t") and sc.ultimo["t"] != ultimo_colpo:
 			ultimo_colpo = sc.ultimo["t"]
 			_colpo(_mondo_cella(sc.ultimo["da"]), _mondo_cella(sc.ultimo["a"]), sc.ultimo.get("divinum", false))
-	elif n <= 1 or n == 3 or n == 5 or n == 8 or n == 11 or n == 12:
+	elif n <= 1 or n == 3 or n == 5 or n == 8 or n == 11 or n == 12 or n == 14:
 		var L: Dictionary = Dati.luoghi(n)
 		if L.has(s.get("gruppo", "")):
 			var p := _mondo(L[s["gruppo"]]["p"]) + Vector3(-0.3, 0, 0.42)
@@ -282,6 +282,16 @@ func aggiorna() -> void:
 			var k: int = contati.get(l, 0)
 			contati[l] = k + 1
 			voluti["segn:%s:%d" % [l, k]] = {"pos": _mondo(L[l]["p"]) + Vector3(0.42 * k - 0.1, 0, 0.75 if n <= 1 else -0.25), "crea": _segnalino}
+		for l in s.get("crolli", []):
+			if L.has(l):
+				voluti["crollo:" + l] = {"pos": _mondo(L[l]["p"]) + Vector3(0.0, 0, 0.0), "crea": _gettone.bind(Color(0.75, 0.1, 0.08), 0.5)}
+		for l in s.get("vuoti", []):
+			if L.has(l):
+				voluti["vuoto:" + l] = {"pos": _mondo(L[l]["p"]) + Vector3(0.0, 0, -0.55), "crea": _gettone.bind(Color(0.35, 0.35, 0.4), 0.3)}
+		for bd in s.get("bordi", []):
+			for b2 in Dati.BORDI14:
+				if int(b2[2]) == int(bd) and L.has(b2[0]) and L.has(b2[1]):
+					voluti["bordo:%d" % int(bd)] = {"pos": (_mondo(L[b2[0]]["p"]) + _mondo(L[b2[1]]["p"])) * 0.5, "crea": _gettone.bind(Color(0.35, 0.35, 0.4), 0.3)}
 		for l in s.get("missioni", []):
 			if L.has(l):
 				voluti["miss:" + l] = {"pos": _mondo(L[l]["p"]) + Vector3(-0.55, 0, -0.25), "crea": _gettone.bind(Color(0.25, 0.5, 0.8), 0.24)}
