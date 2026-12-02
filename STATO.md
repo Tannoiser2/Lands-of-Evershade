@@ -114,6 +114,6 @@ La campagna prosegue dalla fine dell'Atto 1 (voce 85: «Continuate» o «Fermate
 
 ## Atto 4: giocabile (sotterranei, Foglio 8)
 - `data/atto4.json` generato da `tools/copione.py 4` (mano4.py + tr4_0.json, tutte le voci 380-770 tradotte in italiano).
-- Foglio 9 (portone a rilievi, codice Offerta-Penitenza-Esercizio-Cura dell'orto) e Foglio 10 (Archivista, arena astratta `scheda10.webp` generata, perché il modulo non ha l'immagine; carte A13-A15 semplificate).
+- Foglio 9 (portone a rilievi, codice Offerta-Penitenza-Esercizio-Cura dell'orto) e Foglio 10 (Archivista, scheda10.webp è il Foglio 10 reale (Archivio, 9x8 caselle, Mosaico A-D); carte A13-A15 semplificate).
 - Test: `godot --headless --path . -s tests/prova4.gd` (LOE_START=voce, LOE_N=partite): 120 partite arrivano tutte alla voce 800.
 - Da fare: seconda fase Figmento Ritornato (voce 747), Mosaico/Anomalia di Canale/Frenzy, debolezza Luce e resistenza Oscurità del boss, Atto 5 (da 800) e Atto 6.

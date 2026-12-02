@@ -166,7 +166,7 @@ const GRIGLIE := {
 	2: {"x0": 0.264, "x1": 0.822, "y0": 0.212, "y1": 0.767, "nx": 6, "ny": 6},
 	4: {"x0": 0.2109, "x1": 0.962, "y0": 0.168, "y1": 0.822, "nx": 8, "ny": 7},
 	7: {"x0": 0.1916, "x1": 0.8441, "y0": 0.2381, "y1": 0.7039, "nx": 7, "ny": 5},
-	10: {"x0": 0.10, "x1": 0.90, "y0": 0.12, "y1": 0.88, "nx": 8, "ny": 6},
+	10: {"x0": 0.048, "x1": 0.948, "y0": 0.1283, "y1": 0.928, "nx": 9, "ny": 8},
 	6: {"x0": 0.1838, "x1": 0.9296, "y0": 0.1190, "y1": 0.7712, "nx": 8, "ny": 7},
 }
 ## Foglio 6, «Magazzino». Botti numerate 1-4, casse; rombi = Canaglia e Mago, triangoli = Scagnozzi, cerchi 1-6 = Gruppo.
@@ -200,10 +200,11 @@ const FOGLIO7 := {
 }
 ## Foglio 10, «Archivio» (arena astratta: scaffali = caselle chiuse, la Figura è a est, i Piccoli Vestigiali la circondano).
 const FOGLIO10 := {
-	"chiuse": [Vector2i(2, 1), Vector2i(2, 2), Vector2i(3, 4), Vector2i(4, 1), Vector2i(5, 4)],
-	"rombi": [Vector2i(6, 2)],
-	"triangoli": [Vector2i(5, 1), Vector2i(6, 0), Vector2i(7, 3), Vector2i(6, 4), Vector2i(7, 1), Vector2i(5, 3)],
-	"gruppo": [Vector2i(0, 1), Vector2i(0, 2), Vector2i(0, 3), Vector2i(1, 4), Vector2i(1, 0), Vector2i(0, 5)],
+	"chiuse": [Vector2i(0, 0), Vector2i(1, 0), Vector2i(2, 0), Vector2i(6, 0), Vector2i(7, 0), Vector2i(8, 0), Vector2i(0, 1), Vector2i(8, 1), Vector2i(0, 2), Vector2i(8, 2), Vector2i(0, 5), Vector2i(8, 5), Vector2i(0, 6), Vector2i(8, 6), Vector2i(0, 7), Vector2i(1, 7), Vector2i(2, 7), Vector2i(6, 7), Vector2i(7, 7), Vector2i(8, 7), Vector2i(5, 2), Vector2i(7, 2), Vector2i(2, 3), Vector2i(4, 3), Vector2i(4, 4), Vector2i(3, 6)],
+	"rombi": [Vector2i(4, 0), Vector2i(4, 7)],
+	"triangoli": [Vector2i(0, 3), Vector2i(3, 0), Vector2i(8, 4), Vector2i(3, 7), Vector2i(5, 0), Vector2i(5, 7)],
+	"gruppo": [Vector2i(5, 4), Vector2i(3, 3), Vector2i(5, 3), Vector2i(3, 4), Vector2i(4, 5), Vector2i(4, 2)],
+	"mosaico": {"A": [Vector2i(2, 1), Vector2i(2, 2)], "B": [Vector2i(6, 4), Vector2i(6, 5)], "C": [Vector2i(6, 1), Vector2i(6, 2)], "D": [Vector2i(2, 4), Vector2i(2, 5)]},
 	"effetto": Vector2i(-1, -1),
 }
 ## Nemici del Foglio 4. pf_c: PF per ogni Personaggio; arm: Armatura ("meta" = metà dei Personaggi, per eccesso).
