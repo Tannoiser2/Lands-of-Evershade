@@ -311,3 +311,34 @@ MANO5.update({
         _op('Ricattatelo con le vostre informazioni sul grano',{'vai':890},segno='B'),_op('Cambiate argomento con qualcosa di meno serio',{'vai':895}),_op('Andate via',_F12)]}],
  '876':[{'T':1},_S('8'),_TP,_F12],
 })
+
+_ITEMS=[('Scarpe Eleganti',395),('Insegne Preziose',396),('Berretto di Pelliccia Cerimoniale',397),('Cerchietto alla Moda',398),('Veste Formale',399)]
+def _catena(da):
+    return [{'se_ha':n,'vai':v} for (n,v) in _ITEMS if v>da]+[{'vai':405}]
+MANO5.update({
+ '393':[{'T':1,'k':3},{'togli_segni':['Compagno Darien'] if False else []},{'fine_atto':5,'vai':408}],
+ '408':[{'T':1,'k':2},{'gruppo':'Atrio'},{'t':['Nota: poiché i Personaggi sono modelli separati, possono Supportarsi solo nello stesso spazio. In questa versione il Gruppo si muove unito.']}]+
+       [{'se_ha':n,'vai':v} for (n,v) in _ITEMS]+[{'vai':405}],
+ '395':[{'T':1},_S('5')]+_catena(395),
+ '396':[{'T':1},_S('1')]+_catena(396),
+ '397':[{'T':1}]+_catena(397),
+ '398':[{'T':1},_S('6')]+_catena(398),
+ '399':[{'T':1},{'vai':405}],
+ '405':[{'se_segno':['A'],'passi':[{'t':['Abbiamo informazioni sulla relazione fra la patrizia Lucia Stillwater e la sua cameriera, che ora ricatta la sua ex padrona.']}]},
+        {'se_segno':['B'],'passi':[{'t':['Sappiamo che Corvus Thom ruba il grano destinato ai cittadini di Whitewell.']}]},
+        {'se_segno':['C'],'passi':[{'t':['A causa dei recenti eventi, Aelian Mirev non partecipa alla festa.']}]},
+        {'se_segno':['D'],'passi':[{'t':['Desmod si è scontrato con Valerius mentre cercava di ottenere un Vestigiale. Forse possiamo approfittare della situazione.']}]},
+        {'se_segno':['E'],'passi':[{'t':['Ci siamo fatti un nemico di Garrick Waylen. Meglio stargli alla larga.']}]},
+        {'se_segno':['L'],'passi':[{'t':['La sicurezza sembra estremamente rigida, con guardie e servitori che controllano con cura ogni visitatore. Gli ospiti sono impazienti e chiedono perché ci voglia più del solito. Vi chiedete se sia per le informazioni vendute alla Guardia Grigia.']},{'servitori_pone':{'Atrio':1}}]},
+        {'se_segno':['Compagno Darien'],'passi':[{'t':['Darien annuncia di essere molto lusingato dalla vostra compagnia, ma a questo punto deve separarsi da voi e prepararsi per i festeggiamenti.']},{'togli_segno':'Compagno Darien'}]},
+        {'T':1},{'servitori_pone':{'Cucina':2,'Sala del Banchetto':1}},{'togli_segni':['H','I','J','K','L','M','N','O']},{'candele':3},_F12],
+ '815':[{'T':1},{'se_missione':'Sala da Ballo','vai':817},_F12],
+ '817':[{'T':1},_F12],
+ '824':[{'T':1},_S('9'),{'vai':839}],
+ '829':[{'T':1},_F12],
+ '953':[{'T':1,'k':3},{'servitori_via':1},{'candele':-1},{'t':['Nota: lo scontro armato per fuggire dal palazzo (Fogli 13 e 16) non è ancora disponibile in questa versione: viene risolto con una prova di gruppo.']},
+        _tiro(['AGI','FOR'],10,_CK('«Athletics» «Stealth» «Leadership»'),[_ok('C',{'vai':951}),_ko({'vai':955})])],
+ '955':[{'T':1,'k':3},{'segna':'J'},{'brill':'via'},{'vai':805}],
+ '951':[{'T':1,'k':2},{'effetto':'esp','q':1},{'vai':805}],
+ '959':[{'T':1},_S('M'),_SOST],
+})
