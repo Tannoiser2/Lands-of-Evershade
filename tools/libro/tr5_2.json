@@ -1,0 +1,164 @@
+{
+"410": [
+"Piccole terrazze di orti scavate nel pendio fangoso di questo quartiere povero. Chi le coltiva sfrutta la luce naturale del sole, che ogni giorno inonda il pozzo e dipinge la città del suo bagliore caldo, per coltivare antiche varietà di piante che altrove, a Evershade, non attecchiscono. Tuttavia gli orti sono troppo piccoli per dare più del puro sostentamento.",
+"Fra le case dei poveri notate la semplice ma elegante casa di città di Garrick Waylen. Da quanto avete sentito, questo patrizio ama dipingersi come la voce del popolo e usa spesso la sua influenza nel quartiere povero come carta da giocare. Forse potreste convincerlo a opporsi all’ingiustizia di Valerius?"
+],
+"E410": [
+"Avvicinatevi alla casa del patrizio",
+"Andate via"
+],
+"411": [
+"Trovate Lioreth nei giardini della Casa della Guarigione, trasformati ormai in un’estensione dell’ospedale traboccante e pieni di persone ustionate dagli incendi o ferite negli scontri di strada. È ancora pallida e a malapena in grado di camminare, il che non le impedisce di dare una mano ai sacerdoti."
+],
+"412": [
+"Appena vi vede, vi chiede a che punto siete nel portare Valerius Oldenbah davanti alla giustizia. Le riassumete gli eventi dei giorni scorsi, e lei ascolta con attenzione mentre si avvicina al letto del paziente successivo: un uomo con il viso gravemente ustionato, avvolto in bende zuppe. Lui sorride vedendo arrivare Lioreth. Ma appena i suoi occhi si posano su di voi, balza in piedi e tenta di fuggire. Dopo pochi passi crolla, e Lioreth lo rimprovera e lo rimette con dolcezza a letto, mentre lui non smette di fissarvi."
+],
+"E412": [
+"Interrogate l’uomo",
+"Ignorate l’uomo"
+],
+"414": [
+"Finito con il paziente, Lioreth rivolge la sua attenzione a voi. Ispeziona i vostri tagli e applica un po’ di unguento. Poi si scusa di non poter offrire altro del suo tempo: ci sono molti altri che aspettano le sue cure e, anche se ha molto meno Divinum di quanto ne avesse Inid, fa del suo meglio. Vedendola lavorare, capite che, se mai ci sono stati mortali degni di maneggiare simili poteri, lei deve essere fra questi."
+],
+"415": [
+"L’uomo è rimasto gravemente ustionato in un incendio in un magazzino. Era un artificiere assunto per maneggiare barili di esplosiva polvere dwergen, e ha assistito al nostro attacco. Il gruppo che abbiamo sconfitto là era al soldo di un’organizzazione clandestina nota come i Livellatori, che cercava di rovesciare i patrizi. Cercavano nel pozzo un manufatto per aiutare la loro causa. Abbiamo mandato a monte il loro piano e, senza il manufatto, dovranno avviare il piano di riserva, che potrebbe far soffrire molti innocenti.",
+"Riuscite a strappargli l’ubicazione del nascondiglio dell’organizzazione."
+],
+"N415": "Potete provare ad avvicinare i Livellatori nel distretto industriale.",
+"416": [
+"Ci vuole molta fatica, ma riuscite a spiegare loro che siete dalla stessa parte."
+],
+"419": [
+"Lioreth perde la pazienza vedendovi spremere informazioni dal suo debole paziente. Alla fine vi chiede con severità di lasciare la Casa della Guarigione e di dare all’uomo il tempo di riprendersi."
+],
+"420": [
+"La strada lungo il bordo del pozzo passa accanto al manicomio per i malati di Marciume Fioco: un fungo misterioso che cresce su oggetti e corpi privati troppo a lungo della luce del sole. Il Marciume Fioco si cura con brevi esposizioni controllate alla luce mortale del sole e, per questo, si può guarire solo in pochi luoghi di Evershade, fra cui Whitewell.",
+"Passando davanti al ricovero notate che parte dell’edificio principale si è crepata per il recente crollo. Dall’interno si sentono deboli grida. Il crollo ha provocato la fuga di pazienti infetti, che i sacerdoti hanno riportato sotto controllo solo da poco."
+],
+"421": [
+"Capite che, se c’è qualcosa che le masse affamate e in rivolta temono, è il Marciume Fioco. Rimettere in strada i pazienti deliranti potrebbe aiutare. Sempre che non vi importi di diffondere la malattia a molte persone nuove, forse anche a voi."
+],
+"E421": [
+"Liberate i malati",
+"Andate via"
+],
+"422": [
+"Sfondate le porte del manicomio e gli infetti si riversano nelle strade: i loro lamenti disumani e i volti sfigurati dal Marciume Fioco mettono in fuga chiunque si trovi nelle vie vicine."
+],
+"423": [
+"I sacerdoti si battono disperatamente per fermarvi. Alla fine ci riescono e voi venite ricacciati in strada."
+],
+"424": [
+"All’improvviso la voce di una bambina costringe la gente a fermarsi. Si bloccano all’istante.",
+"Ilsi si fa avanti davanti alla folla e li rassicura: siamo amici della gente comune. Ci aiuta ad alzarci e, vedendo il nostro sconcerto, spiega che ora è sotto la protezione di un’organizzazione che lotta per un futuro migliore per Evershade. I capi di questo gruppo desiderano parlarci. Poi ci spiega come raggiungere il loro nascondiglio nella Zona Industriale e ci chiede di andarci se vogliamo che i disordini a Whitewell finiscano."
+],
+"N424": "Ora potete incontrare la Gilda dei Livellatori nella Zona Industriale di Whitewell.",
+"425": [
+"La gente del posto vi osserva con attenzione, valutando quanto valete in monete. Contate i brill totali di tutti i Personaggi e sottraete a quel numero il numero di Personaggi."
+],
+"426": [
+"Fervono i preparativi per l’anniversario dell’Accordo. Lord Waylen è occupato e non riceve nessuno, se non per questioni di assoluta importanza."
+],
+"E426": [
+"Dimostrate che la vostra faccenda è straordinaria",
+"Andate via"
+],
+"427": [
+"Lord Garrick Waylen vi invita nel suo studio. Là gli mostrate il Vestigiale e il fatto che può sovvertire l’ordine politico della città. Gli raccontate anche del vostro conflitto con Valerius.",
+"Gli occhi di Garrick si accendono di interesse. Ha un piano. Fra poco si terrà l’anniversario della firma dell’Accordo al Palazzo dell’Accordo, nella Piazza Maggiore. È l’unica occasione in cui tutti i patrizi si riuniscono, e ognuno può invitare una dozzina di ospiti.",
+"Garrick può farvi passare per parenti lontani e procurarvi travestimenti adatti. Là informerete con discrezione due degli altri tre patrizi primogeniti delle vostre scoperte. Una volta ottenuto l’aiuto di Corvus Thom e di Myranda Longmire, al momento giusto mostrerete il Vestigiale ai patrizi, spingendo i primogeniti a muoversi contro gli ignari impostori. In cambio vi consegneranno Valerius, la cui ossessiva accumulazione di Divinum preoccupa da tempo Garrick."
+],
+"E427": [
+"Accettate e prendete l’invito al banchetto dell’anniversario",
+"Ditegli che dovete pensarci"
+],
+"428": [
+"Garrick vi consegna un invito. Vi istruisce: quando siete pronti, dovete recarvi al Palazzo dell’Accordo nella Piazza Maggiore. Vi fornisce anche dei travestimenti con i simboli della sua casata, ma vi avverte che i servitori e le guardie del palazzo sono molto sospettosi. Dopo tutto è loro compito assicurarsi che nessun patrizio approfitti della cerimonia per muoversi contro gli altri.",
+"Garrick vi raccomanda di non lasciar capire a nessuno la vostra copertura."
+],
+"N428": "Ora potete entrare nei festeggiamenti dell’anniversario nel palazzo accanto alla Piazza.",
+"E428": [
+"Andateci subito",
+"Fate prima qualcos’altro"
+],
+"429": [
+"Garrick si rifiuta di lasciarci andare con il Vestigiale: ha troppo valore! Convoca la guardia della sua casa e ordina di trattenerci a ogni costo."
+],
+"E429": [
+"Accettate e prendete l’invito al banchetto dell’anniversario",
+"Aprite un varco combattendo fuori dalla villa"
+],
+"430": [
+"Questa parte della città non è mai stata particolarmente sicura, e i recenti disordini hanno solo peggiorato le cose. Capite che è meglio non fermarvi qui più del necessario, perché spiccate troppo fra la gente del posto.",
+"In un vicolo è spuntato un mercato improvvisato, dove i disperati vendono merci saccheggiate durante le rivolte."
+],
+"E430": [
+"Avvicinatevi al mercatino",
+"Cercate Ilsi",
+"Andate via"
+],
+"431": [
+"Troviamo una donna che si è presa cura di Ilsi quando la ragazzina è arrivata in città. Sentendo la nostra preoccupazione per la piccola, scoppia a ridere. Racconta quanto Ilsi si sia dimostrata intraprendente e sveglia fin dai primi giorni in città.",
+"Di recente ha attirato perfino l’attenzione di una certa organizzazione segreta che cerca sempre occhi e orecchie fra i poveri.",
+"Al momento Ilsi li sta aiutando a gestire le rivolte che attraversano i distretti bassi."
+],
+"N431": "Per trovare Ilsi dovrete cacciarvi nelle fauci del leone e avvicinare la folla inferocita che saccheggia i distretti meridionali.",
+"432": [
+"Un gruppo di residenti agitati vi circonda e vi accusa di essere servi dei patrizi."
+],
+"433": [
+"Cercate di protestare, ma qualcuno della folla grida di avervi visti arrestare la povera Sil per ordine di Desmod Cazad."
+],
+"434": [
+"La folla si infuria e comincia a lanciarvi pietre."
+],
+"435": [
+"Scoppia una rissa: riuscite a malapena a scappare."
+],
+"436": [
+"Uno dei sacerdoti si interessa molto alle erbe che avete. Queste specie di piante sono ormai quasi estinte e il ricovero è disposto a pagarle bene."
+],
+"E436": [
+"Vendete le erbe",
+"Tenete le erbe"
+],
+"440": [
+"I poveri vi lasciano ispezionare tutto con comodo. Vi considerano uno dei loro. Fra le merci saccheggiate nei quartieri più ricchi notate qualcosa che potrebbe tornare utile."
+],
+"E440": [
+"Comprate una Tavoletta del Volo",
+"Comprate un’armatura saccheggiata, appena macchiata del sangue del precedente proprietario: ottenete 1 Oggetto a caso, poi scegliete di nuovo",
+"Comprate un’arma saccheggiata, con ancora appeso all’impugnatura il gancio che la teneva alla parete di casa di qualche nobile: ottenete 1 Oggetto a caso, poi scegliete di nuovo",
+"Vendete i vostri oggetti",
+"Andate via"
+],
+"441": [
+"Il capo dei Livellatori continua con il piano. Rivela di aver ottenuto degli inviti all’anniversario della firma dell’Accordo, destinati in origine a un gruppo di studiosi giunti a Whitewell per studiare la recente frana. Fornirà anche travestimenti adatti, ma avverte che i servitori e le guardie del Palazzo dell’Accordo sono molto vigili. Se non state attenti, capiranno che non siete chi dite di essere. Tuttavia, se accettate di correre il rischio e di aiutare i Livellatori, vi assisteranno in tutto ciò che vi serve a Whitewell. Potrebbe essere un altro modo per portare Valerius davanti alla giustizia. Dopo tutto, far processare un patrizio di spicco per i suoi crimini aiuterà la loro causa."
+],
+"E441": [
+"Accettate e prendete l’invito",
+"Rifiutate e andate via: la loro offerta resta valida, se mai cambiaste idea"
+],
+"442": [
+"Furiosi per la vostra bugia, afferrano le armi e vi cacciano dal nascondiglio. Se volete parlare di nuovo con loro, è meglio che troviate un’altra strada."
+],
+"443": [
+"I Livellatori impugnano le armi, ma il loro capo li calma.",
+"«Avete già fatto abbastanza danni», dice. «A causa vostra si è persa l’occasione di togliere ai patrizi anche solo una parte del loro potere e del Divinum. Non capite che cosa succederà se l’accumulo continua all’infinito? Volete che gente come Valerius diventi il nostro nuovo dio? Se no, almeno ascoltatemi.»"
+],
+"E443": [
+"Accettate di ascoltare il suo piano",
+"Andate via"
+],
+"444": [
+"Lo shrewick si rivela un interlocutore molto attento e sospettoso. Mentre parla con voi, vi squadra da capo a piedi, scruta i vostri stivali e sembra sempre più sicuro di qualcosa."
+],
+"445": [
+"Riuscite a strappare allo shrewick che è stato assunto da un’organizzazione segreta per indagare sulla causa dell’incendio. I suoi committenti hanno base nel distretto industriale. Hanno perso qualcosa di vitale nel magazzino e ora li spinge un desiderio di vendetta."
+],
+"N445": "Ora potete cercare l’organizzazione misteriosa nella Zona Industriale.",
+"446": [
+"Lo shrewick chiude di colpo la conversazione e si dilegua. Avete la sensazione che abbia imparato tutto ciò che voleva su di voi."
+],
+"447": []
+}

@@ -1,0 +1,93 @@
+{
+"370": [
+"Il Quartiere Centrale è una zona vasta e molto popolata, abbastanza lontana dal terrore del pozzo da non farne pensare i cittadini in ogni momento. Oltre a molte residenze borghesi, il distretto ospita la grande Casa della Guarigione e la caserma principale della Guardia Grigia, che deve proteggere gli abitanti del quartiere e impedire alla gente dei distretti vicini, più poveri, di creare problemi.",
+"Ora, palizzate e fuochi vi separano dai distretti a nord e a ovest di qui, e la causa del disordine sono proprio le caserme. Una folla inferocita di volti scavati e affamati circonda l’edificio. Lanciano sassi e insulti contro una manciata di guardie nel cortile recintato, che difendono una catasta di casse di verdura e qualche sacco di granaglie. L’ufficiale di guardia continua a chiedere alla folla di disperdersi e dice di non essere autorizzato a distribuire tutto. La tensione cresce di minuto in minuto."
+],
+"371": [
+"Il Quartiere Centrale è una zona vasta e molto popolata, abbastanza lontana dal terrore del pozzo da non farne pensare i cittadini in ogni momento. Oltre a molte residenze borghesi, il distretto ospita la grande Casa della Guarigione e la caserma principale della Guardia Grigia, che deve proteggere gli abitanti del quartiere e impedire alla gente dei distretti vicini, più poveri, di creare problemi.",
+"Ora, palizzate e fuochi vi separano dai distretti a nord e a ovest di qui, e la causa del disordine sono proprio le caserme. Davanti a voi, una folla inferocita di volti scavati e affamati circonda l’edificio. Lanciano sassi e insulti contro una manciata di guardie nel cortile recintato, che difendono diversi carri carichi di grano. L’ufficiale di guardia continua a chiedere alla folla di disperdersi e dice di non essere autorizzato a distribuire tutto. La tensione cresce di minuto in minuto."
+],
+"372": [
+"Vi vengono in mente alcune idee."
+],
+"373": [
+"Il problema con la Guardia Grigia è risolto. Tuttavia barricate e fuochi vi separano ancora da tutti i distretti a nord e a ovest di qui."
+],
+"374": [
+"Con il vostro aiuto, la gente affamata saccheggia in fretta il cortile. L’ufficiale viene catturato e costretto a rivelare perché la Guardia Grigia si rifiutava di distribuire il cibo. Scoprite che era un ordine diretto di uno dei patrizi della città, Corvus Thom, che usa la propria ricchezza e le tangenti alle guardie per mettere le mani su tutti i carichi che arrivano in città, solo per rivenderli con un bel guadagno. La gente è abituata a vedere i patrizi far soldi in molti modi poco puliti. Ma corrompere la neutrale Guardia Grigia e rubare gli aiuti destinati alla città supera certamente il limite."
+],
+"375": [
+"Vi vengono in mente alcune idee."
+],
+"376": [
+"Aiutate la Guardia Grigia a disperdere la folla. Il carico è salvo. Sollevato, l’ufficiale di guardia vi dice chi è il responsabile di tutto questo pasticcio: uno dei patrizi della città, Corvus Thom, usa la propria ricchezza e le tangenti alle guardie per mettere le mani su tutti i carichi che arrivano in città, solo per rivenderli con un bel guadagno.",
+"Che un patrizio faccia soldi in modo poco pulito non vi sorprende. Ma corrompere la neutrale Guardia Grigia e rubare gli aiuti destinati alla città supera certamente il limite."
+],
+"377": [
+"Ficcare il naso dove non dovreste si rivela doloroso."
+],
+"378": [
+"La famosa cinta muraria esterna di Whitewell, più alta di quasi ogni altra costruzione della città, sembra offrire una comoda via sopra il caos e i fuochi. Tuttavia, quando raggiungete una delle scale all’interno delle mura, notate che le guardie hanno ritirato un lungo tratto della scala di ferro, rendendo impossibile salire da questa parte."
+],
+"N378": "Quando siete nel distretto della Grande Biblioteca, cercate una scorciatoia per tornare in quest’area.",
+"417": [
+"La Casa della Guarigione di Whitewell è un edificio magnifico, con vasti giardini e alte mura. Nonostante tutto quello che accade in città, qui vi sentite al sicuro."
+],
+"390": [
+"I carri di merci provenienti da molte direzioni, protetti da mercenari e dalla Guardia Grigia, convergono sulla piazza, davanti al cancello di un magnifico palazzo. È terreno neutrale, dove i patrizi si riuniscono per governare la città.",
+"Nemmeno i disordini di questi giorni hanno fermato i preparativi per l’anniversario dell’Accordo. I primi ospiti illustri dovrebbero arrivare a breve, ma sono invitate solo le persone più importanti del regno. E ora che il palazzo è l’edificio più sorvegliato della città, avete poche possibilità di entrare senza un invito formale."
+],
+"391": [
+"Scoprite che l’Accordo era un patto firmato da sette patrizi governanti di Whitewell che si spartirono il potere, ponendo fine a decenni di sangue e discordie. Ogni anno si riuniscono per festeggiare l’anniversario della firma e risolvere eventuali nuovi conflitti. La prossima celebrazione si terrà molto presto, nonostante la gente semplice della città guardi con disapprovazione a una cerimonia tanto sfarzosa in tempi così difficili."
+],
+"392": [
+"Vi avvicinate al Palazzo dell’Accordo attraverso la città in preda al caos. Grazie agli sforzi della Guardia Grigia e dei patrizi, la zona d’ingresso è sicura e relativamente calma. Ospiti riccamente vestiti varcano il cancello, mostrando i loro inviti alle guardie che li controllano con attenzione. Da ora in poi dovete essere molto cauti: siete qui sotto falsa identità, dopo tutto, e questa non reggerebbe a occhi attenti e domande acute. Ogni Personaggio può Riequipaggiarsi."
+],
+"E370": [
+"Cercate un modo per raggiungere i distretti occidentali",
+"Cercate la Casa della Guarigione",
+"Aiutate i manifestanti",
+"Aiutate la Guardia Grigia",
+"Ignorate la situazione e andate via"
+],
+"E371": [
+"Cercate un modo per raggiungere i distretti occidentali",
+"Aiutate i manifestanti",
+"Aiutate la Guardia Grigia",
+"Ignorate la situazione e andate via"
+],
+"E372": [
+"Intrufolatevi nella guarnigione e aprite il cancello",
+"Aiutate la folla ad abbattere il cancello",
+"Spaventate le guardie fingendo che stia arrivando una grande folla di manifestanti",
+"Cambiate idea e aiutate la Guardia Grigia",
+"Cambiate idea e andate via"
+],
+"E373": [
+"Cercate un modo per raggiungere i distretti occidentali",
+"Cercate la Casa della Guarigione",
+"Andate via"
+],
+"E375": [
+"Convincete la folla a disperdersi",
+"Intimorite la folla perché si disperda",
+"Spaventate la folla fingendo che i fuochi stiano arrivando da questa parte",
+"Cambiate idea e aiutate la gente",
+"Cambiate idea e andate via"
+],
+"E417": [
+"Curate le ferite: un Personaggio scarta una Ferita o un Trauma",
+"Fate visita a Lioreth",
+"Consultate i sacerdoti di Erid",
+"Andate via"
+],
+"E390": [
+"Partecipate all’anniversario",
+"Chiedete che cosa sta succedendo qui",
+"Andate via"
+],
+"E341": [
+"Parlategli",
+"Andate via"
+]
+}

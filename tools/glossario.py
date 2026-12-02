@@ -47,3 +47,4 @@ LUOGHI.update({'Temple District':'Distretto dei Templi','Market':'Mercato','Gran
  'Staging Ground':'Area di Raduno','Staging Grounds':'Area di Raduno','Midtown':'Quartiere Centrale','Plaza':'Piazza','Artisan District':'Distretto degli Artigiani',
  'Warehouses':'Magazzini','Industrial Area':'Zona Industriale','Squalid District':'Distretto Squallido','Dimrot Asylum':'Manicomio di Dimrot','Mud Terraces':'Terrazze di Fango'})
 LUOGHI['Map Vestigial']='Mappa Vestigiale'
+LUOGHI.update({'Herbs':'Erbe','Tablet of Flight':'Tavoletta del Volo','Elegant Shoes':'Scarpe Eleganti','Exquisite Regalia':'Insegne Preziose','Ceremonial Fur Cap':'Berretto di Pelliccia Cerimoniale','Fashionable Circlet':'Cerchietto alla Moda','Formal Robe':'Veste Formale'})

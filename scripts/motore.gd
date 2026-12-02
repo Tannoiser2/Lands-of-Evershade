@@ -400,9 +400,9 @@ func _scelta(opzioni: Array):
 					if s["segni"].has(sg):
 						attiva = false
 						perche = "già fatto"
-			if rq.has("missione") and not s["missioni"].has(rq["missione"]):
+			if rq.has("missione") and not s["missioni"].has(_qui(rq["missione"])):
 				attiva = false
-				perche = "richiede una Missione in %s" % rq["missione"]
+				perche = "richiede una Missione in %s" % _qui(rq["missione"])
 			if rq.has("segnalini_qui"):
 				var quanti: int = s["segnalini"].count(s["gruppo"])
 				if quanti < int(rq["segnalini_qui"][0]) or quanti > int(rq["segnalini_qui"][1]):
@@ -624,6 +624,13 @@ func effetto(g: Dictionary, tipo: String, q: int) -> void:
 				nota("%s ha un Avanzamento da assegnare al prossimo Accampamento." % g["nome"])
 		"cura":
 			g["pf"] = min(g["pfmax"], g["pf"] + q)
+		"scarta_condizione":
+			if g["ferite"] > 0:
+				g["ferite"] -= 1
+				nota("%s scarta una Condizione Ferita." % g["nome"])
+			elif g["traumi"] > 0:
+				g["traumi"] -= 1
+				nota("%s scarta una Condizione Trauma." % g["nome"])
 		"favori":
 			for k in q:
 				if g["terrore"] + g["favori"] >= 4:
@@ -701,7 +708,7 @@ func _muovi_nemico():
 const PASSI2 := ["tempo_imposta", "tempo", "tempo_via", "se_giorni", "se_senza_tempo", "missione", "missione_via", "se_missione", "se_due",
 	"segnalini_via", "brill", "oggetto_casuale", "perde", "ottieni_carta", "se_ha", "se_piu", "se_luogo", "divinum", "pericolo_dado", "se_pericolo",
 	"campo", "campo_carte", "segreto", "segreti", "se_offerte_meno", "offerta", "tiro_div", "tiro_ciascuno", "ferite_divise", "perdi_pf", "cura_ferita",
-	"ora_imposta", "ora", "se_ora", "pista", "brill_succ", "negozio", "vendi", "paga", "dai_oggetto", "se_segnalini_meno", "effetto_senza", "p_se_ha", "perdi_pf_att", "togli_segno", "tmp", "tmp_succ", "perdi_oggetto", "oggetto_unico", "scarta_scelto", "rapido", "dado_mob", "ferita_tiratore", "cunicolo", "cunicolo_vai", "togli_segni", "terrore_senza", "foglio9", "se_oggetto", "cunicolo_azzera", "pericoli", "pericolo_via_qui", "se_pericolo_foglio"]
+	"ora_imposta", "ora", "se_ora", "pista", "brill_succ", "negozio", "vendi", "paga", "dai_oggetto", "se_segnalini_meno", "effetto_senza", "p_se_ha", "perdi_pf_att", "togli_segno", "tmp", "tmp_succ", "perdi_oggetto", "oggetto_unico", "scarta_scelto", "rapido", "dado_mob", "ferita_tiratore", "cunicolo", "cunicolo_vai", "togli_segni", "terrore_senza", "foglio9", "se_oggetto", "cunicolo_azzera", "manuale_p", "se_senza_pericolo", "se_brill_max", "pericoli_sposta", "pericoli", "pericolo_via_qui", "se_pericolo_foglio"]
 
 func _passo2_conosce(p: Dictionary) -> bool:
 	for k in PASSI2:
@@ -869,6 +876,29 @@ func _passo2(p: Dictionary):
 			if p.has("passi"):
 				return await _passi(p["passi"])
 			return {"vai": p["vai"]}
+	elif p.has("se_senza_pericolo"):
+		if s.get("pericoli", []).is_empty():
+			return {"vai": p["se_senza_pericolo"]}
+	elif p.has("se_brill_max"):
+		if brill_totali() - n_pg() <= int(p["se_brill_max"]):
+			return {"vai": p["vai"]}
+	elif p.has("pericoli_sposta"):
+		var pr2: Array = s.get("pericoli", [])
+		for k in pr2.size():
+			if p["pericoli_sposta"].has(pr2[k]):
+				var vic2: Array = Dati.vicini(pr2[k], 11)
+				var ops2 := []
+				for l in vic2:
+					ops2.append({"e": l, "luogo": l})
+				var j2 := await chiedi({"tipo": "casella", "titolo": "Spostate il Pericolo", "testo": "Il Pericolo in %s si sposta in uno spazio collegato." % pr2[k], "opzioni": ops2})
+				nota("Il Pericolo va da %s a %s." % [pr2[k], vic2[j2]])
+				pr2[k] = vic2[j2]
+		s["pericoli"] = pr2
+		aggiornato.emit()
+	elif p.has("manuale_p"):
+		await chiedi({"tipo": "leggi", "titolo": "Manuale del Giocatore, P%d" % int(p["manuale_p"]),
+			"testo": "La storia prosegue al paragrafo P%d del Manuale del Giocatore. Quel capitolo non è ancora nel gioco: per ora leggetelo sul Manuale e poi continuate." % int(p["manuale_p"]),
+			"opzioni": [{"e": "Continua"}]})
 	elif p.has("p_se_ha"):
 		if _possiede(p["p_se_ha"]):
 			await chiedi({"tipo": "leggi", "titolo": "Manuale del Giocatore, P%d" % int(p["p"]),
@@ -1063,7 +1093,7 @@ func _passo2(p: Dictionary):
 		aggiornato.emit()
 	elif p.has("perdi_pf_att"):
 		for g in vivi():
-			var q2: int = max(0, int(p["perdi_pf_att"]) - int(g["att"].get(p["meno"], 0)))
+			var q2: int = max(0, int(p["perdi_pf_att"]) + (n_pg() if p.has("piu_pg") else 0) - int(g["att"].get(p["meno"], 0)))
 			g["pf"] = max(1, g["pf"] - q2)
 			nota("%s perde %d PF." % [g["nome"], q2])
 		aggiornato.emit()
