@@ -161,6 +161,30 @@ const ADIACENZE8 := [
 	["G", "J"], ["F", "I"], ["J", "I"], ["J", "L"], ["I", "K"], ["L", "K"],
 ]
 
+## Foglio 11, «Città di Whitewell» (in rivolta). "v" = voce; "pericolo" = spazio con il cerchio (può ospitare il modello Pericolo); adiacenze dedotte dalla mappa.
+const LUOGHI11 := {
+	"Distretto dei Templi": {"p": Vector2(0.274, 0.199), "v": 490, "s": "Nivar, Benedetto"},
+	"Mercato": {"p": Vector2(0.409, 0.238), "v": 510, "s": ""},
+	"Grande Biblioteca": {"p": Vector2(0.616, 0.178), "v": 545, "s": "Sapienza"},
+	"Villa di Cazad": {"p": Vector2(0.543, 0.267), "v": 530, "s": ""},
+	"Area di Raduno": {"p": Vector2(0.644, 0.308), "v": 340, "s": ""},
+	"Quartiere Centrale": {"p": Vector2(0.862, 0.413), "v": 370, "s": "Fuoco", "pericolo": true},
+	"Piazza": {"p": Vector2(0.688, 0.439), "v": 390, "s": "", "pericolo": true},
+	"Distretto degli Artigiani": {"p": Vector2(0.295, 0.308), "v": 480, "s": ""},
+	"Magazzini": {"p": Vector2(0.256, 0.439), "v": 460, "s": "", "pericolo": true},
+	"Zona Industriale": {"p": Vector2(0.106, 0.468), "v": 470, "s": "", "pericolo": true},
+	"Distretto Squallido": {"p": Vector2(0.347, 0.533), "v": 430, "s": "Oscurita", "pericolo": true},
+	"Manicomio di Dimrot": {"p": Vector2(0.512, 0.575), "v": 420, "s": "", "pericolo": true},
+	"Terrazze di Fango": {"p": Vector2(0.406, 0.661), "v": 410, "s": "", "pericolo": true},
+}
+const ADIACENZE11 := [
+	["Distretto dei Templi", "Mercato"], ["Distretto dei Templi", "Distretto degli Artigiani"], ["Mercato", "Villa di Cazad"], ["Mercato", "Distretto degli Artigiani"],
+	["Villa di Cazad", "Grande Biblioteca"], ["Villa di Cazad", "Area di Raduno"], ["Grande Biblioteca", "Area di Raduno"], ["Area di Raduno", "Quartiere Centrale"],
+	["Area di Raduno", "Piazza"], ["Piazza", "Quartiere Centrale"], ["Piazza", "Manicomio di Dimrot"], ["Manicomio di Dimrot", "Terrazze di Fango"],
+	["Manicomio di Dimrot", "Distretto Squallido"], ["Distretto Squallido", "Terrazze di Fango"], ["Distretto Squallido", "Magazzini"], ["Distretto Squallido", "Zona Industriale"],
+	["Magazzini", "Zona Industriale"], ["Magazzini", "Distretto degli Artigiani"], ["Quartiere Centrale", "Terrazze di Fango"],
+]
+
 ## Griglie dei Fogli di combattimento.
 const GRIGLIE := {
 	2: {"x0": 0.264, "x1": 0.822, "y0": 0.212, "y1": 0.767, "nx": 6, "ny": 6},
@@ -298,6 +322,8 @@ func _ready() -> void:
 			SEGRETI = js
 
 func luoghi(scheda: int) -> Dictionary:
+	if scheda == 11:
+		return LUOGHI11
 	if scheda == 8:
 		return LUOGHI8
 	if scheda == 5:
@@ -309,7 +335,7 @@ func griglia(scheda: int) -> Dictionary:
 
 func vicini(luogo: String, scheda := 1) -> Array:
 	var out := []
-	for a in (ADIACENZE8 if scheda == 8 else (ADIACENZE5 if scheda == 5 else (ADIACENZE3 if scheda == 3 else ADIACENZE))):
+	for a in (ADIACENZE11 if scheda == 11 else ADIACENZE8 if scheda == 8 else (ADIACENZE5 if scheda == 5 else (ADIACENZE3 if scheda == 3 else ADIACENZE))):
 		if a[0] == luogo:
 			out.append(a[1])
 		elif a[1] == luogo:
