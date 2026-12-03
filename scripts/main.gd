@@ -30,6 +30,9 @@ var gruppo: HBoxContainer
 var barra: HBoxContainer
 var nemici_box: HBoxContainer
 var libro: PanelContainer
+var dorso: ColorRect
+var _bottoni: Array = []
+var compatto := false
 var mano_sotto: PanelContainer
 var mano_sotto_box: HBoxContainer
 var carte_sotto := false
@@ -268,7 +271,7 @@ func _costruisci() -> void:
 	gruppo.add_theme_constant_override("separation", 6)
 	basso.add_child(gruppo)
 	# --- destra: il libro ---
-	var dorso := ColorRect.new()
+	dorso = ColorRect.new()
 	dorso.color = ORO_SCURO
 	dorso.custom_minimum_size = Vector2(5, 0)
 	riga.add_child(dorso)
@@ -387,7 +390,7 @@ func _unhandled_key_input(ev: InputEvent) -> void:
 		n = ev.keycode - KEY_1
 	elif ev.keycode == KEY_ENTER or ev.keycode == KEY_SPACE or ev.keycode == KEY_KP_ENTER:
 		n = 0
-	var bs := opzioni.get_children().filter(func(x): return x is Button)
+	var bs := _bottoni.filter(func(x): return is_instance_valid(x))
 	if n >= 0 and n < bs.size() and not bs[n].disabled and (n > 0 or bs.size() == 1 or ev.keycode == KEY_1):
 		bs[n].pressed.emit()
 
@@ -596,29 +599,63 @@ func _mostra() -> void:
 	for n in mano_sotto_box.get_children():
 		n.queue_free()
 	mano_sotto.visible = false
+	_bottoni.clear()
 	if r.is_empty():
 		return
+	# Con le carte sotto il tavolo e in combattimento il libro sparisce: il tavolo occupa tutta la larghezza
+	# e titolo, tiri e comandi stanno accanto alle carte.
+	var tipo: String = r.get("tipo", "")
+	compatto = carte_sotto and Motore.scontro != null and tipo != "leggi" and str(r.get("testo", "")).length() <= 450
+	libro.visible = not compatto
+	dorso.visible = not compatto
 	var tt := str(r.get("titolo", ""))
-	var ha_cifre := false
-	for ch in tt:
-		if ch >= "0" and ch <= "9":
-			ha_cifre = true
-	titolo.add_theme_font_override("font", f_maiusc if ha_cifre else f_titoli)
-	titolo.add_theme_font_size_override("font_size", 30 if ha_cifre else 32)
-	titolo.text = tt.to_upper() if tt.length() < 34 else tt
-	var pg: Array = r.get("pagina", [])
-	pagina.text = "pagina %d di %d" % [pg[0], pg[1]] if pg.size() == 2 and pg[1] > 1 else ""
-	testo.text = r.get("testo", "")
-	testo.visible = testo.text != ""
-	var narr: bool = r.get("tipo", "") == "leggi"
-	testo.add_theme_font_size_override("normal_font_size", 30 if narr else 27)
-	for d in r.get("dadi", []):
-		dadi_box.add_child(_dadi(d, int(r.get("diff", 7))))
 	var o: Array = r.get("opzioni", [])
 	var con_carte: bool = r.get("mano", false)
+	# sulla casella si tocca il tavolo: niente elenco di coordinate
+	if tipo == "casella":
+		o = o.filter(func(x): return not x.has("cella"))
+	var lat: VBoxContainer = null
+	if compatto:
+		lat = VBoxContainer.new()
+		lat.custom_minimum_size = Vector2(400, 0)
+		lat.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		lat.add_theme_constant_override("separation", 6)
+		var lt := _ombra(_etichetta(tt, 22, ORO_CHIARO, f_maiusc))
+		lt.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		lt.custom_minimum_size = Vector2(400, 0)
+		lat.add_child(lt)
+		var tx := str(r.get("testo", ""))
+		if tx != "":
+			var lx := _etichetta(tx, 20, PERGAMENA)
+			lx.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			lx.custom_minimum_size = Vector2(400, 0)
+			lat.add_child(lx)
+		for d in r.get("dadi", []):
+			var dd := _dadi(d, int(r.get("diff", 7)))
+			for cc in dd.get_children():
+				if cc is Label:
+					cc.add_theme_color_override("font_color", ORO)
+			lat.add_child(dd)
+		testo.visible = false
+	else:
+		var ha_cifre := false
+		for ch in tt:
+			if ch >= "0" and ch <= "9":
+				ha_cifre = true
+		titolo.add_theme_font_override("font", f_maiusc if ha_cifre else f_titoli)
+		titolo.add_theme_font_size_override("font_size", 30 if ha_cifre else 32)
+		titolo.text = tt.to_upper() if tt.length() < 34 else tt
+		var pg: Array = r.get("pagina", [])
+		pagina.text = "pagina %d di %d" % [pg[0], pg[1]] if pg.size() == 2 and pg[1] > 1 else ""
+		testo.text = r.get("testo", "")
+		testo.visible = testo.text != ""
+		var narr: bool = tipo == "leggi"
+		testo.add_theme_font_size_override("normal_font_size", 30 if narr else 27)
+		for d in r.get("dadi", []):
+			dadi_box.add_child(_dadi(d, int(r.get("diff", 7))))
 	if con_carte:
-		_mano(o)
-	var dim := 25 if o.size() <= 6 else 21
+		_mano(o, lat)
+	var dim := (21 if compatto else 25) if o.size() <= 6 else 20
 	var visibili := 0
 	for x in o:
 		if not (con_carte and x.has("carta")):
@@ -631,14 +668,25 @@ func _mostra() -> void:
 		var et: String = o[i]["e"]
 		if visibili > 1 and n_vis <= 9:
 			et = "%d   %s" % [n_vis, et]
-		var b := _bottone(et, dim)
+		var b := _bottone(et, dim, compatto)
 		b.disabled = not o[i].get("attiva", true)
-		b.pressed.connect(Motore.rispondi.bind(i))
-		opzioni.add_child(b)
+		var idx: int = r["opzioni"].find(o[i])
+		b.pressed.connect(Motore.rispondi.bind(idx))
+		_bottoni.append(b)
+		if compatto:
+			b.custom_minimum_size = Vector2(400, 46)
+			lat.add_child(b)
+		else:
+			opzioni.add_child(b)
+	if compatto:
+		mano_sotto.visible = true
+		mano_sotto_box.add_child(lat)
 	_stato()
-	libro.modulate.a = 0.0
-	create_tween().tween_property(libro, "modulate:a", 1.0, 0.22)
-	_adatta.call_deferred()
+	var fade: Control = mano_sotto if compatto else libro
+	fade.modulate.a = 0.0
+	create_tween().tween_property(fade, "modulate:a", 1.0, 0.2)
+	if not compatto:
+		_adatta.call_deferred()
 
 ## Riduce il corpo del testo finché sta nella pagina: niente barre di scorrimento.
 func _adatta() -> void:
@@ -674,12 +722,14 @@ func _dadi(d: Dictionary, diff: int) -> Control:
 	return v
 
 ## Le carte Azione come scelta: si clicca la carta per usarla. Il testo resta solo per le azioni senza carta.
-func _mano(o: Array) -> void:
+func _mano(o: Array, lat: VBoxContainer = null) -> void:
 	var qty := 0
 	for x in o:
 		if x.has("carta"):
 			qty += 1
 	if qty == 0:
+		if compatto:
+			mano_sotto.visible = true
 		return
 	var griglia := GridContainer.new()
 	griglia.columns = 2 if qty > 2 else qty
@@ -692,8 +742,9 @@ func _mano(o: Array) -> void:
 		griglia.add_theme_constant_override("h_separation", 10)
 		mano_sotto_box.add_child(griglia)
 		mano_sotto.visible = true
-		var lc := (vista.size.x - 40.0 - 10.0 * (qty - 1)) / qty
-		ha = minf(lc / 1.52, 215.0)
+		var largo_tot: float = (size.x if compatto else vista.size.x) - 40.0 - (420.0 if compatto else 0.0)
+		var lc := (largo_tot - 10.0 * (qty - 1)) / qty
+		ha = minf(lc / 1.52, 250.0 if compatto else 215.0)
 	else:
 		mano.alignment = BoxContainer.ALIGNMENT_CENTER
 		mano.add_child(griglia)
