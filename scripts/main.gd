@@ -30,6 +30,10 @@ var gruppo: HBoxContainer
 var barra: HBoxContainer
 var nemici_box: HBoxContainer
 var libro: PanelContainer
+var mano_sotto: PanelContainer
+var mano_sotto_box: HBoxContainer
+var carte_sotto := false
+var btn_carte: Button
 var menu: Control
 var diario_pannello: Control
 var diario_testo: Label
@@ -44,6 +48,9 @@ func _ready() -> void:
 	f_maiusc = load("res://assets/font/CinzelBold.woff2")
 	f_testo = load("res://assets/font/Cardo.woff2")
 	f_corsivo = load("res://assets/font/CardoItalic.woff2")
+	var cf := ConfigFile.new()
+	cf.load("user://impostazioni.cfg")
+	carte_sotto = bool(cf.get_value("ui", "carte_sotto", false)) or OS.get_environment("LOE_CARTE_SOTTO") == "1"
 	var tema := Theme.new()
 	tema.default_font = f_testo
 	tema.default_font_size = 24
@@ -194,6 +201,14 @@ func _costruisci() -> void:
 	barra.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	barra.clip_contents = true
 	ha.add_child(barra)
+	btn_carte = _bottone("", 20, true)
+	btn_carte.custom_minimum_size = Vector2(190, 44)
+	btn_carte.size_flags_horizontal = Control.SIZE_SHRINK_END
+	btn_carte.alignment = HORIZONTAL_ALIGNMENT_CENTER
+	btn_carte.tooltip_text = "Sposta le carte tra il libro e la mano sotto il tavolo"
+	btn_carte.pressed.connect(_sposta_carte)
+	ha.add_child(btn_carte)
+	_aggiorna_btn_carte()
 	for nome in ["Diario", "Menu"]:
 		var b := _bottone(nome, 22, true)
 		b.custom_minimum_size = Vector2(110, 44)
@@ -237,6 +252,14 @@ func _costruisci() -> void:
 	nemici_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	nemici_box.add_theme_constant_override("separation", 10)
 	vista.add_child(nemici_box)
+	mano_sotto = PanelContainer.new()
+	mano_sotto.visible = false
+	mano_sotto.add_theme_stylebox_override("panel", sa)
+	mano_sotto_box = HBoxContainer.new()
+	mano_sotto_box.alignment = BoxContainer.ALIGNMENT_CENTER
+	mano_sotto_box.add_theme_constant_override("separation", 10)
+	mano_sotto.add_child(mano_sotto_box)
+	sin.add_child(mano_sotto)
 	_filo(sin)
 	var basso := PanelContainer.new()
 	basso.add_theme_stylebox_override("panel", sa)
@@ -335,6 +358,19 @@ func _costruisci() -> void:
 	Motore.diario_cambiato.connect(func():
 		if diario_pannello.visible:
 			_diario_riempi())
+
+func _aggiorna_btn_carte() -> void:
+	btn_carte.text = "Carte a destra" if carte_sotto else "Carte sotto"
+
+func _sposta_carte() -> void:
+	carte_sotto = not carte_sotto
+	_aggiorna_btn_carte()
+	var cf := ConfigFile.new()
+	cf.load("user://impostazioni.cfg")
+	cf.set_value("ui", "carte_sotto", carte_sotto)
+	cf.save("user://impostazioni.cfg")
+	if not Motore.richiesta.is_empty():
+		_mostra()
 
 func _filo(dove: Control) -> void:
 	var f := ColorRect.new()
@@ -557,6 +593,9 @@ func _mostra() -> void:
 	for n in opzioni.get_children() + dadi_box.get_children() + mano.get_children():
 		n.queue_free()
 	mano.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	for n in mano_sotto_box.get_children():
+		n.queue_free()
+	mano_sotto.visible = false
 	if r.is_empty():
 		return
 	var tt := str(r.get("titolo", ""))
@@ -647,11 +686,20 @@ func _mano(o: Array) -> void:
 	griglia.add_theme_constant_override("h_separation", 12)
 	griglia.add_theme_constant_override("v_separation", 10)
 	griglia.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	mano.alignment = BoxContainer.ALIGNMENT_CENTER
-	mano.add_child(griglia)
-	var righe := ceili(qty / float(griglia.columns))
-	var larg_cella := (libro.size.x - 80.0 - 12.0 * (griglia.columns - 1)) / griglia.columns
-	var ha := minf(larg_cella / 1.52, maxf(70.0, (libro.size.y - 300.0 - 10.0 * righe) / righe))
+	var ha: float
+	if carte_sotto:
+		griglia.columns = qty
+		griglia.add_theme_constant_override("h_separation", 10)
+		mano_sotto_box.add_child(griglia)
+		mano_sotto.visible = true
+		var lc := (vista.size.x - 40.0 - 10.0 * (qty - 1)) / qty
+		ha = minf(lc / 1.52, 215.0)
+	else:
+		mano.alignment = BoxContainer.ALIGNMENT_CENTER
+		mano.add_child(griglia)
+		var righe := ceili(qty / float(griglia.columns))
+		var larg_cella := (libro.size.x - 80.0 - 12.0 * (griglia.columns - 1)) / griglia.columns
+		ha = minf(larg_cella / 1.52, maxf(70.0, (libro.size.y - 300.0 - 10.0 * righe) / righe))
 	var ha_larga := ha * 1.52
 	for i in o.size():
 		if not o[i].has("carta"):
