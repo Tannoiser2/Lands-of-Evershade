@@ -1,14 +1,21 @@
 ## Interfaccia: tavolo 3D a sinistra, libro dell'avventura a destra, Gruppo in basso. Tutto in una pagina, senza scorrere.
+## Stile: pietra scura e oro per il tavolo, pergamena e inchiostro per il libro, luce pallida di Divinum.
 extends Control
 
 const Tavolo := preload("res://scripts/tavolo.gd")
 const ORO := Color("d9b36a")
+const ORO_CHIARO := Color("f0d38a")
+const ORO_SCURO := Color("78592c")
 const PERGAMENA := Color("efe3c8")
 const INCHIOSTRO := Color("2a2118")
-const NOTTE := Color("10131c")
+const INCH_ROSSO := Color("6e1f14")
+const NOTTE := Color("0d0f16")
+const DIVINUM := Color("8fe3d8")
+const UI := "res://assets/ui/"
 
-var f_titoli: Font
-var f_testo: Font
+var f_titoli: Font      # Cinzel Decorative: titoli e logo
+var f_maiusc: Font      # Cinzel: nomi ed etichette
+var f_testo: Font       # Cardo: testo del libro
 var f_corsivo: Font
 var tavolo: Node3D
 var vista: SubViewportContainer
@@ -20,36 +27,62 @@ var dadi_box: HBoxContainer
 var mano: HBoxContainer
 var opzioni: VBoxContainer
 var gruppo: HBoxContainer
-var barra: Label
+var barra: HBoxContainer
 var nemici_box: HBoxContainer
+var libro: PanelContainer
 var menu: Control
-var diario_pannello: PanelContainer
+var diario_pannello: Control
 var diario_testo: Label
 var diario_pagina := 0
 var scelti := [0, 1]
 var messaggio: Label
 var campo_codice: LineEdit
+var _tex_cache := {}
 
 func _ready() -> void:
-	f_titoli = load("res://assets/font/Cinzel.ttf")
-	f_testo = load("res://assets/font/EBGaramond.ttf")
-	f_corsivo = load("res://assets/font/EBGaramond-Italic.ttf")
+	f_titoli = load("res://assets/font/CinzelDeco.woff2")
+	f_maiusc = load("res://assets/font/CinzelBold.woff2")
+	f_testo = load("res://assets/font/Cardo.woff2")
+	f_corsivo = load("res://assets/font/CardoItalic.woff2")
 	var tema := Theme.new()
 	tema.default_font = f_testo
 	tema.default_font_size = 24
+	tema.set_stylebox("normal", "LineEdit", _piatto(Color("14161f"), ORO_SCURO, 6, 10))
+	tema.set_stylebox("focus", "LineEdit", _piatto(Color("1b1e2a"), ORO_CHIARO, 6, 10))
+	tema.set_color("font_color", "LineEdit", PERGAMENA)
+	tema.set_color("font_placeholder_color", "LineEdit", Color("8f8672"))
+	tema.set_color("caret_color", "LineEdit", ORO_CHIARO)
 	theme = tema
 	_costruisci()
 	Motore.richiesta_cambiata.connect(_mostra)
 	Motore.aggiornato.connect(_stato)
 	_menu()
 
-func _stile(colore: Color, bordo: Color, raggio := 10, margine := 14) -> StyleBoxFlat:
+## ---------- mattoncini grafici ----------
+
+func _tx(nome: String) -> Texture2D:
+	if not _tex_cache.has(nome):
+		_tex_cache[nome] = load(UI + nome)
+	return _tex_cache[nome]
+
+func _piatto(colore: Color, bordo: Color, raggio := 8, margine := 12, spessore := 2) -> StyleBoxFlat:
 	var st := StyleBoxFlat.new()
 	st.bg_color = colore
 	st.border_color = bordo
-	st.set_border_width_all(2)
+	st.set_border_width_all(spessore)
 	st.set_corner_radius_all(raggio)
 	st.set_content_margin_all(margine)
+	return st
+
+## Riquadro a 9 fette dalle texture generate (tools/grafica.py).
+func _fetta(nome: String, m := 34, cm_o := 16, cm_v := 10) -> StyleBoxTexture:
+	var st := StyleBoxTexture.new()
+	st.texture = _tx(nome)
+	st.set_texture_margin_all(m)
+	st.content_margin_left = cm_o
+	st.content_margin_right = cm_o
+	st.content_margin_top = cm_v
+	st.content_margin_bottom = cm_v
 	return st
 
 func _etichetta(t: String, dim: int, colore: Color, font: Font = null) -> Label:
@@ -61,29 +94,73 @@ func _etichetta(t: String, dim: int, colore: Color, font: Font = null) -> Label:
 		l.add_theme_font_override("font", font)
 	return l
 
-func _bottone(t: String, dim := 23) -> Button:
+func _ombra(l: Label, colore := Color(0, 0, 0, 0.8), d := 2) -> Label:
+	l.add_theme_color_override("font_shadow_color", colore)
+	l.add_theme_constant_override("shadow_offset_x", d)
+	l.add_theme_constant_override("shadow_offset_y", d)
+	return l
+
+func _icona(nome: String, lato := 24) -> TextureRect:
+	var t := TextureRect.new()
+	t.texture = _tx("i_%s.png" % nome)
+	t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	t.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	t.custom_minimum_size = Vector2(lato, lato)
+	t.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return t
+
+## Icona + numero (PF, Fato, Terrore...).
+func _stat(icona: String, valore: String, colore := PERGAMENA, dim := 22) -> HBoxContainer:
+	var h := HBoxContainer.new()
+	h.add_theme_constant_override("separation", 3)
+	h.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	h.add_child(_icona(icona, dim))
+	var l := _etichetta(valore, dim, colore, f_maiusc)
+	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	h.add_child(l)
+	return h
+
+func _divisore() -> TextureRect:
+	var t := TextureRect.new()
+	t.texture = _tx("divisore.png")
+	t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	t.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	t.custom_minimum_size = Vector2(200, 24)
+	t.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return t
+
+## Bottone su pergamena (scelte del libro) o su pietra (comandi del tavolo).
+func _bottone(t: String, dim := 25, scuro := false) -> Button:
 	var b := Button.new()
 	b.text = t
 	b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
-	b.custom_minimum_size = Vector2(320, 46)
+	b.custom_minimum_size = Vector2(320, 52)
 	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	b.add_theme_font_size_override("font_size", dim)
-	b.add_theme_color_override("font_color", INCHIOSTRO)
-	b.add_theme_color_override("font_hover_color", INCHIOSTRO)
-	b.add_theme_color_override("font_pressed_color", INCHIOSTRO)
-	b.add_theme_color_override("font_focus_color", INCHIOSTRO)
-	b.add_theme_color_override("font_disabled_color", Color(0.35, 0.3, 0.25, 0.75))
-	b.add_theme_stylebox_override("normal", _stile(Color("d8c59a"), Color("8a6d3b"), 8, 10))
-	b.add_theme_stylebox_override("hover", _stile(Color("e6d5ab"), Color("b8894a"), 8, 10))
-	b.add_theme_stylebox_override("pressed", _stile(Color("c4ae80"), Color("8a6d3b"), 8, 10))
-	b.add_theme_stylebox_override("disabled", _stile(Color("b9ad93"), Color("8c8372"), 8, 10))
+	var base: Color = ORO_CHIARO if scuro else INCHIOSTRO
+	for c in ["font_color", "font_pressed_color", "font_focus_color"]:
+		b.add_theme_color_override(c, base)
+	b.add_theme_color_override("font_hover_color", Color.WHITE if scuro else Color("000000"))
+	b.add_theme_color_override("font_disabled_color", Color(0.38, 0.32, 0.26, 0.8) if not scuro else Color(0.5, 0.48, 0.42))
+	if scuro:
+		b.add_theme_stylebox_override("normal", _fetta("btn_scuro.png", 30, 18, 6))
+		b.add_theme_stylebox_override("hover", _fetta("btn_scuro_hover.png", 30, 18, 6))
+		b.add_theme_stylebox_override("pressed", _fetta("btn_scuro_hover.png", 30, 18, 6))
+		b.add_theme_stylebox_override("disabled", _fetta("btn_scuro.png", 30, 18, 6))
+	else:
+		b.add_theme_stylebox_override("normal", _fetta("btn.png", 30, 22, 8))
+		b.add_theme_stylebox_override("hover", _fetta("btn_hover.png", 30, 22, 8))
+		b.add_theme_stylebox_override("pressed", _fetta("btn_press.png", 30, 22, 8))
+		b.add_theme_stylebox_override("disabled", _fetta("btn_off.png", 30, 22, 8))
 	b.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
+	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	return b
 
 func _costruisci() -> void:
-	var sfondo := ColorRect.new()
-	sfondo.color = NOTTE
+	var sfondo := TextureRect.new()
+	sfondo.texture = _tx("pietra.webp")
+	sfondo.stretch_mode = TextureRect.STRETCH_TILE
 	sfondo.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(sfondo)
 	var riga := HBoxContainer.new()
@@ -97,23 +174,34 @@ func _costruisci() -> void:
 	sin.add_theme_constant_override("separation", 0)
 	riga.add_child(sin)
 	var alto := PanelContainer.new()
-	alto.add_theme_stylebox_override("panel", _stile(Color("171b27"), Color("3a3324"), 0, 10))
+	var sa := StyleBoxTexture.new()
+	sa.texture = _tx("pietra.webp")
+	sa.axis_stretch_horizontal = StyleBoxTexture.AXIS_STRETCH_MODE_TILE
+	sa.axis_stretch_vertical = StyleBoxTexture.AXIS_STRETCH_MODE_TILE
+	sa.content_margin_left = 16
+	sa.content_margin_right = 12
+	sa.content_margin_top = 8
+	sa.content_margin_bottom = 8
+	alto.add_theme_stylebox_override("panel", sa)
 	sin.add_child(alto)
 	var ha := HBoxContainer.new()
-	ha.add_theme_constant_override("separation", 18)
+	ha.add_theme_constant_override("separation", 14)
 	alto.add_child(ha)
-	ha.add_child(_etichetta("Lands of Evershade", 30, ORO, f_titoli))
-	barra = _etichetta("", 22, PERGAMENA)
+	var logo := _ombra(_etichetta("Lands of Evershade", 30, ORO_CHIARO, f_titoli))
+	ha.add_child(logo)
+	barra = HBoxContainer.new()
+	barra.add_theme_constant_override("separation", 8)
 	barra.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	barra.clip_text = true
+	barra.clip_contents = true
 	ha.add_child(barra)
 	for nome in ["Diario", "Menu"]:
-		var b := _bottone(nome, 21)
-		b.custom_minimum_size = Vector2(120, 42)
+		var b := _bottone(nome, 22, true)
+		b.custom_minimum_size = Vector2(110, 44)
 		b.size_flags_horizontal = Control.SIZE_SHRINK_END
 		b.alignment = HORIZONTAL_ALIGNMENT_CENTER
 		b.pressed.connect(_diario if nome == "Diario" else _torna_menu)
 		ha.add_child(b)
+	_filo(sin)
 	vista = SubViewportContainer.new()
 	vista.stretch = true
 	vista.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -128,36 +216,63 @@ func _costruisci() -> void:
 	tavolo.cella_scelta.connect(func(i): Motore.rispondi(i))
 	vista.gui_input.connect(func(ev):
 		tavolo.gesto(ev, float(sub.size.x) / max(1.0, vista.size.x)))
+	# velo scuro ai bordi del tavolo, per fondere la vista con la cornice
+	var velo := TextureRect.new()
+	var gr := GradientTexture2D.new()
+	gr.fill = GradientTexture2D.FILL_RADIAL
+	gr.fill_from = Vector2(0.5, 0.5)
+	gr.fill_to = Vector2(1.0, 0.5)
+	var g := Gradient.new()
+	g.colors = PackedColorArray([Color(0, 0, 0, 0), Color(0, 0, 0, 0), Color(0.03, 0.03, 0.06, 0.55)])
+	g.offsets = PackedFloat32Array([0.0, 0.62, 1.0])
+	gr.gradient = g
+	velo.texture = gr
+	velo.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	velo.set_anchors_preset(Control.PRESET_FULL_RECT)
+	velo.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	vista.add_child(velo)
 	nemici_box = HBoxContainer.new()
 	nemici_box.set_anchors_preset(Control.PRESET_TOP_LEFT)
 	nemici_box.position = Vector2(12, 12)
 	nemici_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	nemici_box.add_theme_constant_override("separation", 10)
 	vista.add_child(nemici_box)
+	_filo(sin)
 	var basso := PanelContainer.new()
-	basso.add_theme_stylebox_override("panel", _stile(Color("171b27"), Color("3a3324"), 0, 8))
+	basso.add_theme_stylebox_override("panel", sa)
 	sin.add_child(basso)
 	gruppo = HBoxContainer.new()
-	gruppo.add_theme_constant_override("separation", 8)
+	gruppo.add_theme_constant_override("separation", 6)
 	basso.add_child(gruppo)
 	# --- destra: il libro ---
-	var libro := PanelContainer.new()
+	var dorso := ColorRect.new()
+	dorso.color = ORO_SCURO
+	dorso.custom_minimum_size = Vector2(5, 0)
+	riga.add_child(dorso)
+	libro = PanelContainer.new()
 	libro.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	libro.custom_minimum_size = Vector2(620, 0)
-	libro.add_theme_stylebox_override("panel", _stile(PERGAMENA, Color("8a6d3b"), 0, 22))
+	var sl := StyleBoxTexture.new()
+	sl.texture = _tx("pergamena.webp")
+	sl.content_margin_left = 40
+	sl.content_margin_right = 36
+	sl.content_margin_top = 28
+	sl.content_margin_bottom = 26
+	libro.add_theme_stylebox_override("panel", sl)
 	riga.add_child(libro)
 	var col := VBoxContainer.new()
-	col.add_theme_constant_override("separation", 10)
+	col.add_theme_constant_override("separation", 8)
 	libro.add_child(col)
 	var testa := HBoxContainer.new()
 	col.add_child(testa)
-	titolo = _etichetta("", 30, Color("6b3d14"), f_titoli)
+	titolo = _etichetta("", 32, INCH_ROSSO, f_titoli)
 	titolo.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	titolo.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	titolo.custom_minimum_size = Vector2(300, 0)
 	testa.add_child(titolo)
-	pagina = _etichetta("", 20, Color("7a6a50"))
+	pagina = _etichetta("", 20, Color("7a6a50"), f_corsivo)
 	testa.add_child(pagina)
+	col.add_child(_divisore())
 	testo = RichTextLabel.new()
 	testo.bbcode_enabled = false
 	testo.scroll_active = false
@@ -165,7 +280,7 @@ func _costruisci() -> void:
 	testo.custom_minimum_size = Vector2(400, 60)
 	testo.add_theme_color_override("default_color", INCHIOSTRO)
 	testo.add_theme_font_override("normal_font", f_testo)
-	testo.add_theme_constant_override("line_separation", 3)
+	testo.add_theme_constant_override("line_separation", 4)
 	col.add_child(testo)
 	dadi_box = HBoxContainer.new()
 	dadi_box.add_theme_constant_override("separation", 18)
@@ -174,22 +289,37 @@ func _costruisci() -> void:
 	mano.add_theme_constant_override("separation", 6)
 	col.add_child(mano)
 	opzioni = VBoxContainer.new()
-	opzioni.add_theme_constant_override("separation", 7)
+	opzioni.add_theme_constant_override("separation", 8)
 	col.add_child(opzioni)
 	# --- diario ---
-	diario_pannello = PanelContainer.new()
+	diario_pannello = ColorRect.new()
+	(diario_pannello as ColorRect).color = Color(0.02, 0.03, 0.05, 0.8)
 	diario_pannello.visible = false
-	diario_pannello.set_anchors_preset(Control.PRESET_CENTER)
-	diario_pannello.custom_minimum_size = Vector2(900, 760)
-	diario_pannello.position = Vector2(-450, -380)
-	diario_pannello.add_theme_stylebox_override("panel", _stile(PERGAMENA, Color("8a6d3b"), 12, 24))
+	diario_pannello.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(diario_pannello)
+	var cen := CenterContainer.new()
+	cen.set_anchors_preset(Control.PRESET_FULL_RECT)
+	diario_pannello.add_child(cen)
+	var dp := PanelContainer.new()
+	dp.custom_minimum_size = Vector2(860, 0)
+	var sd := StyleBoxTexture.new()
+	sd.texture = _tx("pergamena.webp")
+	sd.content_margin_left = 40
+	sd.content_margin_right = 40
+	sd.content_margin_top = 28
+	sd.content_margin_bottom = 28
+	dp.add_theme_stylebox_override("panel", sd)
+	cen.add_child(dp)
 	var dc := VBoxContainer.new()
-	diario_pannello.add_child(dc)
-	dc.add_child(_etichetta("Diario", 30, Color("6b3d14"), f_titoli))
-	diario_testo = _etichetta("", 22, INCHIOSTRO)
+	dc.add_theme_constant_override("separation", 8)
+	dp.add_child(dc)
+	var dt := _etichetta("Diario", 34, INCH_ROSSO, f_titoli)
+	dt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	dc.add_child(dt)
+	dc.add_child(_divisore())
+	diario_testo = _etichetta("", 23, INCHIOSTRO)
 	diario_testo.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	diario_testo.custom_minimum_size = Vector2(840, 580)
+	diario_testo.custom_minimum_size = Vector2(780, 520)
 	diario_testo.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	diario_testo.clip_text = true
 	dc.add_child(diario_testo)
@@ -197,65 +327,149 @@ func _costruisci() -> void:
 	dh.add_theme_constant_override("separation", 10)
 	dc.add_child(dh)
 	for nome in ["Precedenti", "Successive", "Chiudi"]:
-		var b := _bottone(nome, 21)
+		var b := _bottone(nome, 22)
 		b.alignment = HORIZONTAL_ALIGNMENT_CENTER
-		b.custom_minimum_size = Vector2(200, 44)
+		b.custom_minimum_size = Vector2(200, 48)
 		b.pressed.connect(_diario_tasto.bind(nome))
 		dh.add_child(b)
 	Motore.diario_cambiato.connect(func():
 		if diario_pannello.visible:
 			_diario_riempi())
 
+func _filo(dove: Control) -> void:
+	var f := ColorRect.new()
+	f.color = ORO_SCURO
+	f.custom_minimum_size = Vector2(0, 2)
+	dove.add_child(f)
+
+## Tasti 1-9 scelgono l'opzione corrispondente; Invio/Spazio scelgono quella unica.
+func _unhandled_key_input(ev: InputEvent) -> void:
+	if menu != null or not (ev is InputEventKey) or not ev.pressed or ev.echo:
+		return
+	var n := -1
+	if ev.keycode >= KEY_1 and ev.keycode <= KEY_9:
+		n = ev.keycode - KEY_1
+	elif ev.keycode == KEY_ENTER or ev.keycode == KEY_SPACE or ev.keycode == KEY_KP_ENTER:
+		n = 0
+	var bs := opzioni.get_children().filter(func(x): return x is Button)
+	if n >= 0 and n < bs.size() and not bs[n].disabled and (n > 0 or bs.size() == 1 or ev.keycode == KEY_1):
+		bs[n].pressed.emit()
+
 ## ---------- menu ----------
+
+func _carta_pg(i: int) -> Button:
+	var g: Dictionary = Dati.PERSONAGGI[i]
+	var col: Color = Dati.COLORI[i]
+	var b := Button.new()
+	b.toggle_mode = true
+	b.button_pressed = scelti.has(i)
+	b.custom_minimum_size = Vector2(212, 346)
+	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	var n := _fetta("cornice.png", 40, 14, 14)
+	var h := _fetta("cornice_viva.png", 40, 14, 14)
+	var p := _fetta("cornice_viva.png", 40, 14, 14)
+	p.modulate_color = col.lightened(0.35)
+	b.add_theme_stylebox_override("normal", n)
+	b.add_theme_stylebox_override("hover", h)
+	b.add_theme_stylebox_override("pressed", p)
+	b.add_theme_stylebox_override("hover_pressed", p)
+	b.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
+	var v := VBoxContainer.new()
+	v.set_anchors_preset(Control.PRESET_FULL_RECT)
+	v.offset_left = 16
+	v.offset_right = -16
+	v.offset_top = 16
+	v.offset_bottom = -14
+	v.add_theme_constant_override("separation", 2)
+	v.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	b.add_child(v)
+	var ritratto := TextureRect.new()
+	var at := AtlasTexture.new()
+	at.atlas = load("res://assets/img/pg_%s.webp" % g["nome"])
+	var sz: Vector2 = at.atlas.get_size()
+	at.region = Rect2(0, 0, sz.x, sz.y)
+	ritratto.texture = at
+	ritratto.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	ritratto.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	ritratto.custom_minimum_size = Vector2(0, 150)
+	ritratto.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	v.add_child(ritratto)
+	var nome := _ombra(_etichetta(str(g["nome"]).to_upper(), 24, col.lightened(0.5), f_maiusc))
+	nome.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	nome.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	v.add_child(nome)
+	var cl := _etichetta("%s %s" % [g["stirpe"], g["prof"]], 20, Color("c9bda0"), f_corsivo)
+	cl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	cl.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	v.add_child(cl)
+	for coppia in [["FOR", "AGI"], ["INT", "CAR"]]:
+		var at_l := _etichetta("%s %d    %s %d" % [coppia[0], g["att"][coppia[0]], coppia[1], g["att"][coppia[1]]], 18, PERGAMENA, f_maiusc)
+		at_l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		at_l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		v.add_child(at_l)
+	var r := HBoxContainer.new()
+	r.alignment = BoxContainer.ALIGNMENT_CENTER
+	r.add_theme_constant_override("separation", 14)
+	r.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	r.add_child(_stat("pf", str(g["pf"]), PERGAMENA, 22))
+	r.add_child(_stat("mob", str(g["mob"]), PERGAMENA, 22))
+	v.add_child(r)
+	b.toggled.connect(func(on):
+		if on and not scelti.has(i):
+			scelti.append(i)
+		elif not on:
+			scelti.erase(i))
+	return b
 
 func _menu() -> void:
 	if menu:
 		menu.queue_free()
-	menu = ColorRect.new()
-	(menu as ColorRect).color = Color(0.04, 0.05, 0.08, 0.93)
+	menu = Control.new()
 	menu.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(menu)
+	var bg := TextureRect.new()
+	bg.texture = _tx("titolo.webp")
+	bg.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	bg.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
+	menu.add_child(bg)
 	var centro := CenterContainer.new()
 	centro.set_anchors_preset(Control.PRESET_FULL_RECT)
 	menu.add_child(centro)
-	var p := PanelContainer.new()
-	p.custom_minimum_size = Vector2(1180, 0)
-	p.add_theme_stylebox_override("panel", _stile(PERGAMENA, Color("8a6d3b"), 14, 30))
-	centro.add_child(p)
 	var c := VBoxContainer.new()
-	c.add_theme_constant_override("separation", 14)
-	p.add_child(c)
-	var t := _etichetta("Lands of Evershade", 54, Color("6b3d14"), f_titoli)
+	c.custom_minimum_size = Vector2(1120, 0)
+	c.add_theme_constant_override("separation", 10)
+	centro.add_child(c)
+	var t := _ombra(_etichetta("Lands of Evershade", 76, ORO_CHIARO, f_titoli), Color(0, 0, 0, 0.9), 4)
 	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	c.add_child(t)
-	var st := _etichetta("Into the Whitewell · Capitolo I, Atti 1 e 2", 26, INCHIOSTRO, f_corsivo)
+	var st := _ombra(_etichetta("Into the Whitewell  ·  Capitolo I, Atti 1 e 2", 30, Color("d8dcec"), f_corsivo))
 	st.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	c.add_child(st)
-	c.add_child(_etichetta("Scegliete da 2 a 5 Personaggi", 26, Color("6b3d14"), f_titoli))
+	c.add_child(_divisore())
+	var sc := _ombra(_etichetta("SCEGLIETE DA 2 A 5 PERSONAGGI", 22, ORO, f_maiusc))
+	sc.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	c.add_child(sc)
 	var riga := HBoxContainer.new()
-	riga.add_theme_constant_override("separation", 10)
+	riga.add_theme_constant_override("separation", 12)
 	c.add_child(riga)
 	for i in Dati.PERSONAGGI.size():
-		var g: Dictionary = Dati.PERSONAGGI[i]
-		var b := _bottone("%s\n%s %s\nFOR %d  AGI %d\nINT %d  CAR %d\nPF %d  MOB %d" % [g["nome"], g["stirpe"], g["prof"], g["att"]["FOR"], g["att"]["AGI"], g["att"]["INT"], g["att"]["CAR"], g["pf"], g["mob"]], 21)
-		b.toggle_mode = true
-		b.button_pressed = scelti.has(i)
-		b.custom_minimum_size = Vector2(200, 190)
-		b.alignment = HORIZONTAL_ALIGNMENT_CENTER
-		var acceso := _stile(Dati.COLORI[i].lightened(0.55), Dati.COLORI[i].darkened(0.2), 8, 10)
-		acceso.set_border_width_all(4)
-		b.add_theme_stylebox_override("pressed", acceso)
-		b.toggled.connect(func(on):
-			if on and not scelti.has(i):
-				scelti.append(i)
-			elif not on:
-				scelti.erase(i))
-		riga.add_child(b)
-	var nuova := _bottone("Nuova avventura", 26)
+		riga.add_child(_carta_pg(i))
+	var nuova := _bottone("Inizia l'avventura", 30, true)
 	nuova.alignment = HORIZONTAL_ALIGNMENT_CENTER
+	nuova.custom_minimum_size = Vector2(480, 64)
+	nuova.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	nuova.pressed.connect(_nuova)
 	c.add_child(nuova)
-	c.add_child(_etichetta("Riprendi una campagna", 26, Color("6b3d14"), f_titoli))
+	messaggio = _ombra(_etichetta("", 22, Color("ff9c86")))
+	messaggio.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	messaggio.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	messaggio.custom_minimum_size = Vector2(900, 28)
+	c.add_child(messaggio)
+	var sr := _ombra(_etichetta("RIPRENDETE UNA CAMPAGNA", 20, ORO, f_maiusc))
+	sr.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	c.add_child(sr)
 	var cfg := ConfigFile.new()
 	cfg.load("user://campagne.cfg")
 	var salvate := []
@@ -266,14 +480,17 @@ func _menu() -> void:
 	salvate.sort_custom(func(a, b): return a[0] > b[0])
 	var rs := HBoxContainer.new()
 	rs.add_theme_constant_override("separation", 10)
+	rs.alignment = BoxContainer.ALIGNMENT_CENTER
 	c.add_child(rs)
 	for e in salvate.slice(0, 3):
-		var b := _bottone("%s\n%s · voce %d" % [e[1], e[2].get("nome", ""), int(e[2].get("voce", 1))], 20)
-		b.custom_minimum_size = Vector2(300, 70)
+		var b := _bottone("%s · %s · voce %d" % [e[1], e[2].get("nome", ""), int(e[2].get("voce", 1))], 20, true)
+		b.custom_minimum_size = Vector2(300, 48)
+		b.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 		b.pressed.connect(_riprendi.bind(e[1]))
 		rs.add_child(b)
 	var rc := HBoxContainer.new()
 	rc.add_theme_constant_override("separation", 10)
+	rc.alignment = BoxContainer.ALIGNMENT_CENTER
 	c.add_child(rc)
 	campo_codice = LineEdit.new()
 	campo_codice.placeholder_text = "Codice di una campagna salvata online"
@@ -281,14 +498,12 @@ func _menu() -> void:
 	campo_codice.max_length = 6
 	campo_codice.add_theme_font_size_override("font_size", 24)
 	rc.add_child(campo_codice)
-	var carica := _bottone("Carica dal codice", 22)
+	var carica := _bottone("Carica dal codice", 22, true)
 	carica.alignment = HORIZONTAL_ALIGNMENT_CENTER
+	carica.custom_minimum_size = Vector2(260, 50)
+	carica.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	carica.pressed.connect(func(): _riprendi(campo_codice.text.strip_edges().to_upper()))
 	rc.add_child(carica)
-	messaggio = _etichetta("", 22, Color("8a2a1a"))
-	messaggio.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	messaggio.custom_minimum_size = Vector2(900, 30)
-	c.add_child(messaggio)
 
 func _nuova() -> void:
 	if scelti.size() < 2:
@@ -343,25 +558,37 @@ func _mostra() -> void:
 		n.queue_free()
 	if r.is_empty():
 		return
-	titolo.text = r.get("titolo", "")
+	var tt := str(r.get("titolo", ""))
+	var ha_cifre := false
+	for ch in tt:
+		if ch >= "0" and ch <= "9":
+			ha_cifre = true
+	titolo.add_theme_font_override("font", f_maiusc if ha_cifre else f_titoli)
+	titolo.add_theme_font_size_override("font_size", 30 if ha_cifre else 32)
+	titolo.text = tt.to_upper() if tt.length() < 34 else tt
 	var pg: Array = r.get("pagina", [])
 	pagina.text = "pagina %d di %d" % [pg[0], pg[1]] if pg.size() == 2 and pg[1] > 1 else ""
 	testo.text = r.get("testo", "")
 	testo.visible = testo.text != ""
 	var narr: bool = r.get("tipo", "") == "leggi"
-	testo.add_theme_font_size_override("normal_font_size", 28 if narr else 24)
+	testo.add_theme_font_size_override("normal_font_size", 30 if narr else 27)
 	for d in r.get("dadi", []):
 		dadi_box.add_child(_dadi(d, int(r.get("diff", 7))))
 	if r.get("mano", false):
 		_mano(str(r.get("attivo", "")))
 	var o: Array = r.get("opzioni", [])
-	var dim := 23 if o.size() <= 6 else 20
+	var dim := 25 if o.size() <= 6 else 21
 	for i in o.size():
-		var b := _bottone(o[i]["e"], dim)
+		var et: String = o[i]["e"]
+		if o.size() > 1 and i < 9:
+			et = "%d   %s" % [i + 1, et]
+		var b := _bottone(et, dim)
 		b.disabled = not o[i].get("attiva", true)
 		b.pressed.connect(Motore.rispondi.bind(i))
 		opzioni.add_child(b)
 	_stato()
+	libro.modulate.a = 0.0
+	create_tween().tween_property(libro, "modulate:a", 1.0, 0.22)
 	_adatta.call_deferred()
 
 ## Riduce il corpo del testo finché sta nella pagina: niente barre di scorrimento.
@@ -370,25 +597,27 @@ func _adatta() -> void:
 		return
 	await get_tree().process_frame
 	var dim: int = testo.get_theme_font_size("normal_font_size")
-	while dim > 17 and testo.get_content_height() > testo.size.y:
+	while dim > 18 and testo.get_content_height() > testo.size.y:
 		dim -= 1
 		testo.add_theme_font_size_override("normal_font_size", dim)
 		await get_tree().process_frame
 
 func _dadi(d: Dictionary, diff: int) -> Control:
 	var v := VBoxContainer.new()
-	v.add_child(_etichetta(d["nome"], 20, INCHIOSTRO, f_titoli))
+	v.add_child(_etichetta(str(d["nome"]).to_upper(), 18, INCH_ROSSO, f_maiusc))
 	var h := HBoxContainer.new()
-	h.add_theme_constant_override("separation", 5)
+	h.add_theme_constant_override("separation", 6)
 	v.add_child(h)
 	for x in d["valori"]:
 		var p := PanelContainer.new()
 		var ok: bool = x >= diff or x == 12
-		var st := _stile(d["colore"] if ok else Color("9c927f"), Color("f4d98a") if x == 12 else (Color("7a1f14") if x == 1 else INCHIOSTRO), 9, 4)
-		st.set_border_width_all(4 if x == 12 or x == 1 else 2)
+		var st := _piatto(d["colore"] if ok else Color("a99f8a"), ORO_CHIARO if x == 12 else (Color("7a1f14") if x == 1 else Color("3a2f20")), 10, 4, 4 if x == 12 or x == 1 else 2)
+		if ok:
+			st.shadow_color = Color(d["colore"].r, d["colore"].g, d["colore"].b, 0.5)
+			st.shadow_size = 6
 		p.add_theme_stylebox_override("panel", st)
-		p.custom_minimum_size = Vector2(46, 46)
-		var l := _etichetta(str(x), 24, Color.WHITE if ok else INCHIOSTRO, f_titoli)
+		p.custom_minimum_size = Vector2(48, 48)
+		var l := _ombra(_etichetta(str(x), 25, Color.WHITE if ok else Color("4a3f30"), f_maiusc), Color(0, 0, 0, 0.5), 1)
 		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		p.add_child(l)
@@ -416,100 +645,140 @@ func _mano(nome: String) -> void:
 			t.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 			t.custom_minimum_size = Vector2(110, 104)
 			t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			if scura:
+				t.modulate = Color(0.75, 0.75, 0.8)
 			mano.add_child(t)
 
 ## ---------- stato: barra in alto, Gruppo, Nemici ----------
 
+func _chip(t: String, colore := PERGAMENA) -> Control:
+	var p := PanelContainer.new()
+	p.add_theme_stylebox_override("panel", _piatto(Color(0.05, 0.06, 0.1, 0.75), ORO_SCURO, 14, 3, 1))
+	p.get_theme_stylebox("panel").content_margin_left = 12
+	p.get_theme_stylebox("panel").content_margin_right = 12
+	var l := _etichetta(t, 20, colore, f_maiusc)
+	p.add_child(l)
+	return p
+
 func _stato() -> void:
 	var s: Dictionary = Motore.s
-	for n in gruppo.get_children() + nemici_box.get_children():
+	for n in gruppo.get_children() + nemici_box.get_children() + barra.get_children():
 		n.queue_free()
 	if s.is_empty():
-		barra.text = ""
 		return
 	var segni: Array = s["segni"]
-	var pezzi := ["Voce %d" % s["voce"] if int(s["voce"]) >= 0 else "Foglio %d" % -int(s["voce"])]
+	barra.add_child(_chip("Voce %d" % s["voce"] if int(s["voce"]) >= 0 else "Foglio %d" % -int(s["voce"]), ORO_CHIARO))
 	if int(s.get("scheda", 0)) == 5 or int(s.get("scheda", 0)) == 8:
 		if int(s.get("ora", -1)) >= 0:
-			pezzi.append("Ora: %s" % Dati.ORE[clampi(int(s["ora"]), 0, 6)])
-		pezzi.append("Brill: %d" % Motore.brill_totali())
+			barra.add_child(_chip("Ora: %s" % Dati.ORE[clampi(int(s["ora"]), 0, 6)]))
+		barra.add_child(_chip("Brill: %d" % Motore.brill_totali(), DIVINUM))
 	elif int(s.get("scheda", 0)) == 3:
-		pezzi.append("Tempo: Fine" if int(s.get("giorni", -1)) == 0 else ("Giorni: %d" % int(s["giorni"]) if int(s.get("giorni", -1)) > 0 else "Senza Tempo"))
-		pezzi.append("Brill: %d" % Motore.brill_totali())
-	pezzi.append("Segni: %s" % (", ".join(segni) if not segni.is_empty() else "nessuno"))
-	pezzi.append(Motore.codice)
-	barra.text = "   ·   ".join(pezzi)
+		barra.add_child(_chip("Tempo: Fine" if int(s.get("giorni", -1)) == 0 else ("Giorni: %d" % int(s["giorni"]) if int(s.get("giorni", -1)) > 0 else "Senza Tempo")))
+		barra.add_child(_chip("Brill: %d" % Motore.brill_totali(), DIVINUM))
+	barra.add_child(_chip("Segni: %s" % (", ".join(segni) if not segni.is_empty() else "nessuno")))
+	barra.add_child(_chip(Motore.codice, Color("8f8672")))
 	var attivo: String = str(Motore.richiesta.get("attivo", ""))
 	for g in s["pg"]:
-		var p := PanelContainer.new()
-		p.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		p.custom_minimum_size = Vector2(190, 0)
-		var col: Color = Dati.COLORI[g["i"]]
-		var st := _stile(Color("20253300") if false else Color("202533"), col if g["nome"] != attivo else ORO, 8, 8)
-		st.set_border_width_all(4 if g["nome"] == attivo else 2)
-		p.add_theme_stylebox_override("panel", st)
-		var v := VBoxContainer.new()
-		v.add_theme_constant_override("separation", 0)
-		p.add_child(v)
-		var n := _etichetta(g["nome"], 24, col.lightened(0.45), f_titoli)
-		n.clip_text = true
-		n.custom_minimum_size = Vector2(170, 0)
-		v.add_child(n)
-		var r1 := _etichetta("PF %d/%d   Fato %d" % [g["pf"], g["pfmax"], g["fato"]], 21, PERGAMENA)
-		r1.clip_text = true
-		r1.custom_minimum_size = Vector2(170, 0)
-		v.add_child(r1)
-		var extra := "Terrore %d   Favori %d" % [g["terrore"], g["favori"]]
-		if g["ferite"] + g["traumi"] > 0:
-			extra += "   Ferite %d" % (g["ferite"] + g["traumi"])
-		var r2 := _etichetta(extra, 19, Color("b9ad93"))
-		r2.clip_text = true
-		r2.custom_minimum_size = Vector2(170, 0)
-		v.add_child(r2)
-		var r3 := _etichetta("%s · %s" % ["Clava" if g["arma"] == "mischia" else "Fionda", g["prof"]], 18, Color("8f8672"))
-		r3.clip_text = true
-		r3.custom_minimum_size = Vector2(170, 0)
-		v.add_child(r3)
-		gruppo.add_child(p)
+		gruppo.add_child(_scheda_pg(g, g["nome"] == attivo))
 	if Motore.scontro != null:
-		var sc = Motore.scontro
-		for e in sc.linea:
-			var img: String = Dati.NEMICI[e]["carta"] if sc.generico else {"melmosi": "E02", "assassino": "E01", "raduno": "EC01"}[e]
-			var b := VBoxContainer.new()
-			b.mouse_filter = Control.MOUSE_FILTER_IGNORE
-			var t := TextureRect.new()
-			t.texture = load("res://assets/img/%s.webp" % img)
-			t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-			t.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-			t.custom_minimum_size = Vector2(120, 168)
-			t.mouse_filter = Control.MOUSE_FILTER_IGNORE
-			if sc.nemici_attivi.has(e):
-				t.modulate = Color(0.55, 0.55, 0.6)
-			b.add_child(t)
-			var d := ""
-			if sc.generico:
-				var vivi_e: Array = sc.unita.filter(func(u): return u["tipo"] == "nemico" and u["id"] == e)
-				if e == "barili":
-					d = "barili usati: %d di 4" % sc.barili_bloccati
-				elif e == "valerius2":
-					d = "marcatori: %d" % sc.marcatori
-				elif Dati.NEMICI[e].get("elite", false):
-					d = "PF %d/%d" % [vivi_e[0]["pf"], vivi_e[0]["pfmax"]] if not vivi_e.is_empty() else "sconfitto"
-				elif e == "scagnozzo" or e == "divling" or e == "servitore" or e == "guardia":
-					d = "in campo: %d" % vivi_e.size()
-				elif e == "spinta":
-					d = "marcatori: %d" % sc.spinte
-				if not Dati.NEMICI[e].get("ambiente", false) and vivi_e.is_empty():
-					t.modulate = Color(0.35, 0.35, 0.38)
-			elif e == "assassino":
-				d = "PF %d di %d" % [max(0, sc.pf_assassino), sc.pf_assassino_max]
-			elif e == "melmosi":
-				d = "%d in campo" % sc.unita.filter(func(u): return u["tipo"] == "melmoso").size()
-			var l := _etichetta(d, 20, PERGAMENA, f_titoli)
+		_nemici(Motore.scontro)
+
+func _scheda_pg(g: Dictionary, attivo: bool) -> Control:
+	var col: Color = Dati.COLORI[g["i"]]
+	var p := PanelContainer.new()
+	p.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	p.custom_minimum_size = Vector2(190, 104)
+	var st := _fetta("cornice_viva.png" if attivo else "cornice.png", 30, 12, 12)
+	if attivo:
+		st.modulate_color = Color(1, 1, 1)
+	else:
+		st.modulate_color = col.lerp(Color.WHITE, 0.55).darkened(0.25)
+	p.add_theme_stylebox_override("panel", st)
+	var h := HBoxContainer.new()
+	h.add_theme_constant_override("separation", 8)
+	p.add_child(h)
+	var rit := TextureRect.new()
+	var at := AtlasTexture.new()
+	at.atlas = load("res://assets/img/pg_%s.webp" % g["nome"])
+	var sz: Vector2 = at.atlas.get_size()
+	at.region = Rect2(0, 0, sz.x, sz.y * 0.62)
+	rit.texture = at
+	rit.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	rit.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	rit.custom_minimum_size = Vector2(54, 62)
+	h.add_child(rit)
+	var v := VBoxContainer.new()
+	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	v.add_theme_constant_override("separation", 0)
+	h.add_child(v)
+	var n := _etichetta(str(g["nome"]).to_upper(), 21, col.lightened(0.5), f_maiusc)
+	n.clip_text = true
+	n.custom_minimum_size = Vector2(120, 0)
+	v.add_child(n)
+	var r1 := HBoxContainer.new()
+	r1.add_theme_constant_override("separation", 10)
+	v.add_child(r1)
+	var pfc := Color("ff9a8a") if g["pf"] * 3 <= g["pfmax"] else PERGAMENA
+	r1.add_child(_stat("pf", "%d/%d" % [g["pf"], g["pfmax"]], pfc, 20))
+	r1.add_child(_stat("fato", str(g["fato"]), ORO_CHIARO, 20))
+	var r2 := HBoxContainer.new()
+	r2.add_theme_constant_override("separation", 10)
+	v.add_child(r2)
+	r2.add_child(_stat("terrore", str(g["terrore"]), Color("c9c3dc"), 18))
+	r2.add_child(_stat("favori", str(g["favori"]), DIVINUM, 18))
+	if g["ferite"] + g["traumi"] > 0:
+		r2.add_child(_stat("ferite", str(g["ferite"] + g["traumi"]), Color("ff9a8a"), 18))
+	return p
+
+func _nemici(sc) -> void:
+	for e in sc.linea:
+		var img: String = Dati.NEMICI[e]["carta"] if sc.generico else {"melmosi": "E02", "assassino": "E01", "raduno": "EC01"}[e]
+		var b := VBoxContainer.new()
+		b.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		b.add_theme_constant_override("separation", 2)
+		var cor := PanelContainer.new()
+		cor.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		cor.add_theme_stylebox_override("panel", _piatto(Color(0.04, 0.04, 0.07), ORO, 6, 3, 2))
+		var t := TextureRect.new()
+		t.texture = load("res://assets/img/%s.webp" % img)
+		t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		t.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		t.custom_minimum_size = Vector2(112, 156)
+		t.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		if sc.nemici_attivi.has(e):
+			t.modulate = Color(0.55, 0.55, 0.6)
+		cor.add_child(t)
+		b.add_child(cor)
+		var d := ""
+		if sc.generico:
+			var vivi_e: Array = sc.unita.filter(func(u): return u["tipo"] == "nemico" and u["id"] == e)
+			if e == "barili":
+				d = "barili usati: %d di 4" % sc.barili_bloccati
+			elif e == "valerius2":
+				d = "marcatori: %d" % sc.marcatori
+			elif Dati.NEMICI[e].get("elite", false):
+				d = "PF %d/%d" % [vivi_e[0]["pf"], vivi_e[0]["pfmax"]] if not vivi_e.is_empty() else "sconfitto"
+			elif e == "scagnozzo" or e == "divling" or e == "servitore" or e == "guardia":
+				d = "in campo: %d" % vivi_e.size()
+			elif e == "spinta":
+				d = "marcatori: %d" % sc.spinte
+			if not Dati.NEMICI[e].get("ambiente", false) and vivi_e.is_empty():
+				t.modulate = Color(0.35, 0.35, 0.38)
+		elif e == "assassino":
+			d = "PF %d di %d" % [max(0, sc.pf_assassino), sc.pf_assassino_max]
+		elif e == "melmosi":
+			d = "%d in campo" % sc.unita.filter(func(u): return u["tipo"] == "melmoso").size()
+		if d != "":
+			var cp := PanelContainer.new()
+			cp.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			cp.add_theme_stylebox_override("panel", _piatto(Color(0.04, 0.05, 0.09, 0.82), ORO_SCURO, 8, 2, 1))
+			var l := _etichetta(d, 18, PERGAMENA, f_maiusc)
 			l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-			l.custom_minimum_size = Vector2(120, 0)
-			b.add_child(l)
-			nemici_box.add_child(b)
+			l.custom_minimum_size = Vector2(108, 0)
+			l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			cp.add_child(l)
+			b.add_child(cp)
+		nemici_box.add_child(b)
 
 ## ---------- diario ----------
 
@@ -519,7 +788,7 @@ func _diario() -> void:
 	_diario_riempi()
 
 func _diario_riempi() -> void:
-	var per := 16
+	var per := 15
 	var tot: int = Motore.diario.size()
 	var fine: int = max(0, tot - diario_pagina * per)
 	var inizio: int = max(0, fine - per)
@@ -528,7 +797,7 @@ func _diario_riempi() -> void:
 func _diario_tasto(nome: String) -> void:
 	if nome == "Chiudi":
 		diario_pannello.visible = false
-	elif nome == "Precedenti" and (diario_pagina + 1) * 16 < Motore.diario.size():
+	elif nome == "Precedenti" and (diario_pagina + 1) * 15 < Motore.diario.size():
 		diario_pagina += 1
 	elif nome == "Successive" and diario_pagina > 0:
 		diario_pagina -= 1

@@ -156,3 +156,8 @@ La campagna prosegue dalla fine dell'Atto 1 (voce 85: «Continuate» o «Fermate
 - Trono: accanto al Trono si può guadagnare 1 Terrore per +2 dadi o 3 Terrore per il Divinum D12; reazione «Tenere la Posizione» contro le spinte; Valerius debole all'Oscurità (+3), attraversa i Personaggi; icona segnalibro = numero di Personaggi (danni e Divling), Colpo Maldestro con difficoltà +2, Pugnalata Potente ignora l'Armatura.
 - Imprese vere (passi `impresa`, `se_impresa`), elencate nella schermata finale.
 - Restano: mappa del Foglio 14 dedotta dalle linee bianche; «Favori» per i Boons.
+
+## Interfaccia rinnovata (3 dic 2026)
+- Font: Cinzel Decorative (titoli), Cinzel Bold (nomi, etichette, numeri), Cardo (testo del libro, cifre lining leggibili).
+- Texture generate da `tools/grafica.py` in `assets/ui/`: pergamena, pietra, cornici a 9 fette, bottoni, icone (PF, Fato, Terrore, Favori, Ferite, Mobilità), divisore, schermata del titolo (Luada e Pozzo Bianco).
+- Schede Personaggio con ritratto e icone; libro su pergamena con scelte numerate (tasti 1-9, Invio/Spazio per l'unica scelta); menu con carte Personaggio; Diario su pergamena.
