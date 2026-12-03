@@ -556,6 +556,7 @@ func _mostra() -> void:
 	var r: Dictionary = Motore.richiesta
 	for n in opzioni.get_children() + dadi_box.get_children() + mano.get_children():
 		n.queue_free()
+	mano.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 	if r.is_empty():
 		return
 	var tt := str(r.get("titolo", ""))
@@ -574,14 +575,23 @@ func _mostra() -> void:
 	testo.add_theme_font_size_override("normal_font_size", 30 if narr else 27)
 	for d in r.get("dadi", []):
 		dadi_box.add_child(_dadi(d, int(r.get("diff", 7))))
-	if r.get("mano", false):
-		_mano(str(r.get("attivo", "")))
 	var o: Array = r.get("opzioni", [])
+	var con_carte: bool = r.get("mano", false)
+	if con_carte:
+		_mano(o)
 	var dim := 25 if o.size() <= 6 else 21
+	var visibili := 0
+	for x in o:
+		if not (con_carte and x.has("carta")):
+			visibili += 1
+	var n_vis := 0
 	for i in o.size():
+		if con_carte and o[i].has("carta"):
+			continue
+		n_vis += 1
 		var et: String = o[i]["e"]
-		if o.size() > 1 and i < 9:
-			et = "%d   %s" % [i + 1, et]
+		if visibili > 1 and n_vis <= 9:
+			et = "%d   %s" % [n_vis, et]
 		var b := _bottone(et, dim)
 		b.disabled = not o[i].get("attiva", true)
 		b.pressed.connect(Motore.rispondi.bind(i))
@@ -624,30 +634,65 @@ func _dadi(d: Dictionary, diff: int) -> Control:
 		h.add_child(p)
 	return v
 
-## Le carte Azione del Personaggio attivo: quelle usate sono sul lato scuro.
-func _mano(nome: String) -> void:
-	if Motore.scontro == null:
+## Le carte Azione come scelta: si clicca la carta per usarla. Il testo resta solo per le azioni senza carta.
+func _mano(o: Array) -> void:
+	var qty := 0
+	for x in o:
+		if x.has("carta"):
+			qty += 1
+	if qty == 0:
 		return
-	for g in Motore.vivi():
-		if g["nome"] != nome:
+	var griglia := GridContainer.new()
+	griglia.columns = 2 if qty > 2 else qty
+	griglia.add_theme_constant_override("h_separation", 12)
+	griglia.add_theme_constant_override("v_separation", 10)
+	griglia.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	mano.alignment = BoxContainer.ALIGNMENT_CENTER
+	mano.add_child(griglia)
+	var righe := ceili(qty / float(griglia.columns))
+	var larg_cella := (libro.size.x - 80.0 - 12.0 * (griglia.columns - 1)) / griglia.columns
+	var ha := minf(larg_cella / 1.52, maxf(70.0, (libro.size.y - 300.0 - 10.0 * righe) / righe))
+	var ha_larga := ha * 1.52
+	for i in o.size():
+		if not o[i].has("carta"):
 			continue
-		for c in g["carte"]:
-			var k: Dictionary = Dati.CARTE[c]
-			if k["tipo"] == "att" and k["arma"] != g["arma"]:
-				continue
-			var scura: bool = Motore.scontro.usate.get(nome, []).has(c)
-			var t := TextureRect.new()
-			var percorso := "res://assets/img/%s%s.webp" % [c, "_r" if scura else ""]
-			if not ResourceLoader.exists(percorso):
-				percorso = "res://assets/img/%s.webp" % c
-			t.texture = load(percorso)
-			t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-			t.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-			t.custom_minimum_size = Vector2(110, 104)
-			t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-			if scura:
-				t.modulate = Color(0.75, 0.75, 0.8)
-			mano.add_child(t)
+		var c: String = o[i]["carta"]
+		var attiva: bool = o[i].get("attiva", true)
+		var ric: bool = o[i].get("ricarica", false)
+		var scura: bool = Motore.scontro != null and ric
+		var percorso := "res://assets/img/%s%s.webp" % [c, "_r" if scura else ""]
+		if not ResourceLoader.exists(percorso):
+			percorso = "res://assets/img/%s.webp" % c
+		var cas := PanelContainer.new()
+		cas.custom_minimum_size = Vector2(ha_larga, ha)
+		var bordo := _piatto(Color(0, 0, 0, 0), Color(0.3, 0.22, 0.1, 0.9), 8, 3, 2)
+		cas.add_theme_stylebox_override("panel", bordo)
+		var t := TextureRect.new()
+		t.texture = load(percorso)
+		t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		t.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		t.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		if not attiva:
+			t.modulate = Color(0.5, 0.5, 0.5, 0.85)
+		elif ric:
+			t.modulate = Color(0.85, 0.85, 0.95)
+		cas.add_child(t)
+		if ric:
+			var et := _etichetta("Paga 1 Fato: ricarica", 20, ORO_CHIARO, f_maiusc)
+			et.add_theme_stylebox_override("normal", _piatto(Color(0.05, 0.05, 0.09, 0.85), ORO_SCURO, 6, 3, 1))
+			et.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			et.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
+			et.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			cas.add_child(et)
+		if attiva:
+			cas.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+			var idx := i
+			cas.mouse_entered.connect(func(): bordo.border_color = ORO_CHIARO; bordo.set_border_width_all(4))
+			cas.mouse_exited.connect(func(): bordo.border_color = Color(0.3, 0.22, 0.1, 0.9); bordo.set_border_width_all(2))
+			cas.gui_input.connect(func(ev):
+				if (ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT) or (ev is InputEventScreenTouch and ev.pressed):
+					Motore.rispondi(idx))
+		griglia.add_child(cas)
 
 ## ---------- stato: barra in alto, Gruppo, Nemici ----------
 

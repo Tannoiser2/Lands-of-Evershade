@@ -306,7 +306,7 @@ func _attiva_pg(u: Dictionary) -> void:
 			var puo: bool = not Dati.FOGLIO6["casse"].filter(func(c): return not casse_usate.has(c) and dist(c, u["cella"]) <= 1 and not nemici().filter(func(n): return n["tipo"] == "nemico" and dist(n["cella"], c) <= 1).is_empty()).is_empty()
 			ops.append({"e": "Rovesciare le Casse (FOR, difficoltà 10: danni pari ai successi più 3 a un Nemico accanto a una cassa vicina)", "attiva": puo})
 			cosa.append("casse")
-		ops.append({"e": "Esplosione di Divinum (INT e dado Divinum, difficoltà 10; dà 1 Terrore)", "attiva": not divinum_usato})
+		ops.append({"e": "Esplosione di Divinum (INT e dado Divinum, difficoltà 10; dà 1 Terrore)", "attiva": not divinum_usato, "carta": "DIV"})
 		cosa.append("divinum")
 		var caduti := pgs().filter(func(x): return x.get("ko", false) and dist(x["cella"], u["cella"]) <= 1)
 		if not caduti.is_empty():
@@ -695,7 +695,7 @@ func _colpisci(n: Dictionary, t: Dictionary, danni: int, diff: int, nome: String
 				continue
 			if scure.has(c):
 				if g["fato"] > 0:
-					ops.append({"e": "Paga 1 Fato per ricaricare %s" % k["nome"]})
+					ops.append({"e": "Paga 1 Fato per ricaricare %s" % k["nome"], "carta": c, "ricarica": true})
 					cosa.append(["ricarica", c])
 			else:
 				var d := ""
