@@ -178,6 +178,10 @@ V['129']=[T(129),{'segna':'E'},gr(220),SC,F2]
 V['130']=[se(['J'],vai(124)),{'se_missione':'qui','vai':163},T(130,0,1),{'scelta':[
  op('Esplorate le tane',vai(138)),op('Esaminate la cavità',vai(143)),op('Esaminate i resti – Forse troverete qualcuno della vostra carovana.',vai(151),senza_segno='N'),op('Andate via',F2)]}]
 V['132']=[{'scelta':[op('Entrate nella tana',vai(111)),op('Andate via',vai(140))]}]
+V['136']=[T(136),gr(140),SC,F2]
+V['137']=[T(137),{'segna':'P'},F2]
+V['138']=[T(138),gr(80),F2]
+V['140']=[T(140),{'scelta':[op('Esplorate il vecchio accampamento',vai(137)),op('Esaminate i carrelli',vai(127)),op('Esaminate l’ascensore',vai(119)),op('Esplorate le tane',vai(132)),op('Andate via',F2)]}]
 V['85']=[T(85),esp(1),{'togli_segni':['A','B','C','D','E','F','H','I','J','L','N','O','P','Q','W']},{'campo':1},{'t':['Congratulazioni! Avete completato l’Atto 1 del Capitolo I di Ashes of Heavens. L’Atto 2 non è ancora disponibile in questa versione.']},{'fine':1}]
 V['93']=[T(93),vai(85)];V['108']=[T(108),vai(85)];V['120']=[T(120),vai(85)];V['125']=[T(125),vai(85)]
 json.dump(V,open(f'{base}/data/aoh1.json','w'),ensure_ascii=False,indent=0)
