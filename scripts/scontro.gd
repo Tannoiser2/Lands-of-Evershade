@@ -54,6 +54,16 @@ var rumore := false         # la carta Fare Rumore (R01) è in gioco
 var sorgenti: Array = []    # fonti di rumore non ancora usate
 var danger := {}            # casella -> danni all'ingresso
 var senza_bersaglio := false
+var miniera := false         # AoH Foglio 5 (Pozzo Minerario) e Foglio 16 (Camera Dissigillata)
+var fase5 := 1
+var pendii: Array = []
+var integrita := 0
+var salvati := 0
+var dive_n := 0
+var roccia = null
+var cerchi5: Array = []
+var morti_servi := 0
+var da_ritiro := false
 var esito := ""             # voce da leggere al posto di vittoria/sconfitta ("87" Scavatori spaventati, "84" tane crollate)
 var da_fase2 = null        # Valerius è a 0 PF: la fase 2 comincia al prossimo punto sicuro
 
@@ -68,7 +78,7 @@ func in_piedi() -> Array:
 	return unita.filter(func(u): return u["tipo"] == "pg" and not u.get("ko", false))
 
 func nemici() -> Array:
-	return unita.filter(func(u): return u["tipo"] != "pg" and u.get("id", "") != "valerius2" and u.get("id", "") != "piccoli")
+	return unita.filter(func(u): return u["tipo"] != "pg" and u["tipo"] != "minatore" and u.get("id", "") != "valerius2" and u.get("id", "") != "piccoli")
 
 static func cheb(a: Vector2i, b: Vector2i) -> int:
 	return max(abs(a.x - b.x), abs(a.y - b.y))
@@ -189,6 +199,17 @@ func esegui() -> bool:
 	return false
 
 func _finito():
+	if generico and miniera:
+		if in_piedi().is_empty():
+			return false
+		if esito == "" and integrita <= 0:
+			esito = "346"
+		if esito != "":
+			_salva_stato_miniera()
+			return true
+		if fase5 == 2 and unita.filter(func(u): return u.get("id", "") == "tskm").is_empty():
+			return true
+		return null
 	if generico and burrowers:
 		if in_piedi().is_empty():
 			return false
@@ -256,6 +277,8 @@ func _round():
 			await _attiva_nemico(linea[nemici_attivi.size()])
 		if da_fase2 != null:
 			await _inizia_fase2(da_fase2)
+		if da_ritiro:
+			await _ritiro5()
 		var f = _finito()
 		if f != null:
 			return f
@@ -264,6 +287,8 @@ func _round():
 		await _attiva_nemico(linea[nemici_attivi.size()])
 		if da_fase2 != null:
 			await _inizia_fase2(da_fase2)
+		if da_ritiro:
+			await _ritiro5()
 		var f = _finito()
 		if f != null:
 			return f
@@ -274,6 +299,8 @@ func _round():
 		await _attiva_scelto(resto)
 		if da_fase2 != null:
 			await _inizia_fase2(da_fase2)
+		if da_ritiro:
+			await _ritiro5()
 		var f = _finito()
 		if f != null:
 			return f
@@ -309,13 +336,15 @@ func _attiva_pg(u: Dictionary) -> void:
 	while azioni > 0 and not u.get("ko", false) and _finito() == null:
 		if da_fase2 != null:
 			await _inizia_fase2(da_fase2)
+		if da_ritiro:
+			await _ritiro5()
 		if da_porta != null:
 			var finisce: bool = await _porta(da_porta)
 			if finisce or _finito() != null:
 				break
 		var ops := []
 		var cosa := []
-		var mosse := raggiungibili(u["cella"], g["mob"], func(x): return x["tipo"] != "pg" and x.get("id", "") != "piccoli")
+		var mosse := raggiungibili(u["cella"], g["mob"], func(x): return x["tipo"] != "pg" and x["tipo"] != "minatore" and x.get("id", "") != "piccoli")
 		ops.append({"e": "Muovi (fino a %d caselle)" % g["mob"], "attiva": not mosse.is_empty()})
 		cosa.append("muovi")
 		for c in g["carte"]:
@@ -361,6 +390,8 @@ func _attiva_pg(u: Dictionary) -> void:
 			cosa.append("spingi")
 			ops.append({"e": "Tagliare la catena (solo a distanza; AGI, difficoltà 11, +2 dadi con Tiro: con 3 successi una piattaforma precipita, con 1 oscilla)", "attiva": g["arma"] == "distanza" and tagliate < 2})
 			cosa.append("catena")
+		if miniera:
+			_azioni_miniera(u, ops, cosa)
 		if trono:
 			var qui_trono: bool = u["cella"] == Dati.FOGLIO15["trono"]
 			ops.append({"e": "Sedersi sul Trono (INT, difficoltà 10: il Trono scotta)", "attiva": qui_trono})
@@ -419,6 +450,14 @@ func _attiva_pg(u: Dictionary) -> void:
 			await _spingi_nemico(u)
 		elif a == "catena":
 			await _taglia_catena(u)
+		elif a == "guida":
+			await _guida_minatori(u)
+		elif a == "scala":
+			await _getta_scala(u)
+		elif a == "roccia":
+			await _spingi_roccia(u)
+		elif a == "tentacoli":
+			await _strappa_tentacoli(u)
 		elif a == "trono":
 			await _siedi_trono(u)
 		elif a == "blocca":
@@ -489,7 +528,12 @@ func _sposta(u: Dictionary, a: Vector2i) -> void:
 		m.nota("Il segnalino fungo si sposta nella casella vuota più vicina.")
 	if fuga and u["tipo"] == "pg" and uscite.has(a) and not m.s["segni"].has("H"):
 		da_porta = u
-	if (burrowers or nido) and u["tipo"] == "pg":
+	if u["tipo"] == "minatore" and a == Vector2i(0, 0):
+		unita.erase(u)
+		salvati += 1
+		m.nota("Un Minatore è in salvo (%d segnalini sulla carta Minatori)." % salvati)
+		_controlla_minatori()
+	if (burrowers or nido or miniera) and u["tipo"] == "pg":
 		if danger.has(a):
 			var g3: Dictionary = u["pg"]
 			g3["pf"] = max(0, g3["pf"] - int(danger[a]))
@@ -653,7 +697,7 @@ func _armatura(n: Dictionary) -> int:
 	if n["id"] == "femmina":
 		return max(0, int(ceil(m.n_pg() / 2.0)) + 2 - min(4, terrore_f))
 	var a = Dati.NEMICI[n["id"]]["arm"]
-	var base: int = int(ceil(m.n_pg() / 2.0)) if str(a) == "meta" else int(a)
+	var base: int = int(ceil(m.n_pg() / 2.0)) if str(a) == "meta" else (int(ceil(m.n_pg() / 2.0)) + 3 if str(a) == "meta3" else int(a))
 	if n["id"] == "pesante" and unita.filter(func(u): return u.get("id", "") == "plasmavita").is_empty():
 		base = max(0, base - 2)
 	return base
@@ -686,6 +730,13 @@ func _ferisci_nemico(u: Dictionary, n: Dictionary, danni: int, divinum := false,
 		if not distanza and not dorso and int(u.get("lure", 0)) < 1:
 			danni = max(0, danni - 3)
 			m.nota("Il Faderay resiste alle armi da mischia: 3 danni in meno.")
+	if n.get("id", "") == "tskm":
+		if u["pg"]["chiavi"].has("Oscurità") or u["pg"]["chiavi"].has("Tuono"):
+			danni += 3
+			m.nota("Il Sovrintendente è debole a Oscurità e Tuono: 3 danni in più.")
+		if divinum or u["pg"]["chiavi"].has("Luce"):
+			danni = max(0, danni - 3)
+			m.nota("Il Sovrintendente resiste a Divinum e Luce: 3 danni in meno.")
 	if n.get("id", "") == "plasmavita":
 		if u["pg"]["chiavi"].has("Fuoco") or u["pg"]["chiavi"].has("Tuono"):
 			danni += 3
@@ -717,6 +768,8 @@ func _ferisci_nemico(u: Dictionary, n: Dictionary, danni: int, divinum := false,
 			m.nota("Il corpo danneggiato dell'Archivista si deforma, poi si ricompone con un urlo di rabbia: è il Figmento Ritornato (PF %d, Armatura 2). Nuovo obiettivo: sconfiggete il Figmento per la seconda volta. Ogni volta che un membro del Gruppo guadagna Terrore ne guadagna 1 in più." % n["pf"])
 		elif n["pf"] <= 0:
 			unita.erase(n)
+			if miniera and n["id"] == "servo5":
+				morti_servi += 1
 			if cantina and n["id"] == "infetti":
 				funghi.append(n["cella"])
 				m.nota("Un segnalino fungo resta nella sua casella.")
@@ -934,6 +987,9 @@ func _prepara_generico() -> void:
 	if int(cfg["foglio"]) == 103:
 		await _prepara_burrowers()
 		return
+	if int(cfg["foglio"]) == 105 or int(cfg["foglio"]) == 116:
+		await _prepara_miniera()
+		return
 	if int(cfg["foglio"]) == 108:
 		await _prepara_cantina()
 		return
@@ -1054,6 +1110,9 @@ func _attiva_generico(carta: String) -> void:
 		return
 	if fuga and carta in ["servitore", "guardia", "cattura", "raduno13"]:
 		await _attiva_fuga(carta)
+		return
+	if miniera:
+		await _attiva_miniera(carta)
 		return
 	if carta == "dorso":
 		await _rodeo()
@@ -2067,3 +2126,377 @@ func _crollo_terreno(u: Dictionary) -> void:
 		if cheb(Dati.FOGLIO103["triangoli"][k], u["cella"]) <= raggio:
 			esito = "84"
 			m.nota("Una tana crolla: gli Scavatori fuggono nel caos.")
+
+
+## ---------- AoH Foglio 5 «Pozzo Minerario» e Foglio 16 «Camera Dissigillata» ----------
+
+func _prepara_miniera() -> void:
+	generico = true
+	miniera = true
+	var c: int = m.n_pg()
+	var st: Dictionary = m.s.get("miniera", {})
+	fase5 = 2 if int(cfg["foglio"]) == 116 else 1
+	nx = 9
+	ny = 7
+	integrita = 2 * c + 8
+	cfg["bianchi"] = 1
+	cfg["neri"] = 3
+	var f: Dictionary = Dati.FOGLIO116 if fase5 == 2 else Dati.FOGLIO105
+	pendii = f["pendii"].duplicate()
+	chiuse = pendii.duplicate()
+	danger = f["pericoli"]
+	cerchi5 = f.get("cerchi", [])
+	salvati = int(st.get("salvati", 0))
+	if fase5 == 1:
+		elite_ids = []
+		for cc in f["servitori"]:
+			unita.append({"tipo": "nemico", "id": "servo5", "cella": cc, "pf": 1, "pfmax": 1, "lettera": _etichetta_nuova()})
+		var L := "ABCDEF"
+		for k in f["minatori"].size():
+			unita.append({"tipo": "minatore", "cella": f["minatori"][k], "pf": 1, "pfmax": 1, "lettera": L[k]})
+		linea = ["tremblor", "servo5", "minatori", "dive"]
+		if c >= 4:
+			linea.append("raduno5")
+		var ancora: Vector2i = Vector2i(0, 0) if m.s["segni"].has("D") else f["minatori"][0]
+		celle_gruppo = []
+		for dx in range(-1, 2):
+			for dy in range(-1, 2):
+				var cc2: Vector2i = ancora + Vector2i(dx, dy)
+				if dentro(cc2) and a_cella(cc2) == null and not f["minatori"].has(cc2):
+					celle_gruppo.append(cc2)
+		if celle_gruppo.size() < c:
+			celle_gruppo = []
+			for x in nx:
+				for y in ny:
+					var c3 := Vector2i(x, y)
+					if dentro(c3) and a_cella(c3) == null and dist(c3, ancora) <= 3:
+						celle_gruppo.append(c3)
+		m.s["fase5"] = 1
+		m.nota("Inizia il Combattimento nel Pozzo Minerario: Servitori e Minatori. Integrità del Tunnel %d. Obiettivo: sconfiggete quanti Nemici potete e salvate i Minatori." % integrita)
+	else:
+		elite_ids = ["tskm"]
+		m.s["fase5"] = 2
+		var d: Dictionary = Dati.NEMICI["tskm"]
+		var pf: int = int(d["pf_c"]) * c + int(d["pf_extra"]) - 2 * int(st.get("morti_servi", 0))
+		pf = max(5, pf)
+		if OS.get_environment("LOE_DEBOLE") != "":
+			pf = 2
+		unita.append({"tipo": "nemico", "id": "tskm", "cella": f["capo"], "pf": pf, "pfmax": pf})
+		mazzi["tskm"] = []
+		var L2 := "ABCDEF"
+		var mi: Array = st.get("minatori", [])
+		for k in mi.size():
+			unita.append({"tipo": "minatore", "cella": mi[k], "pf": 1, "pfmax": 1, "lettera": L2[k]})
+		roccia = f["roccia"]
+		var n_serv: int = min(cerchi5.size(), _meta() + 2)
+		for k in n_serv:
+			if a_cella(cerchi5[k]) == null:
+				unita.append({"tipo": "nemico", "id": "servo5", "cella": cerchi5[k], "pf": 1, "pfmax": 1, "lettera": _etichetta_nuova()})
+		linea = ["servo5", "minatori", "tskm", "tendrils"]
+		for pgc in st.get("pg", {}):
+			pass
+		m.nota("Inizia la battaglia nella camera dissigillata: il Sovrintendente (%d PF) e i Servitori. Integrità del Tunnel %d. Obiettivo: sconfiggete il Sovrintendente." % [pf, integrita])
+	for g in m.vivi():
+		usate[g["nome"]] = []
+		var cella_prec = st.get("pg", {}).get(g["nome"], null)
+		if cella_prec != null and fase5 == 2 and a_cella(cella_prec) == null:
+			unita.append({"tipo": "pg", "pg": g, "cella": cella_prec})
+			m.aggiornato.emit()
+			continue
+		var libere: Array = celle_gruppo.filter(func(x): return a_cella(x) == null)
+		if fase5 == 2 or libere.is_empty():
+			libere = []
+			for x in nx:
+				for y in ny:
+					var c4 := Vector2i(x, y)
+					if dentro(c4) and a_cella(c4) == null:
+						libere.append(c4)
+			libere.sort_custom(func(a, b): return dist(a, Vector2i(2, 4)) < dist(b, Vector2i(2, 4)))
+			libere = libere.slice(0, 6)
+		var i: int = await m.chiedi({"tipo": "casella", "titolo": "Schieramento", "testo": "Dove parte %s?" % g["nome"],
+			"opzioni": libere.map(func(x): return {"e": "Colonna %d, riga %d" % [x.x + 1, x.y + 1], "cella": x})})
+		unita.append({"tipo": "pg", "pg": g, "cella": libere[i]})
+		m.aggiornato.emit()
+
+func _salva_stato_miniera() -> void:
+	var pgc := {}
+	for u in pgs():
+		pgc[u["pg"]["nome"]] = u["cella"]
+	m.s["miniera"] = {"salvati": salvati, "morti_servi": int(m.s.get("miniera", {}).get("morti_servi", 0)) + morti_servi, "minatori": unita.filter(func(u): return u["tipo"] == "minatore").map(func(u): return u["cella"]), "pg": pgc}
+
+func _controlla_minatori() -> void:
+	if not unita.filter(func(u): return u["tipo"] == "minatore").is_empty() or esito != "":
+		return
+	if fase5 == 1:
+		if salvati >= m.n_pg() and not m.s["segni"].has("F"):
+			m.s["segni"].append("F")
+			for g in m.vivi():
+				g["esp"] += 1
+			m.nota("Segnate F nel Tracciato della Storia; ogni Personaggio ottiene 1 Esperienza.")
+		esito = "334"
+		return
+	da_ritiro = true
+
+func _ritiro5() -> void:
+	da_ritiro = false
+	m.nota("Tutti i Minatori hanno lasciato il Pozzo.")
+	if salvati >= m.n_pg() and not m.s["segni"].has("F"):
+		m.s["segni"].append("F")
+		for g in m.vivi():
+			g["esp"] += 1
+		m.nota("Segnate F nel Tracciato della Storia; ogni Personaggio ottiene 1 Esperienza.")
+	var i: int = await m.chiedi({"tipo": "scelta", "titolo": "I Minatori sono andati", "testo": "Sconfiggere il Sovrintendente non era il vostro compito: potete lasciarlo alla gilda. Ma la sua camera è rimasta chiusa dalla caduta del Regno Superiore: potreste essere i primi a esplorarla.",
+		"opzioni": [{"e": "Restate a combattere"}, {"e": "Ritiratevi"}]})
+	if i == 1:
+		esito = "57"
+
+func _attiva_miniera(carta: String) -> void:
+	if carta == "tremblor":
+		m.nota("Tremblor: la volta trema.")
+		integrita = max(0, integrita - 2)
+		m.nota("Integrità del Tunnel: %d." % integrita)
+	elif carta == "dive":
+		_tuffo()
+	elif carta == "servo5" or carta == "raduno5":
+		if carta == "raduno5":
+			m.nota("Raduno: i Servitori si attivano di nuovo.")
+		await _servitori5()
+	elif carta == "minatori":
+		await _minatori5()
+	elif carta == "tskm":
+		await _caposquadra()
+	elif carta == "tendrils":
+		await _tentacoli()
+	m.aggiornato.emit()
+
+func _tuffo() -> void:
+	dive_n += 1
+	for x in unita.filter(func(u): return u.get("id", "") == "servo5"):
+		unita.erase(x)
+	var lett := {1: ["B", "A"], 2: ["B", "C"], 3: ["A", "C"]}
+	var riga := {"C": 4, "B": 5, "A": 6}
+	m.nota("Tuffo Rapido (segnalino %d): i Servitori si tuffano e ne arrivano di nuovi." % dive_n)
+	for L in lett[dive_n]:
+		var c := Vector2i(8, riga[L])
+		var best: Variant = null
+		var campo := cammino(c)
+		for k in campo:
+			if a_cella(k) == null and (best == null or campo[k] < campo[best]):
+				best = k
+		if best != null:
+			unita.append({"tipo": "nemico", "id": "servo5", "cella": best, "pf": 1, "pfmax": 1, "lettera": _etichetta_nuova()})
+	if dive_n >= 3:
+		dive_n = 0
+
+func _bersagli_servo(x: Dictionary) -> Array:
+	return unita.filter(func(u): return (u["tipo"] == "pg" and not u.get("ko", false)) or u["tipo"] == "minatore")
+
+func _colpo_servo(x: Dictionary, danni: int) -> void:
+	var vic: Array = _bersagli_servo(x).filter(func(u): return dist(u["cella"], x["cella"]) == 1)
+	if vic.is_empty():
+		return
+	var pgv: Array = vic.filter(func(u): return u["tipo"] == "pg")
+	if not pgv.is_empty():
+		var t: Dictionary = _ordina(x["cella"], "sole", pgv)[0]
+		var dd: int = danni + (2 if t["pg"]["chiavi"].has("Grande") else 0)
+		await _colpisci(x, t, dd, 8, "Pungiglione Meccanico di %s" % _nome(x))
+	else:
+		var mn: Dictionary = vic[0]
+		unita.erase(mn)
+		m.nota("Un Servitore uccide un Minatore.")
+		_controlla_minatori()
+
+func _servitori5() -> void:
+	var ss: Array = unita.filter(func(u): return u.get("id", "") == "servo5")
+	ss.sort_custom(func(a, b): return a["lettera"] < b["lettera"])
+	for x in ss:
+		if in_piedi().is_empty() or not unita.has(x):
+			return
+		if fase5 == 1:
+			var bers: Array = _bersagli_servo(x).filter(func(u): return u["cella"].y == x["cella"].y and u["cella"].x < x["cella"].x)
+			if bers.is_empty():
+				integrita = max(0, integrita - _meta())
+				m.nota("Salto: nessun bersaglio, l'Integrità del Tunnel cala di %d (%d)." % [_meta(), integrita])
+			else:
+				bers.sort_custom(func(a, b): return a["cella"].x > b["cella"].x)
+				var t: Dictionary = bers[0]
+				var da: Vector2i = x["cella"]
+				var arrivo: Vector2i = da
+				for k in 7:
+					var nx2: Vector2i = arrivo + Vector2i(-1, 0)
+					if nx2 == t["cella"] or a_cella(nx2) != null or not dentro(nx2):
+						break
+					arrivo = nx2
+				if arrivo != da:
+					_sposta(x, arrivo)
+			await _colpo_servo(x, 6)
+		else:
+			await _colpo_servo(x, 6)
+			var vis: Array = in_piedi()
+			if not vis.is_empty():
+				var b: Dictionary = _ordina(x["cella"], "vicino", vis)[0]
+				var campo := cammino(b["cella"])
+				var mosse := raggiungibili(x["cella"], 3, func(k): return k["tipo"] == "pg")
+				var best: Vector2i = x["cella"]
+				var bd: int = campo.get(best, 0)
+				for c in mosse:
+					if campo.get(c, 0) > bd:
+						bd = campo[c]
+						best = c
+				if best != x["cella"]:
+					_sposta(x, best)
+				var luna: Array = _ordina(x["cella"], "luna", in_piedi())
+				if not luna.is_empty():
+					ign_arm = true
+					await _colpisci(x, luna[0], 2, 8, "Pungiglione a Distanza di %s" % _nome(x))
+					ign_arm = false
+
+func _minatori5() -> void:
+	var ms: Array = unita.filter(func(u): return u["tipo"] == "minatore")
+	ms.sort_custom(func(a, b): return a["lettera"] < b["lettera"])
+	for x in ms:
+		if not unita.has(x):
+			continue
+		var d6: int = m.rng.randi_range(1, 6)
+		var volte: int = 0 if d6 <= 2 else (1 if d6 <= 5 else 2)
+		for k in volte:
+			var o: Vector2i = x["cella"] + Vector2i(-1, 0)
+			if a_cella(o) == null and dentro(o):
+				_sposta(x, o)
+				if not unita.has(x):
+					break
+
+func _caposquadra() -> void:
+	var t: Array = unita.filter(func(u): return u.get("id", "") == "tskm")
+	if t.is_empty() or in_piedi().is_empty():
+		return
+	var x: Dictionary = t[0]
+	var c: int = m.n_pg()
+	mazzi["tskm"] = mazzi.get("tskm", [])
+	if mazzi["tskm"].is_empty():
+		mazzi["tskm"] = ["A05", "A06"]
+	var carta: String = mazzi["tskm"].pop_at(m.rng.randi() % mazzi["tskm"].size())
+	m.nota("Il Sovrintendente rivela la carta di Attivazione %s." % carta)
+	if carta == "A05":
+		var serv: int = unita.filter(func(u): return u.get("id", "") == "servo5").size()
+		var cura: int = max(0, 6 * c - c * serv)
+		x["pf"] = min(int(x["pfmax"]), int(x["pf"]) + cura)
+		m.nota("Rattoppo: il Sovrintendente recupera %d PF (%d/%d)." % [cura, x["pf"], x["pfmax"]])
+		var nuovi: int = c + 1
+		var fatti := 0
+		for cc in cerchi5:
+			if fatti >= nuovi:
+				break
+			if a_cella(cc) == null:
+				unita.append({"tipo": "nemico", "id": "servo5", "cella": cc, "pf": 1, "pfmax": 1, "lettera": _etichetta_nuova()})
+				fatti += 1
+		m.nota("Evocazione: compaiono %d Servitori." % fatti)
+	else:
+		var luna: Array = _ordina(x["cella"], "luna", in_piedi())
+		for t2 in luna.slice(0, c):
+			var dd: int = c + 4 + (2 if t2["pg"]["chiavi"].has("Divinum") else 0)
+			await _colpisci(x, t2, dd, 10, "Tuono del Sovrintendente")
+		integrita = max(0, integrita - c)
+		m.nota("Onda di Tuono: l'Integrità del Tunnel cala di %d (%d)." % [c, integrita])
+
+func _tentacoli() -> void:
+	var t: Array = unita.filter(func(u): return u.get("id", "") == "tskm")
+	if t.is_empty() or in_piedi().is_empty():
+		return
+	var x: Dictionary = t[0]
+	var c: int = m.n_pg()
+	var a10: bool = m.rng.randi() % 2 == 0
+	m.nota("Tentacoli del Sovrintendente: %s." % ("Colpo Poderoso" if a10 else "Colpo Violento"))
+	var colpiti: Array = in_piedi().filter(func(u):
+		var dx: int = abs(u["cella"].x - x["cella"].x)
+		var dy: int = abs(u["cella"].y - x["cella"].y)
+		if a10:
+			return (dx == 0 and dy >= 1 and dy <= 2) or (dy == 0 and dx >= 1 and dx <= 2)
+		return dx >= 1 and dx <= 2 and dy >= 1 and dy <= 2)
+	for t2 in colpiti:
+		await _colpisci(x, t2, c + 4, 10, "Tentacoli del Sovrintendente")
+	if colpiti.is_empty():
+		integrita = max(0, integrita - (c + 1))
+		m.nota("Contraccolpo: l'Integrità del Tunnel cala di %d (%d)." % [c + 1, integrita])
+
+## Azioni del Foglio (Guidare i Minatori, Gettare la Scala, Spingere la Roccia, Strappare i Tentacoli).
+func _azioni_miniera(u: Dictionary, ops: Array, cosa: Array) -> void:
+	var minatori_r1: int = unita.filter(func(k): return k["tipo"] == "minatore" and cheb(k["cella"], u["cella"]) <= 1).size()
+	ops.append({"e": "Guidare i Minatori (CAR, difficoltà 10, +2 dadi con P, +1 con Comando, +1 per Minatore vicino: ogni successo sposta un Minatore diverso di %d caselle verso l'uscita)" % max(1, 5 - _meta()), "attiva": minatori_r1 > 0 or not unita.filter(func(k): return k["tipo"] == "minatore").is_empty()})
+	cosa.append("guida")
+	var pend_vic: Array = pendii.filter(func(c): return cheb(c, u["cella"]) <= 1)
+	ops.append({"e": "Gettare la Scala (FOR o AGI, difficoltà 8, +1 dado con Grande: un Pendio vicino diventa percorribile)", "attiva": not pend_vic.is_empty()})
+	cosa.append("scala")
+	if fase5 == 2:
+		var r_vic: bool = roccia != null and cheb(roccia, u["cella"]) <= 1
+		ops.append({"e": "Spingere la Roccia (FOR, difficoltà 12, +1 dado con Atletica o Grande: con 2 successi il Sovrintendente subisce 5 danni per Personaggio)", "attiva": r_vic})
+		cosa.append("roccia")
+		var tk: Array = unita.filter(func(k): return k.get("id", "") == "tskm" and cheb(k["cella"], u["cella"]) <= 1)
+		ops.append({"e": "Strappare i Tentacoli (FOR, difficoltà 11, un dado in meno per ogni Personaggio vicino: con 2 successi 4 danni, più 4 per ogni Personaggio vicino)", "attiva": not tk.is_empty()})
+		cosa.append("tentacoli")
+
+func _guida_minatori(u: Dictionary) -> void:
+	var g: Dictionary = u["pg"]
+	var vic: int = unita.filter(func(k): return k["tipo"] == "minatore" and cheb(k["cella"], u["cella"]) <= 1).size()
+	var extra: int = vic + (2 if m.s["segni"].has("P") else 0)
+	var r: Dictionary = await _tira({"chi": g, "att": ["CAR"], "diff": 10, "bonus": [{"q": 1, "chiavi": ["Comando"]}], "extra": extra, "soglia": 1,
+		"titolo": "Guidare i Minatori: CAR, difficoltà 10.", "supporti": _supporti(u, false)})
+	if r["succ"] < 1:
+		return
+	var passi: int = max(1, 5 - _meta())
+	var ms: Array = unita.filter(func(k): return k["tipo"] == "minatore")
+	ms.sort_custom(func(a, b): return dist(a["cella"], Vector2i(0, 0)) < dist(b["cella"], Vector2i(0, 0)))
+	var fatti := 0
+	for mn in ms:
+		if fatti >= int(r["succ"]):
+			break
+		var campo := cammino(Vector2i(0, 0))
+		for k in passi:
+			if not unita.has(mn):
+				break
+			var best: Vector2i = mn["cella"]
+			for v in DIR:
+				var c: Vector2i = mn["cella"] + v
+				if dentro(c) and (a_cella(c) == null or c == Vector2i(0, 0)) and campo.get(c, 99) < campo.get(best, 99):
+					best = c
+			if best != mn["cella"]:
+				_sposta(mn, best)
+		fatti += 1
+	m.nota("%d Minatori si muovono verso l'uscita." % fatti)
+
+func _getta_scala(u: Dictionary) -> void:
+	var g: Dictionary = u["pg"]
+	var pv: Array = pendii.filter(func(c): return cheb(c, u["cella"]) <= 1)
+	var r: Dictionary = await _tira({"chi": g, "att": ["FOR", "AGI"], "diff": 8, "bonus": [{"q": 1, "chiavi": ["Grande"]}], "soglia": 1,
+		"titolo": "Gettare la Scala: FOR o AGI, difficoltà 8.", "supporti": _supporti(u, false)})
+	if r["succ"] < 1:
+		return
+	var c: Vector2i = pv[0]
+	if pv.size() > 1:
+		var j: int = await m.chiedi({"tipo": "casella", "titolo": "Gettare la Scala", "testo": "Quale Pendio?", "attivo": g["nome"],
+			"opzioni": pv.map(func(x): return {"e": "Colonna %d, riga %d" % [x.x + 1, x.y + 1], "cella": x})})
+		c = pv[j]
+	pendii.erase(c)
+	chiuse.erase(c)
+	m.nota("La scala rende percorribile il Pendio in colonna %d, riga %d." % [c.x + 1, c.y + 1])
+
+func _spingi_roccia(u: Dictionary) -> void:
+	var g: Dictionary = u["pg"]
+	var r: Dictionary = await _tira({"chi": g, "att": ["FOR"], "diff": 12, "bonus": [{"q": 1, "chiavi": ["Atletica", "Grande"]}], "soglia": 1,
+		"titolo": "Spingere la Roccia: FOR, difficoltà 12. Con 2 successi il Sovrintendente subisce 5 danni per Personaggio.", "supporti": _supporti(u, false)})
+	if r["succ"] < 2:
+		m.nota("La roccia non si muove.")
+		return
+	var tk: Array = unita.filter(func(k): return k.get("id", "") == "tskm")
+	roccia = null
+	if not tk.is_empty():
+		_ferisci_nemico(u, tk[0], 5 * m.n_pg(), false, true)
+
+func _strappa_tentacoli(u: Dictionary) -> void:
+	var g: Dictionary = u["pg"]
+	var tk: Array = unita.filter(func(k): return k.get("id", "") == "tskm")
+	var vic: int = in_piedi().filter(func(k): return cheb(k["cella"], tk[0]["cella"]) <= 1).size()
+	var r: Dictionary = await _tira({"chi": g, "att": ["FOR"], "diff": 11, "bonus": [], "extra": -(vic - 1), "soglia": 2,
+		"titolo": "Strappare i Tentacoli: FOR, difficoltà 11, un dado in meno per ogni Personaggio vicino al Sovrintendente.", "supporti": _supporti(u, false)})
+	if r["succ"] >= 2:
+		_ferisci_nemico(u, tk[0], 4 + 4 * vic, false, true)

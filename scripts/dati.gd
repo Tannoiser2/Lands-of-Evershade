@@ -266,6 +266,8 @@ const GRIGLIE := {
 	6: {"x0": 0.1838, "x1": 0.9296, "y0": 0.1190, "y1": 0.7712, "nx": 8, "ny": 7},
 	107: {"x0": 0.0155, "x1": 0.6651, "y0": 0.0889, "y1": 0.7292, "nx": 7, "ny": 7},
 	108: {"x0": 0.165, "x1": 0.807, "y0": 0.0828, "y1": 0.731, "nx": 7, "ny": 7},
+	105: {"x0": 0.1501, "x1": 0.9746, "y0": 0.1281, "y1": 0.7736, "nx": 9, "ny": 7},
+	116: {"x0": -0.0208, "x1": 0.8165, "y0": 0.1412, "y1": 0.7735, "nx": 9, "ny": 7},
 	103: {"x0": 0.1527, "x1": 0.8877, "y0": 0.0915, "y1": 0.8258, "nx": 8, "ny": 8},
 }
 ## AoH Foglio 3, «Scontro nella Caverna» (colonna, riga). Triangoli 1-6 = tane dei Piccoli Scavatori; cerchi puntati = fonti di rumore
@@ -293,6 +295,21 @@ const FOGLIO107 := {
 	"nota372": Vector2i(0, 0),
 }
 
+## AoH Foglio 5, «Pozzo Minerario» (colonna, riga; uscita in 0,0). Posizioni approssimate dalla Scheda.
+const FOGLIO105 := {
+	"pendii": [Vector2i(3, 1), Vector2i(3, 2), Vector2i(5, 4), Vector2i(5, 5)],
+	"pericoli": {Vector2i(4, 2): 2, Vector2i(2, 4): 2, Vector2i(6, 5): 2},
+	"minatori": [Vector2i(3, 0), Vector2i(2, 2), Vector2i(1, 3), Vector2i(4, 1)],
+	"servitori": [Vector2i(8, 1), Vector2i(8, 3), Vector2i(8, 5)],
+}
+## Foglio 16, «Camera del Sovrintendente».
+const FOGLIO116 := {
+	"pendii": [Vector2i(4, 0), Vector2i(4, 1), Vector2i(2, 5), Vector2i(2, 6)],
+	"pericoli": {Vector2i(3, 3): 2, Vector2i(6, 2): 2, Vector2i(6, 4): 2},
+	"cerchi": [Vector2i(8, 1), Vector2i(8, 3), Vector2i(8, 5), Vector2i(7, 0), Vector2i(7, 6), Vector2i(6, 3)],
+	"capo": Vector2i(7, 3),
+	"roccia": Vector2i(5, 3),
+}
 const FOGLIO103 := {
 	"chiuse": [Vector2i(7, 5), Vector2i(0, 7), Vector2i(1, 7), Vector2i(3, 7), Vector2i(5, 7), Vector2i(6, 7), Vector2i(7, 7)],
 	"triangoli": [Vector2i(3, 0), Vector2i(6, 0), Vector2i(0, 2), Vector2i(7, 6), Vector2i(4, 7), Vector2i(2, 7)],
@@ -366,6 +383,8 @@ const NEMICI := {
 	"canaglia": {"nome": "Canaglia", "carta": "ItW_E03", "pf_c": 5, "arm": "meta", "diff": 8, "elite": true, "mazzo": ["A06", "A07", "A08"]},
 	"capo": {"nome": "Capo dei Fuorilegge", "carta": "ItW_E10", "pf_c": 6, "arm": 2, "diff": 8, "elite": true, "mazzo": ["A04", "A05", "A06"]},
 	"salva": {"nome": "Salva di Frecce", "carta": "ItW_E11", "ambiente": true},
+	"servo5": {"nome": "Servitore", "carta": "AoH_E04", "pf_c": 0, "arm": "meta3", "diff": 8},
+	"tskm": {"nome": "Sovrintendente", "carta": "AoH_E09", "pf_c": 15, "pf_extra": 9, "arm": "meta", "diff": 10, "elite": true},
 	"mago": {"nome": "Mago", "carta": "ItW_E04", "pf_c": 5, "arm": 0, "diff": 8, "elite": true, "mazzo": ["A09", "A10", "A11"]},
 	"barili": {"nome": "Barili", "carta": "ItW_E06", "ambiente": true},
 	"scagnozzo": {"nome": "Scagnozzi", "carta": "ItW_E05", "pf": 1, "arm": 1, "diff": 6, "mazzo": ["A12"]},

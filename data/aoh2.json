@@ -2888,11 +2888,67 @@
 ]
 },
 {
-"scontro_astratto": {
+"combatti": {
+"foglio": 105,
+"vittoria": 57,
+"sconfitta": 324
+}
+}
+],
+"334": [
+{
+"t": [
+"Tutti i minatori ora sono scomparsi dal sito di scavo. Sconfiggere il Sovrintendente non era la vostra missione e potreste lasciarlo alla gilda. Potete ritirarvi, ma sapete anche che la camera del mostro è rimasta chiusa dal crollo del Regno Superiore. Potreste essere i primi a esplorarla, ma dovreste sconfiggere l’automa mostruoso.",
+"La decisione è vostra."
+]
+},
+{
+"scelta": [
+{
+"e": "Restate e combattete",
+"passi": [
+{
+"vai": 369
+}
+]
+},
+{
+"e": "Vi ritirate dal sito di scavo e aspettate a distanza di sicurezza",
+"passi": [
+{
+"vai": 57
+}
+]
+}
+]
+}
+],
+"346": [
+{
+"t": [
+"I tremori causati dal Sovrintendente e dai servitori fanno cadere una grande sezione del soffitto, che si schianta su di loro. L’impatto solleva una nuvola di polvere che oscura la vista. Mentre cade, vedete che il Sovrintendente e tutte le preziose tecnologie che custodiva sono rimasti schiacciati. È improbabile che riusciate a recuperare qualcosa di valore. Solo deboli fili di Divinum cominciano a uscire dalle macerie e a fondersi con voi…"
+]
+},
+{
+"effetto": "esp",
+"q": 1
+},
+{
+"vai": 57
+}
+],
+"369": [
+{
+"t": [
+"Aspettate che la parete sia crollata del tutto, poi attaccate il Sovrintendente.",
+"Inizia il Combattimento."
+]
+},
+{
+"combatti": {
+"foglio": 116,
 "vittoria": 315,
-"sconfitta": 324,
-"diff": 9,
-"danni": 5
+"sconfitta": 324
 }
 }
 ],

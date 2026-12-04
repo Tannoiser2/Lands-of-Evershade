@@ -237,3 +237,8 @@ Immagini originali dei Fogli 1-3 in `tools/libro/fogli_aoh/` (1_9, 2_10, 3_11; g
 - Foglio 15 (Faderay) SEMPLIFICATO a round (3 colpi alla Capogilda / 3 fallimenti), non tattico.
 - Voci 802–950 fatte, compreso l'epilogo (fine_avventura). Mancano ancora: Foglio 11 (voci 740–809), Foglio 5 tattico (Caposquadra) e le voci 334/346/363/369/375.
 - Foglio 11 (Fuga dal Filone, scheda 111): data/aoh_foglio11.json (10 stanze) + assets/img/scheda111.webp; voci 740–799 fatte. Azione = Esplora automatico (_azione_foglio111), Pericolo Critico → 799, Inseguimento a 3 segnalini → 787 (passo pers111). Semplificazioni: tiri «Personaggio con la Corazza» e danni «senza la Corazza» valgono per tutto il Gruppo; il Terrore da Oggetti «Splendore» (753/769) non è conteggiato.
+
+## Foglio 5 / 16 (Pozzo Minerario e Sovrintendente) — tattico
+- scontro.gd modo `miniera` (schede 105 e 116): Integrità del Tunnel, Servitori (salto/pungiglione), Minatori da guidare all'uscita (0,0), Tremblor, Tuffo Rapido, Raduno (C≥4); fase 2 con Sovrintendente (Rattoppo/Evocazione/Tuono, Tentacoli), Spingere la Roccia, Strappare i Tentacoli.
+- Semplificazioni: mappa (pendii, pericoli, cerchi) approssimata dalla Scheda; Obiettivo alternativo «sconfiggere più Nemici» (voci 363/375/376) non implementato; Sovrintendente = una sola casella.
+- Voci 334, 346, 369 scritte; 306 ora porta al combattimento reale.

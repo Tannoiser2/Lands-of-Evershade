@@ -922,6 +922,9 @@ func _stato() -> void:
 		barra.add_child(_chip("Pericolo: %s" % Motore.DNG_NOMI[clampi(int(s.get("dng", 0)), 0, 3)], Color("c0604a")))
 		barra.add_child(_chip("Inseguimento: %d/3" % int(s.get("pers111", 0)), Color("8a4ab0")))
 		barra.add_child(_chip("Cariche: %d" % int(s.get("cariche", 0)), DIVINUM))
+	elif (int(s.get("scheda", 0)) == 105 or int(s.get("scheda", 0)) == 116) and Motore.scontro != null:
+		barra.add_child(_chip("Integrità del Tunnel: %d" % Motore.scontro.integrita, Color("c0604a")))
+		barra.add_child(_chip("Minatori in salvo: %d" % Motore.scontro.salvati, Color("6aa86a")))
 	elif int(s.get("scheda", 0)) == 113:
 		var DNOM := ["S", "-", "-", "1", "2", "3", "4", "5", "6", "7", "8", "9"]
 		barra.add_child(_chip("Inseguimento: %s" % DNOM[clampi(int(s.get("danger", 0)), 0, 11)], Color("c0604a")))
