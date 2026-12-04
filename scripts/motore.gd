@@ -2063,7 +2063,7 @@ func _tiro_div(t: Dictionary):
 func _tiro_ciascuno(t: Dictionary) -> void:
 	for g in vivi():
 		var descr := "%s tira su %s, difficoltà %d: servono %d successi, altrimenti %s." % [g["nome"], " o ".join(t["att"]), t["diff"], t["soglia"],
-			"subisce una Ferita" if t.has("ferita") else "%d danni meno la sua %s" % [t["danni"], t["meno"]]]
+			"subisce una Ferita" if t.has("ferita") else ("%d danni meno la sua %s" % [t["danni"], t["meno"]] if t.has("meno") else "perde %d PF" % int(t["danni"]))]
 		var r: Dictionary = await tira({"chi": g, "att": t["att"], "diff": t["diff"], "bonus": t["bonus"], "soglia": int(t["soglia"]), "titolo": descr})
 		if r["succ"] < int(t["soglia"]):
 			if t.has("ferita"):

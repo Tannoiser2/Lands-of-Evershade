@@ -242,7 +242,7 @@ V['169']=[T(169),TT('Il suono dell’organo vi cambia: gli effetti dell’organo
 V['170']=[T(170),{'scelta':[
  op('Esplorate le tane',vai(146)),op('Ammirate la cascata',vai(142)),op('Esaminate i binari',vai(139)),
  op('Scendete lungo la parete fino al fondo della caverna',tiro(['AGI'],8,['Stealth','Vigilance'],[
-   ok('C',gr(70),SC,F2),ko(ferita(),gr(70),SC,F2)],extra=None,diff_se_segno=None)),
+   ok('C',gr(70),SC,F2),ko(ferita(),gr(70),SC,F2)],extra=None)),
  op('Andate via',F2)]}]
 def CIA(att,diff,chiavi,**k):
     d={'att':att,'diff':diff,'bonus':[{'q':1,'chiavi':CK(*chiavi)}],'soglia':1}; d.update(k); return {'tiro_ciascuno':d}
@@ -297,6 +297,60 @@ V['204']=[T(204,0,2),{'scelta':[
  op('Tuffatevi',{'segna':'E'},tiro(['FOR','AGI'],9,['Athletics','Resilience'],[ok(3,vai(201)),ko(TT('Il forte tonfo che producete inquieta gli Scavatori.'),SC,F2)])),
  op('Usate lo strumento giusto',tiro(['FOR'],8,['Reach','Rural','Survival'],[ok(2,vai(201)),ko(TT('Il forte tonfo che producete inquieta gli Scavatori.'),SC,F2)]),segno='P'),
  op('Andate via',F2)]}]
+V['206']=[T(206),{'scelta':[
+ op('Arrampicatevi',tiro(['FOR','AGI'],10,['Athletics','Cityborn','Vigilance'],[ok('C',gr(140),SC),ko(ferita())],diff_se_segno=['P',8])),
+ op('Andate via')]},F2]
+V['207']=[T(207,0,2),SC,{'segna':'E'},F2]
+V['208']=[T(208),{'scelta':[
+ op('Chiamate, per vedere se c’è qualcuno lassù',vai(192)),op('Tirate la corda',vai(184)),
+ op('Agganciate le casse rimaste',{'segna':'V'},vai(218)),op('Arrampicatevi sulla corda',vai(187))]}]
+V['209']=[T(209,0,2),seK(['Investigation','Vigilance'],TT('Gli Scavatori non hanno mai frugato in questo posto; evitano chiaramente tutto ciò che riguarda i minatori.')),seK(['Animal Handling','Rural'],T(209,3,4)),vai(194)]
+V['210']=[T(210),{'scelta':[
+ op('Salite il pendio fino al ripiano medio',gr(170),F2),op('Salite il pendio fino al fondo della caverna',gr(70),F2),
+ op('Seguite il sentiero',gr(190),F2),
+ op('Scendete nel tunnel',tiro(['AGI'],10,['Athletics','Pathfinding','Subterranean'],[ok('C',vai(222)),ko(ferita(),vai(222))],diff_se_segno=['P',8]))]}]
+V['211']=[T(211),{'segna':'M'},esp(1),vai(64)]
+V['212']=[T(212),vai(220)]
+V['214']=[T(214),{'scelta':[
+ op('Arrivate in cima',vai(103)),
+ op('Saltate giù e agganciate le provviste rimaste',tiro(['FOR'],9,['Athletics','Sleight of Hand','Stealth'],[ok(4,vai(114)),ok(2,ferita(),vai(114)),ko(vai(286))]))]}]
+V['215']=[T(215),{'segna':'F'},{'scelta':[op('Seguite il sentiero',gr(210),SC,F2),op('Tornate indietro',vai(190))]}]
+V['216']=[T(216,0,1),seK(['Medicine'],TT('La mano è ancora tiepida: la persona è morta da non più di qualche ora.')),seK(['Animal Handling','Survival'],T(216,2,3)),vai(218)]
+V['217']=[T(217),ter(),vai(220)]
+V['218']=[T(218),{'scelta':[op('Tirate la corda con furia',vai(248)),op('Arrampicatevi sulla corda',vai(187))]}]
+V['219']=[T(219,0,1),{'scelta':[
+ op('Guardatevi attorno',vai(209)),
+ op('Prendete una lanterna',{'oggetto_unico':'Lanterna'},vai(219)),
+ op('Esaminate gli organi',vai(221)),
+ op('Fate crollare la struttura',tiro(['INT'],11,['Arcana','Engineering'],[ok(3,TT('L’avamposto crolla, seppellendo tutto ciò che contiene, compresi gli organi che sembrano turbare tanto gli Scavatori.'),{'segna':'G'},SC,F2),ko(vai(168))],diff_se_segno=['H',7])),
+ op('Salite al primo piano',vai(196)),
+ op('Andate via',F2)]}]
+V['220']=[T(220),{'scelta':[
+ op('Remate fino al centro del lago',vai(204),segnalini_qui=[1,9]),
+ op('Guardate l’acqua',tiro(['INT'],11,['Arcana','Fadelands','Investigation'],[ok(1,vai(212)),ko(vai(217))])),
+ op('Fate un bagno',vai(207)),
+ op('Andate via',F2)]}]
+V['221']=[T(221),{'scelta':[
+ op('Suonate un canto di ringraziamento',vai(188),chiavi=CK('Clergy','Lore','Performer')),
+ op('Suonate una canzone sconcia dwergen',vai(182),chiavi=CK('Dwerg','Intimidation','Performer')),
+ op('Suonate una marcia militare',vai(177),chiavi=CK('Leadership','Performer')),
+ op('Suonate una ninna nanna',vai(181),chiavi=CK('Animal Handling','Charm','Performer')),
+ op('Improvvisate',vai(169)),
+ op('Suonate suoni a caso',vai(165)),
+ op('Andate via',F2)]}]
+V['222']=[T(222),{'scelta':[
+ op('Controllate i barili',tiro(['INT'],8,['Alchemy','Engineering','Subterranean'],[ok(2,vai(231)),ko(vai(198))]),senza_segno='H'),
+ op('Salite lungo il pozzo',vai(210),segno='P'),
+ op('Scendete il ruscello in zattera',vai(174))]}]
+V['223']=[T(223),{'oggetto_unico':'Elmo da Minatore'},{'segna':'I'},SC,F2]
+V['225']=[T(225),{'missione_via':'qui'},{'missione':N(110)},TT('Nuova pista: accelerando un carrello da miniera dalla zona con il segnalino Missione, dovreste raggiungere l’uscita della caverna, visibile sul ripiano più alto.'),vai(190)]
+V['227']=[T(227),{'scelta':[
+ op('Agganciate le casse rimaste e tirate due volte',{'segna':'V'},vai(238)),
+ op('Tirate tre volte',vai(248)),op('Arrampicatevi sulla corda',vai(187))]}]
+V['229']=[T(229),vai(218)]
+V['231']=[T(231),{'segna':'H'},SC,vai(222)]
+V['238']=[se(['V'],vai(214),non=True),T(238),{'perdi_pf_att':6,'meno':'AGI'},vai(114)]
+V['248']=[se(['V'],vai(114)),T(248),vai(103)]
 V['85']=[T(85),esp(1),{'togli_segni':['A','B','C','D','E','F','H','I','J','L','N','O','P','Q','W']},{'campo':1},{'t':['Congratulazioni! Avete completato l’Atto 1 del Capitolo I di Ashes of Heavens. L’Atto 2 non è ancora disponibile in questa versione.']},{'fine':1}]
 V['93']=[T(93),vai(85)];V['108']=[T(108),vai(85)];V['120']=[T(120),vai(85)];V['125']=[T(125),vai(85)]
 json.dump(V,open(f'{base}/data/aoh1.json','w'),ensure_ascii=False,indent=0)
