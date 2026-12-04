@@ -208,7 +208,7 @@ func _voce(n: int):
 			nota("Questa parte dell'Atto 3 non è ancora disponibile: si torna alle Azioni del Foglio 5.")
 			return -5
 		nota("Voce %d non presente in questo Atto." % n)
-		if int(s.get("scheda", 0)) in [11, 12, 101, 102, 104, 106, 109, 113]:
+		if int(s.get("scheda", 0)) in [11, 12, 101, 102, 104, 106, 109, 111, 113]:
 			return -int(s["scheda"])
 		return null
 	nota("Voce %d" % n)
@@ -219,7 +219,7 @@ func _voce(n: int):
 		return -int(r["foglio"])
 	if r is Dictionary and r.has("fine"):
 		return null
-	if int(s.get("scheda", 0)) in [3, 5, 11, 12, 14, 101, 102, 104, 106, 109, 113]:
+	if int(s.get("scheda", 0)) in [3, 5, 11, 12, 14, 101, 102, 104, 106, 109, 111, 113]:
 		# una voce senza seguito sul Foglio 3: si torna alle Azioni del Foglio
 		buchi.append(n)
 		return -int(s["scheda"])
@@ -415,9 +415,12 @@ func _scelta(opzioni: Array):
 			if rq.has("brill_meno") and brill_totali() >= int(rq["brill_meno"]):
 				attiva = false
 				perche = "servono meno di %d brill in tutto il Gruppo" % int(rq["brill_meno"])
-			if rq.has("cariche_paga") and int(s["cariche"]) < int(rq["cariche_paga"]):
+			if rq.has("cariche_paga") and int(s["cariche"]) < maxi(1, _costo_cariche(rq["cariche_paga"])):
 				attiva = false
-				perche = "serve %d carica della Corazza" % int(rq["cariche_paga"])
+				perche = "serve almeno 1 carica della Corazza"
+			if rq.has("cariche_min") and int(s["cariche"]) < int(rq["cariche_min"]):
+				attiva = false
+				perche = "serve almeno 1 carica della Corazza"
 			if rq.has("cariche_max") and int(s["cariche"]) > int(rq["cariche_max"]):
 				attiva = false
 				perche = "servono %d cariche o meno" % int(rq["cariche_max"])
@@ -515,8 +518,9 @@ func _scelta(opzioni: Array):
 		nota("Scelta: %s." % opzioni[i]["e"])
 		var pagato: Dictionary = opzioni[i].get("rich", {})
 		if pagato.has("cariche_paga"):
-			s["cariche"] = int(s["cariche"]) - int(pagato["cariche_paga"])
-			nota("Pagate %d carica della Corazza (restano %d)." % [int(pagato["cariche_paga"]), int(s["cariche"])])
+			var cp: int = _costo_cariche(pagato["cariche_paga"])
+			s["cariche"] = maxi(0, int(s["cariche"]) - cp)
+			nota("Pagate %d carica della Corazza (restano %d)." % [cp, int(s["cariche"])])
 		if pagato.has("paga"):
 			_paga(brill_totali() if str(pagato["paga"]) == "tutto" else _costo(pagato["paga"]))
 		var r = await _passi(opzioni[i]["passi"])
@@ -819,7 +823,7 @@ func _muovi_nemico():
 ## ---------- Atto 2: Foglio 3, Tempo, Missioni, Accampamento, Segreti ----------
 
 const DNG_NOMI := ["Basso", "Moderato", "Alto", "Critico"]
-const PASSI2 := ["perdi_pf_ultimo", "gruppo_ombra113", "gruppo_non_ombra113", "se_tre_condizioni", "se_segnalini_n", "danger_prog", "setup113", "tempo_passa", "gaze_pone", "gaze_via", "evil_azzera", "trasporto", "cargo_pone", "cargo_togli", "se_cargo", "se_gaze", "gruppo_adiacente113", "se_gaze_lontano", "quest_pone", "enigma12", "cura_div", "se_fugace_max", "carica_o_dng", "dng_set", "dng_prog", "dng_riduci", "dng_stress", "cariche", "dng_via", "setup109", "allerta", "se_div_min", "se_dado_div", "terrore_se_zero", "terrore_per_oggetto", "limbo", "limbo_azzera", "sunbleached_via", "tempo_imposta", "tempo", "tempo_via", "se_giorni", "se_senza_tempo", "missione", "missione_via", "se_missione", "se_due",
+const PASSI2 := ["fato_zero", "reliquia111", "splendore111", "strisciare111", "setup111", "pers111", "perdi_pf_ultimo", "gruppo_ombra113", "gruppo_non_ombra113", "se_tre_condizioni", "se_segnalini_n", "danger_prog", "setup113", "tempo_passa", "gaze_pone", "gaze_via", "evil_azzera", "trasporto", "cargo_pone", "cargo_togli", "se_cargo", "se_gaze", "gruppo_adiacente113", "se_gaze_lontano", "quest_pone", "enigma12", "cura_div", "se_fugace_max", "carica_o_dng", "dng_set", "dng_prog", "dng_riduci", "dng_stress", "cariche", "dng_via", "setup109", "allerta", "se_div_min", "se_dado_div", "terrore_se_zero", "terrore_per_oggetto", "limbo", "limbo_azzera", "sunbleached_via", "tempo_imposta", "tempo", "tempo_via", "se_giorni", "se_senza_tempo", "missione", "missione_via", "se_missione", "se_due",
 	"segnalini_via", "brill", "oggetto_casuale", "perde", "ottieni_carta", "se_ha", "se_piu", "se_luogo", "divinum", "pericolo_dado", "se_pericolo",
 	"campo", "campo_carte", "scontro_scavatori", "gruppo_ripristina", "se_senza_gruppo", "pericolo_zero", "segreto", "segreti", "se_offerte_meno", "offerta", "tiro_div", "tiro_ciascuno", "ferite_divise", "perdi_pf", "cura_ferita",
 	"ora_imposta", "ora", "se_ora", "pista", "brill_succ", "negozio", "vendi", "paga", "dai_oggetto", "se_segnalini_meno", "effetto_senza", "p_se_ha", "perdi_pf_att", "togli_segno", "tmp", "tmp_succ", "perdi_oggetto", "oggetto_unico", "scarta_scelto", "rapido", "dado_mob", "ferita_tiratore", "cunicolo", "cunicolo_vai", "togli_segni", "terrore_senza", "foglio9", "se_oggetto", "se_senza_oggetto", "brill_perdi", "cunicolo_azzera", "manuale_p", "viaggio11", "se_uno", "vola11", "ter12", "servitori_via", "se_sostegno", "se_dado", "gruppo_adiacente", "servitori_raccogli", "se_servitori_qui", "se_servitori_tot", "candele", "servitori_verso", "servitori_muovi", "servitori_ridistribuisci", "servitori_pone", "servitori_in", "segnalini_via_qui", "segnalini_due_se_zero", "se_senza_pericolo", "se_brill_max", "pericoli_sposta", "pericoli", "pericolo_via_qui", "se_pericolo_foglio", "setup14", "sopr_pool", "sopr_pool_chiedi", "sopr_perdi", "vuoto_qui", "se_vuoto_qui", "bordo_apri", "gruppo_oltre", "collisione14", "crolla14", "se_sopr_tot", "div_piu", "fine_avventura", "impresa", "se_impresa"]
@@ -1611,6 +1615,57 @@ func _passo2(p: Dictionary):
 	elif p.has("se_gaze"):
 		if str(s.get("pericolo", "")) != "":
 			return await _passi(p["passi"])
+	elif p.has("setup111"):
+		var c11: Dictionary = p["setup111"] if p["setup111"] is Dictionary else {}
+		if c11.has("fine"):
+			s["scheda"] = 0
+			s["gruppo"] = ""
+			s["segnalini"] = []
+			aggiornato.emit()
+			return null
+		s["scheda"] = 111
+		if c11.has("gruppo"):
+			s["gruppo"] = c11["gruppo"]
+		if int(s["dng"]) < 0:
+			s["dng"] = 0
+		s["pers111"] = int(s.get("pers111", 0))
+		nota("Foglio 11: Fuga dal Filone. Il Gruppo è in: %s." % s["gruppo"])
+		aggiornato.emit()
+	elif p.has("fato_zero"):
+		for g in vivi():
+			if int(g["fato"]) == 0:
+				effetto(g, "fato", 1)
+				nota("%s ottiene 1 Fato." % g["nome"])
+		aggiornato.emit()
+	elif p.has("reliquia111"):
+		await _reliquia111(int(p["reliquia111"]))
+	elif p.has("splendore111"):
+		# la corazza appesantita dallo splendore: scarica 1 carica (se ce ne sono almeno 3) e terrorizza chi la porta
+		if int(s["cariche"]) >= 3:
+			s["cariche"] = int(s["cariche"]) - 1
+			nota("La corazza si scarica: restano %d cariche." % int(s["cariche"]))
+		var por: Dictionary = await _portatore()
+		await effetto(por, "terrore", int(s["cariche"]))
+		nota("%s ottiene %d Terrore." % [por["nome"], int(s["cariche"])])
+		aggiornato.emit()
+	elif p.has("strisciare111"):
+		var por2: Dictionary = await _portatore()
+		for g in vivi():
+			var q: int = 1
+			if g["chiavi"].has("Piccolo") or g["chiavi"].has("Sotterraneo"):
+				q = 0
+			if g["chiavi"].has("Grande") or g == por2:
+				q = 2
+			if q > 0:
+				await effetto(g, "terrore", q)
+				nota("%s ottiene %d Terrore." % [g["nome"], q])
+		aggiornato.emit()
+	elif p.has("pers111"):
+		s["pers111"] = int(s.get("pers111", 0)) + 1
+		nota("Inseguimento: %d segnalini su 3." % int(s["pers111"]))
+		aggiornato.emit()
+		if int(s["pers111"]) >= 3:
+			return {"vai": 787}
 	elif p.has("setup109"):
 		var c9: Dictionary = p["setup109"] if p["setup109"] is Dictionary else {}
 		s["scheda"] = 109
@@ -1778,6 +1833,8 @@ func _azione_foglio(n: int):
 		return await _azione_foglio104(n)
 	if n == 109:
 		return await _azione_foglio109()
+	if n == 111:
+		return await _azione_foglio111()
 	if n == 113:
 		return await _azione_foglio113()
 	if n == 113:
@@ -2346,13 +2403,15 @@ func _tiro_ciascuno(t: Dictionary):
 	var falliti := 0
 	for g in vivi():
 		var descr := "%s tira su %s, difficoltà %d: servono %d successi, altrimenti %s." % [g["nome"], " o ".join(t["att"]), t["diff"], t["soglia"],
-			("diventa Sunbleached" if t.has("sunbleached") else ("subisce %d Ferita/e" % int(t["ferita"]) if t.has("ferita") else ("%d danni meno la sua %s" % [t["danni"], t["meno"]] if t.has("meno") else ("l'Allerta avanza di %d" % int(t["allerta"]) if t.has("allerta") else "perde %d PF" % int(t["danni"])))))]
+			("il Pericolo avanza di 1" if t.has("dng") else ("diventa Sunbleached" if t.has("sunbleached") else ("subisce %d Ferita/e" % int(t["ferita"]) if t.has("ferita") else ("%d danni meno la sua %s" % [t["danni"], t["meno"]] if t.has("meno") else ("l'Allerta avanza di %d" % int(t["allerta"]) if t.has("allerta") else "perde %d PF" % int(t["danni"]))))))]
 		var r: Dictionary = await tira({"chi": g, "att": t["att"], "diff": t["diff"], "bonus": t["bonus"], "soglia": int(t["soglia"]), "titolo": descr})
 		if r["succ"] < int(t["soglia"]):
 			falliti += 1
 			if t.has("allerta"):
 				continue
-			if t.has("sunbleached"):
+			if t.has("dng"):
+				await _passi([{"dng_prog": 1}])
+			elif t.has("sunbleached"):
 				await effetto(g, "sunbleached", 1)
 			elif t.has("ferita"):
 				for _k in int(t["ferita"]):
@@ -2791,6 +2850,63 @@ func _scontro_astratto(c: Dictionary) -> int:
 
 ## Foglio 4, la Distesa del Relitto Solare: Viaggia, Esplora, Aspetta; la traccia del Sole ha 7 caselle.
 ## Foglio 9, Filone (miniera): si Esplora lo spazio in cui si trova il Gruppo oppure ci si Riposa (Campo + Allerta +2).
+## Chi porta la Corazza Recuperata (si chiede una volta sola).
+func _portatore() -> Dictionary:
+	var v := vivi()
+	if v.size() == 1:
+		return v[0]
+	for g in v:
+		if g["i"] == s.get("portatore", -1):
+			return g
+	var i := await chiedi({"tipo": "scelta", "titolo": "La Corazza Recuperata", "testo": "Chi porta la Corazza Recuperata?", "opzioni": v.map(func(x): return {"e": x["nome"]})})
+	s["portatore"] = v[i]["i"]
+	return v[i]
+
+## Il sarcofago: il Divinum scatenato investe un Personaggio scelto (Divinum, un Attributo o PF/MOB, Terrore).
+func _reliquia111(ter: int) -> void:
+	var v := vivi()
+	var g: Dictionary = v[0]
+	if v.size() > 1:
+		var i := await chiedi({"tipo": "scelta", "titolo": "Il Divinum scatenato", "testo": "Chi tocca il sarcofago? Il Divinum investe quel Personaggio.", "opzioni": v.map(func(x): return {"e": x["nome"]})})
+		g = v[i]
+	if int(g["div"]) <= 8:
+		_migliora_divinum(g)
+	var ops := []
+	var cod := []
+	for k in g["att"]:
+		if int(g["att"][k]) in [1, 2]:
+			ops.append({"e": "Migliora %s di 1 (ora %d)" % [k, int(g["att"][k])]})
+			cod.append(k)
+	ops.append({"e": "PF massimi e MOB +2"})
+	cod.append("pf")
+	var j := await chiedi({"tipo": "scelta", "titolo": "Il Divinum di %s" % g["nome"], "testo": "Migliorate un Attributo di valore 1 o 2, oppure i PF massimi e la MOB di 2.", "opzioni": ops})
+	if cod[j] == "pf":
+		g["pfmax"] = int(g["pfmax"]) + 2
+		g["pf"] = int(g["pf"]) + 2
+		g["mob"] = int(g["mob"]) + 2
+		nota("%s: PF massimi e MOB +2." % g["nome"])
+	else:
+		g["att"][cod[j]] = int(g["att"][cod[j]]) + 1
+		nota("%s: %s sale a %d." % [g["nome"], cod[j], int(g["att"][cod[j]])])
+	await effetto(g, "terrore", ter)
+	nota("%s ottiene %d Terrore." % [g["nome"], ter])
+	aggiornato.emit()
+
+## Costo in cariche: un numero, oppure «C-1» (numero di Personaggi meno uno).
+func _costo_cariche(v) -> int:
+	if str(v) == "C-1":
+		return maxi(0, n_pg() - 1)
+	return int(v)
+
+## Foglio 11, Fuga dal Filone: l'unica Azione è Esplorare lo spazio del Gruppo; a Pericolo Critico si va alla 799.
+func _azione_foglio111():
+	if int(s["dng"]) >= 3:
+		nota("Il Pericolo è Critico: gli inseguitori vi raggiungono.")
+		return 799
+	var l: Dictionary = Dati.LUOGHI111.get(s["gruppo"], {})
+	nota("Azione: Esplora %s." % s["gruppo"])
+	return int(l.get("v", 740))
+
 func _azione_foglio109():
 	while true:
 		var qui: String = s["gruppo"]

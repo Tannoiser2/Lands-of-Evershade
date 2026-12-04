@@ -9872,5 +9872,1882 @@
 {
 "fine_avventura": 1
 }
+],
+"740": [
+{
+"setup111": {
+"gruppo": "Incrocio"
+}
+},
+{
+"t": [
+"Siete tornati all’incrocio. Un solo raggio di luce filtra da una crepa nel soffitto, annunciando l’arrivo del maledetto giorno. Vi fermate, indecisi se seguire il corridoio o salire le scale, quando lo sguardo cade sul meccanismo simile a un servitore che ha sfondato il muro qui. Ora avete tutti i mezzi per sollevarlo e scoprire cosa nasconde. Ma l’inseguimento si stringe…"
+]
+},
+{
+"vai": 10740
+}
+],
+"10740": [
+{
+"scelta": [
+{
+"e": "Salite le scale",
+"passi": [
+{
+"vai": 754
+}
+]
+},
+{
+"e": "(Richiede nessun segnalino nello spazio Affresco) Scendete lungo il corridoio",
+"passi": [
+{
+"vai": 751
+}
+],
+"rich": {
+"senza_segnalino": "Affresco"
+}
+},
+{
+"e": "(Richiede nessun segnalino in questo spazio e almeno 1 carica) Sollevate la grande parte del servitore – Scartate 1 carica dalla Corazza Recuperata. Il Pericolo avanza di 2.",
+"passi": [
+{
+"dng_prog": 2
+},
+{
+"vai": 747
+}
+],
+"rich": {
+"cariche_paga": 1,
+"senza_segnalino": "qui"
+}
+},
+{
+"e": "(Richiede al massimo 4 cariche) Caricate la corazza alla luce del sole – Aggiungete 1 carica. Il Pericolo avanza di 1. Scegliete di nuovo.",
+"passi": [
+{
+"cariche": {
+"q": 1
+}
+},
+{
+"dng_prog": 1
+},
+{
+"vai": 10740
+}
+],
+"rich": {
+"cariche_max": 4
+}
+}
+]
+}
+],
+"741": [
+{
+"t": [
+"Vi avvicinate al frammento di muro che ospita l’affresco: un passaggio murato nascosto dietro l’opera. La corazza potrebbe sfondarlo con facilità, ma non potete sapere se questo passaggio sia la via giusta per uscire dal Filone. Per non parlare del danno irreparabile a un’opera d’arte divina inestimabile…"
+]
+},
+{
+"scelta": [
+{
+"e": "(Richiede almeno 1 carica) Aprite un varco nell’affresco e passate per il corridoio nascosto – Scartate 1 carica.",
+"passi": [
+{
+"vai": 759
+}
+],
+"rich": {
+"cariche_paga": 1
+}
+},
+{
+"e": "Tornate indietro – Ogni Personaggio senza Fato ottiene 1 Fato.",
+"passi": [
+{
+"fato_zero": 1
+},
+{
+"vai": 752
+}
+]
+}
+]
+}
+],
+"742": [
+{
+"t": [
+"Basta un tocco perché il fragile coperchio di pietra si spezzi, scagliato via da una forza potente che erompe dall’interno. Il Divinum selvaggio esplode fuori e i suoi fili dorati si avvinghiano al braccio teso, penetrando nel corpo. Il dolore dell’ondata di potere è acuto ma breve.",
+"Sul fondo del sarcofago noterete un mucchio di cenere con qualche gioiello sepolto. Capite che qualcosa di vivo e carico di potere fu chiuso qui tanto tempo fa, ma non avete idea di cosa fosse.",
+"Il Personaggio scelto prima risolve tutto: a) migliora il dado Divinum se DIV è D8 o meno; b) sceglie un Attributo di valore 1 o 2 e lo migliora di 1 OPPURE migliora PF massimi e MOB di 2; c) ottiene 2 Terrore."
+]
+},
+{
+"reliquia111": 2
+},
+{
+"t": [
+"La cenere non offre risposte, così lasciate il sarcofago e seguite il corridoio, che finisce presto in un vicolo cieco. Il muro però è gravemente incrinato dalle scosse in corso. La corazza lo sfonda come fosse stoffa e vi permette di uscire su un balcone che dà su una vasta camera. Sul fondo giacciono i frammenti di una statua gigantesca caduta. Non c’è altro da ammirare e una sola via davanti: entrate nel passaggio che si allontana dalla galleria."
+]
+},
+{
+"vai": 784
+}
+],
+"743": [
+{
+"gruppo": "Crollo"
+},
+{
+"foglio": 111
+}
+],
+"745": [
+{
+"setup111": {
+"gruppo": "Stanza Semicircolare"
+}
+},
+{
+"t": [
+"Cadete a terra in una pioggia di detriti. Il nemico non saprà di questo nuovo passaggio e probabilmente cercherà un’altra strada: guadagnate tempo prezioso.",
+"Vi trovate in una stanza oblunga, con un’estremità arrotondata. Una colonna della camera vicina è crollata con tale forza da sfondare il muro e spaccare il pavimento, aprendo una voragine al centro. Al centro dello spazio semicircolare c’è un piedistallo vuoto. L’alto soffitto a volta è decorato con affreschi, ora sfregiati da un buco appena aperto da voi.",
+"L’unica uscita è un corridoio così stretto che la corazza potrebbe non passare."
+]
+},
+{
+"scelta": [
+{
+"e": "(Richiede almeno 1 carica) Sfondate il corridoio con la forza – Scartate 1 carica.",
+"passi": [
+{
+"vai": 750
+}
+],
+"rich": {
+"cariche_paga": 1
+}
+},
+{
+"e": "Provate a infilarvi – Il Personaggio con la Corazza tira AGI, difficoltà 9. OK 2: vai a 750; se fallisce il Pericolo avanza di 1 e andate a 750.",
+"passi": [
+{
+"tiro": {
+"att": [
+"AGI"
+],
+"diff": 9,
+"bonus": [],
+"esiti": [
+{
+"min": 2,
+"passi": [
+{
+"vai": 750
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"dng_prog": 1
+},
+{
+"vai": 750
+}
+]
+}
+]
+}
+}
+]
+}
+]
+}
+],
+"746": [
+{
+"t": [
+"Ignorate l’artisticità del dipinto e vi concentrate su ciò che vi sta davanti: un frammento quadrato del muro che ospita l’affresco è diverso dal resto della struttura. Un tempo qui c’era un passaggio, ora murato e dipinto per fondersi con la meravigliosa opera. Quanto può distrarre l’arte…",
+"Segnate I nel Tracciato della Storia."
+]
+},
+{
+"segna": "I"
+},
+{
+"vai": 741
+}
+],
+"747": [
+{
+"t": [
+"Sollevando l’artiglio, questo si stacca dall’enorme meccanismo e rivela l’interno devastato, una camera a sé. Entrando notate frammenti sparsi di automi di taglia normale, servitori distrutti e un Caposquadra che stringe qualcosa in una mano immobile. Aprite la presa e scoprite uno strano orbe lucente incastonato nel palmo di metallo. Sembra di valore.",
+"Rimettete a posto il grande artiglio uscendo, nascondendo di nuovo l’ingresso.",
+"Ottenete l’Oggetto Sfera del Cielo. Mettete un segnalino in questo spazio. Il Pericolo arretra di 1."
+]
+},
+{
+"dai_oggetto": "Sfera del Cielo"
+},
+{
+"segnalino": "qui",
+"se_zero": 1
+},
+{
+"dng_riduci": 1
+},
+{
+"vai": 740
+}
+],
+"748": [
+{
+"t": [
+"Seguite il corridoio, che finisce presto in un vicolo cieco. Il muro però è gravemente incrinato dalle scosse in corso. La corazza lo sfonda come fosse stoffa, permettendovi di uscire su un balcone che dà su una vasta camera. Sul fondo giacciono i frammenti di una statua gigantesca caduta. Non c’è altro da ammirare e una sola via: entrate nel passaggio che si allontana dalla galleria."
+]
+},
+{
+"vai": 784
+}
+],
+"749": [
+{
+"t": [
+"Prendete la mira contro la bestia più vicina, decisi a darle l’esempio perché le altre vi lascino in pace, e fate fuoco. Con vostra sorpresa il raggio di luce concentrata, capace di sbriciolare i muri più spessi, non penetra la pelle squamosa della creatura nata per camminare sotto il Sole Spezzato.",
+"Rimbalza invece, e ne seguite la traiettoria con crescente orrore. Il dardo luminoso esplode contro la volta. All’inizio cade qualche sasso, ma prima che possiate sospirare di sollievo l’intero soffitto crolla.",
+"Ogni Personaggio senza la Corazza subisce 7 danni, ridotti dal suo ATT più alto."
+]
+},
+{
+"perdi_pf_att": 7,
+"meno": [
+"FOR",
+"AGI",
+"INT",
+"CAR"
+]
+},
+{
+"t": [
+"Dovreste essere sepolti sotto le macerie, ma per miracolo, tra il rombo del crollo, riuscite a scalare la parete della spaccatura e a balzare nella camera vicina.",
+"La rovina sembrava così inevitabile che il terrore ancora vi pesa; non c’è tempo per i capricci del destino. Con la via alle spalle ormai sepolta non vi resta che andare avanti. Ogni Personaggio ottiene 2 Terrore."
+]
+},
+{
+"effetto": "terrore",
+"q": 2
+},
+{
+"gruppo": "Stanza Dimezzata"
+},
+{
+"foglio": 111
+}
+],
+"750": [
+{
+"t": [
+"Seguite il corridoio verso l’alto, con la corazza che raschia rumorosamente le pareti. Il passaggio finisce in un vicolo cieco, ma una crepa nel soffitto offre una via per arrampicarsi. Uscite in una vasta camera cosparsa dei detriti di un altro crollo recente e il tunnel alle vostre spalle franca. Almeno non vi seguiranno da lì."
+]
+},
+{
+"gruppo": "Crollo"
+},
+{
+"foglio": 111
+}
+],
+"751": [
+{
+"t": [
+"Attraversate un ampio corridoio rivestito di lastre levigate; lo sguardo scivola sulle pareti ornate da affreschi minori, ma non c’è tempo per ammirarli. Comunque sono per lo più scrostati e sbiaditi. Il passaggio si apre in una vasta camera."
+]
+},
+{
+"gruppo": "Affresco"
+},
+{
+"foglio": 111
+}
+],
+"752": [
+{
+"t": [
+"Percorrete il corridoio e tornate all’incrocio di due ampi corridoi. Il tempo stringe."
+]
+},
+{
+"gruppo": "Incrocio"
+},
+{
+"dng_prog": 1
+},
+{
+"foglio": 111
+}
+],
+"753": [
+{
+"t": [
+"Il corridoio è lungo e stretto, rivestito di piastrelle di pura brillanza incise con strane iscrizioni dal significato indecifrabile. Camminate con cautela: le piastrelle si illuminano di tutti i colori che conoscete, e altri ancora, al vostro passaggio, reagendo chiaramente alla presenza della corazza. L’armatura stessa sembra risentire di questa strana influenza, facendosi più pesante a ogni passo. Si sta lentamente trasformando in una tomba di metallo immobile…",
+"a) Se ci sono almeno 3 cariche, scartatene 1. b) Il Personaggio con la Corazza ottiene 1 Terrore per ogni carica. c) Ogni altro Personaggio ottiene 1 Terrore per ogni Oggetto «Splendore» equipaggiato (nella versione digitale questo conteggio non è automatico). d) Mettete il Gruppo nello spazio Base della Statua. e) Prendete un’Azione dal Foglio 11."
+]
+},
+{
+"splendore111": 1
+},
+{
+"gruppo": "Base della Statua"
+},
+{
+"foglio": 111
+}
+],
+"754": [
+{
+"t": [
+"Salite le scale con cautela: molti degli antichi gradini sono rotti e coperti di detriti di un soffitto crollato. Per fortuna la scalinata è abbastanza larga da far passare la corazza. In cima si apre un enorme portale."
+]
+},
+{
+"gruppo": "Base della Statua"
+},
+{
+"foglio": 111
+}
+],
+"755": [
+{
+"t": [
+"Entrate in un’alta e magnifica sala semicircolare, progettata per esporre un monumentale affresco su una parete davanti a voi. Raffigura un’enorme sfera circondata da un anello d’oro dalla forma irregolare."
+]
+},
+{
+"se_segno": [
+"I"
+],
+"passi": [
+{
+"vai": 741
+}
+]
+},
+{
+"se_chiave": [
+"Arte",
+"Sotterfugio"
+],
+"passi": [
+{
+"vai": 746
+}
+]
+},
+{
+"t": [
+"L’affresco è senza dubbio un’opera d’arte inestimabile, ma non avete il tempo di ammirarne la bellezza, tanto più che non sembra esserci modo di proseguire. Dovete tornare sui vostri passi."
+]
+},
+{
+"vai": 752
+}
+],
+"756": [
+{
+"t": [
+"L’uscita del passaggio è parzialmente bloccata da un enorme masso: potete provare a infilarvi oppure usare la corazza per spostarlo e liberare la via."
+]
+},
+{
+"scelta": [
+{
+"e": "(Richiede almeno 1 carica) Rimuovete il masso – Scartate 1 carica oppure fate avanzare il Pericolo di 1. Mettete un segnalino nello spazio Crollo.",
+"passi": [
+{
+"carica_o_dng": 1
+},
+{
+"segnalino": "Crollo",
+"se_zero": 1
+},
+{
+"vai": 743
+}
+],
+"rich": {
+"cariche_min": 1
+}
+},
+{
+"e": "Provate a infilarvi – Il Personaggio con la Corazza tira AGI, difficoltà 9. OK 2: vai a 743; se fallisce il Pericolo avanza di 1 e andate a 743.",
+"passi": [
+{
+"tiro": {
+"att": [
+"AGI"
+],
+"diff": 9,
+"bonus": [],
+"esiti": [
+{
+"min": 2,
+"passi": [
+{
+"vai": 743
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"dng_prog": 1
+},
+{
+"vai": 743
+}
+]
+}
+]
+}
+}
+]
+}
+]
+}
+],
+"757": [
+{
+"t": [
+"Il pavimento qui è coperto di polvere sollevata dal recente crollo. Lo strato grigio ha conservato chiaramente tracce in tutte le direzioni. Alcune vanno verso un corridoio che era bloccato da un singolo enorme masso, ora accanto all’ingresso: la via è aperta. Altre verso un tunnel incrinato, le cui pareti recano segni simili a giganteschi artigli. Le ultime si avvicinano al passaggio coperto da un fitto strato di macerie. In mezzo a tutto ciò c’è anche una voragine aperta nel centro della stanza. Non potete capire dove siano andati, ma sapere che qualcuno è passato di qui è già prezioso."
+]
+},
+{
+"scelta": [
+{
+"e": "(Richiede nessun segnalino nello spazio Scalinata) Percorrete il corridoio ingombro di macerie",
+"passi": [
+{
+"vai": 768
+}
+],
+"rich": {
+"senza_segnalino": "Scalinata"
+}
+},
+{
+"e": "Percorrete il corridoio con le crepe",
+"passi": [
+{
+"vai": 764
+}
+]
+},
+{
+"e": "Percorrete il corridoio sbloccato",
+"passi": [
+{
+"vai": 753
+}
+]
+},
+{
+"e": "Esplorate la voragine",
+"passi": [
+{
+"vai": 771
+}
+]
+}
+]
+}
+],
+"759": [
+{
+"t": [
+"Con vostro grande sollievo il corridoio nascosto sale. Mentre ascendete, un lieve tremito scuote il suolo e un rombo lontano risuona: l’affresco è probabilmente crollato del tutto. Non c’è tempo per rimpiangerlo.",
+"Entrate in una piccola camera rotonda, con un piedistallo di pietra al centro. Vi poggia un ornato sarcofago, apparentemente fatto di sottili lastre di pietra. Il corridoio continua a salire sul lato opposto della stanza.",
+"Mettete un segnalino nello spazio Affresco."
+]
+},
+{
+"segnalino": "Affresco",
+"se_zero": 1
+},
+{
+"scelta": [
+{
+"e": "Aprite il sarcofago di pietra – Scegliete un Personaggio.",
+"passi": [
+{
+"vai": 742
+}
+]
+},
+{
+"e": "Proseguite e lasciate il sarcofago",
+"passi": [
+{
+"vai": 748
+}
+]
+}
+]
+}
+],
+"760": [
+{
+"se_segnalino": "qui",
+"vai": 757
+},
+{
+"t": [
+"Entrate in una camera con tre possibili uscite. La prima è un corridoio bloccato da un singolo enorme masso. La seconda è un tunnel incrinato, le cui pareti recano segni simili a giganteschi artigli. L’ultima è un passaggio coperto da un fitto strato di macerie fresche. In mezzo a tutto ciò c’è anche una voragine aperta nel centro della stanza."
+]
+},
+{
+"vai": 10760
+}
+],
+"10760": [
+{
+"scelta": [
+{
+"e": "(Richiede nessun segnalino nello spazio Scalinata) Percorrete il corridoio ingombro di macerie",
+"passi": [
+{
+"vai": 768
+}
+],
+"rich": {
+"senza_segnalino": "Scalinata"
+}
+},
+{
+"e": "Percorrete il corridoio con le crepe",
+"passi": [
+{
+"vai": 764
+}
+]
+},
+{
+"e": "Esplorate la voragine",
+"passi": [
+{
+"vai": 771
+}
+]
+},
+{
+"e": "Provate a infilarvi nel corridoio bloccato – Il Personaggio con la Corazza tira AGI, difficoltà 9. OK 2: vai a 753; se fallisce il Pericolo avanza di 1 e andate a 753.",
+"passi": [
+{
+"tiro": {
+"att": [
+"AGI"
+],
+"diff": 9,
+"bonus": [],
+"esiti": [
+{
+"min": 2,
+"passi": [
+{
+"vai": 753
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"dng_prog": 1
+},
+{
+"vai": 753
+}
+]
+}
+]
+}
+}
+]
+},
+{
+"e": "Rimuovete il masso – Scartate 1 carica oppure fate avanzare il Pericolo di 1. Mettete un segnalino in questo spazio.",
+"passi": [
+{
+"carica_o_dng": 1
+},
+{
+"segnalino": "qui",
+"se_zero": 1
+},
+{
+"vai": 757
+}
+]
+}
+]
+}
+],
+"762": [
+{
+"t": [
+"A metà salita vi bloccate. Avete visto qualcosa muoversi nella bocca d’ombra della tana? Alcune bestie emergono dai tunnel, quasi a confermare il vostro sospetto. Vi aggrappate alla parete sperando che non abbiano ancora fiutato il vostro odore. Che fare?"
+]
+},
+{
+"se_segno": [
+"G"
+],
+"passi": [
+{
+"vai": 774
+}
+]
+},
+{
+"scelta": [
+{
+"e": "Spaventatele – Il Pericolo avanza di 1. CAR, difficoltà 9, +1 dado: «Addestrare Animali», «Intimidire», «Luce». OK C: vai a 767; se fallite ogni Personaggio senza la Corazza subisce 7 danni, ridotti dalla sua FOR, e andate a 767.",
+"passi": [
+{
+"dng_prog": 1
+},
+{
+"tiro": {
+"att": [
+"CAR"
+],
+"diff": 9,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Addestrare Animali",
+"Intimidazione",
+"Luce"
+]
+}
+],
+"esiti": [
+{
+"min": "C",
+"passi": [
+{
+"vai": 767
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"perdi_pf_att": 7,
+"meno": "FOR",
+"piu_meta": 1
+},
+{
+"vai": 767
+}
+]
+}
+]
+}
+}
+]
+},
+{
+"e": "Spaventatele con la corazza – È il momento di mostrare la potenza distruttiva dell’armatura.",
+"passi": [
+{
+"vai": 749
+}
+]
+},
+{
+"e": "Ritiratevi subito – Ogni Personaggio senza la Corazza subisce 5 danni, ridotti dalla sua AGI.",
+"passi": [
+{
+"perdi_pf_att": 5,
+"meno": "AGI",
+"piu_meta": 1
+},
+{
+"foglio": 111
+}
+]
+}
+]
+}
+],
+"763": [
+{
+"t": [
+"Mentre seguite il passaggio verso l’alto il respiro si accorcia e l’aria si fa rarefatta; l’odore diventa gradualmente acre e pungente. Riconoscete questo odore pericoloso: nel tunnel ristagnano vapori infiammabili. La concentrazione deve essere bassa, dato che non siete ancora svenuti. Potreste provare a farli detonare con una fiamma ben dosata… ma l’esplosione avviserebbe tutti i dintorni della vostra presenza."
+]
+},
+{
+"tiro": {
+"att": [
+"INT"
+],
+"diff": 10,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Alchimia",
+"Fuoco"
+]
+}
+],
+"esiti": [
+{
+"min": 2,
+"passi": [
+{
+"vai": 790
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"effetto": "ferita",
+"q": 1
+},
+{
+"vai": 790
+}
+]
+}
+]
+}
+}
+],
+"764": [
+{
+"t": [
+"Avete già visto questi segni di artigli: i fossori hanno percorso questo passaggio e i loro tentativi di scavare nelle pareti possono aver causato le crepe onnipresenti.",
+"Seguite il corridoio e sbucate su un’ampia scalinata rotonda, un tempo magnifica ma ora consumata dal tempo. Alcuni gradini sono incrinati e le piastrelle sono sconnesse: dovete procedere con cautela. Per fortuna noterete un portale poco più in alto, a pochi gradini. La pesante corazza dovrebbe salire per ultima, nel caso il suo peso faccia crollare la struttura danneggiata."
+]
+},
+{
+"scelta": [
+{
+"e": "Procedete con cautela – Ogni Personaggio senza la Corazza tira AGI, difficoltà 8, +1 dado: «Furtività», «Sopravvivenza». Se fallisce, il Pericolo avanza di 1. Poi mettete il Gruppo nello spazio Stanza Divisa.",
+"passi": [
+{
+"tiro_ciascuno": {
+"att": [
+"AGI"
+],
+"diff": 8,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Furtività",
+"Sopravvivenza"
+]
+}
+],
+"soglia": 1,
+"dng": 1
+}
+},
+{
+"gruppo": "Stanza Divisa"
+},
+{
+"foglio": 111
+}
+]
+},
+{
+"e": "Ritiratevi",
+"passi": [
+{
+"foglio": 111
+}
+]
+}
+]
+}
+],
+"765": [
+{
+"t": [
+"Arrivate nella camera che ospita la base dell’enorme statua spezzata. La metà superiore del gigante di pietra, appoggiata alla parete poco fa, ha infine perso il fragile equilibrio ed è crollata, riempiendo il pavimento di schegge di marmo. Potete però ancora raggiungere il portale che porta avanti o un tunnel scavato rozzamente nella direzione opposta. In alto incombe ancora la piattaforma del balcone."
+]
+},
+{
+"vai": 10765
+}
+],
+"10765": [
+{
+"scelta": [
+{
+"e": "Percorrete il corridoio",
+"passi": [
+{
+"vai": 769
+}
+]
+},
+{
+"e": "Salite fino al balcone",
+"passi": [
+{
+"vai": 777
+}
+]
+},
+{
+"e": "(Richiede nessun segnalino in questo spazio) Passate per il portale",
+"passi": [
+{
+"vai": 773
+}
+],
+"rich": {
+"senza_segnalino": "qui"
+}
+},
+{
+"e": "(Richiede nessun segnalino in questo spazio e almeno 1 carica) Bloccate il portale con i resti della statua – Scartate 1 carica. Mettete un segnalino in questo spazio. Il Pericolo arretra di 1. Scegliete di nuovo.",
+"passi": [
+{
+"segnalino": "qui",
+"se_zero": 1
+},
+{
+"dng_riduci": 1
+},
+{
+"vai": 10765
+}
+],
+"rich": {
+"cariche_paga": 1,
+"senza_segnalino": "qui"
+}
+}
+]
+}
+],
+"767": [
+{
+"t": [
+"Mentre continuate a scalare la spaccatura, molti strilli irritati risuonano dal basso. I fossori possono essersi trattenuti una volta, ma non perderanno un’altra occasione di caccia. Dovete andare avanti."
+]
+},
+{
+"gruppo": "Stanza Dimezzata"
+},
+{
+"foglio": 111
+}
+],
+"768": [
+{
+"t": [
+"Il corridoio si apre alla base di una magnifica, ampia scalinata che sale tanto in alto da perdere gli ultimi gradini nell’oscurità: esattamente ciò che vi serve per fuggire. La vostra speranza dura poco: dopo pochi gradini la vecchia struttura sfinita cede sotto di voi e l’intera rampa crolla.",
+"Senza modo di raggiungere il pianerottolo successivo, dovrete trovare un’altra via per salire. Per fortuna la scossa del crollo ha allargato una crepa nel soffitto, molto più in alto, lasciando filtrare un po’ di luce. Potete usarla per caricare la corazza.",
+"Se non c’è un segnalino nello spazio Scalinata, mettetelo."
+]
+},
+{
+"se_segnalino": "Scalinata",
+"vai": 10768
+},
+{
+"segnalino": "Scalinata",
+"se_zero": 1
+},
+{
+"vai": 10768
+}
+],
+"10768": [
+{
+"scelta": [
+{
+"e": "Tornate indietro – Il Pericolo avanza di 1. Mettete il Gruppo nello spazio Crollo.",
+"passi": [
+{
+"dng_prog": 1
+},
+{
+"gruppo": "Crollo"
+},
+{
+"foglio": 111
+}
+]
+},
+{
+"e": "(Richiede al massimo 4 cariche) Caricate la corazza alla luce del sole – Aggiungete 1 carica. Il Pericolo avanza di 1.",
+"passi": [
+{
+"cariche": {
+"q": 1
+}
+},
+{
+"dng_prog": 1
+},
+{
+"foglio": 111
+}
+],
+"rich": {
+"cariche_max": 4
+}
+}
+]
+}
+],
+"769": [
+{
+"t": [
+"Il corridoio è lungo e stretto, rivestito di piastrelle di pura brillanza incise con strane iscrizioni dal significato indecifrabile. Camminate con cautela: le piastrelle si illuminano di tutti i colori che conoscete, e altri ancora, al vostro passaggio. L’armatura sembra risentire di questa influenza, facendosi più pesante a ogni passo. Si sta lentamente trasformando in una tomba di metallo immobile…",
+"a) Se ci sono almeno 3 cariche, scartatene 1. b) Il Personaggio con la Corazza ottiene 1 Terrore per ogni carica. c) Ogni altro Personaggio ottiene 1 Terrore per ogni Oggetto «Splendore» equipaggiato (nella versione digitale questo conteggio non è automatico). d) Se non c’è un segnalino nello spazio Crollo andate a 756; altrimenti a 743."
+]
+},
+{
+"splendore111": 1
+},
+{
+"se_segnalino": "Crollo",
+"vai": 743
+},
+{
+"vai": 756
+}
+],
+"770": [
+{
+"t": [
+"Una delle massicce travi che reggevano il soffitto di questa camera è crollata, devastando il pavimento sottostante. Ora è appoggiata a una parete punteggiata di macchie bianche leggermente concave: segni della letale luce del sole che trova in qualche modo la via all’interno.",
+"Un bacino poco profondo taglia in due la camera. Sul fondo scoprite i resti di giardini pensili: ciotole crepate e catene spezzate ricoperte da un groviglio di germogli secchi."
+]
+},
+{
+"vai": 10770
+}
+],
+"10770": [
+{
+"scelta": [
+{
+"e": "Salite fino al passaggio",
+"passi": [
+{
+"vai": 778
+}
+]
+},
+{
+"e": "(Richiede nessun segnalino in questo spazio) Percorrete il corridoio",
+"passi": [
+{
+"vai": 781
+}
+],
+"rich": {
+"senza_segnalino": "qui"
+}
+},
+{
+"e": "(Richiede nessun segnalino in questo spazio) Provate a bloccare il corridoio con una ciotola – Il Personaggio con la Corazza tira FOR, difficoltà 9. OK 2: mettete un segnalino in questo spazio e il Pericolo arretra di 1; se fallisce il Pericolo avanza di 1. Scegliete di nuovo.",
+"passi": [
+{
+"tiro": {
+"att": [
+"FOR"
+],
+"diff": 9,
+"bonus": [],
+"esiti": [
+{
+"min": 2,
+"passi": [
+{
+"segnalino": "qui",
+"se_zero": 1
+},
+{
+"dng_riduci": 1
+},
+{
+"vai": 10770
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"dng_prog": 1
+},
+{
+"vai": 10770
+}
+]
+}
+]
+}
+}
+],
+"rich": {
+"senza_segnalino": "qui"
+}
+}
+]
+}
+],
+"771": [
+{
+"t": [
+"Le pareti della spaccatura sono crollate, seppellendo tutto sul fondo: probabilmente a causa delle scosse che fanno tremare l’intera struttura mentre continuate a sfondare muri con la corazza."
+]
+},
+{
+"vai": 760
+}
+],
+"772": [
+{
+"t": [
+"Uscite sul balcone che dà su una vasta camera. Sul fondo giacciono i frammenti di una statua gigantesca caduta. Non c’è altro da ammirare e una sola via davanti: intendete proseguire verso il pozzo minerario e l’uscita del Filone. Ma un’irregolarità nella struttura di una parete adiacente attira all’improvviso il vostro sguardo: è una porta murata."
+]
+},
+{
+"scelta": [
+{
+"e": "Percorrete il corridoio",
+"passi": [
+{
+"vai": 784
+}
+]
+},
+{
+"e": "(Richiede almeno 1 carica) Abbattete il muro e passate per il corridoio nascosto – Scartate 1 carica.",
+"passi": [
+{
+"vai": 788
+}
+],
+"rich": {
+"cariche_paga": 1
+}
+}
+]
+}
+],
+"773": [
+{
+"t": [
+"Passate sotto l’enorme portale su un’ampia scalinata e scendete con cautela: molti degli antichi gradini sono rotti e coperti di detriti di un soffitto crollato. Ai piedi della scala il corridoio si divide."
+]
+},
+{
+"gruppo": "Incrocio"
+},
+{
+"foglio": 111
+}
+],
+"774": [
+{
+"t": [
+"Prima che possiate decidere cosa fare, un’altra bestia appare all’ingresso della tana. È un vecchio maschio, con le squame spruzzate d’argento e di grigio. Vi guarda dritto negli occhi e muggisce con un basso rombo cupo. Il resto del branco, che già annusava l’aria in cerca del vostro odore, si ferma di colpo e arretra un poco. Capite di aver appena ricevuto un salvacondotto… ancora una volta. Possono essere i fossori già incontrati nella caverna?"
+]
+},
+{
+"vai": 767
+}
+],
+"775": [
+{
+"se_segnalino": "qui",
+"vai": 772
+},
+{
+"t": [
+"Uscite sul balcone che dà su una vasta camera. Sul fondo giacciono i frammenti di una statua gigantesca caduta. Non c’è altro da ammirare e una sola via davanti: entrate nel passaggio che si allontana dalla galleria, verso il pozzo minerario e l’uscita del Filone."
+]
+},
+{
+"vai": 784
+}
+],
+"777": [
+{
+"t": [
+"Scalare anche la parete più alta e liscia è poco difficile per la corazza, ma più passeggeri porta, più preziosa energia consuma."
+]
+},
+{
+"scelta": [
+{
+"e": "(Richiede almeno 1 carica) Salite comunque – Scartate C meno 1 cariche. Mettete il Gruppo nello spazio Balcone.",
+"passi": [
+{
+"gruppo": "Balcone"
+},
+{
+"foglio": 111
+}
+],
+"rich": {
+"cariche_paga": "C-1"
+}
+},
+{
+"e": "Ritiratevi",
+"passi": [
+{
+"vai": 765
+}
+]
+}
+]
+}
+],
+"778": [
+{
+"t": [
+"Avvicinandovi al passaggio di pietra, non trovate alcun corridoio ma il fondo di un’altra spaccatura. Studiate la crepa e concludete che scalare una delle pareti sarebbe sorprendentemente facile… se non fosse per due fattori. Primo, la roccia mostra segni freschi di artigli dei fossori, che sapete essere strumenti e armi efficaci. Ancora più allarmanti sono le macchie bianche e concave sparse nel luogo: la luce mortale del sole può penetrare più a fondo di un colpo di bestia. Per fortuna la corazza può scalare questo pendio in un attimo, facendo anche da scudo contro la luce."
+]
+},
+{
+"scelta": [
+{
+"e": "Salite – Ogni Personaggio senza la Corazza tira AGI, difficoltà 10, +1 dado: «Splendore», «Orientamento». Se fallisce diventa Sunbleached (se lo è già ottiene 1 Ferita). Poi andate a 762.",
+"passi": [
+{
+"tiro_ciascuno": {
+"att": [
+"AGI"
+],
+"diff": 10,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Splendore",
+"Orientamento"
+]
+}
+],
+"soglia": 1,
+"sunbleached": 1
+}
+},
+{
+"vai": 762
+}
+]
+},
+{
+"e": "Ritiratevi",
+"passi": [
+{
+"foglio": 111
+}
+]
+}
+]
+}
+],
+"779": [
+{
+"t": [
+"La via verso l’alto è bloccata dalle macerie della recente eruzione di gas, che ha fatto crollare il tunnel. La fuga dal Filone è a portata di mano… ma dovrete scavarvi la strada. Per fortuna la corazza dovrebbe rendere il lavoro relativamente facile."
+]
+},
+{
+"scelta": [
+{
+"e": "(Richiede almeno 1 carica) Usate la potenza della corazza – Scartate 1 carica. Mettete il Gruppo nello spazio Pozzo.",
+"passi": [
+{
+"gruppo": "Pozzo"
+},
+{
+"vai": 790
+}
+],
+"rich": {
+"cariche_paga": 1
+}
+},
+{
+"e": "Sfondate il corridoio crollato – Il Pericolo avanza di 2. Mettete il Gruppo nello spazio Pozzo.",
+"passi": [
+{
+"dng_prog": 2
+},
+{
+"gruppo": "Pozzo"
+},
+{
+"vai": 790
+}
+]
+}
+]
+}
+],
+"780": [
+{
+"t": [
+"Vi trovate a metà di un’ampia scalinata. Numerosi corridoi convergono qui sul vano scale a vari livelli, ma quasi tutti sono ora crollati o bloccati. Il portale proprio davanti a voi è però libero, affiancato da due statue svettanti.",
+"Le piastrelle della scala sono incrinate e sconnesse e l’intera rampa che scendeva è crollata. Per i recenti sismi e tremori, per lo più causati da voi, si è aperta una larga crepa nel soffitto da cui filtra la luce del sole. Potete usarla per caricare la corazza."
+]
+},
+{
+"scelta": [
+{
+"e": "Percorrete il corridoio con le statue",
+"passi": [
+{
+"vai": 786
+}
+]
+},
+{
+"e": "Salite le scale fino al corridoio in cima",
+"passi": [
+{
+"vai": 792
+}
+]
+},
+{
+"e": "(Richiede al massimo 2 cariche) Caricate la corazza alla luce del sole – Aggiungete 1 carica. Il Pericolo avanza di 1.",
+"passi": [
+{
+"cariche": {
+"q": 1
+}
+},
+{
+"dng_prog": 1
+},
+{
+"foglio": 111
+}
+],
+"rich": {
+"cariche_max": 2
+}
+}
+]
+}
+],
+"781": [
+{
+"t": [
+"Seguite il corridoio e sbucate su un’ampia scalinata rotonda, un tempo magnifica ma ora consumata dal tempo, l’intera struttura così instabile da poter crollare da un momento all’altro. Per fortuna notate un portale poco più in basso, a pochi gradini, o, più sicuro, a un salto di distanza. Naturalmente un simile dislivello non è un problema per la corazza."
+]
+},
+{
+"scelta": [
+{
+"e": "Saltate – Ogni Personaggio senza la Corazza tira FOR, difficoltà 9, +1 dado: «Furtività», «Sopravvivenza». Se fallisce ottiene 1 Ferita. Poi mettete il Gruppo nello spazio Crollo.",
+"passi": [
+{
+"tiro_ciascuno": {
+"att": [
+"FOR"
+],
+"diff": 9,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Furtività",
+"Sopravvivenza"
+]
+}
+],
+"soglia": 1,
+"ferita": 1
+}
+},
+{
+"gruppo": "Crollo"
+},
+{
+"foglio": 111
+}
+]
+},
+{
+"e": "Ritiratevi",
+"passi": [
+{
+"foglio": 111
+}
+]
+}
+]
+}
+],
+"782": [
+{
+"t": [
+"Uno dei tunnel porta chiaramente verso il pozzo da cui siete entrati in questa parte del Filone."
+]
+},
+{
+"scelta": [
+{
+"e": "Percorrete il tunnel",
+"passi": [
+{
+"vai": 789
+}
+]
+},
+{
+"e": "Ritiratevi",
+"passi": [
+{
+"vai": 785
+}
+]
+}
+]
+}
+],
+"783": [
+{
+"t": [
+"Non avete scelta: ripercorrete il corridoio fino al balcone. Non c’è altro da ammirare, con la statua sottostante ridotta in frantumi, e una sola via davanti: entrate nel passaggio che si allontana dalla galleria verso il pozzo minerario."
+]
+},
+{
+"vai": 784
+}
+],
+"784": [
+{
+"se_segno": [
+"Q"
+],
+"passi": [
+{
+"vai": 779
+}
+]
+},
+{
+"se_segnalino": "Pozzo",
+"vai": 790
+},
+{
+"se_chiave": [
+"Sotterraneo"
+],
+"passi": [
+{
+"vai": 763
+}
+]
+},
+{
+"t": [
+"Quando riconoscete la natura dell’odore pungente che vi raggiunge, è già troppo tardi: una scintilla della corazza accende i vapori infiammabili del tunnel. Una vampata esplosiva sgorga dal nulla, avvolgendovi nelle fiamme e facendo crollare il corridoio alle spalle. La via davanti sa di bruciato, ma è libera.",
+"Ogni Personaggio senza la Corazza subisce 7 danni, ridotti dal suo ATT più alto. Il Pericolo avanza di 1."
+]
+},
+{
+"perdi_pf_att": 7,
+"meno": [
+"FOR",
+"AGI",
+"INT",
+"CAR"
+]
+},
+{
+"dng_prog": 1
+},
+{
+"vai": 790
+}
+],
+"785": [
+{
+"t": [
+"Questa camera era di dimensioni modeste finché una scossa non l’ha spaccata a metà, aprendo una massiccia fenditura nel mezzo. I fossori hanno già scavato i loro tunnel nel terreno appena esposto e probabilmente frequentano il nuovo territorio: meglio restare vigili. Le ripetute scosse hanno anche sbriciolato parte della volta, lasciando entrare un largo raggio di sole che illumina la camera. Un unico corridoio insolitamente stretto porta in un’altra stanza."
+]
+},
+{
+"scelta": [
+{
+"e": "Percorrete il corridoio",
+"passi": [
+{
+"vai": 794
+}
+]
+},
+{
+"e": "Esaminate le tane",
+"passi": [
+{
+"vai": 797
+}
+]
+},
+{
+"e": "(Richiede al massimo 4 cariche) Caricate la corazza alla luce del sole – Aggiungete 1 carica. Il Pericolo avanza di 1.",
+"passi": [
+{
+"cariche": {
+"q": 1
+}
+},
+{
+"dng_prog": 1
+},
+{
+"foglio": 111
+}
+],
+"rich": {
+"cariche_max": 4
+}
+}
+]
+}
+],
+"786": [
+{
+"t": [
+"Il corridoio in cui siete entrati diventa presto un labirinto di fessure strette e cavità anguste, tra le macerie di un soffitto di marmo crollato. Infilarsi tra i frammenti della cupola spezzata è lento e snervante."
+]
+},
+{
+"scelta": [
+{
+"e": "Strisciate avanti – Ogni Personaggio senza «Piccolo» o «Sotterraneo» ottiene 1 Terrore; chi ha «Grande» o la Corazza ne ottiene 2. Il Pericolo avanza di 1. Mettete il Gruppo nello spazio Stanza Dimezzata.",
+"passi": [
+{
+"strisciare111": 1
+},
+{
+"dng_prog": 1
+},
+{
+"gruppo": "Stanza Dimezzata"
+},
+{
+"foglio": 111
+}
+]
+},
+{
+"e": "Ritiratevi",
+"passi": [
+{
+"vai": 780
+}
+]
+}
+]
+}
+],
+"787": [
+{
+"t": [
+"Cadete in un’imboscata di uno sciame di mercenari e tentate di spingervi avanti."
+]
+},
+{
+"scelta": [
+{
+"e": "(Richiede almeno 1 carica) Usate la potenza della corazza – Scartate 1 carica. Impostate il Pericolo su Basso.",
+"passi": [
+{
+"dng_set": 0
+},
+{
+"foglio": 111
+}
+],
+"rich": {
+"cariche_paga": 1
+}
+},
+{
+"e": "Combattete – Ogni Personaggio ottiene 1 Ferita. Impostate il Pericolo su Moderato.",
+"passi": [
+{
+"effetto": "ferita",
+"q": 1
+},
+{
+"dng_set": 1
+},
+{
+"foglio": 111
+}
+]
+}
+]
+}
+],
+"788": [
+{
+"t": [
+"L’ingresso nascosto rivela un corridoio che scende. Mentre scendete, un lieve tremito vibra sotto i piedi e un rombo distante proviene da qualche parte davanti a voi.",
+"Entrate in una piccola camera rotonda, con un piedistallo di pietra al centro. Vi poggia un ornato sarcofago, apparentemente fatto di sottili lastre di pietra. Il corridoio prosegue in discesa sul lato opposto, ma la nube di polvere densa e soffocante che ne esce suggerisce che la via potrebbe essere appena stata sepolta da tonnellate di roccia crollata. Probabilmente è la fonte del rombo.",
+"Mettete un segnalino nello spazio Affresco."
+]
+},
+{
+"segnalino": "Affresco",
+"se_zero": 1
+},
+{
+"scelta": [
+{
+"e": "Aprite il sarcofago di pietra – Scegliete un Personaggio.",
+"passi": [
+{
+"vai": 793
+}
+]
+},
+{
+"e": "Tornate al balcone – I manufatti esposti in modo tanto evidente causano sempre problemi. Meglio lasciare il sarcofago com’è.",
+"passi": [
+{
+"vai": 783
+}
+]
+}
+]
+}
+],
+"789": [
+{
+"t": [
+"Seguite il tunnel scavato dai fossori. Presto si allarga e perde il lezzo delle bestie, aprendosi in un pozzo minerario deserto. La via davanti è bloccata dalle macerie, ma trattenete le maledizioni al destino crudele che vi ha dato un altro ostacolo, perché riconoscete subito il luogo. Siete dall’altra parte del crollo incontrato prima di entrare nelle antiche profondità del Filone. Siete a pochi passi dal pozzo principale!"
+]
+},
+{
+"scelta": [
+{
+"e": "(Richiede almeno 1 carica) Sfondate il corridoio crollato – Scartate 1 carica. Mettete il Gruppo nello spazio Pozzo.",
+"passi": [
+{
+"gruppo": "Pozzo"
+},
+{
+"vai": 790
+}
+],
+"rich": {
+"cariche_paga": 1
+}
+},
+{
+"e": "Tornate indietro a cercare un’altra via – Il Pericolo avanza di 1.",
+"passi": [
+{
+"dng_prog": 1
+},
+{
+"foglio": 111
+}
+]
+}
+]
+}
+],
+"790": [
+{
+"t": [
+"Tornate finalmente al pozzo minerario ramificato da cui avevate iniziato la discesa in cerca del nascondiglio di Elmonero. Con l’inseguimento ancora alle calcagna non perdete tempo e puntate all’uscita del Filone, ora ostruita da una barricata improvvisata. Ogni Personaggio ottiene 1 Esperienza."
+]
+},
+{
+"effetto": "esp",
+"q": 1
+},
+{
+"setup111": {
+"fine": 1
+}
+},
+{
+"vai": 701
+}
+],
+"792": [
+{
+"t": [
+"Il passaggio che inizia in cima al vano scale sale direttamente verso l’alto, esattamente dove volete andare."
+]
+},
+{
+"gruppo": "Pozzo"
+},
+{
+"vai": 790
+}
+],
+"793": [
+{
+"t": [
+"Basta un tocco perché il fragile coperchio di pietra si spezzi, scagliato via da una forza potente che erompe dall’interno. Il Divinum selvaggio esplode fuori e i suoi fili dorati si avvinghiano al braccio teso, penetrando nel corpo. Il dolore dell’ondata di potere è acuto ma breve.",
+"Sul fondo del sarcofago noterete un mucchio di cenere con qualche gioiello sepolto. Capite che qualcosa di vivo e carico di potere fu chiuso qui tanto tempo fa, ma non avete idea di cosa fosse.",
+"Il Personaggio scelto prima risolve tutto: migliora il dado Divinum se DIV è D8 o meno; sceglie un Attributo di valore 1 o 2 e lo migliora di 1 OPPURE migliora PF massimi e MOB di 2; ottiene 3 Terrore."
+]
+},
+{
+"reliquia111": 3
+},
+{
+"t": [
+"La cenere non offre risposte, così lasciate il sarcofago, ripercorrete il corridoio e tornate al balcone. Non c’è altro da ammirare, con la statua sottostante ridotta in frantumi, e una sola via davanti: entrate nel passaggio che si allontana dalla galleria verso il pozzo minerario."
+]
+},
+{
+"vai": 784
+}
+],
+"794": [
+{
+"t": [
+"Il corridoio in cui siete entrati diventa presto un labirinto di fessure strette e cavità anguste, tra le macerie di un soffitto di marmo crollato. Infilarsi tra i frammenti della cupola spezzata è lento e snervante."
+]
+},
+{
+"scelta": [
+{
+"e": "Strisciate avanti – Ogni Personaggio senza «Piccolo» o «Sotterraneo» ottiene 1 Terrore; chi ha «Grande» o la Corazza ne ottiene 2. Il Pericolo avanza di 1. Mettete il Gruppo nello spazio Scalinata.",
+"passi": [
+{
+"strisciare111": 1
+},
+{
+"dng_prog": 1
+},
+{
+"gruppo": "Scalinata"
+},
+{
+"foglio": 111
+}
+]
+},
+{
+"e": "Ritiratevi",
+"passi": [
+{
+"vai": 785
+}
+]
+}
+]
+}
+],
+"797": [
+{
+"t": [
+"Le tane sono scavate di fresco, senza dubbio: puzzano di fossori, un odore intenso e muschiato che fa scattare i vostri istinti primitivi di allarme per un pericolo in arrivo."
+]
+},
+{
+"se_segno": [
+"P"
+],
+"passi": [
+{
+"t": [
+"Dei fossori che scavano i tunnel così vicino ai pozzi sono una seria minaccia per i minatori. Dovreste avvisare la gilda. Segnate J nel Tracciato della Storia."
+]
+},
+{
+"segna": "J"
+}
+]
+},
+{
+"se_chiave": [
+"Sotterraneo",
+"Orientamento"
+],
+"passi": [
+{
+"vai": 782
+}
+]
+},
+{
+"scelta": [
+{
+"e": "Percorrete i tunnel dei fossori – INT, difficoltà 9, +1 dado: «Orientamento», «Sotterraneo», «Vigilanza». OK C: vai a 789; se fallite vi perdete nel dedalo di tunnel e uscite dalla stessa tana da cui siete entrati: il Pericolo avanza di 1.",
+"passi": [
+{
+"tiro": {
+"att": [
+"INT"
+],
+"diff": 9,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Orientamento",
+"Sotterraneo",
+"Vigilanza"
+]
+}
+],
+"esiti": [
+{
+"min": "C",
+"passi": [
+{
+"vai": 789
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"dng_prog": 1
+},
+{
+"foglio": 111
+}
+]
+}
+]
+}
+}
+]
+},
+{
+"e": "Cercate un’altra via",
+"passi": [
+{
+"vai": 785
+}
+]
+}
+]
+}
+],
+"799": [
+{
+"pers111": 1
+},
+{
+"t": [
+"Un gruppo di uomini di Elmonero si avventa su di voi: per ora pochi, ma presto ne arriveranno altri. Un combattimento aperto non è un’opzione; dovete respingerli e fuggire dal Filone."
+]
+},
+{
+"scelta": [
+{
+"e": "(Richiede almeno 1 carica) Usate la potenza della corazza – Scartate 1 carica. Impostate il Pericolo su Basso.",
+"passi": [
+{
+"dng_set": 0
+},
+{
+"foglio": 111
+}
+],
+"rich": {
+"cariche_paga": 1
+}
+},
+{
+"e": "Respingeteli – Il Personaggio con la Corazza tira FOR, difficoltà 9, +1 dado: «Magia da Battaglia», «Corpo a Corpo», «Tiro». OK 2: Pericolo su Basso; OK 1: Pericolo su Moderato; se fallisce ogni Personaggio ottiene 1 Terrore e andate a 787.",
+"passi": [
+{
+"tiro": {
+"att": [
+"FOR"
+],
+"diff": 9,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Magia da Battaglia",
+"Corpo a Corpo",
+"Tiro"
+]
+}
+],
+"esiti": [
+{
+"min": 2,
+"passi": [
+{
+"dng_set": 0
+},
+{
+"foglio": 111
+}
+]
+},
+{
+"min": 1,
+"passi": [
+{
+"dng_set": 1
+},
+{
+"foglio": 111
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"effetto": "terrore",
+"q": 1
+},
+{
+"vai": 787
+}
+]
+}
+]
+}
+}
+]
+}
+]
+}
 ]
 }
