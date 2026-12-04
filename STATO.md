@@ -230,4 +230,4 @@ Immagini originali dei Fogli 1-3 in `tools/libro/fogli_aoh/` (1_9, 2_10, 3_11; g
 ## Atto 4 fine e Atto 5 (inizio)
 - Voci 651–685: rifugio di Elmonero; Foglio 10 (Officina) SEMPLIFICATO a 3 round di tiri (attacco / ricerca di chiave, appunti, attrezzi), poi riparazione; non è il combattimento tattico con carte.
 - Voci 701–734: fuga con la Corazza. Nuovo stato: Pericolo (Basso/Moderato/Alto/Critico, s["dng"]) e cariche della Corazza (s["cariche"]); passi dng_set/dng_prog/dng_riduci/dng_stress/cariche/carica_o_dng; rich cariche_paga/cariche_max; tiro extra_carica.
-- Mancano: Foglio 11 (Esplorazione, voci 740+ e 745: serve l'immagine), Foglio 12 (Enigma, voce 734→735), voci 735–809, Atto 6.
+- Foglio 12 (Enigma) SEMPLIFICATO (4 case, sequenza spingi-spingi-tira con tiro Divinum, Tempo Fugace) e voce 735 fatti. Mancano: Foglio 11 (serve immagine; voci 740–809), Atto 6 (810–999, Fogli 13–15).

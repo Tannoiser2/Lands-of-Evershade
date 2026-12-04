@@ -813,7 +813,7 @@ func _muovi_nemico():
 ## ---------- Atto 2: Foglio 3, Tempo, Missioni, Accampamento, Segreti ----------
 
 const DNG_NOMI := ["Basso", "Moderato", "Alto", "Critico"]
-const PASSI2 := ["carica_o_dng", "dng_set", "dng_prog", "dng_riduci", "dng_stress", "cariche", "dng_via", "setup109", "allerta", "se_div_min", "se_dado_div", "terrore_se_zero", "terrore_per_oggetto", "limbo", "limbo_azzera", "sunbleached_via", "tempo_imposta", "tempo", "tempo_via", "se_giorni", "se_senza_tempo", "missione", "missione_via", "se_missione", "se_due",
+const PASSI2 := ["enigma12", "cura_div", "se_fugace_max", "carica_o_dng", "dng_set", "dng_prog", "dng_riduci", "dng_stress", "cariche", "dng_via", "setup109", "allerta", "se_div_min", "se_dado_div", "terrore_se_zero", "terrore_per_oggetto", "limbo", "limbo_azzera", "sunbleached_via", "tempo_imposta", "tempo", "tempo_via", "se_giorni", "se_senza_tempo", "missione", "missione_via", "se_missione", "se_due",
 	"segnalini_via", "brill", "oggetto_casuale", "perde", "ottieni_carta", "se_ha", "se_piu", "se_luogo", "divinum", "pericolo_dado", "se_pericolo",
 	"campo", "campo_carte", "scontro_scavatori", "gruppo_ripristina", "se_senza_gruppo", "pericolo_zero", "segreto", "segreti", "se_offerte_meno", "offerta", "tiro_div", "tiro_ciascuno", "ferite_divise", "perdi_pf", "cura_ferita",
 	"ora_imposta", "ora", "se_ora", "pista", "brill_succ", "negozio", "vendi", "paga", "dai_oggetto", "se_segnalini_meno", "effetto_senza", "p_se_ha", "perdi_pf_att", "togli_segno", "tmp", "tmp_succ", "perdi_oggetto", "oggetto_unico", "scarta_scelto", "rapido", "dado_mob", "ferita_tiratore", "cunicolo", "cunicolo_vai", "togli_segni", "terrore_senza", "foglio9", "se_oggetto", "se_senza_oggetto", "brill_perdi", "cunicolo_azzera", "manuale_p", "viaggio11", "se_uno", "vola11", "ter12", "servitori_via", "se_sostegno", "se_dado", "gruppo_adiacente", "servitori_raccogli", "se_servitori_qui", "se_servitori_tot", "candele", "servitori_verso", "servitori_muovi", "servitori_ridistribuisci", "servitori_pone", "servitori_in", "segnalini_via_qui", "segnalini_due_se_zero", "se_senza_pericolo", "se_brill_max", "pericoli_sposta", "pericoli", "pericolo_via_qui", "se_pericolo_foglio", "setup14", "sopr_pool", "sopr_pool_chiedi", "sopr_perdi", "vuoto_qui", "se_vuoto_qui", "bordo_apri", "gruppo_oltre", "collisione14", "crolla14", "se_sopr_tot", "div_piu", "fine_avventura", "impresa", "se_impresa"]
@@ -1077,6 +1077,17 @@ func _passo2(p: Dictionary):
 		else:
 			await _passi([{"dng_prog": 1}])
 		aggiornato.emit()
+	elif p.has("enigma12"):
+		await _enigma12(p["enigma12"])
+	elif p.has("cura_div"):
+		for g in vivi():
+			var rd := _tira_div(g)
+			g["pf"] = min(g["pfmax"], g["pf"] + rd)
+			nota("%s tira il Divinum (%d) e recupera %d PF." % [g["nome"], rd, rd])
+		aggiornato.emit()
+	elif p.has("se_fugace_max"):
+		if int(s.get("fugace", 0)) <= int(p["se_fugace_max"]):
+			return await _passi(p["passi"])
 	elif p.has("dng_via"):
 		s["dng"] = -1
 		aggiornato.emit()
@@ -2896,3 +2907,78 @@ func _scontro_scavatori(rumore: bool) -> int:
 			return 228
 		aggiornato.emit()
 	return 228
+
+
+func _tira_div(g: Dictionary, forza_d20: bool = false) -> int:
+	var f: int = 20 if forza_d20 else int(g["div"])
+	if f == 16:
+		return rng.randi_range(1, 12) + rng.randi_range(1, 4)
+	if f == 26:
+		return rng.randi_range(1, 20) + rng.randi_range(1, 6)
+	return rng.randi_range(1, max(2, f))
+
+## Foglio 12: enigma dei servitori (versione semplificata). Quattro case da raggiungere con un segnalino,
+## ciascuna con la sequenza spingi, spingi, stringi/tira (quest'ultimo richiede un tiro Divinum, 6+).
+func _enigma12(spec: Dictionary) -> void:
+	var casa := [0, 0, 0, 0]
+	var fugace := 1 if spec.get("fugace_inizio", false) else 0
+	var bianchi: int = int(spec.get("bianchi", 4))
+	if spec.has("piu_se_chiavi") and _gruppo_ha(spec["piu_se_chiavi"]):
+		bianchi += 1
+	if int(s["dng"]) >= 3:
+		fugace = 1
+	var sacco: Array = []
+	var turno_pg := 0
+	var persone := vivi()
+	if persone.is_empty():
+		return
+	var consegne := 0
+	while consegne < 4:
+		if sacco.is_empty():
+			sacco = []
+			for k in bianchi:
+				sacco.append("b")
+			sacco.append("n")
+			sacco.shuffle()
+		var tk: String = sacco.pop_back()
+		if tk == "n":
+			fugace += 1
+			nota("Pesca il gettone nero: un segnalino in Tempo Fugace (%d)." % fugace)
+			continue
+		var g: Dictionary = persone[turno_pg % persone.size()]
+		turno_pg += 1
+		nota("Turno di %s: 2 Azioni." % g["nome"])
+		for a in 2:
+			if consegne >= 4:
+				break
+			var ops := []
+			var idx := []
+			for h in 4:
+				if casa[h] < 3:
+					idx.append(h)
+					var prossimo := "Spingete il segnalino" if casa[h] < 2 else "Stringete o tirate (tiro Divinum, 6+)"
+					ops.append({"e": "Servitore %d – %s (passo %d di 3)" % [h + 1, prossimo, casa[h] + 1]})
+			ops.append({"e": "Cambiate Zona d'Influenza (la nuova Azione è gratis)"})
+			var c := await chiedi({"tipo": "scelta", "titolo": "%s: Azione %d di 2" % [g["nome"], a + 1], "testo": "Servitori: ogni casa ha bisogno di tre passi. Nessuna comunicazione fra i giocatori finché l'Obiettivo non è raggiunto. Tempo Fugace: %d." % fugace, "opzioni": ops})
+			if c >= idx.size():
+				continue
+			var h2: int = idx[c]
+			if casa[h2] < 2:
+				casa[h2] += 1
+				nota("Il segnalino avanza verso la casa %d." % (h2 + 1))
+			else:
+				var coraz: bool = g["zaino"].has("Corazza Recuperata")
+				var rd := _tira_div(g, coraz)
+				nota("%s tira il Divinum%s: %d." % [g["nome"], " (D20 con la Corazza)" if coraz else "", rd])
+				if coraz and rd <= 2 and int(s["cariche"]) > 0:
+					s["cariche"] = int(s["cariche"]) - 1
+					nota("La Corazza perde 1 carica.")
+				if rd < 6:
+					fugace += 1
+					nota("Meno di 6: un segnalino in Tempo Fugace (%d), ma l'effetto riesce lo stesso." % fugace)
+				casa[h2] = 3
+				consegne += 1
+				nota("Un segnalino raggiunge la sua casa (%d di 4)." % consegne)
+	s["fugace"] = fugace
+	nota("Enigma risolto con %d segnalini in Tempo Fugace." % fugace)
+	aggiornato.emit()
