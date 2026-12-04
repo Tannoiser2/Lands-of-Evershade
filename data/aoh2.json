@@ -7635,5 +7635,376 @@
 {
 "vai": 333
 }
+],
+"325": [
+{
+"t": [
+"Siete in un freddo corridoio di Filone Madre, barcollanti per la stanchezza. Poco fa siete sopravvissuti a una battaglia pericolosa e avete scoperto che Caleb e Drughan Elmonero sono la stessa persona. Caleb non prende bene la notizia. Improvvisamente pallido, fa qualche passo indietro, lontano dai suoi ex scagnozzi inginocchiati davanti a lui. Poi corre, fuggendo tra la folla di minatori attirata dal rumore. I suoi uomini sono sorpresi e confusi. Prima che decidano di seguirlo, scompare nel labirinto di Filone Madre.",
+"Intanto un rappresentante della gilda sbircia nello scavo in cui avete appena combattuto. Sospira e dice:",
+"«Le divinazioni indicavano un grosso filone qui. Ma il Sovrintendente deve aver falsato le nostre letture. Non c’è nulla di valore.» Poi vi guarda con aria di giudizio…"
+]
+},
+{
+"se_segno": [
+"D"
+],
+"passi": [
+{
+"se_segno": [
+"F"
+],
+"passi": [
+{
+"vai": 326
+}
+]
+}
+]
+},
+{
+"se_segno": [
+"D"
+],
+"passi": [
+{
+"vai": 327
+}
+]
+},
+{
+"se_segno": [
+"E"
+],
+"passi": [
+{
+"se_segno": [
+"F"
+],
+"passi": [
+{
+"vai": 328
+}
+]
+}
+]
+},
+{
+"se_segno": [
+"E"
+],
+"passi": [
+{
+"vai": 329
+}
+]
+}
+],
+"326": [
+{
+"t": [
+"Il membro della gilda non è colpito dalle vostre azioni. Pur avendo completato il compito, avete anche rischiato inutilmente la vita per salvare qualche minatore.",
+"«Non so se tenevate davvero alle loro vite o volevate solo mettervi in mostra, ma la gilda non incoraggia nessuna delle due cose. Dovreste guidare da dietro e usare risorse più economiche al vostro posto. Passate, ma spero che mettiate presto a posto le vostre priorità.» Vi porge un piccolo tagliando e continua:",
+"«Ecco la conferma del superamento della prova. Potete tornare alla Sala della Gilda per reclamare l’iscrizione.»"
+]
+},
+{
+"vai": 313
+}
+],
+"327": [
+{
+"t": [
+"L’osservatore della gilda è soddisfatto. Benché l’area che avete scoperto non sia particolarmente promettente, avete completato il compito in modo ammirevole.",
+"«Ecco un premio speciale», dice l’uomo. «E non preoccupatevi per i minatori morti. La Gilda degli Scavi apprezza chi sa guidare da dietro e sacrificare risorse più economiche. Ed ecco la conferma del superamento della prova. Potete tornare alla Sala della Gilda per reclamare l’iscrizione.»"
+]
+},
+{
+"brill": 3
+},
+{
+"vai": 313
+}
+],
+"328": [
+{
+"t": [
+"L’osservatore della gilda è soddisfatto! Benché l’area che avete scoperto non sia particolarmente promettente, avete completato il compito in modo ammirevole.",
+"«La gilda apprezza sempre quando un semplice lavoratore si fa avanti e si assume una responsabilità maggiore. Il vostro lavoro ha messo in imbarazzo le nostre guardie molto più pagate e ha aiutato a risparmiare le risorse della gilda. Ecco un premio speciale. Ed ecco la conferma del superamento del periodo di prova. Ora potete andare all’ufficio minerario a reclamare il permesso di lavoro.»"
+]
+},
+{
+"brill": 1
+},
+{
+"vai": 323
+}
+],
+"329": [
+{
+"t": [
+"L’osservatore della gilda non è molto colpito. L’area che avete scoperto non è particolarmente promettente e il vostro gruppo ha perso molte persone per raggiungerla.",
+"«Superate in via condizionale il periodo di prova. Ma la gilda si aspetta di meglio in futuro. Perdite simili in un compito così semplice non sono davvero sostenibili, sapete? Comunque, ora potete andare all’ufficio minerario a reclamare il permesso di lavoro.»"
+]
+},
+{
+"vai": 323
+}
+],
+"317": [
+{
+"se_segno": [
+"I"
+],
+"passi": [
+{
+"se_segno": [
+"H"
+],
+"passi": [
+{
+"vai": 332
+}
+],
+"non": 1
+}
+]
+},
+{
+"se_segno": [
+"J"
+],
+"passi": [
+{
+"se_segno": [
+"K"
+],
+"passi": [
+{
+"vai": 448
+}
+]
+}
+]
+}
+],
+"331": [
+{
+"t": [
+"Il Faderay si rivela un nemico temibile, più di quanto foste pronti ad affrontare. Giacete sconfitti nella sabbia, guardando la bestia che si prepara a divorarvi vivi. Le sue fauci spalancate si avvicinano sempre più… All’improvviso sentite grida e forti botti. Alcuni curiosi che avevano assistito allo scontro da lontano hanno ora trovato il coraggio di intervenire. Riescono a scacciare il Faderay con le torce e a trascinarvi, impotenti, al riparo. Vi medicano le ferite, facendo tutto il possibile per rimettervi in piedi, in parte per gratitudine per il vostro tentativo di sconfiggere la creatura, in parte per il senso di colpa di non essersi uniti allo scontro.",
+"Il Faderay si aggira però ancora nella notte…"
+]
+},
+{
+"effetto": "cura",
+"q": 1
+},
+{
+"brill_perdi": 1
+},
+{
+"sole104": 2
+},
+{
+"foglio": 106
+}
+],
+"332": [
+{
+"t": [
+"Alla fine il Faderay precipita al suolo duro. Trascinate la sua carcassa davanti a Formicaio, dove i poveri escono acclamando il vostro nome.",
+"Cominciano i festeggiamenti, con fiamme che scoppiettano alte e mandano scintille nel cielo stellato.",
+"Da eroi della serata dovete trattenervi un po’. A un certo punto un’anziana si avvicina e vi dona un bel fungo delle gallerie più profonde sotto Formicaio, screziato di brillanza. Ricevete anche un aculeo affilato di Faderay come ricordo della vittoria."
+]
+},
+{
+"segna": "H"
+},
+{
+"segna": "V"
+},
+{
+"se_segno": [
+"U"
+],
+"passi": [
+{
+"se_segno": [
+"V"
+],
+"passi": [
+{
+"se_segno": [
+"W"
+],
+"passi": [
+{
+"t": [
+"Ecco fatto, avete entrambi gli ingredienti! Siete pronti a tornare dall’alchimista fayling. *Nuova Pista:* tornate all’officina dell’alchimista nel Posatoio e create l’elisir che altera i ricordi."
+]
+}
+]
+}
+]
+}
+]
+},
+{
+"effetto": "esp",
+"q": 1
+},
+{
+"effetto": "scarta_terrore",
+"q": 1
+},
+{
+"dai_oggetto": "Pungiglione del Faderay"
+},
+{
+"oggetto_casuale": 1
+},
+{
+"sole104": 2
+},
+{
+"brill": 2
+},
+{
+"foglio": 106
+}
+],
+"347": [
+{
+"t": [
+"Seguite un coro di voci alzate e ne trovate l’origine. Un gruppo di uomini e donne chiaramente irritati circonda un vecchio dwerg scarmigliato, strattonando i suoi stracci polverosi e sventolandogli sotto il naso vari fogli di carta."
+]
+},
+{
+"scelta": [
+{
+"e": "Intervenite e smorzate la situazione",
+"passi": [
+{
+"tiro": {
+"att": [
+"CAR"
+],
+"diff": 9,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Fascino",
+"Diplomazia",
+"Comando",
+"Nobile"
+]
+}
+],
+"esiti": [
+{
+"min": "C",
+"passi": [
+{
+"vai": 348
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"sole104": 1
+},
+{
+"effetto": "terrore",
+"q": 1
+},
+{
+"foglio": 104
+}
+]
+}
+]
+}
+}
+]
+},
+{
+"e": "Ignorate il trambusto",
+"passi": [
+{
+"foglio": 104
+}
+]
+}
+]
+}
+],
+"376": [
+{
+"t": [
+"Siete sconfitti!",
+"Osservate il resto della battaglia da terra, appena coscienti per il dolore. Dopo un po’ cominciano ad arrivare rinforzi dai vicini siti di scavo. Insieme sconfiggono i servitori, ma le grida di vittoria vengono presto interrotte. Una parete fratturata crolla, rivelando la camera che dovevate scoprire. Dentro c’è un Sovrintendente, uno degli antichi automi che dirigevano i servitori e difendevano il Regno Superiore dagli ospiti indesiderati. Segue una seconda battaglia, ancora più letale. Insieme minatori e guardie abbattono infine il Sovrintendente, ma a caro prezzo… Ogni Personaggio ottiene 2 terrore."
+]
+},
+{
+"effetto": "terrore",
+"q": 2
+},
+{
+"togli_segno": "F"
+},
+{
+"vai": 315
+}
+],
+"303": [
+{
+"t": [
+"Vi mescolate alla folla che vaga per il distretto, fingendo di curiosare tra negozi e bancarelle. Intanto cercate un posto che corrisponda alla storia del blank mutilato: un luogo con una vista aperta sulla porta che conduce ai Campi dei Pozzi. Alla fine scoprite una casa all’angolo di un vicolo anonimo, con una cantina sotto. Non un luogo che si penserebbe bisognoso di una guardia, eppure un uomo grosso e annoiato sta di fronte alla porta. Potrebbe essere qui che tengono gli Skinbag?",
+"Osservate il posto per alcune ore, annotando chi entra e chi esce. Un Alf dal volto cupo, molto probabilmente un plasmavita, sembra al comando. Curiosamente porta il sigillo della Gilda degli Scavi… Ci sono anche altre guardie che si danno il cambio di vedetta alla porta. Due volte al giorno arriva un facchino, che porta acqua e cibo schifoso, probabilmente destinati agli schiavi dentro. Quando se ne vanno, i secchi non sono vuoti: sono pieni di stracci insanguinati.",
+"Potrebbe essere il vostro modo di entrare: prendere il posto del facchino successivo e colpire una volta dentro. Un simile colpo di mano resta un’impresa rischiosa, dato che la gilda non solo conosce l’affare degli Skinbag ma probabilmente lo gestisce. Forse avete alleati in altre organizzazioni influenti che potrebbero sostenere la vostra causa?"
+]
+},
+{
+"scelta": [
+{
+"e": "Cercate gli Scudi di Luna e chiedete il loro aiuto – Dicono che gli Scudi di Luna lavorino sotto copertura in tutte le parti di Evershade. Forse ne trovate qualcuno anche in questo posto remoto?",
+"passi": [
+{
+"vai": 344
+}
+]
+},
+{
+"e": "Entrate nella cantina fingendo di portare acqua – Inizierà una battaglia.",
+"passi": [
+{
+"vai": 186
+}
+]
+},
+{
+"e": "Andate via",
+"passi": [
+{
+"foglio": 104
+}
+]
+}
+]
+}
+],
+"313": [
+{
+"t": [
+"Ammaccati ed esausti, tornate alla Sala della Gilda. È questa la vita all’Avamposto del Pellicano? Lavoro massacrante e burocrazia ancora più scoraggiante?",
+"Almeno stavolta il funzionario a cui siete indirizzati è molto più cordiale. Un elfo dai capelli grigi e con gli occhiali osserva che sono almeno cinque anni che non registra un nuovo membro della gilda! Distende vari documenti sul suo scrittoio intagliato e intinge una penna nel calamaio.",
+"«Per compilare le pratiche ci servono alcuni dati. Primo: dove siete nati?»"
+]
+},
+{
+"vai": 295
+}
 ]
 }
