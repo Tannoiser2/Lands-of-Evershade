@@ -2516,6 +2516,125 @@
 "foglio": 102
 }
 ],
+"139": [
+{
+"t": [
+"La ferrovia che arriva da ovest termina di colpo davanti a una spaccatura impressionante, ma sembra che un tempo non fosse così. Guardando l’altro lato del baratro, un poco più in basso, notate che i binari proseguono di là. Forse un terremoto o un’esplosione ha spezzato la roccia in un momento lontano.",
+"Vi balena un’idea folle. Il vuoto non è poi così largo: forse, prendendo abbastanza velocità con il carrello da miniera…"
+]
+},
+{
+"scelta": [
+{
+"e": "Spingete il carrello verso ovest",
+"passi": [
+{
+"segnalini_via_qui": 1
+},
+{
+"segnalino": "Radici 160"
+},
+{
+"gruppo": "Radici 160"
+},
+{
+"foglio": 102
+}
+],
+"rich": {
+"segnalini_qui": [
+1,
+9
+]
+}
+},
+{
+"e": "Decidete di saltare oltre il baratro",
+"passi": [
+{
+"tiro": {
+"att": [
+"CAR"
+],
+"diff": 10,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Grande",
+"Comando"
+]
+}
+],
+"esiti": [
+{
+"min": "C",
+"passi": [
+{
+"segnalini_via_qui": 1
+},
+{
+"segnalino": "Mensola Centrale 190"
+},
+{
+"gruppo": "Mensola Centrale 190"
+},
+{
+"t": [
+"Capite appieno il rischio solo quando siete in aria. Gli Scavatori vicini sono disturbati dal rumore del vostro atterraggio brutale sull’altro lato."
+]
+},
+{
+"effetto": "terrore",
+"q": 1
+},
+{
+"scavatori": 1
+},
+{
+"foglio": 102
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"t": [
+"Capite il rischio solo quando siete già in aria. Un po’ troppo tardi."
+]
+},
+{
+"effetto": "terrore",
+"q": 1
+},
+{
+"vai": 144
+}
+]
+}
+]
+}
+}
+],
+"rich": {
+"segnalini_qui": [
+1,
+9
+]
+}
+},
+{
+"e": "Andate via",
+"passi": [
+{
+"vai": 170
+}
+]
+}
+]
+}
+],
 "140": [
 {
 "t": [
@@ -2556,6 +2675,1942 @@
 "vai": 132
 }
 ]
+},
+{
+"e": "Andate via",
+"passi": [
+{
+"foglio": 102
+}
+]
+}
+]
+}
+],
+"141": [
+{
+"t": [
+"Dopo aver spinto il carrello in cima alla ripida cresta, vi prendete un momento per rivedere il piano e osservare il percorso. Da qui il baratro che speravate di superare con un salto sembra spaventosamente più largo… Un seme di dubbio germoglia nella vostra mente."
+]
+},
+{
+"scelta": [
+{
+"e": "Accelerate con la polvere",
+"passi": [
+{
+"tiro": {
+"att": [
+"INT"
+],
+"diff": 9,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Ingegneria",
+"Grande",
+"Tempra"
+]
+}
+],
+"esiti": [
+{
+"min": 2,
+"passi": [
+{
+"t": [
+"Un’esplosione di polvere dwergen fa infuriare gli Scavatori mentre il carrello corre lungo i binari. Poi prende il volo…"
+]
+},
+{
+"vai": 94
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"t": [
+"Un’esplosione di polvere dwergen fuori tempo spinge il carrello fuori dai binari!"
+]
+},
+{
+"effetto": "terrore",
+"q": 1
+},
+{
+"effetto": "ferita",
+"q": 1
+}
+]
+}
+]
+}
+}
+],
+"rich": {
+"segno": "H"
+}
+},
+{
+"e": "Decidete di salire sul carrello",
+"passi": [
+{
+"tiro": {
+"att": [
+"CAR"
+],
+"diff": 10,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Grande",
+"Comando"
+]
+}
+],
+"esiti": [
+{
+"min": "C",
+"passi": [
+{
+"t": [
+"Il carrello corre lungo i binari, scricchiolando terribilmente e spaventando gli Scavatori. Poi vola…"
+]
+},
+{
+"vai": 121
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"vai": 98
+}
+]
+}
+]
+}
+}
+]
+},
+{
+"e": "Vi tirate indietro",
+"passi": [
+{
+"effetto": "terrore",
+"q": 1
+}
+]
+}
+]
+},
+{
+"foglio": 102
+}
+],
+"142": [
+{
+"scelta": [
+{
+"e": "Guardate la cascata",
+"passi": [
+{
+"vai": 135
+}
+],
+"rich": {
+"senza_segno": "F"
+}
+},
+{
+"e": "Guardate il lago",
+"passi": [
+{
+"vai": 91
+}
+],
+"rich": {
+"senza_segno": "D"
+}
+},
+{
+"e": "Saltate nel lago",
+"passi": [
+{
+"vai": 129
+}
+]
+},
+{
+"e": "Andate via",
+"passi": [
+{
+"vai": 170
+}
+]
+}
+]
+}
+],
+"143": [
+{
+"tiro": {
+"att": [
+"INT"
+],
+"diff": 8,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Indagine",
+"Sotterraneo"
+]
+}
+],
+"esiti": [
+{
+"min": 2,
+"passi": [
+{
+"segna": "J"
+},
+{
+"vai": 164
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"scavatori": 1
+},
+{
+"foglio": 102
+}
+]
+}
+]
+}
+}
+],
+"144": [
+{
+"t": [
+"A quanto pare avete più fortuna che abilità e buon senso messi insieme: invece di schiantarvi senza scampo sulle rocce, finite al sicuro nello stagno sottostante. Per di più il carrello da miniera, rivelatosi una macchina volante assai scadente, ora serve egregiamente da barca, perché resta a galla."
+]
+},
+{
+"segnalini_via_qui": 1
+},
+{
+"segnalino": "Stagno 220"
+},
+{
+"gruppo": "Stagno 220"
+},
+{
+"foglio": 102
+}
+],
+"146": [
+{
+"t": [
+"Le tane sono di varie dimensioni: la maggior parte è abbastanza larga da permettervi di entrare comodamente, mentre il diametro di altre vi fa venire i brividi al pensiero della mole della creatura che le ha scavate. I tunnel si contorcono nella roccia viva, profondamente. Dove potrebbero condurvi?"
+]
+},
+{
+"scelta": [
+{
+"e": "Entrate nella tana",
+"passi": [
+{
+"vai": 136
+}
+]
+},
+{
+"e": "Andate via",
+"passi": [
+{
+"vai": 170
+}
+]
+}
+]
+}
+],
+"147": [
+{
+"t": [
+"La ferrovia si estende verso est fino alla cascata, a metà del ripiano. Deve essere stata costruita e usata dagli antichi minatori per trasportare qualche minerale ignoto estratto da questo luogo. Ora, dentro i carrelli rovesciati, restano solo polvere e sabbia."
+]
+},
+{
+"scelta": [
+{
+"e": "Rimettete il carrello sui binari",
+"passi": [
+{
+"tiro": {
+"att": [
+"FOR"
+],
+"diff": 8,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Grande",
+"Tempra"
+]
+}
+],
+"esiti": [
+{
+"min": 2,
+"passi": [
+{
+"segnalino": "qui"
+},
+{
+"vai": 147
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"t": [
+"Rimettere il carrello sui binari ha fatto un bel baccano."
+]
+},
+{
+"segnalino": "qui"
+},
+{
+"scavatori": 1
+},
+{
+"foglio": 102
+}
+]
+}
+]
+}
+}
+],
+"rich": {
+"senza_segnalino": "qui"
+}
+},
+{
+"e": "Spingete il carrello verso est",
+"passi": [
+{
+"segnalini_via_qui": 1
+},
+{
+"segnalino": "Mensola Ovest 170"
+},
+{
+"gruppo": "Mensola Ovest 170"
+},
+{
+"scavatori": 1
+},
+{
+"foglio": 102
+}
+],
+"rich": {
+"segnalini_qui": [
+1,
+9
+]
+}
+},
+{
+"e": "Andate via",
+"passi": [
+{
+"vai": 160
+}
+]
+}
+]
+}
+],
+"149": [
+{
+"t": [
+"Qui la ferrovia si biforca. Una linea di binari scompare sotto un cumulo di rocce franate dal tunnel crollato. L’altra corre lungo la parete della caverna, sale su una ripida cresta e finisce in un vicolo cieco. Molto più a ovest, oltre l’avamposto minerario, i binari si interrompono di colpo davanti a un baratro spalancato."
+]
+},
+{
+"scelta": [
+{
+"e": "Spingete il carrello verso ovest",
+"passi": [
+{
+"segnalini_via_qui": 1
+},
+{
+"segnalino": "Mensola Centrale 190"
+},
+{
+"gruppo": "Mensola Centrale 190"
+},
+{
+"foglio": 102
+}
+],
+"rich": {
+"segnalini_qui": [
+1,
+9
+]
+}
+},
+{
+"e": "Mettete in atto il piano",
+"passi": [
+{
+"vai": 141
+}
+],
+"rich": {
+"missione": "qui",
+"segnalini_qui": [
+1,
+9
+]
+}
+},
+{
+"e": "Andate via",
+"passi": [
+{
+"foglio": 102
+}
+]
+}
+]
+}
+],
+"151": [
+{
+"t": [
+"È difficile muoversi nella tana degli Scavatori senza calpestare i resti delle loro prede. Alcuni sono vecchi e secchi, altri relativamente freschi. Le bestie sembrano mangiare senza distinzione e, da quanto avete visto – e calpestato – conoscono già il sapore della vostra specie…",
+"Tra i resti freschi, uno vi turba più del disgusto. I ricordi riaffiorano mentre rivoltate il corpo. Quest’uomo faceva parte della vostra carovana: fu lui a farsi avanti proprio all’inizio dell’imboscata, con le braccia alzate in segno di resa, gridando qualcosa agli aggressori. E fu il primo a morire."
+]
+},
+{
+"se_segno": [
+"E"
+],
+"passi": [
+{
+"t": [
+"li implorava di risparmiargli la vita, perché era stato lui a rivelare agli aggressori il percorso della carovana. Era un traditore, e ha pagato il prezzo dei traditori."
+]
+}
+],
+"non": 1
+},
+{
+"segna": "N"
+},
+{
+"vai": 67
+}
+],
+"153": [
+{
+"t": [
+"Le acque vivaci del ruscello sembrano invitanti e rinfrescanti. Mentre pensate di riposare qui un poco, notate un pezzo di corda legato a uno dei pali del molo: una cima d’ormeggio, forse? Vorrebbe dire che il ruscello un tempo era usato come via d’acqua."
+]
+},
+{
+"scelta": [
+{
+"e": "Cercate di riposare",
+"passi": [
+{
+"scavatori": 2
+},
+{
+"campo": 1
+},
+{
+"foglio": 102
+}
+]
+},
+{
+"e": "Scendete lungo il ruscello fin dentro il tunnel",
+"passi": [
+{
+"t": [
+"Non c’è nessuna zattera per voi, ma quei carrelli da miniera sembrano promettentemente galleggianti…"
+]
+},
+{
+"vai": 166
+}
+]
+},
+{
+"e": "Andate via",
+"passi": [
+{
+"vai": 160
+}
+]
+}
+]
+}
+],
+"157": [
+{
+"t": [
+"Pur disposte con benevolenza, le radici bloccano la vostra salita verso il ripiano superiore, ramificandosi dalla roccia a metà altezza. Non c’è alcun sentiero verso l’alto, ma ora siete a portata di un fiore gigante. I suoi petali di velluto, dipinti con innumerevoli sfumature di arancio e viola, ricordano gli intensi e pericolosi tramonti delle Fadelands. Il profumo è inebriante."
+]
+},
+{
+"scelta": [
+{
+"e": "Bevete un po’ di nettare – Il Personaggio scelto scarta una Condizione Ferita. Muovete gli Scavatori.",
+"passi": [
+{
+"cura_ferita": 1
+},
+{
+"scavatori": 1
+},
+{
+"vai": 157
+}
+]
+},
+{
+"e": "Esaminate il fiore",
+"passi": [
+{
+"vai": 162
+}
+],
+"rich": {
+"chiavi": [
+"Plasmavita"
+]
+}
+},
+{
+"e": "Andate via",
+"passi": [
+{
+"vai": 160
+}
+]
+}
+]
+}
+],
+"160": [
+{
+"t": [
+"Raggiungete la parte occidentale del ripiano intermedio. Da qui le radici di una pianta sconosciuta scendono fino al suolo della caverna. Alzando lo sguardo notate che si ramificano poco più in alto, dove sboccia un unico, enorme fiore. I binari di un’antica ferrovia sotterranea corrono lungo il ripiano da est e terminano su un molo di legno eretto sul bordo di un ruscello impetuoso. Qualche carrello da miniera rovesciato è sparso lungo i binari."
+]
+},
+{
+"scelta": [
+{
+"e": "Arrampicatevi sul fiore",
+"passi": [
+{
+"vai": 157
+}
+]
+},
+{
+"e": "Esaminate il ruscello",
+"passi": [
+{
+"vai": 153
+}
+]
+},
+{
+"e": "Esaminate i binari",
+"passi": [
+{
+"vai": 147
+}
+]
+},
+{
+"e": "Andate via",
+"passi": [
+{
+"foglio": 102
+}
+]
+}
+]
+}
+],
+"161": [
+{
+"t": [
+"Deviare il corso di un ruscello richiede un impatto immenso, come un terremoto. Vi serviranno degli esplosivi."
+]
+},
+{
+"scelta": [
+{
+"e": "Fate saltare il ruscello",
+"passi": [
+{
+"tiro": {
+"att": [
+"INT"
+],
+"diff": 10,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Alchimia",
+"Ingegneria",
+"Fuoco"
+]
+}
+],
+"esiti": [
+{
+"min": 3,
+"passi": [
+{
+"vai": 211
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"vai": 179
+}
+]
+}
+]
+}
+}
+],
+"rich": {
+"segno": "H"
+}
+},
+{
+"e": "Andate via",
+"passi": [
+{
+"foglio": 102
+}
+]
+}
+]
+}
+],
+"162": [
+{
+"t": [
+"Osservate la pianta gigante della caverna: la sua stessa presenza è un enorme punto interrogativo. I colori vividi e le foglie spesse e rigogliose non hanno senso in questo luogo desolato. Un esemplare simile non lo trovereste nemmeno nei terreni più fertili e umidi del Cuore Piangente.",
+"Toccate la superficie della pianta e usate i vostri sensi magici per percepirla nel suo insieme. Ciò che apprendete vi fa fare un passo indietro di scatto: le radici affondano in profondità, in cerca di nutrimento e potere sotto le Fadelands. Ma la pianta non è nata qui. È stata attirata dalle acque intrise di divino della caverna da strati ancora più bassi, le leggendarie Profondità Spalancate, miglia e miglia più giù. Poteri perduti da millenni scorrono nelle sue vene. Vorreste avere più tempo per sperimentare con questo esemplare unico, ma per ora il minimo che potete fare è trasformare i suoi succhi in rimedi potenti, per quanto di breve durata."
+]
+},
+{
+"effetto": "cura",
+"q": 99
+},
+{
+"effetto": "scarta_terrore",
+"q": 9
+},
+{
+"t": [
+"Ogni Personaggio guarisce tutti i PF e il Terrore e ottiene 1 Benedizione Maggiore (non ancora tracciata in questa versione)."
+]
+},
+{
+"scavatori": 1
+},
+{
+"foglio": 102
+}
+],
+"163": [
+{
+"t": [
+"Giungendo all’estremità orientale del ripiano superiore della caverna, sentite uno schiocco forte sotto i piedi. Il terreno qui è coperto di ossa e di altri resti non divorati di varie creature. Alzando lo sguardo capite che gli ingressi delle tane si spalancano attorno a voi come decine di occhi vigili. Una cavità è nettamente più grande delle altre.",
+"Probabilmente avete scoperto la tana principale degli Scavatori.",
+"Tuttavia, al momento si attardano solo poche bestie, probabilmente scacciate dall’acqua che sgorga dalla cavità centrale, quasi sommersa, e allaga tutta la zona. Siete abbastanza certi che gli Scavatori non siano creature acquatiche."
+]
+},
+{
+"missione_via": "qui"
+},
+{
+"se_segno": [
+"E"
+],
+"passi": [
+{
+"t": [
+"Rumori di trambusto risuonano dalle tane: le bestie sono consapevoli della vostra presenza e non ne sono contente."
+]
+},
+{
+"scavatori": 1
+}
+],
+"non": 1
+},
+{
+"vai": 130
+}
+],
+"164": [
+{
+"t": [
+"Il flusso d’acqua porta via i detriti della cavità: altre ossa rosicchiate, squame grandi come il palmo di una mano, frammenti di gusci d’uovo… perfino un piccolo annegato. Capite che la cavità è il nido degli Scavatori. Queste creature impiegano anni per costruirne uno adatto alla riproduzione, uno sforzo condiviso dall’intero branco. Se il ruscello continua a scorrervi dentro, il nido sarà distrutto e l’intera popolazione potrebbe ridursi, se non estinguersi del tutto.",
+"L’inondazione vi impedisce anche di entrare nella cavità, posta quasi esattamente sopra il tunnel minerario crollato sul ripiano inferiore. Potrebbe collegarsi al pozzo sottostante, in particolare alla sua parte non crollata che porta fuori dalla caverna. Qualunque sia la vostra posizione sugli Scavatori e sulla loro conservazione, risolvere il problema del ruscello potrebbe rivelarsi utile."
+]
+},
+{
+"scelta": [
+{
+"e": "Valutate la possibilità di deviare il corso del ruscello",
+"passi": [
+{
+"vai": 161
+}
+]
+},
+{
+"e": "Andate via",
+"passi": [
+{
+"foglio": 102
+}
+]
+}
+]
+}
+],
+"165": [
+{
+"t": [
+"Premete i tasti alla cieca, producendo una serie di note sconnesse. Nessun ritmo, nessuna melodia: solo rumore. Esattamente ciò che gli Scavatori del luogo detestano."
+]
+},
+{
+"scavatori": 2
+},
+{
+"vai": 221
+}
+],
+"166": [
+{
+"t": [
+"L’idea di navigare a bordo del carrello da miniera funziona sorprendentemente bene. Scorrete tra le rocce e dentro la bocca oscura di un tunnel; la corrente qui accelera mentre scende. Il canale si apre presto in una piccola grotta prima di proseguire più in basso."
+]
+},
+{
+"scelta": [
+{
+"e": "Navigate più avanti",
+"passi": [
+{
+"vai": 174
+}
+]
+},
+{
+"e": "Cercate di fermarvi",
+"passi": [
+{
+"tiro": {
+"att": [
+"FOR"
+],
+"diff": 9,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Atletica",
+"Portata",
+"Sopravvivenza"
+]
+}
+],
+"esiti": [
+{
+"min": "C",
+"passi": [
+{
+"gruppo": "Cascata 210"
+},
+{
+"vai": 222
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"perdi_pf": 4
+},
+{
+"vai": 174
+}
+]
+}
+]
+}
+}
+]
+}
+]
+}
+],
+"168": [
+{
+"t": [
+"Tutto ciò che riuscite a distruggere è la pace degli Scavatori. L’avamposto resta in piedi, ma il rumore del vostro tentativo di farlo crollare fa infuriare le bestie."
+]
+},
+{
+"scavatori": 2
+},
+{
+"vai": 71
+}
+],
+"169": [
+{
+"t": [
+"Le vostre dita cominciano a vagare sulla tastiera come guidate da una volontà propria. Vi ritrovate spettatori della vostra stessa musica: una melodia ultraterrena e inafferrabile. Le sue note mutano e guizzano come se avessero vita propria.",
+"È il suono dell’assoluto e dell’abisso, del passato e del futuro. Delle Profondità Spalancate e del Regno Superiore. Quando il silenzio avvolge di nuovo la caverna, vi chiedete chi abbia davvero suonato l’organo; chi abbia suonato voi."
+]
+},
+{
+"t": [
+"Il suono dell’organo vi cambia: gli effetti dell’organo non sono ancora tracciati in questa versione."
+]
+},
+{
+"scavatori": 1
+},
+{
+"vai": 221
+}
+],
+"170": [
+{
+"t": [
+"Siete sul secondo livello della caverna. I binari di una ferrovia mineraria arrivano da ovest, attraversano la cascata e terminano all’improvviso davanti a un baratro spalancato. Da un lato della ferrovia gli Scavatori hanno scavato le loro tane nella parete. Dall’altro si apre una vista panoramica sul livello inferiore della caverna, particolarmente suggestiva sopra la cascata che si getta nel lago sottostante."
+]
+},
+{
+"scelta": [
+{
+"e": "Esplorate le tane",
+"passi": [
+{
+"vai": 146
+}
+]
+},
+{
+"e": "Ammirate la cascata",
+"passi": [
+{
+"vai": 142
+}
+]
+},
+{
+"e": "Esaminate i binari",
+"passi": [
+{
+"vai": 139
+}
+]
+},
+{
+"e": "Scendete lungo la parete fino al fondo della caverna",
+"passi": [
+{
+"tiro": {
+"att": [
+"AGI"
+],
+"diff": 8,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Furtività",
+"Vigilanza"
+]
+}
+],
+"esiti": [
+{
+"min": "C",
+"passi": [
+{
+"gruppo": "Riva Ovest 70"
+},
+{
+"scavatori": 1
+},
+{
+"foglio": 102
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"effetto": "ferita",
+"q": 1
+},
+{
+"gruppo": "Riva Ovest 70"
+},
+{
+"scavatori": 1
+},
+{
+"foglio": 102
+}
+]
+}
+],
+"diff_se_segno": null
+}
+}
+]
+},
+{
+"e": "Andate via",
+"passi": [
+{
+"foglio": 102
+}
+]
+}
+]
+}
+],
+"174": [
+{
+"t": [
+"Subito dopo la grotta il ruscello precipita di colpo, trasformandosi in rapide impetuose. L’acqua schiumosa si infrange contro rocce aguzze che sporgono dalla superficie. Tenetevi forte: sarà una bella corsa!"
+]
+},
+{
+"tiro_ciascuno": {
+"att": [
+"FOR"
+],
+"diff": 8,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Atletica",
+"Portata"
+]
+}
+],
+"soglia": 1,
+"ferita": 1
+}
+},
+{
+"gruppo": "Cunicolo Est 180"
+},
+{
+"scavatori": 1
+},
+{
+"foglio": 102
+}
+],
+"175": [
+{
+"t": [
+"«[...] pensavo che l’altezza del mio campo mi garantisse protezione dagli [...] forse mi sbagliavo [...] Gli Scavatori si radunano ora sotto la mia sporgenza, visibilmente disturbati dalla mia presenza. [...] Ulteriori osservazioni su questa singolare popolazione dovranno, purtroppo, essere rimandate.»",
+"L’ultima annotazione del diario si chiude con una macchia d’inchiostro. L’autore, chiaramente uno studioso, si dedicò a studiare il branco di Scavatori locale ben dopo che questi ebbero preso possesso della miniera abbandonata. Da altri appunti e schizzi sembra che quest’uomo fosse un Plasmavita, intento a preparare osservazioni molto più ravvicinate e a modificare forse la stessa fisicità delle bestie."
+]
+},
+{
+"segnalino": "qui"
+},
+{
+"vai": 185
+}
+],
+"177": [
+{
+"t": [
+"Il ritmo è così imperioso e sicuro che sentite il cuore allinearsi ai suoi battiti."
+]
+},
+{
+"effetto": "scarta_terrore",
+"q": 1
+},
+{
+"scavatori": 1
+},
+{
+"vai": 221
+}
+],
+"179": [
+{
+"t": [
+"Qualunque cosa abbia guidato la collocazione della polvere dwergen – calcoli accurati o pura intuizione – ha fallito. L’esplosione ha lasciato invariato il corso del ruscello, ma è riuscita a cambiare qualcos’altro: il terreno sotto i vostri piedi.",
+"Cadete nel buio pozzo minerario sottostante, perdendo di vista la caverna. Dovete trovarvi ora nei corridoi il cui ingresso crollato avevate visto sul livello intermedio della caverna.",
+"Mentre vi liberate dai detriti rocciosi, con l’esplosione che vi rimbomba ancora nelle orecchie, notate un movimento nel nido sopra di voi. Gli Scavatori, resi furiosi dall’immenso rumore che avete causato, si radunano attorno al buco appena aperto. Riuscite a rialzarvi proprio mentre si avventano su di voi."
+]
+},
+{
+"gruppo": ""
+},
+{
+"vai": 71
+}
+],
+"180": [
+{
+"t": [
+"Girando intorno allo stagno da est arrivate alla bocca di un ruscello sotterraneo. La sua corrente impetuosa si allarga davanti a voi, rallentando prima di svanire di nuovo nella roccia. Una stretta sporgenza rocciosa si inarca sopra la foce del ruscello. Tra le ombre, un indistinto lampo di bianco attira il vostro sguardo: una tela, forse? Arrampicarsi fin lassù per indagare non sarà facile."
+]
+},
+{
+"scelta": [
+{
+"e": "Esaminate il ruscello",
+"passi": [
+{
+"vai": 189
+}
+]
+},
+{
+"e": "Arrampicatevi usando l’attrezzatura giusta",
+"passi": [
+{
+"vai": 185
+}
+],
+"rich": {
+"segno": "P"
+}
+},
+{
+"e": "Arrampicatevi",
+"passi": [
+{
+"tiro": {
+"att": [
+"FOR"
+],
+"diff": 10,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Atletica",
+"Orientamento",
+"Sotterraneo"
+]
+}
+],
+"esiti": [
+{
+"min": "C",
+"passi": [
+{
+"vai": 185
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"effetto": "ferita",
+"q": 1
+},
+{
+"scavatori": 1
+},
+{
+"foglio": 102
+}
+]
+}
+]
+}
+}
+]
+},
+{
+"e": "Andate via",
+"passi": [
+{
+"foglio": 102
+}
+]
+}
+]
+}
+],
+"181": [
+{
+"t": [
+"La melodia rasserenante esercita un’influenza universale: perfino gli Scavatori sembrano calmarsi. Ma quando le note tornano a voi, riecheggiate dalle pareti, appaiono mutate. Appena distorte, leggermente stonate… Come un sogno in bilico sul diventare un incubo."
+]
+},
+{
+"effetto": "terrore",
+"q": 2
+},
+{
+"vai": 221
+}
+],
+"182": [
+{
+"t": [
+"Tutti conoscono le parole oscene di questa canzone, ma nessuno lo ammette: perfino gli Scavatori reagiscono quando suonate le prime battute."
+]
+},
+{
+"scavatori": 1
+},
+{
+"vai": 221
+}
+],
+"184": [
+{
+"se_chiave": [
+"Fadelands"
+],
+"passi": [
+{
+"vai": 227
+}
+]
+},
+{
+"t": [
+"Per un istante non accade nulla. Nel silenzio dell’attesa nervosa, i richiami e i tonfi degli Scavatori che si avvicinano risuonano il doppio. Le bestie, a quanto pare, hanno finalmente fame… State per andarvene e cercare scampo altrove quando sentite la corda sussultare tra le vostre mani. Qualcuno, in alto, l’ha tirata con forza due volte. È chiaramente una specie di codice, ma cosa significa? Soprattutto: cosa dovete fare per far capire a chi sta lassù che deve sbrigarsi a tirarvi su?"
+]
+},
+{
+"scelta": [
+{
+"e": "Tirate ancora una volta",
+"passi": [
+{
+"vai": 229
+}
+]
+},
+{
+"e": "Tirate due volte",
+"passi": [
+{
+"vai": 238
+}
+]
+},
+{
+"e": "Tirate tre volte",
+"passi": [
+{
+"vai": 248
+}
+]
+},
+{
+"e": "Arrampicatevi sulla corda",
+"passi": [
+{
+"vai": 187
+}
+]
+},
+{
+"e": "Agganciate le casse rimaste",
+"passi": [
+{
+"segna": "V"
+},
+{
+"vai": 218
+}
+]
+}
+]
+}
+],
+"185": [
+{
+"t": [
+"I muscoli vi bruciano come fuoco quando finalmente vi issate sulla sporgenza. Sospirate profondamente, un po’ per la fatica e un po’ per il sollievo, trovando il pezzo di tela che avevate intravisto dal basso. Qualcuno ha allestito qui un campo nascosto. L’area attorno alle tende è un disastro, con attrezzi e pezzi di cibo marcio sparsi ovunque, segno che il campo fu abbandonato in fretta.",
+"Sul bordo della sporgenza una roccia piatta forma un tavolo di pietra naturale. Non siete i primi a farne questa associazione: un volume aperto, rilegato in pelle, riposa sulla pietra. È una specie di diario scritto molti anni fa, perché le sue pagine sono vergate in un’antica lingua."
+]
+},
+{
+"scelta": [
+{
+"e": "Decifrate il diario",
+"passi": [
+{
+"tiro": {
+"att": [
+"INT"
+],
+"diff": 9,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Arcano",
+"Antico",
+"Sapere"
+]
+}
+],
+"esiti": [
+{
+"min": 3,
+"passi": [
+{
+"vai": 193
+}
+]
+},
+{
+"min": 2,
+"passi": [
+{
+"vai": 197
+}
+]
+},
+{
+"min": 1,
+"passi": [
+{
+"vai": 202
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"vai": 175
+}
+]
+}
+]
+}
+}
+],
+"rich": {
+"senza_segnalino": "qui"
+}
+},
+{
+"e": "Raccogliete l’attrezzatura",
+"passi": [
+{
+"t": [
+"Tra i rifiuti trovate una grossa corda."
+]
+},
+{
+"segna": "P"
+},
+{
+"vai": 185
+}
+],
+"rich": {
+"senza_segno": "P"
+}
+},
+{
+"e": "Scendete dalla sporgenza",
+"passi": [
+{
+"scavatori": 2
+},
+{
+"foglio": 102
+}
+]
+}
+]
+}
+],
+"187": [
+{
+"se_segno": [
+"V"
+],
+"passi": [
+{
+"vai": 214
+}
+]
+},
+{
+"t": [
+"Arrampicarsi su una corda così in alto, senza una parete di appoggio, richiede grande forza e tenacia. Eppure non avete scelta: dovete trovarle dentro di voi, a ogni costo."
+]
+},
+{
+"tiro_ciascuno": {
+"att": [
+"FOR"
+],
+"diff": 10,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Atletica",
+"Furtività",
+"Sopravvivenza"
+]
+}
+],
+"soglia": 1,
+"ferita": 1
+}
+},
+{
+"vai": 114
+}
+],
+"188": [
+{
+"t": [
+"La melodia che suonate trabocca di una tale gentilezza e speranza che vi sentite pervasi di grazia quando torna a voi, riecheggiata dalle pareti della caverna."
+]
+},
+{
+"scavatori": 1
+},
+{
+"vai": 221
+}
+],
+"189": [
+{
+"t": [
+"Il ruscello deve scorrere attraverso altre caverne o grotte, perché foglie fresche galleggiano sulla sua corrente, e alcune si sono fermate su una riva sabbiosa. Tra di esse notate un pezzo di pergamena fradicia. Capite che è una specie di etichetta."
+]
+},
+{
+"se_chiave": [
+"Arte",
+"Indagine"
+],
+"passi": [
+{
+"t": [
+"Le sue lettere rosse, un tempo vistose, si sono sbavate, e il simbolo che le accompagna è quasi indecifrabile. Vi ricorda una fiamma che divampa, ma non potete essere certi che fosse l’intento originale dell’autore o solo l’effetto della vernice sbavata.",
+"il messaggio della pergamena è chiaro: è un avviso di pericolo di esplosione."
+]
+}
+]
+},
+{
+"vai": 180
+}
+],
+"190": [
+{
+"se_missione": "qui",
+"vai": 225
+},
+{
+"t": [
+"Questo avamposto fu fondato al centro della caverna come comodo punto di scambio: qui c’è una stazione ferroviaria, probabilmente una delle tante di una rete mineraria più vasta. La linea ora porta solo a est, perché il tratto verso ovest si spezza sul baratro. La struttura fu abbandonata da tempo e l’edificio è in parte in rovina; sopra di esso incombe la piattaforma di un vecchio ascensore minerario, fermatasi a metà durante la sua ultima corsa. Dietro l’avamposto notate numerosi cumuli di pietre. Uno stretto sentiero, appena visibile, porta alla cascata vicina."
+]
+},
+{
+"scelta": [
+{
+"e": "Ispezionate la struttura",
+"passi": [
+{
+"vai": 194
+}
+],
+"rich": {
+"senza_segno": "G"
+}
+},
+{
+"e": "Esaminate i cumuli di pietre",
+"passi": [
+{
+"vai": 199
+}
+]
+},
+{
+"e": "Esaminate i binari",
+"passi": [
+{
+"vai": 203
+}
+]
+},
+{
+"e": "Esaminate l’ascensore",
+"passi": [
+{
+"vai": 206
+}
+]
+},
+{
+"e": "Ammirate la cascata",
+"passi": [
+{
+"vai": 215
+}
+]
+},
+{
+"e": "Andate via",
+"passi": [
+{
+"foglio": 102
+}
+]
+}
+]
+}
+],
+"192": [
+{
+"t": [
+"Nessuna risposta. Il vostro richiamo probabilmente non è mai arrivato in superficie, perché il pozzo inizia troppo in alto sul soffitto e la camera della caverna trasforma ogni suono in echi incomprensibili."
+]
+},
+{
+"vai": 208
+}
+],
+"193": [
+{
+"se_segno": [
+"O"
+],
+"passi": [
+{
+"segna": "O"
+}
+],
+"non": 1
+},
+{
+"vai": 197
+}
+],
+"194": [
+{
+"t": [
+"La stazione era un tempo il cuore dell’attività mineraria nella caverna. La sala principale è ora vuota e buia, ma le file di lanterne sulle pareti suggeriscono che un tempo fosse piena di luce. Alcune di queste lanterne potrebbero ancora servire, ma sia il pavimento sia le scale che salgono sembrano marci in più punti, perciò dovete camminare con cautela."
+]
+},
+{
+"tiro_ciascuno": {
+"att": [
+"AGI"
+],
+"diff": 8,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Orientamento",
+"Furtività",
+"Vigilanza"
+]
+}
+],
+"soglia": 1,
+"danni": 4
+}
+},
+{
+"se_segno": [
+"O"
+],
+"passi": [
+{
+"vai": 219
+}
+]
+},
+{
+"t": [
+"E… è un gioco di ombre, o vedete davvero degli organi a canne dall’altra parte della stazione?"
+]
+},
+{
+"vai": 9194
+}
+],
+"9194": [
+{
+"scelta": [
+{
+"e": "Guardatevi attorno",
+"passi": [
+{
+"vai": 209
+}
+]
+},
+{
+"e": "Prendete una lanterna",
+"passi": [
+{
+"oggetto_unico": "Lanterna"
+},
+{
+"vai": 9194
+}
+]
+},
+{
+"e": "Esaminate gli organi",
+"passi": [
+{
+"vai": 221
+}
+]
+},
+{
+"e": "Salite al primo piano",
+"passi": [
+{
+"vai": 196
+}
+]
+},
+{
+"e": "Andate via",
+"passi": [
+{
+"vai": 190
+}
+]
+}
+]
+}
+],
+"195": [
+{
+"t": [
+"Frugate il fondo dello stagno nel punto in cui avevate visto qualcosa luccicare dall’alto, e riuscite a ripescare un elmo dalla forma insolita."
+]
+},
+{
+"se_oggetto": "Elmo Nero Danneggiato",
+"vai": 9195
+},
+{
+"oggetto_unico": "Elmo Nero Danneggiato"
+},
+{
+"scavatori": 1
+},
+{
+"foglio": 102
+}
+],
+"9195": [
+{
+"brill": 1
+},
+{
+"scavatori": 1
+},
+{
+"foglio": 102
+}
+],
+"196": [
+{
+"se_segno": [
+"K"
+],
+"passi": [
+{
+"t": [
+"Qui non c’è altro da trovare."
+]
+},
+{
+"vai": 194
+}
+]
+},
+{
+"t": [
+"Arrivando al primo piano vi chiedete se siete ancora nello stesso edificio. Gli arredi eleganti e le pareti rivestite di morbidi arazzi contrastano con la sala grezza e vuota di sotto. Queste stanze erano probabilmente gli alloggi del sorvegliante della miniera.",
+"Non vi aspettavate un simile caos nell’ufficio: la scrivania fuori posto, i cassetti socchiusi, il pavimento coperto di carte e ninnoli. Il presunto colpevole è appoggiato a una parete in un angolo: uno scheletro che stringe uno scrigno decorato ma robusto. La serratura dello scrigno, ormai arrugginita, cede senza resistenza. Dentro trovate un delicato scovolino e dei fogli di spartiti, entrambi destinati all’organo a canne; lo strumento lì vicino apparteneva con ogni probabilità al padrone della miniera, un passatempo adatto alla sontuosità che avete incontrato qui.",
+"Ma dentro c’è più che accessori da musicista: trovate documenti e sigilli che attestano l’appartenenza di questa persona alla Gilda degli Scavi dell’Avamposto del Pellicano. Notate che i simboli sulle pergamene corrispondono a quelli degli anelli con sigillo che lo scheletro porta al dito."
+]
+},
+{
+"segna": "K"
+},
+{
+"brill": 2
+},
+{
+"vai": 194
+}
+],
+"197": [
+{
+"t": [
+"«Ho individuato [...] la chiave dei percorsi degli Scavatori. [...] è evidente che evitano di proposito tutti i territori un tempo abitati o usati dai minatori [...] Persino i carrelli minerari sono tenuti a distanza, [...] superati solo con aria frettolosa, quando la fretta li costringe. [...] In nessun caso queste creature si avvicinano ai dintorni dell’avamposto situato al centro della caverna.»"
+]
+},
+{
+"vai": 202
+}
+],
+"198": [
+{
+"t": [
+"Mentre armeggiate con il coperchio sigillato, cercando di forzarlo, un sibilo crescente giunge alle vostre orecchie. Vi suona inquietantemente familiare… Polvere da scoppio dwergen! Con appena un battito di tempo prima che esploda, vi gettate lontano.",
+"Per fortuna la robusta costruzione dei barili e i sigilli ben fatti impediscono una devastante reazione a catena. E avete appena dimostrato che la polvere ha ancora il suo potenziale esplosivo."
+]
+},
+{
+"perdi_pf_att": 7,
+"meno": "FOR"
+},
+{
+"segna": "H"
+},
+{
+"scavatori": 1
+},
+{
+"vai": 222
+}
+],
+"199": [
+{
+"t": [
+"Frammenti di ossa che spuntano da sotto le pietre rivelano la vera natura dei cumuli. È la forma più rozza di sepoltura, che mostra scarso rispetto sia per i morti sia per l’igiene. I minatori, probabilmente a corto di spazio, denaro e tempo, trascinavano semplicemente i defunti da parte e ne coprivano i corpi di sassi. Alla fine furono costretti a deporre i morti sopra le precedenti «lapidi»…"
+]
+},
+{
+"scelta": [
+{
+"e": "Pregate – Ogni Personaggio con «Chierico» o «Scudo di Luna» perde 1 Terrore. Muovete gli Scavatori.",
+"passi": [
+{
+"effetto": "scarta_terrore",
+"q": 1
+},
+{
+"scavatori": 1
+},
+{
+"foglio": 102
+}
+],
+"rich": {
+"senza_segno": "I"
+}
+},
+{
+"e": "Scavate",
+"passi": [
+{
+"vai": 223
+}
+],
+"rich": {
+"senza_segno": "I"
+}
+},
+{
+"e": "Andate via",
+"passi": [
+{
+"vai": 190
+}
+]
+}
+]
+}
+],
+"200": [
+{
+"t": [
+"Il lato occidentale del ripiano superiore è il punto più alto della caverna, un luogo che speravate offrisse una via di fuga. Il foro rotondo nel soffitto, notato dal fondo della caverna durante la prima ricognizione, è con ogni probabilità un pozzo, e da esso pende davvero una corda libera. La corda arriva fino a terra, dove sono state impilate alcune casse e barili."
+]
+},
+{
+"scelta": [
+{
+"e": "Esaminate la corda e le casse",
+"passi": [
+{
+"vai": 208
+}
+]
+},
+{
+"e": "Esaminate la mano",
+"passi": [
+{
+"vai": 216
+}
+]
+}
+]
+}
+],
+"201": [
+{
+"t": [
+"Trovate qualche frammento di Splendore sepolto nella sabbia. Alcuni sono grandi come vongole e meritano di essere tenuti, ma il loro bagliore sembra diverso da quello che avete visto prima."
+]
+},
+{
+"se_segno": [
+"D"
+],
+"passi": [
+{
+"vai": 195
+}
+]
+},
+{
+"t": [
+"Setacciare a fondo il letto roccioso, in lungo e in largo, richiederebbe ore di remate per esplorare ogni angolo, cavità e fessura sul fondo da ogni angolazione. Se solo poteste ispezionare lo stagno da lontano, da un punto più alto…"
+]
+},
+{
+"brill": 2
+},
+{
+"scavatori": 1
+},
+{
+"foglio": 102
+}
+],
+"202": [
+{
+"vai": 175
+}
+],
+"203": [
+{
+"t": [
+"I binari a ovest terminano all’improvviso su un baratro spalancato; ma il percorso prosegue verso est e si ramifica vicino alla parete della caverna. Una linea sale ripida lungo di essa."
+]
+},
+{
+"scelta": [
+{
+"e": "Spingete il carrello verso est",
+"passi": [
+{
+"segnalini_via_qui": 1
+},
+{
+"segnalino": "Mensola Est 110"
+},
+{
+"gruppo": "Mensola Est 110"
+},
+{
+"foglio": 102
+}
+],
+"rich": {
+"segnalini_qui": [
+1,
+9
+]
+}
+},
+{
+"e": "Andate via",
+"passi": [
+{
+"vai": 190
+}
+]
+}
+]
+}
+],
+"204": [
+{
+"t": [
+"La zattera rimontata giace davanti a voi, pronta per un viaggio. Controllate che i nodi appena stretti tra le assi tengano saldi, poi vi staccate dalla riva.",
+"Chiunque abbia costruito questa barca piatta era un tipo ingegnoso: i remi, che battono l’acqua a ritmo regolare, non turbano la superficie nell’apertura del ponte, rendendo più facile osservare il fondo dello stagno. Quando raggiungete il punto più profondo, un luccichio metallico cattura il vostro sguardo."
+]
+},
+{
+"scelta": [
+{
+"e": "Tuffatevi",
+"passi": [
+{
+"segna": "E"
+},
+{
+"tiro": {
+"att": [
+"FOR",
+"AGI"
+],
+"diff": 9,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Atletica",
+"Tempra"
+]
+}
+],
+"esiti": [
+{
+"min": 3,
+"passi": [
+{
+"vai": 201
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"t": [
+"Il forte tonfo che producete inquieta gli Scavatori."
+]
+},
+{
+"scavatori": 1
+},
+{
+"foglio": 102
+}
+]
+}
+]
+}
+}
+]
+},
+{
+"e": "Usate lo strumento giusto",
+"passi": [
+{
+"tiro": {
+"att": [
+"FOR"
+],
+"diff": 8,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Portata",
+"Rurale",
+"Sopravvivenza"
+]
+}
+],
+"esiti": [
+{
+"min": 2,
+"passi": [
+{
+"vai": 201
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"t": [
+"Il forte tonfo che producete inquieta gli Scavatori."
+]
+},
+{
+"scavatori": 1
+},
+{
+"foglio": 102
+}
+]
+}
+]
+}
+}
+],
+"rich": {
+"segno": "P"
+}
 },
 {
 "e": "Andate via",

@@ -178,10 +178,125 @@ V['129']=[T(129),{'segna':'E'},gr(220),SC,F2]
 V['130']=[se(['J'],vai(124)),{'se_missione':'qui','vai':163},T(130,0,1),{'scelta':[
  op('Esplorate le tane',vai(138)),op('Esaminate la cavità',vai(143)),op('Esaminate i resti – Forse troverete qualcuno della vostra carovana.',vai(151),senza_segno='N'),op('Andate via',F2)]}]
 V['132']=[{'scelta':[op('Entrate nella tana',vai(111)),op('Andate via',vai(140))]}]
+def DEL(): return {'segnalini_via_qui':1}
+def SEG(n): return {'segnalino':N(n)}
+def MARC(): return {'segnalini_qui':[1,9]}
 V['136']=[T(136),gr(140),SC,F2]
 V['137']=[T(137),{'segna':'P'},F2]
 V['138']=[T(138),gr(80),F2]
+V['139']=[T(139,0,2),{'scelta':[
+ op('Spingete il carrello verso ovest',DEL(),SEG(160),gr(160),F2,segnalini_qui=[1,9]),
+ op('Decidete di saltare oltre il baratro',tiro(['CAR'],10,['Large','Leadership'],[
+   ok('C',DEL(),SEG(190),gr(190),TT('Capite appieno il rischio solo quando siete in aria. Gli Scavatori vicini sono disturbati dal rumore del vostro atterraggio brutale sull’altro lato.'),ter(),SC,F2),
+   ko(TT('Capite il rischio solo quando siete già in aria. Un po’ troppo tardi.'),ter(),vai(144))]),segnalini_qui=[1,9]),
+ op('Andate via',vai(170))]}]
 V['140']=[T(140),{'scelta':[op('Esplorate il vecchio accampamento',vai(137)),op('Esaminate i carrelli',vai(127)),op('Esaminate l’ascensore',vai(119)),op('Esplorate le tane',vai(132)),op('Andate via',F2)]}]
+V['141']=[T(141,0,1),{'scelta':[
+ op('Accelerate con la polvere',tiro(['INT'],9,['Engineering','Large','Resilience'],[
+   ok(2,TT('Un’esplosione di polvere dwergen fa infuriare gli Scavatori mentre il carrello corre lungo i binari. Poi prende il volo…'),vai(94)),
+   ko(TT('Un’esplosione di polvere dwergen fuori tempo spinge il carrello fuori dai binari!'),ter(),ferita())]),segno='H'),
+ op('Decidete di salire sul carrello',tiro(['CAR'],10,['Large','Leadership'],[
+   ok('C',TT('Il carrello corre lungo i binari, scricchiolando terribilmente e spaventando gli Scavatori. Poi vola…'),vai(121)),
+   ko(vai(98))])),
+ op('Vi tirate indietro',ter())]},F2]
+V['142']=[{'scelta':[
+ op('Guardate la cascata',vai(135),senza_segno='F'),
+ op('Guardate il lago',vai(91),senza_segno='D'),
+ op('Saltate nel lago',vai(129)),
+ op('Andate via',vai(170))]}]
+V['143']=[tiro(['INT'],8,['Investigation','Subterranean'],[ok(2,{'segna':'J'},vai(164)),ko(SC,F2)])]
+V['144']=[T(144),DEL(),SEG(220),gr(220),F2]
+V['146']=[T(146),{'scelta':[op('Entrate nella tana',vai(136)),op('Andate via',vai(170))]}]
+V['147']=[T(147,0,1),{'scelta':[
+ op('Rimettete il carrello sui binari',tiro(['FOR'],8,['Large','Resilience'],[
+   ok(2,{'segnalino':'qui'},vai(147)),
+   ko(TT('Rimettere il carrello sui binari ha fatto un bel baccano.'),{'segnalino':'qui'},SC,F2)]),senza_segnalino='qui'),
+ op('Spingete il carrello verso est',DEL(),SEG(170),gr(170),SC,F2,segnalini_qui=[1,9]),
+ op('Andate via',vai(160))]}]
+V['149']=[T(149),{'scelta':[
+ op('Spingete il carrello verso ovest',DEL(),SEG(190),gr(190),F2,segnalini_qui=[1,9]),
+ op('Mettete in atto il piano',vai(141),missione='qui',segnalini_qui=[1,9]),
+ op('Andate via',F2)]}]
+V['151']=[T(151,0,2),se(['E'],T(151,2,3),non=True),{'segna':'N'},vai(67)]
+V['153']=[T(153,0,1),{'scelta':[
+ op('Cercate di riposare',{'scavatori':2},{'campo':1},F2),
+ op('Scendete lungo il ruscello fin dentro il tunnel',TT('Non c’è nessuna zattera per voi, ma quei carrelli da miniera sembrano promettentemente galleggianti…'),vai(166)),
+ op('Andate via',vai(160))]}]
+V['157']=[T(157),{'scelta':[
+ op('Bevete un po’ di nettare – Il Personaggio scelto scarta una Condizione Ferita. Muovete gli Scavatori.',{'cura_ferita':1},SC,vai(157)),
+ op('Esaminate il fiore',vai(162),chiavi=CK('Lifeshaper')),
+ op('Andate via',vai(160))]}]
+V['160']=[T(160),{'scelta':[op('Arrampicatevi sul fiore',vai(157)),op('Esaminate il ruscello',vai(153)),op('Esaminate i binari',vai(147)),op('Andate via',F2)]}]
+V['161']=[T(161),{'scelta':[
+ op('Fate saltare il ruscello',tiro(['INT'],10,['Alchemy','Engineering','Fire'],[ok(3,vai(211)),ko(vai(179))]),segno='H'),
+ op('Andate via',F2)]}]
+V['162']=[T(162),{'effetto':'cura','q':99},{'effetto':'scarta_terrore','q':9},TT('Ogni Personaggio guarisce tutti i PF e il Terrore e ottiene 1 Benedizione Maggiore (non ancora tracciata in questa versione).'),SC,F2]
+V['163']=[T(163,0,3),{'missione_via':'qui'},se(['E'],TT('Rumori di trambusto risuonano dalle tane: le bestie sono consapevoli della vostra presenza e non ne sono contente.'),SC,non=True),vai(130)]
+V['164']=[T(164),{'scelta':[op('Valutate la possibilità di deviare il corso del ruscello',vai(161)),op('Andate via',F2)]}]
+V['165']=[T(165),{'scavatori':2},vai(221)]
+V['166']=[T(166),{'scelta':[
+ op('Navigate più avanti',vai(174)),
+ op('Cercate di fermarvi',tiro(['FOR'],9,['Athletics','Reach','Survival'],[ok('C',gr(210),vai(222)),ko({'perdi_pf':4},vai(174))]))]}]
+V['168']=[T(168),{'scavatori':2},vai(71)]
+V['169']=[T(169),TT('Il suono dell’organo vi cambia: gli effetti dell’organo non sono ancora tracciati in questa versione.'),{'scavatori':1},vai(221)]
+V['170']=[T(170),{'scelta':[
+ op('Esplorate le tane',vai(146)),op('Ammirate la cascata',vai(142)),op('Esaminate i binari',vai(139)),
+ op('Scendete lungo la parete fino al fondo della caverna',tiro(['AGI'],8,['Stealth','Vigilance'],[
+   ok('C',gr(70),SC,F2),ko(ferita(),gr(70),SC,F2)],extra=None,diff_se_segno=None)),
+ op('Andate via',F2)]}]
+def CIA(att,diff,chiavi,**k):
+    d={'att':att,'diff':diff,'bonus':[{'q':1,'chiavi':CK(*chiavi)}],'soglia':1}; d.update(k); return {'tiro_ciascuno':d}
+V['174']=[T(174),CIA(['FOR'],8,['Athletics','Reach'],ferita=1),gr(180),SC,F2]
+V['175']=[T(175),{'segnalino':'qui'},vai(185)]
+V['177']=[T(177),{'effetto':'scarta_terrore','q':1},SC,vai(221)]
+V['179']=[T(179),{'gruppo':''},vai(71)]
+V['180']=[T(180),{'scelta':[
+ op('Esaminate il ruscello',vai(189)),
+ op('Arrampicatevi usando l’attrezzatura giusta',vai(185),segno='P'),
+ op('Arrampicatevi',tiro(['FOR'],10,['Athletics','Pathfinding','Subterranean'],[ok('C',vai(185)),ko(ferita(),SC,F2)])),
+ op('Andate via',F2)]}]
+V['181']=[T(181),{'effetto':'terrore','q':2},vai(221)]
+V['182']=[T(182),SC,vai(221)]
+V['184']=[seK(['Fadelands'],vai(227)),T(184),{'scelta':[
+ op('Tirate ancora una volta',vai(229)),op('Tirate due volte',vai(238)),op('Tirate tre volte',vai(248)),
+ op('Arrampicatevi sulla corda',vai(187)),
+ op('Agganciate le casse rimaste',{'segna':'V'},vai(218))]}]
+V['185']=[T(185,0,2),{'scelta':[
+ op('Decifrate il diario',tiro(['INT'],9,['Arcana','Elder','Lore'],[ok(3,vai(193)),ok(2,vai(197)),ok(1,vai(202)),ko(vai(175))]),senza_segnalino='qui'),
+ op('Raccogliete l’attrezzatura',TT('Tra i rifiuti trovate una grossa corda.'),{'segna':'P'},vai(185),senza_segno='P'),
+ op('Scendete dalla sporgenza',{'scavatori':2},F2)]}]
+V['187']=[se(['V'],vai(214)),T(187),CIA(['FOR'],10,['Athletics','Stealth','Survival'],ferita=1),vai(114)]
+V['188']=[T(188),SC,vai(221)]
+V['189']=[T(189,0,1),seK(['Artistry','Investigation'],T(189,1,3)),vai(180)]
+V['190']=[{'se_missione':'qui','vai':225},T(190),{'scelta':[
+ op('Ispezionate la struttura',vai(194),senza_segno='G'),op('Esaminate i cumuli di pietre',vai(199)),
+ op('Esaminate i binari',vai(203)),op('Esaminate l’ascensore',vai(206)),op('Ammirate la cascata',vai(215)),op('Andate via',F2)]}]
+V['192']=[T(192),vai(208)]
+V['193']=[se(['O'],{'segna':'O'},non=True),vai(197)]
+V['194']=[T(194,0,1),CIA(['AGI'],8,['Pathfinding','Stealth','Vigilance'],danni=4),se(['O'],vai(219)),T(194,1,2),vai(9194)]
+V['9194']=[{'scelta':[
+ op('Guardatevi attorno',vai(209)),
+ op('Prendete una lanterna',{'oggetto_unico':'Lanterna'},vai(9194)),
+ op('Esaminate gli organi',vai(221)),
+ op('Salite al primo piano',vai(196)),
+ op('Andate via',vai(190))]}]
+V['195']=[T(195),{'se_oggetto':'Elmo Nero Danneggiato','vai':9195},{'oggetto_unico':'Elmo Nero Danneggiato'},SC,F2]
+V['9195']=[{'brill':1},SC,F2]
+V['196']=[se(['K'],TT('Qui non c’è altro da trovare.'),vai(194)),T(196),{'segna':'K'},{'brill':2},vai(194)]
+V['197']=[T(197),vai(202)]
+V['198']=[T(198),{'perdi_pf_att':7,'meno':'FOR'},{'segna':'H'},SC,vai(222)]
+V['199']=[T(199),{'scelta':[
+ op('Pregate – Ogni Personaggio con «Chierico» o «Scudo di Luna» perde 1 Terrore. Muovete gli Scavatori.',{'effetto':'scarta_terrore','q':1},SC,F2,senza_segno='I'),
+ op('Scavate',vai(223),senza_segno='I'),
+ op('Andate via',vai(190))]}]
+V['200']=[T(200,0,1),{'scelta':[op('Esaminate la corda e le casse',vai(208)),op('Esaminate la mano',vai(216))]}]
+V['201']=[T(201,0,1),se(['D'],vai(195)),T(201,1,2),{'brill':2},SC,F2]
+V['202']=[vai(175)]
+V['203']=[T(203),{'scelta':[op('Spingete il carrello verso est',DEL(),SEG(110),gr(110),F2,segnalini_qui=[1,9]),op('Andate via',vai(190))]}]
+V['204']=[T(204,0,2),{'scelta':[
+ op('Tuffatevi',{'segna':'E'},tiro(['FOR','AGI'],9,['Athletics','Resilience'],[ok(3,vai(201)),ko(TT('Il forte tonfo che producete inquieta gli Scavatori.'),SC,F2)])),
+ op('Usate lo strumento giusto',tiro(['FOR'],8,['Reach','Rural','Survival'],[ok(2,vai(201)),ko(TT('Il forte tonfo che producete inquieta gli Scavatori.'),SC,F2)]),segno='P'),
+ op('Andate via',F2)]}]
 V['85']=[T(85),esp(1),{'togli_segni':['A','B','C','D','E','F','H','I','J','L','N','O','P','Q','W']},{'campo':1},{'t':['Congratulazioni! Avete completato l’Atto 1 del Capitolo I di Ashes of Heavens. L’Atto 2 non è ancora disponibile in questa versione.']},{'fine':1}]
 V['93']=[T(93),vai(85)];V['108']=[T(108),vai(85)];V['120']=[T(120),vai(85)];V['125']=[T(125),vai(85)]
 json.dump(V,open(f'{base}/data/aoh1.json','w'),ensure_ascii=False,indent=0)

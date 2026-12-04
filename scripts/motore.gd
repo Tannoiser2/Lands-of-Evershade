@@ -2069,7 +2069,7 @@ func _tiro_ciascuno(t: Dictionary) -> void:
 			if t.has("ferita"):
 				await effetto(g, "ferita", 1)
 			else:
-				var d: int = max(0, int(t["danni"]) - int(g["att"][t["meno"]]))
+				var d: int = max(0, int(t["danni"]) - (int(g["att"][t["meno"]]) if t.has("meno") else 0))
 				g["pf"] = max(1, g["pf"] - d)
 				nota("%s subisce %d danni (%d PF)." % [g["nome"], d, g["pf"]])
 	aggiornato.emit()
