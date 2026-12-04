@@ -1134,16 +1134,43 @@
 "71": [
 {
 "t": [
-"Notate un esemplare più anziano, che cerca di nascondersi dalla carica imminente."
+"Uno sciame di Scavatori in arrivo vi costringe ad agire in fretta."
+]
+},
+{
+"scelta": [
+{
+"e": "Seguite l’esemplare più anziano",
+"passi": [
+{
+"vai": 74
+}
+]
+},
+{
+"e": "Affrontate lo sciame",
+"passi": []
+}
 ]
 },
 {
 "t": [
-"Questa parte dell’avventura (lo scontro con gli Scavatori sul Foglio 3) non è ancora disponibile: la campagna si ferma qui."
+"Gli scavatori vi sopraffanno con il loro numero e vi spingono in fretta verso una delle pareti. Mentre una grossa femmina carica ruggendo, i piccoli scavano sotto il terreno, e i loro movimenti rimbombano sotto i piedi.",
+"Non sarà facile."
 ]
 },
 {
-"fine": 1
+"se_segno": [
+"O"
+],
+"passi": [
+{
+"vai": 83
+}
+]
+},
+{
+"scontro_scavatori": 1
 }
 ],
 "73": [
@@ -5683,7 +5710,8 @@
 ]
 },
 {
-"vai": 71
+"scontro_scavatori": 1,
+"rumore": 1
 }
 ],
 "150": [
@@ -5694,6 +5722,120 @@
 },
 {
 "vai": 85
+}
+],
+"66": [
+{
+"t": [
+"La femmina di scavatore crolla e i suoi piccoli si disperdono, concedendovi un breve momento di pace."
+]
+},
+{
+"effetto": "esp",
+"q": 1
+},
+{
+"segna": "Q"
+},
+{
+"oggetto_unico": "Ghette del Cacciatore di Scavatori"
+},
+{
+"brill": 2
+},
+{
+"gruppo_ripristina": 1
+},
+{
+"se_senza_gruppo": 79
+},
+{
+"pericolo_zero": 1
+},
+{
+"foglio": 102
+}
+],
+"84": [
+{
+"t": [
+"L’esplosione fa crollare la tana degli scavatori.",
+"Fate crollare le tane degli scavatori, scatenando il caos mentre fuggono in preda al panico. Con la minaccia temporaneamente eliminata, avete un momento di calma per pianificare la prossima mossa."
+]
+},
+{
+"effetto": "esp",
+"q": 1
+},
+{
+"segna": "Q"
+},
+{
+"gruppo_ripristina": 1
+},
+{
+"se_senza_gruppo": 79
+},
+{
+"pericolo_zero": 1
+},
+{
+"foglio": 102
+}
+],
+"87": [
+{
+"t": [
+"Gli scavatori si disperdono in disordine, concedendovi un momento di pace."
+]
+},
+{
+"effetto": "esp",
+"q": 1
+},
+{
+"segna": "Q"
+},
+{
+"gruppo_ripristina": 1
+},
+{
+"se_senza_gruppo": 79
+},
+{
+"pericolo_zero": 1
+},
+{
+"foglio": 102
+}
+],
+"89": [
+{
+"t": [
+"Inciampate in un pezzo di metallo arrugginito che si spezza con un forte schiocco. Gli scavatori reagiscono subito male al rumore: forse potete sfruttare quell’attrezzatura da miniera rotta a vostro vantaggio?"
+]
+},
+{
+"segna": "O"
+},
+{
+"scontro_scavatori": 1,
+"rumore": 1
+}
+],
+"228": [
+{
+"t": [
+"La caduta vi lascia scossi. Ci mettete un attimo a riprendervi. Gli Scavatori però non aspettano: le bestie vi caricano con un numero schiacciante, e non avete scampo. Non vi uccidono subito: vi trascinano nelle profondità dei loro tunnel, verso il nido, ancora sommerso dal ruscello sotterraneo.",
+"L’inondazione vi salva la vita, inaspettatamente: quando uno Scavatore si tuffa, deve allentare la morsa d’acciaio delle fauci. In uno di quei momenti ne approfittate per liberarvi, sfuggendo sia alla bestia sia all’acqua soffocante.",
+"Feriti e quasi annegati, vi ritrovate nel buio della tana, senza altra scelta che seguirla alla cieca, con le strida di un folle inseguimento alle calcagna. Perdete ogni senso dello spazio e del tempo, vagando nel labirinto umido, finché sbucate in un ampio tunnel artificiale. Non sapete dove porti: potete solo sperare che non torni alla caverna né dritto tra le fauci degli Scavatori. Correte avanti."
+]
+},
+{
+"gruppo_ripristina": 1
+},
+{
+"vai": 64
 }
 ],
 "85": [

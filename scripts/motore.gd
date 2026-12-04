@@ -787,7 +787,7 @@ func _muovi_nemico():
 
 const PASSI2 := ["tempo_imposta", "tempo", "tempo_via", "se_giorni", "se_senza_tempo", "missione", "missione_via", "se_missione", "se_due",
 	"segnalini_via", "brill", "oggetto_casuale", "perde", "ottieni_carta", "se_ha", "se_piu", "se_luogo", "divinum", "pericolo_dado", "se_pericolo",
-	"campo", "campo_carte", "segreto", "segreti", "se_offerte_meno", "offerta", "tiro_div", "tiro_ciascuno", "ferite_divise", "perdi_pf", "cura_ferita",
+	"campo", "campo_carte", "scontro_scavatori", "gruppo_ripristina", "se_senza_gruppo", "pericolo_zero", "segreto", "segreti", "se_offerte_meno", "offerta", "tiro_div", "tiro_ciascuno", "ferite_divise", "perdi_pf", "cura_ferita",
 	"ora_imposta", "ora", "se_ora", "pista", "brill_succ", "negozio", "vendi", "paga", "dai_oggetto", "se_segnalini_meno", "effetto_senza", "p_se_ha", "perdi_pf_att", "togli_segno", "tmp", "tmp_succ", "perdi_oggetto", "oggetto_unico", "scarta_scelto", "rapido", "dado_mob", "ferita_tiratore", "cunicolo", "cunicolo_vai", "togli_segni", "terrore_senza", "foglio9", "se_oggetto", "cunicolo_azzera", "manuale_p", "viaggio11", "se_uno", "vola11", "ter12", "servitori_via", "se_sostegno", "se_dado", "gruppo_adiacente", "servitori_raccogli", "se_servitori_qui", "se_servitori_tot", "candele", "servitori_verso", "servitori_muovi", "servitori_ridistribuisci", "servitori_pone", "servitori_in", "segnalini_via_qui", "segnalini_due_se_zero", "se_senza_pericolo", "se_brill_max", "pericoli_sposta", "pericoli", "pericolo_via_qui", "se_pericolo_foglio", "setup14", "sopr_pool", "sopr_pool_chiedi", "sopr_perdi", "vuoto_qui", "se_vuoto_qui", "bordo_apri", "gruppo_oltre", "collisione14", "crolla14", "se_sopr_tot", "div_piu", "fine_avventura", "impresa", "se_impresa"]
 
 func _passo2_conosce(p: Dictionary) -> bool:
@@ -1324,6 +1324,19 @@ func _passo2(p: Dictionary):
 		aggiornato.emit()
 	elif p.has("tiro_div"):
 		return await _tiro_div(p["tiro_div"])
+	elif p.has("gruppo_ripristina"):
+		for g in s["pg"]:
+			if not g.get("morto", false):
+				g["pf"] = max(1, g["pf"])
+		aggiornato.emit()
+	elif p.has("se_senza_gruppo"):
+		if str(s["gruppo"]) == "":
+			return {"vai": int(p["se_senza_gruppo"])}
+	elif p.has("pericolo_zero"):
+		s["pericolo"] = ""
+		aggiornato.emit()
+	elif p.has("scontro_scavatori"):
+		return {"vai": await _scontro_scavatori(p.has("rumore") or s["segni"].has("O"))}
 	elif p.has("tiro_ciascuno"):
 		await _tiro_ciascuno(p["tiro_ciascuno"])
 	elif p.has("ferite_divise"):
@@ -2476,3 +2489,55 @@ func _azione_foglio102():
 		if r != null:
 			return int(r)
 	return null
+
+
+## Scontro con la Femmina di Scavatore (Foglio 3), in forma astratta: niente griglia né carte attivazione.
+## Esiti: 66 vittoria, 87 Scavatori spaventati, 84 tane crollate, 228 sconfitta.
+func _scontro_scavatori(rumore: bool) -> int:
+	var pf_f: int = 6 + 4 * n_pg()
+	var spaventati := 0
+	var crolli := 0
+	var turno := 0
+	nota("Scontro: la Femmina di Scavatore ha %d PF." % pf_f)
+	while true:
+		turno += 1
+		for g in vivi():
+			if g["pf"] <= 0:
+				continue
+			var ops := [{"e": "Attaccare la Femmina (Forza o Agilità, difficoltà 9)"}]
+			var cod := ["att"]
+			if rumore:
+				ops.append({"e": "Fare rumore con gli attrezzi (spaventa gli Scavatori)"})
+				cod.append("rum")
+			if s["segni"].has("H"):
+				ops.append({"e": "Usare la polvere dwergen per far crollare il terreno"})
+				cod.append("crollo")
+			var i: int = await chiedi({"tipo": "scelta", "titolo": "Scontro, round %d" % turno, "testo": "%s (PF %d). Femmina: %d PF. Scavatori spaventati: %d/%d." % [g["nome"], g["pf"], pf_f, spaventati, n_pg() + 3], "opzioni": ops})
+			if cod[i] == "att":
+				var r: Dictionary = await tira({"chi": g, "att": ["FOR", "AGI"], "diff": 9, "bonus": [{"q": 1, "chiavi": ["Grande", "Portata", "Tempra"]}], "soglia": 1, "titolo": "%s attacca la Femmina di Scavatore: ogni successo toglie 2 PF." % g["nome"]})
+				pf_f -= 2 * int(r["succ"])
+				nota("La Femmina perde %d PF (restano %d)." % [2 * int(r["succ"]), max(0, pf_f)])
+			elif cod[i] == "rum":
+				spaventati += 1
+				nota("Gli Scavatori si spaventano: %d/%d." % [spaventati, n_pg() + 3])
+			else:
+				crolli += 1
+				nota("Il terreno crolla sulle tane: %d/3." % crolli)
+			if pf_f <= 0:
+				return 66 if spaventati < n_pg() + 3 else 87
+			if spaventati >= n_pg() + 3:
+				return 87
+			if crolli >= 3:
+				return 84
+		var bersagli := vivi().filter(func(x): return x["pf"] > 0)
+		if bersagli.is_empty():
+			return 228
+		var b: Dictionary = bersagli[rng.randi() % bersagli.size()]
+		var danno: int = max(1, 6 - int(b["att"].get("FOR", 0)))
+		b["pf"] = max(0, b["pf"] - danno)
+		nota("La Femmina colpisce %s: %d danni (PF %d)." % [b["nome"], danno, b["pf"]])
+		await terrore(b)
+		if vivi().all(func(x): return x["pf"] <= 0):
+			return 228
+		aggiornato.emit()
+	return 228
