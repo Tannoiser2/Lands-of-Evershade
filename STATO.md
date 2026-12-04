@@ -173,3 +173,8 @@ La campagna prosegue dalla fine dell'Atto 1 (voce 85: «Continuate» o «Fermate
 - Verifica: `LOE_START=255 LOE_N=10 godot --headless --path . -s tests/prova5.gd` e lo stesso con `LOE_START=961 LOE_DEBOLE=1`: tutte le partite arrivano a 999.
 - Voci del libro non presenti nei dati: 10, 11, 20, 21, 25, 27, 79 (tutorial), 234-238, 747, 958, 960, 962, 963, 965 (gestite dal motore degli scontri o non usate).
 - Prossimo: Ashes of Heavens (683 voci in `data/libro_aoh.json`; Fogli più citati: 2, 9, 6, 4, 14, 13). Carte estratte sul Mac in `estratto/out/carte/AoH`.
+
+## Ashes of Heavens — avvio (4 dic 2026)
+- Atti per intervalli di voci: Atto 1 = 1-132 (103 voci esistenti, `tools/libro/aoh_atto1_ids.json`), Atto 2 = 133-324, Atto 3 = 325-504, Atto 4 = 505-704, Atto 5 = 705-809, Atto 6 = 810-999.
+- Il testo italiano della revisione 02 è molto approssimativo (traduzione automatica): va ritradotto voce per voce come per ItW (`tools/libro/trA1_*.json`).
+- Atto 1: ~65.000 caratteri inglesi. Meccaniche nuove: Foglio 1 (Fadelands, azione «Crawl Further», ombre che si accorciano), traccia Esposizione al Sole, ricordi A-F nel Tracciatore, Scavatori (Burrowers) con Frenesia, condizione «Sunbleached».
