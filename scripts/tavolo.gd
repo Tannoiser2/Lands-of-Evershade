@@ -108,9 +108,9 @@ func _metti_scheda(n: int) -> void:
 	for k in pedine:
 		pedine[k].queue_free()
 	pedine.clear()
-	var scontro: bool = n == 2 or n == 4 or n == 6 or n == 7 or n == 10 or n == 13 or n == 15 or n == 103
+	var scontro: bool = n == 2 or n == 4 or n == 6 or n == 7 or n == 10 or n == 13 or n == 15 or n == 103 or n == 108
 	bersaglio = Vector3(0, 0, 0.3) if scontro else Vector3(0, 0, -0.6 if n <= 1 else 0.9)
-	distanza = (19.0 if n == 13 else (14.0 if n == 4 or n == 6 or n == 10 or n == 103 else (13.0 if n == 7 else 11.5))) if scontro else (12.5 if n <= 1 else 16.5)
+	distanza = (19.0 if n == 13 else (14.0 if n == 4 or n == 6 or n == 10 or n == 103 or n == 108 else (13.0 if n == 7 else 11.5))) if scontro else (12.5 if n <= 1 else 16.5)
 	imbardata = 0.0
 	_camera()
 
@@ -241,7 +241,7 @@ func aggiorna() -> void:
 	var n: int = int(s.get("scheda", 0))
 	_metti_scheda(n)
 	var voluti := {}   # chiave -> {pos, crea: Callable, giu: bool}
-	if (n == 2 or n == 4 or n == 6 or n == 7 or n == 10 or n == 13 or n == 15 or n == 103) and Motore.scontro != null:
+	if (n == 2 or n == 4 or n == 6 or n == 7 or n == 10 or n == 13 or n == 15 or n == 103 or n == 108) and Motore.scontro != null:
 		var sc = Motore.scontro
 		var alta: float = lato_cella() * 1.05
 		for u in sc.unita:
@@ -256,6 +256,8 @@ func aggiorna() -> void:
 					voluti["fuga:" + u["id"] + u["lettera"]] = {"pos": p, "crea": _sagoma.bind("servo" if u["id"] == "servitore" else "guardia", alta * 0.9, Color(0.5, 0.35, 0.15) if u["id"] == "servitore" else Color(0.3, 0.3, 0.4))}
 				elif u["id"] == "piccoli":
 					voluti["piccolo:" + u["lettera"]] = {"pos": p, "crea": _sagoma.bind("piccolo_" + u["lettera"], alta * 0.75, Color(0.45, 0.35, 0.15))}
+				elif u["id"] == "sgherri" or u["id"] == "infetti":
+					voluti[u["id"] + ":" + u["lettera"]] = {"pos": p, "crea": _sagoma.bind("sgherro" if u["id"] == "sgherri" else "infetto", alta * 0.95, Color(0.4, 0.3, 0.2) if u["id"] == "sgherri" else Color(0.2, 0.4, 0.3))}
 				elif u.has("lettera"):
 					voluti["scagnozzo:" + u["lettera"]] = {"pos": p, "crea": _sagoma.bind(("divling_" if u["id"] == "divling" else "scagnozzo_") + u["lettera"], alta, Color(0.4, 0.3, 0.2))}
 				else:
@@ -264,6 +266,8 @@ func aggiorna() -> void:
 				voluti["assassino"] = {"pos": p, "crea": _sagoma.bind("assassino", alta * 1.15, Color(0.5, 0.1, 0.1))}
 			else:
 				voluti["melmoso:" + u["lettera"]] = {"pos": p, "crea": _sagoma.bind("melmoso_" + u["lettera"], alta, Color(0.35, 0.4, 0.2))}
+		for fk in sc.funghi:
+			voluti["fungo:%d,%d" % [fk.x, fk.y]] = {"pos": _mondo_cella(fk), "crea": _gettone.bind(Color(0.3, 0.65, 0.45), 0.3)}
 		if sc.gettone != null:
 			voluti["effetto"] = {"pos": _mondo_cella(sc.gettone), "crea": _gettone.bind(Color(0.75, 0.15, 0.1), 0.3)}
 		if sc.ultimo.has("t") and sc.ultimo["t"] != ultimo_colpo:

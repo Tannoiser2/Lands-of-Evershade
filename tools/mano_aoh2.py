@@ -461,7 +461,7 @@ V['304']=[T('Ricevete un decreto ornato che concede a voi e a tutti i vostri com
  op('Prendete una stanza e riposate (2 brill) – Dopo tutto quello che avete passato meritate una pausa… Mettete il Gruppo al Becco Assetato. Il Sole alla terza casella. Fate l’Accampamento.',{'campo':1},{'setup104':{'scheda':104,'gruppo':'Becco Assetato','sole':2}},F4(),paga=2),
  op('Proseguite senza riposare – Mettete il Gruppo al Posatoio. Il Sole alla prima casella.',{'setup104':{'scheda':104,'gruppo':'Il Posatoio','sole':0}},F4())]}]
 V['267']=[T('Valeva la pena ficcare il naso negli angoli bui dell’Avamposto del Pellicano? Sta per scoprirlo a vostre spese. Scoppia una rissa!'),
- {'scontro_astratto':{'vittoria':269,'sconfitta':271,'diff':9,'danni':5}}]
+ {'combatti':{'foglio':108,'vittoria':269,'sconfitta':271}}]
 V['269']=[se(['B'],vai(335)),se(['C'],vai(273))]
 V['271']=[se(['B'],vai(49)),se(['C'],vai(274))]
 V['273']=[T('Quando l’ultimo scagnozzo cade sul pavimento della taverna, l’atteggiamento di Logbor cambia all’istante, come se la sua arroganza fosse morta insieme alla sua guardia.'),esp(1),{'oggetto_casuale':1},{'brill':3},vai(338)]

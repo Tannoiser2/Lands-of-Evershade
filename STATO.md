@@ -211,3 +211,7 @@ Immagini originali dei Fogli 1-3 in `tools/libro/fogli_aoh/` (1_9, 2_10, 3_11; g
 - Nuovo passo `se_senza_oggetto`. Da fare: 382/384, 355, 435/442/445/446, 448, 401, 444 (900 poker), Atti 3–6.
 - Lotto I: 382/384/389/392/355, Faderay Keepers (435–446, 900 poker astratto con prova CAR), 401. Nuovi passi: `brill_perdi`, `divinum:tutti`. Lotto J: 448, 452, 454. Da fare: Atti 3–6.
 - Lotto K: 303, 313, 317, 325–329, 331, 332, 347, 376. Taskmaster (334/346/363/369/375) e Foglio 5/7 restano da fare.
+
+### Foglio 8 «Nascondiglio» (cantina / taverna di Logbor) – combattimento tattico (voce 267)
+- Nuovo foglio 108: Combattente Pesante, Plasmavita, Sgherri Armati e Infetti con segnalini fungo, bordo Entresol, rinforzi, Sprone con 4+ PG. Carte E12–E15, A27–A34 trascritte (tools/libro/note/foglio8_cantina.md).
+- **Ipotesi mie da verificare**: la mappatura dei simboli del Foglio (cerchi = rinforzi Sgherri, pentagoni = Infetti, rombi = Élite, triangoli = partenza Gruppo), il significato di {C2} (metà dei PG), il simbolo «C» = numero di PG nei danni, il muro/arredi bloccati (tavolo e cassa). Sprite dei nemici ritagliati dalle carte. L'azione offensiva «Tussle» del Foglio non è ancora disponibile ai PG.

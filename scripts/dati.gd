@@ -261,10 +261,22 @@ const GRIGLIE := {
 	13: {"x0": 0.0699, "x1": 0.8463, "y0": 0.0619, "y1": 0.9327, "nx": 16, "ny": 9},
 	15: {"x0": 0.23, "x1": 0.87, "y0": 0.165, "y1": 0.7205, "nx": 7, "ny": 6},
 	6: {"x0": 0.1838, "x1": 0.9296, "y0": 0.1190, "y1": 0.7712, "nx": 8, "ny": 7},
+	108: {"x0": 0.165, "x1": 0.807, "y0": 0.0828, "y1": 0.731, "nx": 7, "ny": 7},
 	103: {"x0": 0.1527, "x1": 0.8877, "y0": 0.0915, "y1": 0.8258, "nx": 8, "ny": 8},
 }
 ## AoH Foglio 3, «Scontro nella Caverna» (colonna, riga). Triangoli 1-6 = tane dei Piccoli Scavatori; cerchi puntati = fonti di rumore
 ## (la Femmina non vi entra); rombi = partenza della Femmina; cerchio 1 = partenza del Gruppo (entro 1 casella); caselle rosse = danni.
+## AoH Foglio 8, «Nascondiglio» (colonna, riga). Cerchi 1-6 = rinforzi degli Sgherri, pentagoni 1-5 = Infetti, rombi 1-2 = Élite,
+## triangoli = partenza del Gruppo. Bordo Entresol fra le colonne 4 e 5 (righe 1-5). Casella rossa = 2 danni.
+const FOGLIO108 := {
+	"chiuse": [Vector2i(3, 3), Vector2i(0, 4)],
+	"cerchi": [Vector2i(3, 1), Vector2i(2, 1), Vector2i(1, 1), Vector2i(1, 2), Vector2i(2, 3), Vector2i(1, 4)],
+	"pentagoni": [Vector2i(6, 5), Vector2i(5, 4), Vector2i(6, 4), Vector2i(5, 5), Vector2i(5, 3)],
+	"rombi": [Vector2i(0, 3), Vector2i(5, 1)],
+	"triangoli": [Vector2i(4, 3), Vector2i(2, 4), Vector2i(3, 4), Vector2i(4, 4), Vector2i(3, 5), Vector2i(4, 5)],
+	"pericoli": [Vector2i(2, 5)],
+}
+
 const FOGLIO103 := {
 	"chiuse": [Vector2i(7, 5), Vector2i(0, 7), Vector2i(1, 7), Vector2i(3, 7), Vector2i(5, 7), Vector2i(6, 7), Vector2i(7, 7)],
 	"triangoli": [Vector2i(3, 0), Vector2i(6, 0), Vector2i(0, 2), Vector2i(7, 6), Vector2i(4, 7), Vector2i(2, 7)],
@@ -354,6 +366,10 @@ const NEMICI := {
 	"frenesia": {"nome": "Frenesia", "carta": "EC03", "ambiente": true},
 	"femmina": {"nome": "Femmina di Scavatore", "carta": "AoH_E01", "pf_c": 13, "arm": "meta", "diff": 11, "elite": true, "mazzo": ["H01", "H02", "H03"]},
 	"piccoli": {"nome": "Piccoli Scavatori", "carta": "AoH_E02", "pf": 1, "arm": 0, "diff": 8, "ambiente": true, "mazzo": ["H04"]},
+	"sgherri": {"nome": "Sgherri Armati", "carta": "AoH_E12", "pf": 1, "arm": "meta", "diff": 7, "mazzo": ["A27"]},
+	"pesante": {"nome": "Combattente Pesante", "carta": "AoH_E13", "pf_c": 6, "pf_extra": 5, "arm": "meta", "diff": 8, "elite": true, "mazzo": ["A28", "A29"]},
+	"infetti": {"nome": "Infetti", "carta": "AoH_E14", "pf": 1, "arm": "meta", "diff": 8, "mazzo": ["A30", "A31"]},
+	"plasmavita": {"nome": "Plasmavita", "carta": "AoH_E15", "pf_c": 4, "pf_extra": 6, "arm": "meta", "diff": 9, "elite": true, "mazzo": ["A32", "A33", "A34"]},
 	"altri": {"nome": "Altri Scavatori", "carta": "AoH_E03", "ambiente": true},
 }
 ## Carte di Attivazione dei Nemici: azioni in ordine. danni: fissi, più metà dei Personaggi se "meta".
@@ -383,6 +399,14 @@ const ATTIVAZIONI := {
 	"A19": [{"att": {"nome": "Colpo", "bers": "sole", "mischia": true, "danni": 2, "perC": true}}, {"muovi": 3, "verso": "sole"}, {"att": {"nome": "Colpo", "bers": "sole", "mischia": true, "danni": 2, "perC": true}}],
 	"A26": [{"muovi": 3, "verso": "vicino", "nome": "Avanzata"}, {"att": {"nome": "Colpo Maldestro", "mischia": true, "bers": "vicino", "danni": 3, "perC": true, "diff_piu": 2}}],
 	"A12": [{"muovi": 3, "verso": "sole", "nome": "Avanzata"}, {"att": {"nome": "Fendente Goffo", "mischia": true, "bers": "sole", "danni": 1}}],
+	"A27": [{"muovi": 3, "verso": "vicino", "nome": "Avanzata"}, {"att": {"nome": "Randellata", "mischia": true, "bers": "vicino", "danni": 2, "perC": true}}],
+	"A28": [{"att": {"nome": "Lancio", "bers": "luna", "danni": 2, "perC": true, "grande": 2}}, {"zuffa": 1, "nome": "Zuffa"}],
+	"A29": [{"muovi": 3, "verso": "sole", "nome": "Avanzata"}, {"zuffa": 1, "nome": "Zuffa"}, {"rinforza": "sgherri", "nome": "Rinforzi"}],
+	"A30": [{"muovi": 1, "verso": "vicino", "nome": "Avanzata"}, {"strillo": 2, "nome": "Strillo"}],
+	"A31": [{"muovi": 2, "verso": "vicino", "nome": "Avanzata"}, {"att": {"nome": "Colpo", "mischia": true, "bers": "vicino", "danni": 1, "perC": true, "terrore": 1}}],
+	"A32": [{"att": {"nome": "Crescita Tumorale", "bers": "luna", "danni": 3, "perC": true, "terrore": 1}}, {"fungo": 1, "nome": "Niente Riposo per i Funghi"}],
+	"A33": [{"spinta_forza": 3, "nome": "Spinta di Forza"}, {"fungo": 1, "nome": "Niente Riposo per i Funghi"}, {"diffusione": 1, "nome": "Diffusione"}],
+	"A34": [{"valuta": 1, "nome": "Valuta la Situazione"}],
 	"H01": [{"att": {"nome": "Sputo Acido", "bers": "sole", "danni": 3, "contro": ["Fuoco", 2]}},
 		{"att": {"nome": "Sputo Acido", "bers": "luna", "danni": 3, "contro": ["Fuoco", 2]}}],
 	"H02": [{"muovi": 6, "verso": "luna", "nome": "Avanzata Improvvisa"},

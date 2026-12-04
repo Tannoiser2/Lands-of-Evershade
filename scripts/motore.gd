@@ -84,6 +84,8 @@ func carica(dati: Dictionary, cod: String) -> void:
 	rng.randomize()
 
 func nota(t: String) -> void:
+	if OS.get_environment("LOE_NOTE") != "":
+		print("> ", t)
 	diario.append(t)
 	if diario.size() > 200:
 		diario.pop_front()

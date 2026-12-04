@@ -1,0 +1,9 @@
+# Foglio 8 «Hideout» (cantina, voce 267) – dati trascritti
+Obiettivo: sconfiggere le due Élite (Heavy Fighter, Lifeshaper). Vittoria 269, sconfitta 271. Bordo speciale Entresol (bordo tratteggiato est-ovest: invalicabile; chi viene Spinto da est a ovest lo attraversa e perde 6 PF). Spazio pericoloso (2 danni) in basso a sinistra rosso. Azione Tussle (carta): FOR o AGI D9 +1 (Athletics, Deception): 1 successo → spingi di 1; X → perdi 2 PF (1 nemico in R1).
+Setup 267: Heavy Fighter (PF 6C+5, armatura C, init 8, Élite, non spingibile; se Lifeshaper sconfitto armatura −2 e mischia +2 danni), Lifeshaper (PF 4C+6, armatura C, init 9, Élite Fiendish, Debolezza Fuoco/Tuono +3, Resistenza Buio −3), Armed Goons C2+2 (PF1, armatura C, init 7), Infected C+... (PF 1, armatura C, init 8; quando sconfitto segnalino nello spazio; chi entra in spazio con segnalino lo sposta nel vuoto più vicino). Iniziativa: C doppi, 1 bianco, 3 neri. Spur (EC02) se C ≥ 4.
+Attivazioni: A27 Goons: Avanza 3 verso PG; Colpo (mischia adiacente, C+2 danni).
+A28 Heavy: Lancio (distanza, bersaglio Luna, C+2, +2 vs Large) ; Zuffa (tutti i PG in R1: spingi 1). A29 Heavy: Avanza 3 verso Sole(PG più vicino?); Zuffa adiacente spinge 1; Rinforzi: C Goons negli spazi cerchio più bassi.
+A30 Infected: Avanza 1; Strillo (tutti PG in R2: FOR o AGI D?, +1 dado Vigilance; 1 successo: ottieni 1 Terrore; X: spinto 1 e 1 Terrore). A31 Infected: Avanza 2; Colpo (C+1 danni e 1 Terrore).
+A32 Lifeshaper: Crescita tumorale (magia, Luna, C+3 danni e 1 Terrore); Niente riposo per i funghi (scarta il segnalino più vicino e crea 1 Infected lì).
+A33: Spinta (bersaglio PG in R3, 2 Terrore, spinge 3; +2 vs Small); Niente riposo; Diffusione (se C ≥ 4 ripeti azione 2).
+A34: Valuta (se nessun segnalino, risolvi la carta successiva; altrimenti azione 2); Esplosione di spore (scarta segnalino più vicino a un PG; tutti i PG in R2 di esso: 5 danni e 1 Terrore).
