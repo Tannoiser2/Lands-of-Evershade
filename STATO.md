@@ -161,3 +161,8 @@ La campagna prosegue dalla fine dell'Atto 1 (voce 85: «Continuate» o «Fermate
 - Font: Cinzel Decorative (titoli), Cinzel Bold (nomi, etichette, numeri), Cardo (testo del libro, cifre lining leggibili).
 - Texture generate da `tools/grafica.py` in `assets/ui/`: pergamena, pietra, cornici a 9 fette, bottoni, icone (PF, Fato, Terrore, Favori, Ferite, Mobilità), divisore, schermata del titolo (Luada e Pozzo Bianco).
 - Schede Personaggio con ritratto e icone; libro su pergamena con scelte numerate (tasti 1-9, Invio/Spazio per l'unica scelta); menu con carte Personaggio; Diario su pergamena.
+
+## Carte in italiano
+- `tools/carte_it.py` + `tools/carte_specs.py`: cancellano il testo inglese dalle carte originali, mantengono le icone e compongono il testo italiano (Cinzel Bold / Cardo). Originali inglesi in `tools/libro/carte_en/`.
+- Fatte: B00–B12, B14–B16, DIV. Da fare: serie C, nemici/ambiente (E, EC), carte ItW_*.
+- Uso: `PYTHONPATH=tools python3 tools/carte_it.py B00 B01 …` poi `godot --headless --path . --import`.
