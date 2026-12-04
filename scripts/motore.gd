@@ -34,7 +34,7 @@ func nuova(indici: Array, seme := 0, avv := "itw") -> void:
 			"arma": "mischia" if b["att"]["FOR"] >= b["att"]["AGI"] else "distanza", "morto": false, "zaino": []})
 		pg.append(b)
 	s = {"voce": 1, "segni": [], "pg": pg, "scheda": 0, "gruppo": "", "pericolo": "", "segnalini": [], "atto": 1, "ora": -1, "finito": false,
-		"giorni": -1, "missioni": [], "offerte": 0, "carte_campo": [], "succ": 0, "avv": avv, "sole": 0, "riposo": 0,
+		"giorni": -1, "dng": -1, "cariche": 0, "missioni": [], "offerte": 0, "carte_campo": [], "succ": 0, "avv": avv, "sole": 0, "riposo": 0,
 		"nome": ", ".join(pg.map(func(p): return p["nome"])), "aggiornata": 0}
 	diario = []
 	scontro = null
@@ -49,8 +49,8 @@ func carica(dati: Dictionary, cod: String) -> void:
 	Dati.usa(str(s.get("avv", "itw")))
 	s["voce"] = int(s["voce"])
 	s["scheda"] = int(s.get("scheda", 0))
-	for k in ["giorni", "offerte", "succ", "atto", "ora"]:
-		s[k] = int(s.get(k, {"giorni": -1, "atto": 1, "ora": -1}.get(k, 0)))
+	for k in ["giorni", "offerte", "succ", "atto", "ora", "dng", "cariche"]:
+		s[k] = int(s.get(k, {"giorni": -1, "atto": 1, "ora": -1, "dng": -1}.get(k, 0)))
 	for k in ["missioni", "carte_campo"]:
 		if not s.has(k):
 			s[k] = []
@@ -415,6 +415,12 @@ func _scelta(opzioni: Array):
 			if rq.has("brill_meno") and brill_totali() >= int(rq["brill_meno"]):
 				attiva = false
 				perche = "servono meno di %d brill in tutto il Gruppo" % int(rq["brill_meno"])
+			if rq.has("cariche_paga") and int(s["cariche"]) < int(rq["cariche_paga"]):
+				attiva = false
+				perche = "serve %d carica della Corazza" % int(rq["cariche_paga"])
+			if rq.has("cariche_max") and int(s["cariche"]) > int(rq["cariche_max"]):
+				attiva = false
+				perche = "servono %d cariche o meno" % int(rq["cariche_max"])
 			if rq.has("segno") and not s["segni"].has(rq["segno"]):
 				attiva = false
 				perche = "richiede %s nel Tracciato della Storia" % rq["segno"]
@@ -502,6 +508,9 @@ func _scelta(opzioni: Array):
 		var i := await chiedi({"tipo": "scelta", "titolo": "Scegliete", "testo": "", "opzioni": ops})
 		nota("Scelta: %s." % opzioni[i]["e"])
 		var pagato: Dictionary = opzioni[i].get("rich", {})
+		if pagato.has("cariche_paga"):
+			s["cariche"] = int(s["cariche"]) - int(pagato["cariche_paga"])
+			nota("Pagate %d carica della Corazza (restano %d)." % [int(pagato["cariche_paga"]), int(s["cariche"])])
 		if pagato.has("paga"):
 			_paga(brill_totali() if str(pagato["paga"]) == "tutto" else _costo(pagato["paga"]))
 		var r = await _passi(opzioni[i]["passi"])
@@ -543,8 +552,12 @@ func _tiro_storia(t: Dictionary):
 			chi = await chiedi({"tipo": "scelta", "titolo": "Chi tira?", "testo": descr, "opzioni": ops})
 		var g: Dictionary = possono[chi]
 		var extra_d := 0
+		if t.has("extra_carica") and int(s["cariche"]) > 0:
+			if await chiedi({"tipo": "scelta", "titolo": "Corazza Recuperata", "testo": "Pagate 1 carica per +%d dadi?" % int(t["extra_carica"]), "opzioni": [{"e": "Sì, pagate 1 carica"}, {"e": "No"}]}) == 0:
+				s["cariche"] = int(s["cariche"]) - 1
+				extra_d += int(t["extra_carica"])
 		if t.has("extra_se_segno") and s["segni"].has(t["extra_se_segno"][0]):
-			extra_d = int(t["extra_se_segno"][1])
+			extra_d += int(t["extra_se_segno"][1])
 		s["ultimo_tiratore"] = g["nome"]
 		var diff_t: int = int(t["diff"])
 		if t.has("diff_se_segno") and s["segni"].has(t["diff_se_segno"][0]):
@@ -799,7 +812,8 @@ func _muovi_nemico():
 
 ## ---------- Atto 2: Foglio 3, Tempo, Missioni, Accampamento, Segreti ----------
 
-const PASSI2 := ["setup109", "allerta", "se_div_min", "se_dado_div", "terrore_se_zero", "terrore_per_oggetto", "limbo", "limbo_azzera", "sunbleached_via", "tempo_imposta", "tempo", "tempo_via", "se_giorni", "se_senza_tempo", "missione", "missione_via", "se_missione", "se_due",
+const DNG_NOMI := ["Basso", "Moderato", "Alto", "Critico"]
+const PASSI2 := ["carica_o_dng", "dng_set", "dng_prog", "dng_riduci", "dng_stress", "cariche", "dng_via", "setup109", "allerta", "se_div_min", "se_dado_div", "terrore_se_zero", "terrore_per_oggetto", "limbo", "limbo_azzera", "sunbleached_via", "tempo_imposta", "tempo", "tempo_via", "se_giorni", "se_senza_tempo", "missione", "missione_via", "se_missione", "se_due",
 	"segnalini_via", "brill", "oggetto_casuale", "perde", "ottieni_carta", "se_ha", "se_piu", "se_luogo", "divinum", "pericolo_dado", "se_pericolo",
 	"campo", "campo_carte", "scontro_scavatori", "gruppo_ripristina", "se_senza_gruppo", "pericolo_zero", "segreto", "segreti", "se_offerte_meno", "offerta", "tiro_div", "tiro_ciascuno", "ferite_divise", "perdi_pf", "cura_ferita",
 	"ora_imposta", "ora", "se_ora", "pista", "brill_succ", "negozio", "vendi", "paga", "dai_oggetto", "se_segnalini_meno", "effetto_senza", "p_se_ha", "perdi_pf_att", "togli_segno", "tmp", "tmp_succ", "perdi_oggetto", "oggetto_unico", "scarta_scelto", "rapido", "dado_mob", "ferita_tiratore", "cunicolo", "cunicolo_vai", "togli_segni", "terrore_senza", "foglio9", "se_oggetto", "se_senza_oggetto", "brill_perdi", "cunicolo_azzera", "manuale_p", "viaggio11", "se_uno", "vola11", "ter12", "servitori_via", "se_sostegno", "se_dado", "gruppo_adiacente", "servitori_raccogli", "se_servitori_qui", "se_servitori_tot", "candele", "servitori_verso", "servitori_muovi", "servitori_ridistribuisci", "servitori_pone", "servitori_in", "segnalini_via_qui", "segnalini_due_se_zero", "se_senza_pericolo", "se_brill_max", "pericoli_sposta", "pericoli", "pericolo_via_qui", "se_pericolo_foglio", "setup14", "sopr_pool", "sopr_pool_chiedi", "sopr_perdi", "vuoto_qui", "se_vuoto_qui", "bordo_apri", "gruppo_oltre", "collisione14", "crolla14", "se_sopr_tot", "div_piu", "fine_avventura", "impresa", "se_impresa"]
@@ -1051,6 +1065,62 @@ func _passo2(p: Dictionary):
 					povero = g
 			povero["brill"] += 1
 		nota("Guadagnate %d brill." % (int(s["succ"]) * int(p["brill_succ"])))
+		aggiornato.emit()
+	elif p.has("dng_set"):
+		s["dng"] = int(p["dng_set"])
+		nota("Segnalino Pericolo: %s." % DNG_NOMI[s["dng"]])
+		aggiornato.emit()
+	elif p.has("carica_o_dng"):
+		if int(s["cariche"]) > 0 and await chiedi({"tipo": "scelta", "titolo": "Dovete pagare", "testo": "Pagate 1 carica della Corazza oppure fate avanzare il Pericolo di 1.", "opzioni": [{"e": "Pagate 1 carica"}, {"e": "Il Pericolo avanza di 1"}]}) == 0:
+			s["cariche"] = int(s["cariche"]) - 1
+			nota("Pagate 1 carica (restano %d)." % int(s["cariche"]))
+		else:
+			await _passi([{"dng_prog": 1}])
+		aggiornato.emit()
+	elif p.has("dng_via"):
+		s["dng"] = -1
+		aggiornato.emit()
+	elif p.has("dng_prog"):
+		if int(s["dng"]) >= 0 and int(s["dng"]) < 3:
+			s["dng"] = int(s["dng"]) + int(p["dng_prog"])
+			nota("Il Pericolo avanza: %s." % DNG_NOMI[min(3, s["dng"])])
+			s["dng"] = min(3, s["dng"])
+		aggiornato.emit()
+	elif p.has("dng_riduci"):
+		s["dng"] = max(0, int(s["dng"]) - int(p["dng_riduci"]))
+		nota("Il Pericolo arretra: %s." % DNG_NOMI[s["dng"]])
+		aggiornato.emit()
+	elif p.has("cariche"):
+		var c: Dictionary = p["cariche"] if p["cariche"] is Dictionary else {"q": int(p["cariche"])}
+		if c.has("imposta"):
+			s["cariche"] = int(c["imposta"])
+		else:
+			s["cariche"] = max(0, int(s["cariche"]) + int(c.get("q", 0)))
+		nota("Cariche della Corazza Recuperata: %d." % int(s["cariche"]))
+		aggiornato.emit()
+	elif p.has("dng_stress"):
+		# inseguitori alle calcagna: a Critico si paga una carica per tornare a Basso (o, se indicato, si subisce il danno)
+		var d: Dictionary = p["dng_stress"]
+		var crit: bool = int(s["dng"]) >= 3
+		var applica := false
+		if crit:
+			if int(s["cariche"]) > 0 and (not d.has("scelta") or await chiedi({"tipo": "scelta", "titolo": "Gli inseguitori sono addosso", "testo": "Pagate 1 carica per tornare a Basso, oppure subite le conseguenze e passate a Moderato?", "opzioni": [{"e": "Pagate 1 carica (Basso)"}, {"e": "Subite le conseguenze (Moderato)"}]}) == 0):
+				s["cariche"] = int(s["cariche"]) - 1
+				s["dng"] = 0
+				nota("Pagate 1 carica: il Pericolo torna a Basso.")
+			else:
+				applica = true
+		elif d.get("altrimenti", false):
+			applica = true
+		if applica:
+			s["dng"] = 1
+			for g in vivi():
+				if d.has("hp"):
+					g["pf"] = max(1, g["pf"] - int(d["hp"]))
+					nota("%s perde %d PF." % [g["nome"], int(d["hp"])])
+				if d.has("ter"):
+					await effetto(g, "terrore", int(d["ter"]))
+			nota("Il Pericolo passa a Moderato.")
 		aggiornato.emit()
 	elif p.has("tempo_imposta"):
 		s["giorni"] = int(p["tempo_imposta"])

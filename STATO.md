@@ -226,3 +226,8 @@ Immagini originali dei Fogli 1-3 in `tools/libro/fogli_aoh/` (1_9, 2_10, 3_11; g
 - Foglio 9 (scheda 109): spazi, Allerta 0–9 (9 → voce 542), Esplora/Riposa. Dati in data/aoh_foglio9.json.
 - Voci 498–640 e 651 in tools/mano_aoh3.py (rigenera data/aoh3.json). Mancano 652–704 (rifugio di Elmonero, Foglio 10), Atto 5, Atto 6.
 - Passi nuovi: mob_max in perdi_pf_att, allerta in tiro_ciascuno, togli_segni.
+
+## Atto 4 fine e Atto 5 (inizio)
+- Voci 651–685: rifugio di Elmonero; Foglio 10 (Officina) SEMPLIFICATO a 3 round di tiri (attacco / ricerca di chiave, appunti, attrezzi), poi riparazione; non è il combattimento tattico con carte.
+- Voci 701–734: fuga con la Corazza. Nuovo stato: Pericolo (Basso/Moderato/Alto/Critico, s["dng"]) e cariche della Corazza (s["cariche"]); passi dng_set/dng_prog/dng_riduci/dng_stress/cariche/carica_o_dng; rich cariche_paga/cariche_max; tiro extra_carica.
+- Mancano: Foglio 11 (Esplorazione, voci 740+ e 745: serve l'immagine), Foglio 12 (Enigma, voce 734→735), voci 735–809, Atto 6.

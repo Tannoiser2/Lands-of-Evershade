@@ -5224,6 +5224,11 @@
 "dai_oggetto": "Corazza Recuperata"
 },
 {
+"cariche": {
+"imposta": 1
+}
+},
+{
 "vai": 677
 }
 ],
@@ -5237,6 +5242,11 @@
 },
 {
 "dai_oggetto": "Corazza Recuperata"
+},
+{
+"cariche": {
+"imposta": 3
+}
 },
 {
 "vai": 677
@@ -5417,6 +5427,1217 @@
 },
 {
 "vai": 10665
+}
+],
+"701": [
+{
+"t": [
+"Finalmente! Sfondate la barricata all’uscita principale del Filone, irrompendo di nuovo nelle strade di Avamposto Pellicano. Vi fermate a riprendere fiato tra nubi di polvere che si posa. Poi capite che i problemi sono lontani dall’essere finiti. L’eco dell’inseguimento cresce nei corridoi del Filone. Pattuglie armate della Gilda degli Scavi corrono verso di voi per le strette vie, con ordini ben chiari: catturare quella preziosa armatura a ogni costo. In alto, due Faderay addestrati volano in cerchio sorvegliando ogni vostra mossa.",
+"Neppure l’arma più potente di Evershade garantisce la vittoria. Potreste sconfiggere una squadra, forse due o tre, ma l’ombra della gigantesca statua di Peliago, che un tempo vi ha salvato la vita, ora trama contro di voi: la corazza perde energia in fretta e a Avamposto Pellicano non c’è un buon accesso alla luce del sole. Fuggire nella natura selvaggia non è un’opzione: la corazza regge una sola persona e non potete sacrificare i vostri alleati. E anche così, le forze della gilda e i mercenari di Elmonero possono semplicemente seguirvi fino al calare della notte, aspettando di colpire quando l’energia della corazza sarà esaurita.",
+"Alzate lo sguardo impotenti verso la statua, con le ali aperte come in un invito. Ricordate la leggenda del dio Peliago che salvò gli altri dèi del Regno Superiore portandoli a terra nel becco.",
+"Poi ricordate: la mappa di Elmonero! Mostrava un ingresso nascosto alla base della statua, che portava a un sistema di tunnel sotterranei fino in mezzo alla natura selvaggia. In quel labirinto sconosciuto potreste seminare gli inseguitori, facendo crollare il passaggio alle vostre spalle e ritardandoli di giorni. Se giocate bene le vostre carte ed emergete abbastanza lontano da Avamposto Pellicano, potreste ancora raggiungere Evershade sani e salvi! Ma prima dovete raggiungere questi corridoi.",
+"Vi mettete a correre."
+]
+},
+{
+"decisione": 1
+},
+{
+"vai": 702
+}
+],
+"702": [
+{
+"dng_stress": {
+"hp": 2,
+"altrimenti": 1
+}
+},
+{
+"se_segno": [
+"R"
+],
+"passi": [
+{
+"vai": 10702
+}
+]
+},
+{
+"se_segno": [
+"S"
+],
+"passi": [
+{
+"t": [
+"Vedendo la vostra esitazione, Caleb grida che non lascerà Nivril da sola. La gilda o gli uomini di Elmonero la troveranno di certo per vendicarsi. Insiste perché passiate per Sottoala Destra a salvarla."
+]
+},
+{
+"vai": 10702
+}
+]
+},
+{
+"t": [
+"La mappa indica che l’ingresso al complesso sotto la statua si trova da qualche parte nel Nido, alla base del piedistallo. Da Sottofilone ci sono due strade per arrivarci. La prima, la più breve, sale per le ripide vie fino a Sottoala Sinistra, dove qualche raggio di sole filtra tra le piume di pietra della statua di Peliago. Ma quei vicoli stretti sono pieni di pattuglie, e dovrete aprirvi la strada combattendo.",
+"La seconda passa per il Bazar del Relitto Solare e Sottoala Destra. È più lunga ma sembra meno sorvegliata.",
+"Infine, il vostro sguardo cade sulle caserme costruite dalla gilda vicino alla miniera per intimidire e controllare i minatori. Distruggerle ostacolerebbe l’inseguimento, ma costerebbe tempo e preziosa energia solare.",
+"Inoltre capite che Caleb, ignaro di ciò che è successo nel Filone, vi aspetta a Sottoala Destra. Fare una deviazione per salvarlo? Una scelta difficile!"
+]
+},
+{
+"vai": 10702
+}
+],
+"10702": [
+{
+"scelta": [
+{
+"e": "(Pagate 1 carica, richiede nessun V) Demolite le caserme – Il Pericolo avanza di 1. FOR o AGI, difficoltà 4, +1 dado: «Corpo a Corpo», «Ingegneria», «Tiro». OK 3: vai a 708.",
+"passi": [
+{
+"dng_prog": 1
+},
+{
+"tiro": {
+"att": [
+"FOR",
+"AGI"
+],
+"diff": 4,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Corpo a Corpo",
+"Ingegneria",
+"Tiro"
+]
+}
+],
+"esiti": [
+{
+"min": 3,
+"passi": [
+{
+"vai": 708
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"ancora": "scelta"
+}
+]
+}
+]
+}
+}
+],
+"rich": {
+"cariche_paga": 1,
+"senza_segno": "V"
+}
+},
+{
+"e": "(Pagate 1 carica) Aprite un varco verso Sottoala Sinistra – Il Pericolo avanza di 1. FOR o AGI, difficoltà 4, +1 dado: «Corpo a Corpo», «Ingegneria», «Tiro».",
+"passi": [
+{
+"dng_prog": 1
+},
+{
+"tiro": {
+"att": [
+"FOR",
+"AGI"
+],
+"diff": 4,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Corpo a Corpo",
+"Ingegneria",
+"Tiro"
+]
+}
+],
+"esiti": [
+{
+"min": "C",
+"passi": [
+{
+"vai": 714
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"ancora": "scelta"
+}
+]
+}
+]
+}
+}
+],
+"rich": {
+"cariche_paga": 1
+}
+},
+{
+"e": "Sgattaiolate oltre le pattuglie verso Sottoala Sinistra – Il Pericolo avanza di 1. CAR o AGI, difficoltà 8, +1 dado: «Cittadino», «Orientamento», «Furtività».",
+"passi": [
+{
+"dng_prog": 1
+},
+{
+"tiro": {
+"att": [
+"CAR",
+"AGI"
+],
+"diff": 8,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Cittadino",
+"Orientamento",
+"Furtività"
+]
+}
+],
+"esiti": [
+{
+"min": "C",
+"passi": [
+{
+"vai": 714
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"ancora": "scelta"
+}
+]
+}
+]
+}
+}
+]
+},
+{
+"e": "Correte verso il Bazar del Relitto Solare – Questa strada verso il piedistallo passa per Sottoala Destra.",
+"passi": [
+{
+"vai": 719
+}
+]
+}
+]
+}
+],
+"703": [
+{
+"dng_stress": {
+"hp": 2,
+"altrimenti": 1
+}
+},
+{
+"t": [
+"Vi prendete un momento prezioso per prendere i piccoli e portarli al sicuro. Nel caos nessuno se ne accorge, ma almeno vi sentite un po’ meno in colpa per il disastro causato ad Avamposto Pellicano.",
+"Ogni Personaggio ottiene 1 Fato."
+]
+},
+{
+"effetto": "fato",
+"q": 1
+},
+{
+"vai": 10703
+}
+],
+"10703": [
+{
+"scelta": [
+{
+"e": "(Pagate 1 carica) Scalate il muro che porta al Nido – FOR o AGI, difficoltà 10, +1 dado: «Orientamento», «Sotterfugio», «Selvaggio».",
+"passi": [
+{
+"tiro": {
+"att": [
+"FOR",
+"AGI"
+],
+"diff": 10,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Orientamento",
+"Sotterfugio",
+"Selvaggio"
+]
+}
+],
+"esiti": [
+{
+"min": "C",
+"passi": [
+{
+"vai": 730
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"ancora": "scelta"
+}
+]
+}
+]
+}
+}
+],
+"rich": {
+"cariche_paga": 1
+}
+},
+{
+"e": "Correte verso Sottoala Destra",
+"passi": [
+{
+"vai": 720
+}
+]
+}
+]
+}
+],
+"704": [
+{
+"dng_stress": {
+"hp": 2,
+"altrimenti": 1
+}
+},
+{
+"t": [
+"La Casa della Gilda crolla sotto i vostri colpi. Sperate che questo colpo faccia sì che la gilda non si riprenda mai più…",
+"Segnate U nel Tracciato della Storia."
+]
+},
+{
+"segna": "U"
+},
+{
+"vai": 10704
+}
+],
+"10704": [
+{
+"scelta": [
+{
+"e": "(Pagate 1 carica) Abbattete le case che ostruiscono l’ingresso – FOR o AGI, difficoltà 4, +2 dadi: pagate 1 carica; +1 dado: «Corpo a Corpo», «Ingegneria», «Tiro».",
+"passi": [
+{
+"tiro": {
+"att": [
+"FOR",
+"AGI"
+],
+"diff": 4,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Corpo a Corpo",
+"Ingegneria",
+"Tiro"
+]
+}
+],
+"esiti": [
+{
+"min": 3,
+"passi": [
+{
+"vai": 733
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"ancora": "scelta"
+}
+]
+}
+],
+"extra_carica": 2
+}
+}
+],
+"rich": {
+"cariche_paga": 1
+}
+},
+{
+"e": "Cercate l’ingresso – INT, difficoltà 9, +1 dado: «Arcano», «Piccolo», «Sotterraneo», «Vigilanza».",
+"passi": [
+{
+"tiro": {
+"att": [
+"INT"
+],
+"diff": 9,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Arcano",
+"Piccolo",
+"Sotterraneo",
+"Vigilanza"
+]
+}
+],
+"esiti": [
+{
+"min": "C",
+"passi": [
+{
+"vai": 733
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"dng_prog": 1
+},
+{
+"ancora": "scelta"
+}
+]
+}
+]
+}
+}
+]
+}
+]
+}
+],
+"705": [
+{
+"t": [
+"Il più grande potere di Evershade è ora nelle vostre mani! L’eco del vostro primo passo tonante risuona ancora nei corridoi del Filone.",
+"Gli uomini di Elmonero chiaramente non vogliono affrontarvi ora. Si sparpagliano come scarafaggi nonostante le furiose urla dei comandanti.",
+"Dovete approfittare di questo caos. Nella vostra mente prende forma un piano. Elmonero voleva usare il potere della corazza per aprirsi la strada in nuovi corridoi. Voi potete usarla per fuggire in sicurezza da questo rifugio, e dal Filone tutto.",
+"Correndo nei tunnel del rifugio, notate il ramo del laboratorio dove si producevano i Sacchi di Pelle. Vi chiedete se valga la pena rischiare una deviazione. Dopotutto avete poco tempo e la corazza ha poca energia. Quando la luce del sole sarà drenata dal metallo, diventerà un inutile mucchio di rottami pesanti.",
+"Mettete il segnalino Pericolo nel Tracciato della Storia. Impostatelo su Basso."
+]
+},
+{
+"dng_set": 0
+},
+{
+"scelta": [
+{
+"e": "(Pagate 1 carica) Sparate un raggio d’energia concentrata nel laboratorio – Il Pericolo avanza di 1.",
+"passi": [
+{
+"dng_prog": 1
+},
+{
+"vai": 707
+}
+],
+"rich": {
+"cariche_paga": 1
+}
+},
+{
+"e": "Demolite il laboratorio a colpi e calci – Il Pericolo avanza di 1. FOR o AGI, difficoltà 10, +1 dado: «Corpo a Corpo», «Ingegneria», «Tiro». OK 2: vai a 707.",
+"passi": [
+{
+"dng_prog": 1
+},
+{
+"tiro": {
+"att": [
+"FOR",
+"AGI"
+],
+"diff": 10,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Corpo a Corpo",
+"Ingegneria",
+"Tiro"
+]
+}
+],
+"esiti": [
+{
+"min": 2,
+"passi": [
+{
+"vai": 707
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"ancora": "scelta"
+}
+]
+}
+]
+}
+}
+]
+},
+{
+"e": "Aprite un varco nella parete per una scorciatoia – Usando la vostra conoscenza del Filone e la potenza della corazza raggiungete una delle camere superiori. Mettete il Gruppo nella Stanza Semicircolare del Foglio 11.",
+"passi": [
+{
+"vai": 745
+}
+],
+"rich": {
+"segno": "H"
+}
+},
+{
+"e": "Continuate a correre verso la superficie",
+"passi": [
+{
+"vai": 710
+}
+]
+}
+]
+}
+],
+"707": [
+{
+"t": [
+"Con cupa soddisfazione scatenate tutta la potenza della Corazza di Brillanza sul laboratorio, distruggendo tutte le attrezzature, gli appunti e i reagenti. Esaminando le macerie concludete che ricostruire richiederà un’enorme quantità di tempo e risorse. Segnate M nel Tracciato della Storia.",
+"Il Personaggio con la Corazza Recuperata ottiene 1 Fato."
+]
+},
+{
+"segna": "M"
+},
+{
+"effetto": "fato",
+"q": 1
+},
+{
+"vai": 710
+}
+],
+"708": [
+{
+"t": [
+"Con cupa soddisfazione volgete tutta la potenza della Corazza di Brillanza contro la torre di guardia, riducendola in macerie. Alcuni cittadini e minatori esultano vedendo la distruzione. Segnate V nel Tracciato della Storia."
+]
+},
+{
+"segna": "V"
+},
+{
+"vai": 702
+}
+],
+"710": [
+{
+"t": [
+"Con la potenza della corazza sfondate il rifugio di Drughan e tornate nei familiari corridoi del Filone. Questa volta nessuna porta, parete o baratro vi fermerà, almeno finché l’energia della corazza non sarà esaurita…",
+"Mettete il Foglio 11 nel Tracciato della Storia. Mettete il modello del Gruppo nello spazio Incrocio del Foglio 11."
+]
+},
+{
+"vai": 740
+}
+],
+"714": [
+{
+"t": [
+"Raggiungete finalmente Sottoala Sinistra. Raggi di sole cadono su spessi tetti bianchi simili a bunker: sono i punti perfetti per ricaricare la corazza. Purtroppo ci vorrà tempo e diventerete facili bersagli per gli inseguitori e i loro missili…"
+]
+},
+{
+"scelta": [
+{
+"e": "(Richiede al massimo 3 cariche) Ricaricate la corazza – Il Pericolo avanza di 1. Portate le cariche a 3. Il Personaggio con la Corazza subisce 6 danni, ridotti dalla sua AGI.",
+"passi": [
+{
+"dng_prog": 1
+},
+{
+"cariche": {
+"imposta": 3
+}
+},
+{
+"perdi_pf_att": 6,
+"meno": "AGI"
+},
+{
+"vai": 730
+}
+],
+"rich": {
+"cariche_max": 3
+}
+},
+{
+"e": "Spingetevi verso il Nido",
+"passi": [
+{
+"vai": 730
+}
+]
+}
+]
+}
+],
+"719": [
+{
+"t": [
+"Mentre irrompete nel Bazar del Relitto Solare, venditori e mercanti impacchettano freneticamente le bancarelle. Chi fugge dal mercato si scontra con le guardie che vi accorrono.",
+"Nel caos avete la possibilità di attraversare di corsa fino a Sottoala Destra senza combattere.",
+"C’è anche una parete quasi verticale che separa il Bazar dal Nido. Di norma è insuperabile, ma con i potenti attuatori della corazza potete salire direttamente al livello successivo.",
+"Mentre cercate di scegliere in fretta, notate un’altra cosa: una bambina piange nella folla in preda al panico, spintonata da persone e guardie. Sta per essere calpestata!"
+]
+},
+{
+"scelta": [
+{
+"e": "(Pagate 1 carica) Scalate il muro che porta al Nido – FOR o AGI, difficoltà 10, +1 dado: «Orientamento», «Sotterfugio», «Selvaggio». OK 3: vai a 730.",
+"passi": [
+{
+"tiro": {
+"att": [
+"FOR",
+"AGI"
+],
+"diff": 10,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Orientamento",
+"Sotterfugio",
+"Selvaggio"
+]
+}
+],
+"esiti": [
+{
+"min": 3,
+"passi": [
+{
+"vai": 730
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"ancora": "scelta"
+}
+]
+}
+]
+}
+}
+],
+"rich": {
+"cariche_paga": 1
+}
+},
+{
+"e": "Salvate la bambina – Il Pericolo avanza di 1.",
+"passi": [
+{
+"dng_prog": 1
+},
+{
+"vai": 703
+}
+]
+},
+{
+"e": "Correte verso Sottoala Destra",
+"passi": [
+{
+"vai": 720
+}
+]
+}
+]
+}
+],
+"720": [
+{
+"dng_stress": {
+"hp": 2,
+"altrimenti": 1
+}
+},
+{
+"t": [
+"Vi lanciate nelle strette vie di Sottoala Destra. Qui è più calmo: gran parte del rumore e del caos è rimasta indietro. A quest’ora il sole tocca un solo punto di questo quartiere: una torre alta e massiccia. Salire fino a quella piccola chiazza di luce non sarà facile e richiederà di certo tempo.",
+"L’alternativa è una larga strada verso il Nido, dove la mappa di Elmonero indica l’ingresso ai tunnel."
+]
+},
+{
+"se_segno": [
+"R"
+],
+"passi": [
+{
+"vai": 10720
+}
+]
+},
+{
+"se_segno": [
+"S"
+],
+"passi": [
+{
+"vai": 726
+}
+]
+},
+{
+"t": [
+"Da qualche parte lì vicino Caleb vi aspetta ancora, ignaro di ciò che è successo nel Filone."
+]
+},
+{
+"vai": 10720
+}
+],
+"10720": [
+{
+"scelta": [
+{
+"e": "Fate una deviazione per prendere Caleb e Nivril – Non sarebbero al sicuro qui: è meglio che vengano con voi. Il Pericolo avanza di 1.",
+"passi": [
+{
+"dng_prog": 1
+},
+{
+"vai": 728
+}
+],
+"rich": {
+"senza_segno": "R"
+}
+},
+{
+"e": "(Richiede al massimo 3 cariche) Salite in cima alla torre e ricaricate la corazza – AGI o INT, difficoltà 10, +1 dado: «Orientamento», «Sotterfugio», «Selvaggio». OK 3: portate le cariche a 3. Se fallite cadete: Ferita e pagate 1 carica oppure il Pericolo avanza di 1.",
+"passi": [
+{
+"tiro": {
+"att": [
+"AGI",
+"INT"
+],
+"diff": 10,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Orientamento",
+"Sotterfugio",
+"Selvaggio"
+]
+}
+],
+"esiti": [
+{
+"min": 3,
+"passi": [
+{
+"cariche": {
+"imposta": 3
+}
+},
+{
+"ancora": "scelta"
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"effetto": "ferita",
+"q": 1
+},
+{
+"carica_o_dng": 1
+},
+{
+"ancora": "scelta"
+}
+]
+}
+]
+}
+}
+],
+"rich": {
+"cariche_max": 3
+}
+},
+{
+"e": "Correte verso il Nido",
+"passi": [
+{
+"vai": 730
+}
+]
+}
+]
+}
+],
+"726": [
+{
+"t": [
+"Caleb non resiste oltre. Vedendo di essere vicino a casa, dove Nivril è sola e indifesa, corre via per salvarla. Mandate giù un’imprecazione. La loro casa è lontana dalla via più breve verso il Nido. Raggiungerla richiederà del tempo."
+]
+},
+{
+"scelta": [
+{
+"e": "Lasciate andare Caleb e dirigetevi verso il Nido da soli – Da solo rischia di farsi ammazzare. Segnate R nel Tracciato della Storia.",
+"passi": [
+{
+"segna": "R"
+},
+{
+"vai": 730
+}
+]
+},
+{
+"e": "Seguite Caleb e aiutatelo a prendere Nivril – Il Pericolo avanza di 1.",
+"passi": [
+{
+"dng_prog": 1
+},
+{
+"vai": 728
+}
+]
+}
+]
+}
+],
+"728": [
+{
+"se_segno": [
+"L"
+],
+"passi": [
+{
+"vai": 729
+}
+],
+"non": 1
+},
+{
+"t": [
+"Nivril è sconvolta all’idea di lasciare la casa che hanno costruito insieme con tanta fatica. Sentite che non vi perdonerà facilmente di aver causato tanti disordini in città poco dopo il loro insediamento. Ma capiscono entrambi il pericolo di restare ad Avamposto Pellicano dopo tutto quello che è successo. Senza di voi, gilda e mercenari si vendicheranno di certo su chiunque vi abbia aiutato.",
+"Segnate T nel Tracciato della Storia."
+]
+},
+{
+"segna": "T"
+},
+{
+"scelta": [
+{
+"e": "Salite in cima alla torre e ricaricate la corazza – AGI o INT, difficoltà 4, +1 dado: «Orientamento», «Sotterfugio», «Selvaggio». OK 3: +2 cariche; OK 2: +1 carica. Se fallite cadete: Ferita, e pagate 1 carica oppure il Pericolo avanza di 1.",
+"passi": [
+{
+"tiro": {
+"att": [
+"AGI",
+"INT"
+],
+"diff": 4,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Orientamento",
+"Sotterfugio",
+"Selvaggio"
+]
+}
+],
+"esiti": [
+{
+"min": 3,
+"passi": [
+{
+"cariche": 2
+},
+{
+"vai": 730
+}
+]
+},
+{
+"min": 2,
+"passi": [
+{
+"cariche": 1
+},
+{
+"vai": 730
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"effetto": "ferita",
+"q": 1
+},
+{
+"carica_o_dng": 1
+},
+{
+"vai": 730
+}
+]
+}
+]
+}
+}
+]
+},
+{
+"e": "Correte verso il Nido",
+"passi": [
+{
+"vai": 730
+}
+]
+}
+]
+}
+],
+"729": [
+{
+"t": [
+"Con vostra e di Caleb sorpresa, Nivril rifiuta di partire con voi. Caleb cerca di convincerla del pericolo di restare ad Avamposto Pellicano dopo tutto quello che è successo. Ma lei sente che non sono abbastanza vicini perché lasci la sua casa e tutta la sua vita per lui…",
+"Con il cuore spezzato, Caleb continua la fuga con voi."
+]
+},
+{
+"scelta": [
+{
+"e": "Salite in cima alla torre e ricaricate la corazza – AGI o INT, difficoltà 4, +1 dado: «Orientamento», «Sotterfugio», «Selvaggio». OK 3: +2 cariche; OK 2: +1 carica. Se fallite cadete: Ferita, e pagate 1 carica oppure il Pericolo avanza di 1.",
+"passi": [
+{
+"tiro": {
+"att": [
+"AGI",
+"INT"
+],
+"diff": 4,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Orientamento",
+"Sotterfugio",
+"Selvaggio"
+]
+}
+],
+"esiti": [
+{
+"min": 3,
+"passi": [
+{
+"cariche": 2
+},
+{
+"vai": 730
+}
+]
+},
+{
+"min": 2,
+"passi": [
+{
+"cariche": 1
+},
+{
+"vai": 730
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"effetto": "ferita",
+"q": 1
+},
+{
+"carica_o_dng": 1
+},
+{
+"vai": 730
+}
+]
+}
+]
+}
+}
+]
+},
+{
+"e": "Correte verso il Nido",
+"passi": [
+{
+"vai": 730
+}
+]
+}
+]
+}
+],
+"730": [
+{
+"dng_stress": {
+"hp": 3,
+"scelta": 1
+}
+},
+{
+"t": [
+"Arrivate alle piazze ben curate del Nido. Eleganti lastre di pietra si spezzano come gusci d’uovo sotto il peso della corazza. Controllate nervosi la mappa, che suggerisce di cercare un ingresso in un luogo dove case di lusso si aggrappano a un piedistallo. Orientarsi negli interni con la corazza ingombrante non sarà facile, a meno di sfondare semplicemente le pareti.",
+"Date un’occhiata alla sede della Gilda degli Scavi. Considerando ciò che avete visto nel laboratorio di Elmonero, che probabilmente avviene con il silenzioso consenso della gilda, siete tentati di vendicarvi su questa organizzazione."
+]
+},
+{
+"scelta": [
+{
+"e": "(Pagate 1 carica, richiede nessun U) Demolite la Casa della Gilda – Il Pericolo avanza di 1. FOR o AGI, difficoltà 4, +1 dado: «Corpo a Corpo», «Ingegneria», «Tiro». OK 3: vai a 704.",
+"passi": [
+{
+"dng_prog": 1
+},
+{
+"tiro": {
+"att": [
+"FOR",
+"AGI"
+],
+"diff": 4,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Corpo a Corpo",
+"Ingegneria",
+"Tiro"
+]
+}
+],
+"esiti": [
+{
+"min": 3,
+"passi": [
+{
+"vai": 704
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"ancora": "scelta"
+}
+]
+}
+]
+}
+}
+],
+"rich": {
+"cariche_paga": 1,
+"senza_segno": "U"
+}
+},
+{
+"e": "(Pagate 1 carica) Abbattete le case che ostruiscono l’ingresso – FOR o AGI, difficoltà 4, +2 dadi: pagate 1 carica; +1 dado: «Corpo a Corpo», «Ingegneria», «Tiro».",
+"passi": [
+{
+"tiro": {
+"att": [
+"FOR",
+"AGI"
+],
+"diff": 4,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Corpo a Corpo",
+"Ingegneria",
+"Tiro"
+]
+}
+],
+"esiti": [
+{
+"min": 3,
+"passi": [
+{
+"vai": 733
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"ancora": "scelta"
+}
+]
+}
+],
+"extra_carica": 2
+}
+}
+],
+"rich": {
+"cariche_paga": 1
+}
+},
+{
+"e": "Cercate l’ingresso – INT, difficoltà 9, +1 dado: «Arcano», «Piccolo», «Sotterraneo», «Vigilanza».",
+"passi": [
+{
+"tiro": {
+"att": [
+"INT"
+],
+"diff": 9,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Arcano",
+"Piccolo",
+"Sotterraneo",
+"Vigilanza"
+]
+}
+],
+"esiti": [
+{
+"min": "C",
+"passi": [
+{
+"vai": 733
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"dng_prog": 1
+},
+{
+"ancora": "scelta"
+}
+]
+}
+]
+}
+}
+]
+}
+]
+}
+],
+"733": [
+{
+"dng_stress": {
+"hp": 2,
+"scelta": 1
+}
+},
+{
+"t": [
+"Nel seminterrato di una casa trovate finalmente ciò che cercavate: una crepa nella base della statua, probabilmente formata quando è caduta a terra.",
+"Vi infilate dentro e tutto cambia. Invece di un’abitazione di Avamposto Pellicano vi trovate in uno dei corridoi del Regno Superiore: simili a quelli del Filone, ma molto meglio conservati. Non è vuoto: vedete tracce di una spedizione precedente, tra cui ossa umane tra servitori frantumati da armi umane.",
+"Scrutate con cautela nell’oscurità del corridoio, chiedendovi quanti altri possano esserci. Intanto i rumori dell’inseguimento si avvicinano all’ingresso. Capite che potreste sigillare il corridoio per rallentare gli inseguitori, ma costerebbe preziosa energia della corazza, e sospettate che in questo complesso sotterraneo non ci saranno molte occasioni di ricarica."
+]
+},
+{
+"scelta": [
+{
+"e": "(Pagate 1 carica) Fate crollare l’ingresso del complesso – Il Pericolo arretra di 2.",
+"passi": [
+{
+"dng_riduci": 2
+},
+{
+"vai": 734
+}
+],
+"rich": {
+"cariche_paga": 1
+}
+},
+{
+"e": "Proseguite lungo i corridoi",
+"passi": [
+{
+"vai": 734
+}
+]
+}
+]
 }
 ]
 }
