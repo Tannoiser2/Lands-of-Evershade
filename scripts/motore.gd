@@ -206,7 +206,7 @@ func _voce(n: int):
 			nota("Questa parte dell'Atto 3 non è ancora disponibile: si torna alle Azioni del Foglio 5.")
 			return -5
 		nota("Voce %d non presente in questo Atto." % n)
-		if int(s.get("scheda", 0)) in [11, 12, 101]:
+		if int(s.get("scheda", 0)) in [11, 12, 101, 102]:
 			return -int(s["scheda"])
 		return null
 	nota("Voce %d" % n)
@@ -217,7 +217,7 @@ func _voce(n: int):
 		return -int(r["foglio"])
 	if r is Dictionary and r.has("fine"):
 		return null
-	if int(s.get("scheda", 0)) in [3, 5, 11, 12, 14, 101]:
+	if int(s.get("scheda", 0)) in [3, 5, 11, 12, 14, 101, 102]:
 		# una voce senza seguito sul Foglio 3: si torna alle Azioni del Foglio
 		buchi.append(n)
 		return -int(s["scheda"])
@@ -242,10 +242,13 @@ func _passo(p: Dictionary):
 		return await _fine_atto(int(p["fine_atto"]), int(p.get("vai", 0)))
 	elif p.has("fine") and p.size() == 1:
 		return p
+	elif p.has("se_traccia_min"):
+		if int(s.get("traccia", 1)) >= int(p["se_traccia_min"][0]):
+			return await _passi(p["se_traccia_min"][1])
 	elif p.has("se_segni_min"):
 		if s["segni"].size() >= int(p["se_segni_min"][0]):
 			return await _passi(p["se_segni_min"][1])
-	elif p.has("sole") or p.has("sole_zero") or p.has("ombre_riduci") or p.has("setup101") or p.has("memoria_tutti"):
+	elif p.has("sole") or p.has("sole_zero") or p.has("ombre_riduci") or p.has("setup101") or p.has("setup102") or p.has("scavatori") or p.has("nome102") or p.has("memoria_tutti"):
 		return await _passo_aoh(p)
 	elif _passo2_conosce(p):
 		return await _passo2(p)
@@ -1495,6 +1498,8 @@ func _pericolo_dado() -> void:
 func _azione_foglio(n: int):
 	if n == 101:
 		return await _azione_foglio101()
+	if n == 102:
+		return await _azione_foglio102()
 	if n == 5:
 		return await _azione_foglio5()
 	if n == 8:
@@ -2283,6 +2288,20 @@ func _passo_aoh(p: Dictionary) -> Variant:
 			return {"vai": 10}
 	elif p.has("ombre_riduci"):
 		_ombre_riduci()
+	elif p.has("setup102"):
+		s["scheda"] = 102
+		s["gruppo"] = Dati.NOMI102["220"]
+		s["missioni"] = [Dati.NOMI102["130"], Dati.NOMI102["190"]]
+		s["segnalini"] = []
+		s["pericolo"] = Dati.NOMI102["80"]
+		s["traccia"] = 1
+		nota("Foglio 2: la caverna. Gli Scavatori sono sul Pendio Est.")
+		aggiornato.emit()
+	elif p.has("scavatori"):
+		for k in int(p["scavatori"]):
+			var r = _scavatori_muovi()
+			if r != null:
+				return {"vai": int(r)}
 	elif p.has("memoria_tutti"):
 		# tutti i ricordi A-F tornano segnati (voce 4-8: si ricominciano a smarrire)
 		for x in ["A", "B", "C", "D", "E", "F"]:
@@ -2380,3 +2399,80 @@ func _gruppo_ha_chiavi_di(g: Dictionary) -> bool:
 		if g["chiavi"].has(c):
 			return true
 	return false
+
+
+## Foglio 2 «Caverna»: gli Scavatori percorrono in senso orario l'anello dei triangoli 1-8.
+## Restituisce null, 59 (incontro con il Gruppo) o 71 (traccia già all'ultima casella: sciame).
+func _scavatori_muovi() -> Variant:
+	if str(s.get("pericolo", "")) == "":
+		return null
+	var anello: Array = Dati.ANELLO102
+	var tr: int = clampi(int(s.get("traccia", 1)), 1, 4)
+	var passi := 1
+	if tr == 2:
+		passi = rng.randi_range(1, 2)
+	elif tr == 3:
+		passi = rng.randi_range(1, 3)
+	elif tr == 4:
+		passi = rng.randi_range(1, 4)
+	for k in passi:
+		var idx: int = anello.find(s["pericolo"])
+		if idx < 0:
+			return null
+		var nuovo: int = (idx + 1) % anello.size()
+		if nuovo == 0:
+			if int(s.get("traccia", 1)) >= 4:
+				s["gruppo"] = ""
+				nota("Gli Scavatori completano il giro con la traccia all'ultima casella: uno sciame vi assale!")
+				aggiornato.emit()
+				return 71
+			s["traccia"] = int(s.get("traccia", 1)) + 1
+			nota("Gli Scavatori avanzano nella loro traccia: %d/4." % int(s["traccia"]))
+		s["pericolo"] = anello[nuovo]
+		nota("Gli Scavatori si muovono in: %s." % anello[nuovo])
+		aggiornato.emit()
+		if s["pericolo"] == s["gruppo"]:
+			return 59
+	return null
+
+## Foglio 2: Muovi (1 spazio, 2 con Luce o Sotterraneo), Aspetta, Esplora.
+func _azione_foglio102():
+	while true:
+		var qui: String = s["gruppo"]
+		var l: Dictionary = Dati.LUOGHI102.get(qui, {})
+		var ops := []
+		var cod := ["muovi", "aspetta"]
+		var veloce := vivi().any(func(x): return x["chiavi"].has("Luce") or x["chiavi"].has("Sotterraneo"))
+		ops.append({"e": "Muovi: il Gruppo avanza di %d spazio/i, poi si muovono gli Scavatori" % (2 if veloce else 1)})
+		ops.append({"e": "Aspetta: si muovono gli Scavatori"})
+		if int(l.get("v", 0)) > 0:
+			ops.append({"e": "Esplora: leggete la voce %d" % int(l["v"])})
+			cod.append("esplora")
+		var i := await chiedi({"tipo": "scelta", "titolo": "Caverna", "testo": "Siete in: %s. Scavatori in: %s (traccia %d/4)." % [qui, s["pericolo"], int(s.get("traccia", 1))], "opzioni": ops})
+		var a: String = cod[i]
+		if a == "esplora":
+			nota("Azione: Esplora %s." % qui)
+			return int(l["v"])
+		if a == "muovi":
+			var n_passi: int = 2 if veloce else 1
+			for k in n_passi:
+				var vic: Array = Dati.vicini(s["gruppo"], 102)
+				var ops2 := []
+				for v in vic:
+					ops2.append({"e": str(v) + (" (Scavatori)" if s["pericolo"] == v else ""), "luogo": v})
+				if k > 0:
+					ops2.append({"e": "Fermatevi qui"})
+				var j := await chiedi({"tipo": "casella", "titolo": "Muovi", "testo": "Toccate lo spazio di arrivo.", "opzioni": ops2})
+				if j >= vic.size():
+					break
+				s["gruppo"] = vic[j]
+				nota("Il Gruppo si muove in %s." % vic[j])
+				aggiornato.emit()
+				if s["pericolo"] == s["gruppo"]:
+					return 59
+		else:
+			nota("Azione: Aspetta.")
+		var r = _scavatori_muovi()
+		if r != null:
+			return int(r)
+	return null

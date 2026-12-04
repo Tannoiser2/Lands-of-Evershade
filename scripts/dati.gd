@@ -9,6 +9,10 @@ var LUOGHI101 := {}
 var ADIACENZE101 := []
 var PARTENZA101 := ""
 var META101 := ""
+var LUOGHI102 := {}
+var ADIACENZE102 := []
+var ANELLO102 := []
+var NOMI102 := {}
 
 const COLORI := [Color("3f8fd6"), Color("c9503c"), Color("4fa862"), Color("c9a53c"), Color("9a62c9")]
 
@@ -433,6 +437,16 @@ func _ready() -> void:
 			ADIACENZE101 = jf["adiacenze"]
 			PARTENZA101 = jf["partenza"]
 			META101 = jf["meta"]
+	var f2 := FileAccess.open("res://data/aoh_foglio2.json", FileAccess.READ)
+	if f2:
+		var j2 = JSON.parse_string(f2.get_as_text())
+		if j2 is Dictionary:
+			for k in j2["luoghi"]:
+				var l2: Dictionary = j2["luoghi"][k]
+				LUOGHI102[k] = {"p": Vector2(float(l2["x"]), float(l2["y"])), "v": int(l2["voce"]), "anello": int(l2["anello"]), "s": ""}
+			ADIACENZE102 = j2["adiacenze"]
+			ANELLO102 = j2["anello"]
+			NOMI102 = j2["nomi"]
 	var fs := FileAccess.open("res://data/segreti.json", FileAccess.READ)
 	if fs:
 		var js = JSON.parse_string(fs.get_as_text())
@@ -446,6 +460,8 @@ func usa(avv: String) -> void:
 func luoghi(scheda: int) -> Dictionary:
 	if scheda == 101:
 		return LUOGHI101
+	if scheda == 102:
+		return LUOGHI102
 	if scheda == 14:
 		return LUOGHI14
 	if scheda == 12:
@@ -463,7 +479,7 @@ func griglia(scheda: int) -> Dictionary:
 
 func vicini(luogo: String, scheda := 1) -> Array:
 	var out := []
-	for a in (ADIACENZE101 if scheda == 101 else ADIACENZE14 if scheda == 14 else ADIACENZE12 if scheda == 12 else ADIACENZE11 if scheda == 11 else ADIACENZE8 if scheda == 8 else (ADIACENZE5 if scheda == 5 else (ADIACENZE3 if scheda == 3 else ADIACENZE))):
+	for a in (ADIACENZE102 if scheda == 102 else ADIACENZE101 if scheda == 101 else ADIACENZE14 if scheda == 14 else ADIACENZE12 if scheda == 12 else ADIACENZE11 if scheda == 11 else ADIACENZE8 if scheda == 8 else (ADIACENZE5 if scheda == 5 else (ADIACENZE3 if scheda == 3 else ADIACENZE))):
 		if a[0] == luogo:
 			out.append(a[1])
 		elif a[1] == luogo:

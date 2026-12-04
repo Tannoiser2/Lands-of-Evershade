@@ -956,14 +956,1613 @@
 "vai": 99
 }
 ],
-"99": [
+"48": [
 {
 "t": [
-"La caverna degli scavatori (Foglio 2) non è ancora disponibile in questa versione: la campagna si ferma qui."
+"Gli scavatori si avvicinano, girandovi attorno e ringhiando, ma mantengono le distanze. Dopo alcuni istanti di tensione se ne vanno. Capite che non volevano avvicinarsi al carrello da miniera accanto a cui vi trovate: devono nutrire qualche rancore verso di essi."
+]
+},
+{
+"scavatori": 1
+},
+{
+"foglio": 102
+}
+],
+"59": [
+{
+"t": [
+"Gli scavatori si sono avvicinati in modo pericoloso."
+]
+},
+{
+"se_segno": [
+"G"
+],
+"passi": [
+{
+"vai": 76
+}
+]
+},
+{
+"se_traccia_min": [
+3,
+[
+{
+"vai": 71
+}
+]
+]
+},
+{
+"se_segnalino": "qui",
+"vai": 48
+},
+{
+"t": []
+},
+{
+"scelta": [
+{
+"e": "Avvicinatevi e accarezzateli",
+"passi": [
+{
+"vai": 68
+}
+]
+},
+{
+"e": "Attaccateli – Avete la sensazione che prima o poi si getteranno su di voi. Forse è meglio colpire per primi.",
+"passi": [
+{
+"vai": 71
+}
+]
+},
+{
+"e": "Cercate di capire perché non attaccano",
+"passi": [
+{
+"vai": 73
+}
+],
+"rich": {
+"chiavi": [
+"Addestrare Animali"
+]
+}
+},
+{
+"e": "Andate via senza disturbarli – Ogni Personaggio guadagna 1 Terrore. Muovete gli Scavatori.",
+"passi": [
+{
+"effetto": "terrore",
+"q": 1
+},
+{
+"scavatori": 1
+},
+{
+"foglio": 102
+}
+]
+}
+]
+}
+],
+"64": [
+{
+"t": [
+"Seguite il tunnel e presto notate un pallido bagliore in fondo al corridoio. Uscendo sulle Fadelands, siete accolti dalla luce soffusa delle stelle. Per un istante la vertigine vi sopraffà: la vita a Evershade ha fatto sembrare l’infinita profondità del cielo notturno ardua e terrificante.",
+"Quando la lucidità torna, capite di trovarvi davanti all’antico ingresso della miniera. L’orizzonte a est si sta già schiarendo. Non potete farvi sorprendere dall’alba allo scoperto nella landa. Perciò cominciate a costeggiare la montagna in cerca di riparo. Per fortuna sentite presto delle voci. Seguendole raggiungete uno stretto canyon dove è accampata una piccola carovana. Diversi membri discutono accanto a un vecchio pozzo, con una corda che penzola nelle sue profondità. Animali assetati li osservano. Dal contesto capite che aspettavano che qualcuno scendesse ad agganciare barili d’acqua e funghi di caverna, ma il volontario è stato divorato dagli scavatori. È lo stesso pozzo che avevate notato in un angolo della caverna poco fa.",
+"La discussione si accende, finché una ragazza dai capelli bianchi, con trecce intrecciate di fili di brillanza, interviene. Si chiama Nivril. Spiega che litigare non serve e che mandare giù un altro adesso, con gli scavatori infuriati, è inutile.",
+"Nonostante la giovane età, i vecchi nomadi la ascoltano, almeno per ora. Mentre si disperdono, Nivril rivolge lo sguardo su di voi, studiandovi da vicino. Menziona che prima hanno trovato qualcuno che sembrava far parte del vostro gruppo…"
+]
+},
+{
+"scheda": 0
+},
+{
+"vai": 112
+}
+],
+"67": [
+{
+"t": [
+"Contemplando il nido degli scavatori, silenzioso e senza vita, vi coglie una cupa verità. Siete l’unico sopravvissuto. Nessun altro della vostra carovana ce l’ha fatta.",
+"Non resta che trovare il modo di fuggire in sicurezza dalla caverna."
+]
+},
+{
+"foglio": 102
+}
+],
+"68": [
+{
+"t": [
+"Allo scavatore la cosa non è piaciuta. Si ritira, ma temete che non starà via a lungo."
+]
+},
+{
+"effetto": "terrore",
+"q": 2
+},
+{
+"scavatori": 1
+},
+{
+"foglio": 102
+}
+],
+"70": [
+{
+"t": [
+"Girando attorno allo stagno da ovest arrivate a una delle pareti della caverna. Ancora non c’è un percorso chiaro per raggiungere la sporgenza sopra di voi. Come facevano i minatori a salire e scendere nella caverna?",
+"Qui non c’è nessuno a rispondere, se non gli scavatori, e preferireste arrampicarvi piuttosto che usare i loro tunnel bui. Che sarà dunque: salire per le radici di una pianta sconosciuta o buona, vecchia arrampicata su roccia?"
+]
+},
+{
+"scelta": [
+{
+"e": "Arrampicatevi sulle strane, spesse radici",
+"passi": [
+{
+"vai": 88
+}
+]
+},
+{
+"e": "Arrampicatevi sulla parete bagnata vicino alla cascata",
+"passi": [
+{
+"vai": 92
+}
+]
+},
+{
+"e": "Andate via",
+"passi": [
+{
+"foglio": 102
+}
+]
+}
+]
+}
+],
+"71": [
+{
+"t": [
+"Notate un esemplare più anziano, che cerca di nascondersi dalla carica imminente."
+]
+},
+{
+"t": [
+"Questa parte dell’avventura (lo scontro con gli Scavatori sul Foglio 3) non è ancora disponibile: la campagna si ferma qui."
 ]
 },
 {
 "fine": 1
+}
+],
+"73": [
+{
+"vai": 59
+}
+],
+"74": [
+{
+"t": [
+"Seguite il vecchio scavatore, infilandovi nei tunnel, circondati da ringhi minacciosi dai passaggi laterali. A quanto pare non tutti i suoi simili approvano la vostra presenza. Alla fine la creatura vi conduce fuori dallo stretto tunnel in un pozzo di miniera più ampio, con un ruscello che scorre sul fondo. Il pozzo sembra trovarsi dall’altra parte del tratto crollato dei corridoi.",
+"Qui il vecchio scavatore vi lascia e svanisce di nuovo nei tunnel. Poco dopo, alle vostre orecchie giungono rumori di lotta. La vostra guida ha probabilmente fatto una brutta fine per mano dei suoi stessi simili. Non avendo altra scelta, proseguite lungo il pozzo."
+]
+},
+{
+"vai": 64
+}
+],
+"76": [
+{
+"t": [
+"Il comportamento degli scavatori cambia in modo evidente: tra di loro compare un maschio dall’aspetto antico, che vi gira intorno lentamente, annuendo con il muso in una direzione, come per mostrarvi qualcosa. Presto capite che cerca di convincervi a seguirlo nei tunnel degli scavatori."
+]
+},
+{
+"scelta": [
+{
+"e": "Seguite lo scavatore nei tunnel",
+"passi": [
+{
+"vai": 74
+}
+]
+},
+{
+"e": "Restate dove siete – Muovete gli Scavatori.",
+"passi": [
+{
+"scavatori": 1
+},
+{
+"foglio": 102
+}
+]
+}
+]
+}
+],
+"77": [
+{
+"t": [
+"Si scopre che le scoperte non nascono solo dalla curiosità, ma anche dalla goffaggine. Mentre scivolate e cadete nell’acqua impetuosa, vi ritrovate inaspettatamente a passarci attraverso. Dietro la cascata c’è uno spazio vuoto con un sentiero che lo attraversa: una scoperta che vale bene qualche livido!"
+]
+},
+{
+"segna": "F"
+},
+{
+"gruppo": "Cascata 210"
+},
+{
+"vai": 210
+}
+],
+"79": [
+{
+"t": [
+"Respingete gli scavatori furiosi, ma la stanchezza vi pesa addosso. Peggio ancora, un torrente d’acqua ora si riversa nel corridoio dove siete atterrati dopo l’esplosione. Guadarlo è faticoso, ma l’acqua continua a defluire nel buio senza salire, lasciando intuire una possibile via di fuga. In ogni caso, ormai non si può tornare alla caverna."
+]
+},
+{
+"vai": 64
+}
+],
+"80": [
+{
+"t": [
+"Questo lato del fondo della caverna è punteggiato di tane. Sembrano fangose e umide, come se fossero state allagate da poco. Dubitate che gli scavatori siano creature particolarmente acquatiche: qualunque cosa sia successa, potrebbe spiegare l’attuale inquietudine delle bestie. Anche il pendio luccica di umidità."
+]
+},
+{
+"scelta": [
+{
+"e": "Valutate le possibilità di arrampicata",
+"passi": [
+{
+"vai": 102
+}
+]
+},
+{
+"e": "Esaminate le tane",
+"passi": [
+{
+"tiro": {
+"att": [
+"INT"
+],
+"diff": 9,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Fadelands",
+"Addestrare Animali",
+"Selvaggio"
+]
+}
+],
+"esiti": [
+{
+"min": 2,
+"passi": [
+{
+"vai": 109
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"vai": 123
+}
+]
+}
+]
+}
+}
+]
+},
+{
+"e": "Entrate nella tana",
+"passi": [
+{
+"vai": 118
+}
+]
+},
+{
+"e": "Andate via",
+"passi": [
+{
+"foglio": 102
+}
+]
+}
+]
+}
+],
+"82": [
+{
+"t": [
+"La salita è davvero faticosa. Non siete nemmeno a metà quando vi fermate a prendere fiato e a pianificare il percorso verso l’alto. È allora che notate uno spazio vuoto dietro la cascata. C’è un sentiero nascosto che la attraversa."
+]
+},
+{
+"scelta": [
+{
+"e": "Continuate a salire",
+"passi": [
+{
+"gruppo": "Mensola Ovest 170"
+},
+{
+"foglio": 102
+}
+]
+},
+{
+"e": "Saltate oltre la cascata",
+"passi": [
+{
+"gruppo": "Cascata 210"
+},
+{
+"vai": 210
+}
+]
+}
+]
+}
+],
+"88": [
+{
+"t": [
+"La superficie di queste radici è asciutta e ruvida, con qualche bulbo che offre una buona presa a chi si arrampica."
+]
+},
+{
+"gruppo": "Radici 160"
+},
+{
+"scavatori": 1
+},
+{
+"foglio": 102
+}
+],
+"90": [
+{
+"t": [
+"L’accampamento accanto allo stagno sembra allestito da molto tempo. Solo una tenda è ancora in piedi: le altre sono strappate e sparse per terra. Il focolare è cosparso di lische di pesce carbonizzate. I resti di una zattera rotta ondeggiano piano sulla riva dello stagno. Guardando le pareti di roccia scavate dai minatori, non scorgete alcun percorso evidente verso l’alto."
+]
+},
+{
+"scelta": [
+{
+"e": "Controllate la tenda",
+"passi": [
+{
+"vai": 97
+}
+]
+},
+{
+"e": "Esaminate la zattera",
+"passi": [
+{
+"vai": 116
+}
+],
+"rich": {
+"senza_segno": "L"
+}
+},
+{
+"e": "Andate via",
+"passi": [
+{
+"foglio": 102
+}
+]
+}
+]
+}
+],
+"91": [
+{
+"t": [
+"Benché leggermente disturbate dalla cascata, le acque del lago restano limpide e vi offrono una buona vista del fondale. Notate una sagoma sott’acqua, che spicca tra le rocce, e ne segnate la posizione. Potrebbe valere la pena esaminarla da vicino, ma vi inquieta un po’ il bagliore innaturale che emana dall’acqua."
+]
+},
+{
+"segna": "D"
+},
+{
+"se_chiave": [
+"Alchimia",
+"Arcano",
+"Fadelands"
+],
+"passi": [
+{
+"t": [
+"vi ricorda la maledetta luce del Broken Sun. È possibile che le Fadelands abbiano in qualche modo contaminato queste acque?"
+]
+}
+]
+},
+{
+"vai": 142
+}
+],
+"92": [
+{
+"se_segno": [
+"F"
+],
+"passi": [
+{
+"vai": 82
+}
+]
+},
+{
+"t": [
+"La parete accanto al bordo della cascata è bagnata dagli spruzzi e coperta di licheni, che assorbono l’umidità come una spugna viscida e ripugnante. Arrampicarsi sarà una sfida."
+]
+},
+{
+"tiro": {
+"att": [
+"FOR"
+],
+"diff": 10,
+"diff_se_segno": [
+"P",
+8
+],
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Atletica",
+"Orientamento",
+"Sotterraneo"
+]
+}
+],
+"esiti": [
+{
+"min": "C+2",
+"passi": [
+{
+"segna": "F"
+},
+{
+"vai": 82
+}
+]
+},
+{
+"min": "C",
+"passi": [
+{
+"gruppo": "Mensola Ovest 170"
+},
+{
+"foglio": 102
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"t": [
+"dritti nella cascata. Ottenete una Condizione «Ferita»."
+]
+},
+{
+"effetto": "ferita",
+"q": 1
+},
+{
+"vai": 77
+}
+]
+}
+]
+}
+}
+],
+"94": [
+{
+"t": [
+"Il carrello vola sopra il baratro come una cometa in fiamme, lasciandosi dietro una scia di fumo. Il cuore vi balza in petto quando raggiungete la sporgenza superiore, solo per sprofondare di nuovo mentre il carrello prosegue la sua folle corsa, schiantandosi infine contro la parete della caverna.",
+"Gli scavatori in tutta la caverna sono resi folli dai rumori prodotti dalla vostra audace impresa."
+]
+},
+{
+"perdi_pf": 4
+},
+{
+"effetto": "terrore",
+"q": 1
+},
+{
+"gruppo": "Mensola Centrale 190"
+},
+{
+"scavatori": 1
+},
+{
+"foglio": 102
+}
+],
+"97": [
+{
+"t": [
+"Vi avvicinate alla tenda e capite perché gli scavatori l’abbiano risparmiata. Le corde che tendono la tela tremolano: un istante reali, quello dopo eterei.",
+"I Vestigiali come questi possono essere molto pericolosi. Sarebbe saggio non toccarli; altrimenti la tenda potrebbe ancora servire allo scopo."
+]
+},
+{
+"scelta": [
+{
+"e": "Riposate – Si apre la Fase di Accampamento. Muovete gli Scavatori due volte.",
+"passi": [
+{
+"campo": 1
+},
+{
+"scavatori": 2
+}
+]
+},
+{
+"e": "Andate via",
+"passi": []
+}
+]
+},
+{
+"foglio": 102
+}
+],
+"98": [
+{
+"t": [
+"Mancate la sporgenza rocciosa e precipitate da una grande altezza nello stagno sottostante."
+]
+},
+{
+"segnalini_via_qui": 1
+},
+{
+"segnalino": "Stagno 220"
+},
+{
+"effetto": "terrore",
+"q": 1
+},
+{
+"effetto": "ferita",
+"q": 1
+},
+{
+"segna": "E"
+},
+{
+"gruppo": "Stagno 220"
+},
+{
+"scavatori": 1
+},
+{
+"foglio": 102
+}
+],
+"99": [
+{
+"t": [
+"Vi trovate sul fondo di una caverna divisa in tre livelli, ognuno una vasta mensola scavata nella roccia. Gli scavatori si aggirano qua e là, ma ci sono anche tracce di abitanti più senzienti e delle loro attività. La caverna era usata come miniera in passato!",
+"Date prima un’occhiata al vostro «piano». A sinistra c’è un groviglio di spesse radici. La parete della caverna a destra è bagnata, con sottili rivoli d’acqua che scorrono sulla roccia. Proprio davanti a voi si apre una vera cascata, che forma sotto di sé un piccolo stagno. Vicino all’acqua ci sono i resti di un vecchio accampamento.",
+"Socchiudete gli occhi, guardando in alto, e notate degli edifici dietro la sommità della cascata, probabilmente un avamposto minerario. Un’altra costruzione si trova sopra la cascata, sul livello più alto della caverna. Alla sua destra si apre una vasta cavità. A sinistra notate una apertura innaturalmente rotonda nel soffitto e… quella potrebbe essere una corda che ne pende?",
+"Più avanti distinguete forme più familiari. Gocce d’acqua brillano sulle rotaie dei carrelli che solcano la zona. A ogni livello ci sono anche fori rotondi di varie dimensioni, vicini tra loro.",
+"Vale senza dubbio la pena di esplorare la caverna, in particolare l’avamposto minerario: se qualcuno scendeva fin qui, doveva avere anche il modo di risalire. La cavità in cima somiglia al nido degli scavatori. Se è così, i membri mancanti della vostra carovana potrebbero esservi stati trascinati dalle bestie. Muoversi per la caverna, però, non sarà facile, date le differenze di quota e gli scavatori in giro."
+]
+},
+{
+"setup102": 1
+},
+{
+"foglio": 102
+}
+],
+"100": [
+{
+"t": [
+"Il Personaggio con l’oggetto Elmo Nero Danneggiato può scartarlo."
+]
+},
+{
+"vai": 115
+}
+],
+"102": [
+{
+"scelta": [
+{
+"e": "Arrampicatevi",
+"passi": [
+{
+"tiro": {
+"att": [
+"FOR"
+],
+"diff": 10,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Atletica",
+"Orientamento",
+"Sotterraneo"
+]
+}
+],
+"esiti": [
+{
+"min": "C",
+"passi": [
+{
+"gruppo": "Mensola Centrale 190"
+},
+{
+"scavatori": 1
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"scavatori": 1
+}
+]
+}
+],
+"diff_se_segno": [
+"P",
+7
+]
+}
+}
+]
+},
+{
+"e": "Andate via",
+"passi": []
+}
+]
+},
+{
+"foglio": 102
+}
+],
+"103": [
+{
+"t": [
+"La caverna scompare nell’oscurità sottostante. La corda porta al bordo di un vecchio pozzo sotto una roccia inclinata. Intorno al pozzo è accampata una piccola carovana. Alcuni membri si lanciano contro di voi, furiosi, cercando di respingervi nel buco. Un’occhiata ne rivela il motivo: viaggiatori e animali esausti e assetati circondano il pozzo, in attesa di rifornimenti da sotto che non sono mai arrivati.",
+"Ma una ragazza dalla pelle chiazzata di bianco e con fili d’oro intrecciati nelle trecce interviene. Qui la chiamano Nivril e, nonostante la giovane età, sembrano ascoltarla.",
+"Convince la folla che linciarvi non servirà e che mandare giù qualcuno adesso, con gli scavatori agitati, è inutile. Mentre la folla si disperde, Nivril vi esamina da vicino, ascolta il vostro racconto dell’attacco e poi accenna di aver già trovato qualcuno che faceva parte del vostro gruppo."
+]
+},
+{
+"scheda": 0
+},
+{
+"vai": 112
+}
+],
+"105": [
+{
+"t": [
+"Questo mantello ricamato con fili di pura brillanza, che Caleb indossa… lo riconoscete! I quattro soldati che accompagnavano la vostra carovana e sorvegliavano giorno e notte lo strano forziere portavano mantelli come questo.",
+"La cosa vi dà un improvviso sollievo. Finalmente una prova tangibile che i vostri ricordi non sono solo fantasie di una mente vuota. Inoltre, sapere di non essere l’unico sopravvissuto all’attacco è rassicurante."
+]
+},
+{
+"vai": 115
+}
+],
+"107": [
+{
+"t": [
+"Chi costruì la zattera probabilmente voleva esplorare il fondo dello stagno, e vi praticò un’apertura rotonda che permette di guardare sotto lo scafo. Eppure, non sarebbe stato più semplice tuffarsi? Forse c’era un motivo per evitare l’acqua."
+]
+},
+{
+"foglio": 102
+}
+],
+"109": [
+{
+"t": [
+"Le bocche dei tunnel degli scavatori sono buie. Sbirciate con cautela in una, sperando che non ci siano residenti. Il tunnel è davvero allagato, con un pigro rivolo che scorre ancora sul fondo. Nel fango notate frammenti di gusci d’uovo squamosi e tracce di piccoli."
+]
+},
+{
+"se_chiave": [
+"Addestrare Animali",
+"Selvaggio"
+],
+"passi": [
+{
+"t": [
+"Sono stati portati via dalla tana sopra? Se è così, e il nido principale è allagato, gli scavatori potrebbero non sopravvivere a lungo."
+]
+}
+]
+},
+{
+"scavatori": 1
+},
+{
+"foglio": 102
+}
+],
+"110": [
+{
+"t": [
+"C’è poco da vedere nella parte più orientale della mensola centrale: i binari arrivano da ovest e qui si diramano. Una linea risale il pendio verso la sporgenza superiore senza mai raggiungerla; l’altra è inghiottita da un pozzo crollato."
+]
+},
+{
+"scelta": [
+{
+"e": "Indagate sul pozzo crollato",
+"passi": [
+{
+"vai": 122
+}
+]
+},
+{
+"e": "Esaminate le tracce",
+"passi": [
+{
+"vai": 149
+}
+]
+},
+{
+"e": "Andate via",
+"passi": [
+{
+"foglio": 102
+}
+]
+}
+]
+}
+],
+"111": [
+{
+"t": [
+"La tana scende ripida fino alla sporgenza centrale della caverna. È un modo rapido e relativamente comodo per spostarsi. Tuttavia gli scavatori fiutano presto il vostro odore nel loro territorio. Non gradiscono affatto l’intrusione."
+]
+},
+{
+"gruppo": "Mensola Ovest 170"
+},
+{
+"se_segno": [
+"E"
+],
+"passi": [
+{
+"scavatori": 1
+}
+],
+"non": 1
+},
+{
+"foglio": 102
+}
+],
+"112": [
+{
+"t": [
+"Nivril vi conduce in un angolo appartato ai margini del campo. Qui riposa un giovane, con lo sguardo assente, ignaro del vostro arrivo. Eppure la vista di un mantello tremolante, intessuto di brillanza, che gli pende dalle spalle risveglia una serie di ricordi:",
+"Il lungo e pericoloso viaggio della vostra carovana attraverso le Fadelands.",
+"Uno strano forziere decorato che scortavate su un carro tra le sabbie.",
+"Un’imboscata di mercenari con il simbolo di un elmo nero. L’uomo con l’elmo nero in persona, e le sue parole:",
+"«Uccideteli tutti, non lasciate cose in sospeso. Lasciate i corpi al sole perché li divori.»",
+"Poi l’alba che spaventò i mercenari e toccò il vostro corpo con una luce ardente.",
+"Scuotete via il flusso di ricordi e vi presentate al ragazzo, sperando di ottenere qualche risposta che vi aiuti a colmare le lacune. Ma il Broken Sun ha colpito lui ancora più di voi. Tutto ciò che ricorda è il forziere decorato e la grande importanza del suo contenuto. Non sa cosa ci fosse dentro. Persino il suo nome è svanito dalla memoria.",
+"La carovana si è imbattuta in lui nelle sabbie aperte, di notte. Lo hanno portato con loro e lo hanno chiamato Caleb."
+]
+},
+{
+"se_segno": [
+"Y"
+],
+"passi": [
+{
+"vai": 105
+}
+]
+},
+{
+"vai": 115
+}
+],
+"114": [
+{
+"t": [
+"All’ultimo istante venite sollevati fuori dalla portata degli scavatori. Le bestie infuriate svaniscono nelle ombre sottostanti mentre salite attraverso l’apertura luminosa, che si rivela essere un vecchio pozzo.",
+"Emergete dal pozzo in una fenditura nella roccia. Una modesta carovana si è accampata lì vicino. Diversi bambini e anziani si precipitano su barili e casse non appena il carico tocca la sabbia; si cacciano in bocca funghi con i volti smunti e raccolgono l’acqua direttamente dai barili con le mani. Gli animali da soma assetati cercano di farsi largo, impazienti di infilare le teste lanose nei contenitori. Quelle provviste erano questione di vita o di morte per loro!",
+"Chi ha placato la sete si raduna attorno a voi. Una giovane si fa avanti. Macchie bianche sulla pelle e capelli candidi intrecciati d’oro indicano che il sole l’ha toccata molte volte.",
+"«Salute, stranieri da sotto. Sono Nivril, capo di questa carovana. Quello che avete fatto oggi ha salvato molte vite…»",
+"Nivril si interrompe, osservandovi con attenzione.",
+"«Il vostro abito! L’ho già visto. Oggi, nelle sabbie, abbiamo trovato un uomo che forse conoscete.»"
+]
+},
+{
+"scheda": 0
+},
+{
+"se_segno": [
+"V"
+],
+"passi": [
+{
+"segna": "V"
+}
+],
+"non": 1
+},
+{
+"effetto": "esp",
+"q": 1
+},
+{
+"vai": 112
+}
+],
+"115": [
+{
+"t": [
+"Dopo un breve risveglio, Caleb ricade nel suo torpore da insolazione. Prima che torniate al campo, Nivril vi prende da parte: «Cosa pensate di fare ora? Voi e… il ragazzo?»"
+]
+},
+{
+"scelta": [
+{
+"e": "Dite che volete tornare a Evershade – La vostra missione qui è chiaramente fallita e non volete passare altro tempo nelle mortali distese delle Fadelands.",
+"passi": [
+{
+"vai": 120
+}
+]
+},
+{
+"e": "Dite che volete dare la caccia agli aggressori – Avete qualche indizio su chi ha attaccato il vostro gruppo e quasi vi ha uccisi, e volete saldare il conto.",
+"passi": [
+{
+"vai": 108
+}
+],
+"rich": {
+"segno": "X"
+}
+},
+{
+"e": "Dite che volete recuperare il prezioso carico che vi è stato rubato – Tutti gli indizi dicono che il contenuto del forziere decorato era preziosissimo, e non lascerete sfuggire un premio simile.",
+"passi": [
+{
+"vai": 125
+}
+],
+"rich": {
+"segno": "Y"
+}
+},
+{
+"e": "Dite che volete portare a termine il compito che vi ha condotti nelle Fadelands – Sapete di essere venuti qui con un incarico importantissimo e intendete portarlo a termine.",
+"passi": [
+{
+"vai": 93
+}
+],
+"rich": {
+"segno": "Z"
+}
+}
+]
+}
+],
+"116": [
+{
+"t": [
+"Dopo aver esaminato da vicino la zattera rotta, concludete che non è distrutta. Solo le legature sono marcite in qualche punto. Una riparazione facile, se aveste un pezzo di corda per riannodare i segmenti allentati.",
+"Inoltre, come avevate pensato all’inizio, non manca nessuna tavola: la zattera è stata costruita di proposito con un’apertura al centro del ponte. Ma perché qualcuno avrebbe bisogno di un progetto così particolare in questo posto?"
+]
+},
+{
+"scelta": [
+{
+"e": "Riparate la zattera",
+"passi": [
+{
+"tiro": {
+"att": [
+"AGI"
+],
+"diff": 9,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Arte",
+"Ingegneria",
+"Sopravvivenza"
+]
+}
+],
+"esiti": [
+{
+"min": 1,
+"passi": [
+{
+"segnalino": "Stagno 220"
+},
+{
+"segna": "L"
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"scavatori": 1
+}
+]
+}
+]
+}
+}
+],
+"rich": {
+"senza_segno": "L"
+}
+},
+{
+"e": "Capite a cosa serve la zattera",
+"passi": [
+{
+"tiro": {
+"att": [
+"INT"
+],
+"diff": 9,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Indagine",
+"Sopravvivenza"
+]
+}
+],
+"esiti": [
+{
+"min": 1,
+"passi": [
+{
+"vai": 107
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"scavatori": 1
+}
+]
+}
+]
+}
+}
+]
+},
+{
+"e": "Andate via",
+"passi": []
+}
+]
+},
+{
+"foglio": 102
+}
+],
+"117": [
+{
+"t": [
+"Vedete che Nivril è incantata. Cerca di contenere l’entusiasmo, pensando chiaramente che tutto questo sia troppo bello per essere vero.",
+"Siete piombati nella sua vita come un dono del cielo. Prima avete salvato miracolosamente la sua carovana con provviste fresche. Poi l’avete sostenuta durante il viaggio. Infine le avete fatto il dono più bello: la sua vita.",
+"La sua gratitudine è immensa, soprattutto verso Caleb. Quella stessa sera vedete Nivril e Caleb seduti ai margini del riparo a lungo, a parlare sotto il cielo stellato. Quando Caleb torna da voi, vi sorprende con la notizia che hanno grandi piani insieme. Cominceranno una nuova vita una volta arrivati a Pelican Outpost!"
+]
+},
+{
+"vai": 150
+}
+],
+"118": [
+{
+"t": [
+"A pochi passi dall’ingresso la tana sale in pendenza. La prospettiva di arrampicarsi su queste pareti scivolose e sul pavimento fangoso è tutt’altro che allettante, né sembra sicura."
+]
+},
+{
+"scelta": [
+{
+"e": "Arrampicatevi",
+"passi": [
+{
+"tiro": {
+"att": [
+"AGI"
+],
+"diff": 9,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Atletica",
+"Orientamento",
+"Sotterraneo"
+]
+}
+],
+"esiti": [
+{
+"min": "C",
+"passi": [
+{
+"vai": 126
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"t": [
+"Scivolate di nuovo alla base del tunnel; gli scavatori, irritati dal rumore, si fanno più vicini."
+]
+},
+{
+"gruppo": "Mensola Centrale 190"
+},
+{
+"scavatori": 1
+}
+]
+}
+]
+}
+}
+]
+},
+{
+"e": "Andate via",
+"passi": []
+}
+]
+},
+{
+"foglio": 102
+}
+],
+"119": [
+{
+"t": [
+"Il vecchio ascensore della miniera è fuori uso per sempre: i meccanismi sono corrosi dalla ruggine e la piattaforma resta per sempre bloccata tra i livelli della caverna. Tuttavia potete usare la sua struttura, incastonata nella parete, per scendere all’avamposto sulla mensola centrale."
+]
+},
+{
+"scelta": [
+{
+"e": "Scendete più in basso",
+"passi": [
+{
+"tiro": {
+"att": [
+"AGI"
+],
+"diff": 8,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Furtività",
+"Vigilanza"
+]
+}
+],
+"esiti": [
+{
+"min": "C",
+"passi": [
+{
+"gruppo": "Mensola Centrale 190"
+},
+{
+"scavatori": 1
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"effetto": "ferita",
+"q": 1
+},
+{
+"gruppo": "Mensola Centrale 190"
+},
+{
+"scavatori": 1
+}
+]
+}
+]
+}
+}
+]
+},
+{
+"e": "Andate via",
+"passi": [
+{
+"foglio": 102
+}
+]
+}
+]
+},
+{
+"foglio": 102
+}
+],
+"121": [
+{
+"t": [
+"L’asse posteriore del carrello colpisce l’orlo stesso della sporgenza nell’atterraggio. Per un soffio… L’impatto vi lascia scossi e un po’ ammaccati, ma ce l’avete fatta: avete raggiunto la mensola superiore della caverna!",
+"Gli scavatori vicini sembrano leggermente infastiditi dal gran rumore della vostra impresa spericolata."
+]
+},
+{
+"perdi_pf": 2
+},
+{
+"effetto": "terrore",
+"q": 1
+},
+{
+"gruppo": "Pozzo di Luce 200"
+},
+{
+"scavatori": 1
+},
+{
+"foglio": 102
+}
+],
+"122": [
+{
+"t": [
+"Questo pozzo non era una costruzione temporanea, né un semplice buco scavato nella roccia. Era fatto per durare e un tempo poteva condurre a un altro avamposto minerario: una possibile via d’uscita… Tuttavia l’ingresso ora è sepolto sotto pesanti massi, e non potete dire quanto in profondità arrivi il crollo. Liberare l’ingresso richiederebbe molti giorni, se non settimane. Forse esiste un altro modo per accedere a questo percorso sotterraneo?"
+]
+},
+{
+"se_chiave": [
+"Ingegneria"
+],
+"passi": [
+{
+"t": [
+"Sembra che il pozzo sia stato fatto crollare di proposito dall’altra parte. Alcune rocce portano i segni di tentativi disperati di liberare il passaggio. Qualcuno è rimasto indietro?"
+]
+}
+]
+},
+{
+"vai": 110
+}
+],
+"123": [
+{
+"t": [
+"Le bocche dei tunnel degli scavatori sono buie. Mentre vi appoggiate al bordo fangoso per sbirciare in una, un pezzo di parete si stacca e cade sul fondo della caverna con un tonfo e uno spruzzo. Agli scavatori il rumore improvviso non piace."
+]
+},
+{
+"scavatori": 2
+},
+{
+"foglio": 102
+}
+],
+"124": [
+{
+"t": [
+"Gli scavatori hanno eletto a tana il lato più orientale della mensola superiore. Il terreno è disseminato dei resti delle prede delle bestie e punteggiato dalle loro tane, una delle quali molto più grande delle altre.",
+"L’intera zona è allagata. Un corso d’acqua sotterraneo ha coperto la cavità centrale, il nido degli scavatori, costringendoli a lasciare le loro aree di riproduzione."
+]
+},
+{
+"scelta": [
+{
+"e": "Esaminate i resti",
+"passi": [
+{
+"vai": 151
+}
+],
+"rich": {
+"senza_segno": "N"
+}
+},
+{
+"e": "Esaminate le tane",
+"passi": [
+{
+"vai": 138
+}
+]
+},
+{
+"e": "Valutate la possibilità di deviare il corso del torrente",
+"passi": [
+{
+"vai": 161
+}
+]
+},
+{
+"e": "Andate via",
+"passi": [
+{
+"foglio": 102
+}
+]
+}
+]
+}
+],
+"126": [
+{
+"t": [
+"Scalate con successo il ripido tunnel ed emergete dall’altra parte. La salita è stata lunga e faticosa, ma sudare ne è valsa la pena: avete raggiunto la mensola alta della caverna. Gli scavatori sembrano agitati. Alcuni si sono già radunati sotto, fiutando gli odori estranei."
+]
+},
+{
+"gruppo": "Tana degli Scavatori 130"
+},
+{
+"se_segno": [
+"E"
+],
+"passi": [
+{
+"scavatori": 1
+}
+],
+"non": 1
+},
+{
+"foglio": 102
+}
+],
+"127": [
+{
+"t": [
+"Una fila di carrelli da miniera riposa sul bordo della mensola, in attesa di un ascensore che non è mai arrivato – e mai arriverà, dato che il meccanismo di sollevamento si è bloccato dalla ruggine negli anni. Qui sono inutili, visto che a questo livello non sembra esserci alcuna ferrovia, ma vi vengono in mente mille modi di usarli più in basso. Dovete solo capire come farli scendere."
+]
+},
+{
+"scelta": [
+{
+"e": "Gettate il carrello dalla scogliera",
+"passi": [
+{
+"tiro": {
+"att": [
+"FOR"
+],
+"diff": 8,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Grande",
+"Portata",
+"Tempra"
+]
+}
+],
+"esiti": [
+{
+"min": 2,
+"passi": [
+{
+"segnalino": "Mensola Centrale 190"
+},
+{
+"scavatori": 1
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"scavatori": 1
+}
+]
+}
+]
+}
+}
+]
+},
+{
+"e": "Andate via",
+"passi": []
+}
+]
+},
+{
+"foglio": 102
+}
+],
+"128": [
+{
+"t": [
+"I vostri sforzi sono a dir poco spettacolari. Nivril si asciuga con discrezione una lacrima dalla guancia lentigginosa, sopraffatta dall’emozione. Nessuno l’aveva mai trattata con tanta gentilezza. Anche Caleb è profondamente grato.",
+"Più tardi vedete i due parlare a lungo ai margini del campo, sotto il cielo stellato. Non sapete di cosa, ma Caleb torna da voi con uno strano luccichio negli occhi."
+]
+},
+{
+"segna": "R"
+},
+{
+"segna": "S"
+},
+{
+"se_segno": [
+"U"
+],
+"passi": [
+{
+"vai": 117
+}
+],
+"non": 1
+},
+{
+"vai": 150
+}
+],
+"129": [
+{
+"t": [
+"È un modo rapido per scendere, e rinfrescante. L’acqua è gelida, quindi non vi trattenete a lungo nel lago. Quando riemergete sulla riva, capite che lo spruzzo che avete fatto ha raggiunto gli scavatori, spingendoli a strisciare più vicino."
+]
+},
+{
+"segna": "E"
+},
+{
+"gruppo": "Stagno 220"
+},
+{
+"scavatori": 1
+},
+{
+"foglio": 102
+}
+],
+"130": [
+{
+"se_segno": [
+"J"
+],
+"passi": [
+{
+"vai": 124
+}
+]
+},
+{
+"se_missione": "qui",
+"vai": 163
+},
+{
+"t": [
+"Gli scavatori hanno eletto a tana il lato più orientale della mensola superiore. Il terreno è disseminato dei resti delle prede delle bestie e punteggiato dalle loro tane, una delle quali molto più grande delle altre. Il problema è che l’intera zona è allagata, con l’acqua che sgorga ancora dalla cavità centrale."
+]
+},
+{
+"scelta": [
+{
+"e": "Esplorate le tane",
+"passi": [
+{
+"vai": 138
+}
+]
+},
+{
+"e": "Esaminate la cavità",
+"passi": [
+{
+"vai": 143
+}
+]
+},
+{
+"e": "Esaminate i resti – Forse troverete qualcuno della vostra carovana.",
+"passi": [
+{
+"vai": 151
+}
+],
+"rich": {
+"senza_segno": "N"
+}
+},
+{
+"e": "Andate via",
+"passi": [
+{
+"foglio": 102
+}
+]
+}
+]
+}
+],
+"132": [
+{
+"scelta": [
+{
+"e": "Entrate nella tana",
+"passi": [
+{
+"vai": 111
+}
+]
+},
+{
+"e": "Andate via",
+"passi": [
+{
+"vai": 140
+}
+]
+}
+]
+}
+],
+"85": [
+{
+"t": [
+"Vi accampate con il resto della carovana. Mentre cercate di dormire, vi colpisce un pensiero inquietante: avete almeno un’idea vaga di alcune scene e momenti che il Broken Sun ha cancellato dalla vostra mente. Ma c’è qualcosa che è sparito del tutto? C’è un pericoloso ignoto di cui non siete nemmeno consapevoli?",
+"Cercate di calmarvi. Siete ancora a tre giorni da Pelican Outpost, con un viaggio insidioso davanti… Meglio concentrarsi sul qui e ora."
+]
+},
+{
+"effetto": "esp",
+"q": 1
+},
+{
+"togli_segni": [
+"A",
+"B",
+"C",
+"D",
+"E",
+"F",
+"H",
+"I",
+"J",
+"L",
+"N",
+"O",
+"P",
+"Q",
+"W"
+]
+},
+{
+"campo": 1
+},
+{
+"t": [
+"Congratulazioni! Avete completato l’Atto 1 del Capitolo I di Ashes of Heavens. L’Atto 2 non è ancora disponibile in questa versione."
+]
+},
+{
+"fine": 1
+}
+],
+"93": [
+{
+"t": [
+"Dite a Nivril che Vimeron, un magnate del grano delle Rimlands, vi ha assoldati per scortare un carico importante dalle Fadelands al suo quartier generale a Halfcairn. Era una missione ben pagata e importante, e non avete intenzione di rinunciare solo perché siete caduti in un’imboscata. Lei annuisce comprensiva e risponde:",
+"«Capisco. Al vostro posto, nemmeno io tornerei con la coda tra le gambe e a mani vuote. Ma le Fadelands sono vaste e vuote. I banditi qui non stanno in agguato sperando che passi una carovana a caso. Chiunque vi abbia colpiti conosceva la vostra rotta. E il vostro carico. Se avete intenzione di dargli la caccia, venite con me e il mio gruppo a Pelican Outpost, nella Sunwreck Expanse. È l’unico mercato in questa parte della landa. Chiunque vi abbia attaccati probabilmente si rifornirà o venderà il bottino lì. E se avevano dei Faderay addestrati, sono quasi certa che vengano anche loro dall’avamposto. Allora, che ne dite? Volete restare con noi? Aggiungerò qualche moneta in più se ci aiuterete a proteggere la mia carovana lungo la strada!» Dopo un attimo di riflessione, accettate la sua proposta. Nivril vi stringe la mano e vi indica un posto dove potete accamparvi e riposare."
+]
+},
+{
+"vai": 85
+}
+],
+"108": [
+{
+"t": [
+"Nivril annuisce nel modo in cui solo chi conosce la sete di vendetta sa fare. «Che il Fading si porti quel bruto dall’elmo nero e la sua banda… Come se non bastassero i guai in queste sabbie dimenticate!» Nivril scruta la sua carovana, come per valutarne le possibilità in battaglia. «Sarebbe di certo un aiuto per tutti se lo eliminaste… Se avete davvero intenzione di dargli la caccia, unitevi a me e al mio gruppo. Andiamo a Pelican Outpost, nella Sunwreck Expanse. È l’unico mercato in questa parte della landa. Quei mercenari probabilmente si rifornirebbero o venderebbero il bottino lì. Aggiungerò qualche moneta in più se ci aiutate a proteggere la mia carovana lungo la strada! Chissà quando potrebbero colpire ancora… Allora, che ne dite? Volete restare con noi?»",
+"Dopo un attimo di riflessione, accettate la sua proposta. Nivril vi stringe la mano e vi indica un posto dove potete accamparvi e riposare."
+]
+},
+{
+"vai": 85
+}
+],
+"120": [
+{
+"t": [
+"Nivril annuisce nel modo in cui solo chi ha passato molto tempo nel Fade sa fare.",
+"«Nessuno dovrebbe restare in queste terre più del necessario. Non è più il nostro mondo.»",
+"Si ferma un attimo, fissando l’orizzonte innaturalmente piatto. «Ma ora tra voi e Evershade ci sono 200 miglia di deserto sterile. Vi serviranno provviste e una seria protezione dal sole per tornare a casa vivi.",
+"Perché non unirvi a me e al mio gruppo? Andiamo a Pelican Outpost, nella Sunwreck Expanse. È l’unico mercato in questa parte della landa. Lì potreste rifornirvi. Aggiungerò persino qualche moneta in più se ci aiutate a proteggere la mia carovana lungo la strada! Chissà quando i mercenari che vi hanno attaccato potrebbero colpire ancora… Allora, che ne dite? Volete restare con noi?»",
+"Dopo un attimo di riflessione, accettate la sua proposta.",
+"Nivril vi stringe la mano e vi indica un posto dove potete accamparvi e riposare."
+]
+},
+{
+"vai": 85
+}
+],
+"125": [
+{
+"t": [
+"Nivril annuisce come chi ha passato troppo tempo a inseguire le sfuggenti ricchezze delle Fadelands.",
+"«Ho sentito molte storie di tesori trovati nell’Expanse, cose cadute nel nostro mondo tra i frammenti del Regno Superiore… Statue di pura brillanza. Macchine dal disegno intricato, sconosciute in questo mondo. Pozze di Divinum selvaggio e senza padrone! E tombe sigillate degli dèi stessi…»",
+"Si ferma un attimo, fissando il cielo notturno. «Chissà che tesoro trasportavate dalle Fadelands… Avete ragione a volerlo recuperare. Al vostro posto, comincerei da Pelican Outpost, nella Sunwreck Expanse, l’unico mercato in questa parte della landa. Chiunque vi abbia derubati probabilmente si rifornirà o venderà lì il bottino. E se avevano dei Faderay addestrati, sono certa che vengano dall’avamposto… Ed è lì che siamo diretti anche noi! Aggiungerò qualche moneta in più se ci aiutate a proteggere la mia carovana lungo la strada! Chissà quando potrebbero colpire ancora… Allora, che ne dite? Volete restare con noi?» Dopo un attimo di riflessione, accettate la sua proposta. Nivril vi stringe la mano e vi indica un posto dove potete accamparvi e riposare."
+]
+},
+{
+"vai": 85
 }
 ]
 }

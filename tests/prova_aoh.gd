@@ -46,9 +46,9 @@ func _avvia() -> void:
 		M.s["voce"] = 1
 		fermo[0] = 0
 		await M.gioca()
-		if M.diario.has("Voce 99"):
+		if M.diario.has("Voce 85"):
 			fini += 1
-	print("Partite: %d, arrivate alla voce 99: %d" % [n_tot, fini])
+	print("Partite: %d, arrivate alla voce 85: %d" % [n_tot, fini])
 	var k := viste.keys()
 	k.sort()
 	print("Voci viste: ", ", ".join(k.map(func(x): return x.substr(5))))

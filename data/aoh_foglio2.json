@@ -1,0 +1,161 @@
+{
+ "luoghi": {
+  "Pozzo di Luce 200": {
+   "x": 0.3388671875,
+   "y": 0.17258382642998027,
+   "voce": 200,
+   "anello": 0
+  },
+  "Avamposto Minerario 140": {
+   "x": 0.5380859375,
+   "y": 0.20660749506903353,
+   "voce": 140,
+   "anello": 7
+  },
+  "Tana degli Scavatori 130": {
+   "x": 0.748046875,
+   "y": 0.25,
+   "voce": 130,
+   "anello": 8
+  },
+  "Mensola Ovest 170": {
+   "x": 0.279296875,
+   "y": 0.3269230769230769,
+   "voce": 170,
+   "anello": 6
+  },
+  "Mensola Centrale 190": {
+   "x": 0.5625,
+   "y": 0.35552268244575935,
+   "voce": 190,
+   "anello": 0
+  },
+  "Mensola Est 110": {
+   "x": 0.8203125,
+   "y": 0.4314595660749507,
+   "voce": 110,
+   "anello": 1
+  },
+  "Radici 160": {
+   "x": 0.11474609375,
+   "y": 0.46005917159763315,
+   "voce": 160,
+   "anello": 5
+  },
+  "Cascata 210": {
+   "x": 0.41162109375,
+   "y": 0.4896449704142012,
+   "voce": 210,
+   "anello": 0
+  },
+  "Riva Ovest 70": {
+   "x": 0.2509765625,
+   "y": 0.539447731755424,
+   "voce": 70,
+   "anello": 4
+  },
+  "Stagno 220": {
+   "x": 0.45556640625,
+   "y": 0.6203155818540433,
+   "voce": 220,
+   "anello": 0
+  },
+  "Pendio Est 80": {
+   "x": 0.724609375,
+   "y": 0.6168639053254438,
+   "voce": 80,
+   "anello": 2
+  },
+  "Cunicolo Est 180": {
+   "x": 0.86181640625,
+   "y": 0.5838264299802761,
+   "voce": 180,
+   "anello": 0
+  },
+  "Accampamento 90": {
+   "x": 0.54248046875,
+   "y": 0.7144970414201184,
+   "voce": 90,
+   "anello": 3
+  }
+ },
+ "adiacenze": [
+  [
+   "Riva Ovest 70",
+   "Cascata 210"
+  ],
+  [
+   "Riva Ovest 70",
+   "Stagno 220"
+  ],
+  [
+   "Cascata 210",
+   "Stagno 220"
+  ],
+  [
+   "Stagno 220",
+   "Accampamento 90"
+  ],
+  [
+   "Stagno 220",
+   "Pendio Est 80"
+  ],
+  [
+   "Accampamento 90",
+   "Pendio Est 80"
+  ],
+  [
+   "Accampamento 90",
+   "Cunicolo Est 180"
+  ],
+  [
+   "Pendio Est 80",
+   "Cunicolo Est 180"
+  ],
+  [
+   "Radici 160",
+   "Mensola Ovest 170"
+  ],
+  [
+   "Mensola Ovest 170",
+   "Mensola Centrale 190"
+  ],
+  [
+   "Mensola Centrale 190",
+   "Mensola Est 110"
+  ],
+  [
+   "Pozzo di Luce 200",
+   "Avamposto Minerario 140"
+  ],
+  [
+   "Avamposto Minerario 140",
+   "Tana degli Scavatori 130"
+  ]
+ ],
+ "anello": [
+  "Mensola Est 110",
+  "Pendio Est 80",
+  "Accampamento 90",
+  "Riva Ovest 70",
+  "Radici 160",
+  "Mensola Ovest 170",
+  "Avamposto Minerario 140",
+  "Tana degli Scavatori 130"
+ ],
+ "nomi": {
+  "200": "Pozzo di Luce 200",
+  "140": "Avamposto Minerario 140",
+  "130": "Tana degli Scavatori 130",
+  "170": "Mensola Ovest 170",
+  "190": "Mensola Centrale 190",
+  "110": "Mensola Est 110",
+  "160": "Radici 160",
+  "210": "Cascata 210",
+  "70": "Riva Ovest 70",
+  "220": "Stagno 220",
+  "80": "Pendio Est 80",
+  "180": "Cunicolo Est 180",
+  "90": "Accampamento 90"
+ }
+}
