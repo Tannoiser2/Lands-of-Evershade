@@ -167,3 +167,9 @@ La campagna prosegue dalla fine dell'Atto 1 (voce 85: «Continuate» o «Fermate
 - Fatte: tutte le carte di combattimento, luoghi, nemici, ambiente e le ItW_* estratte (A, C, E). `carte_it2.py` usa bande di testo rilevate o `bas` manuali. Restano: carte ItW non ancora estratte.
 - Mappe del tavolo (`scheda1`–`scheda15`) tradotte con `tools/mappe_it.py` + `tools/mappe_specs.py` (maschere, testi, sprite delle icone; originali in `tools/libro/mappe_en/`). Uso: `python3 tools/mappe_it.py scheda5`, poi reimport. Non tradotte: le linguette ruotate «Azione Offensiva/di Supporto» sulle carte incorporate (schede 6, 7, 13, 15).
 - Uso: `PYTHONPATH=tools python3 tools/carte_it.py B00 B01 …` poi `godot --headless --path . --import`.
+
+## Stato di Into the Whitewell (4 dic 2026)
+- ItW è completo e giocabile dall'Atto 1 alla voce 999. Le righe «DA FARE (Atto 6)» nelle sezioni precedenti sono superate: torre di Valerius, Sala del Trono, voci 747 e 750, Fogli 14 e 15 sono già implementati.
+- Verifica: `LOE_START=255 LOE_N=10 godot --headless --path . -s tests/prova5.gd` e lo stesso con `LOE_START=961 LOE_DEBOLE=1`: tutte le partite arrivano a 999.
+- Voci del libro non presenti nei dati: 10, 11, 20, 21, 25, 27, 79 (tutorial), 234-238, 747, 958, 960, 962, 963, 965 (gestite dal motore degli scontri o non usate).
+- Prossimo: Ashes of Heavens (683 voci in `data/libro_aoh.json`; Fogli più citati: 2, 9, 6, 4, 14, 13). Carte estratte sul Mac in `estratto/out/carte/AoH`.
