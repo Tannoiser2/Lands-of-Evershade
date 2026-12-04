@@ -215,3 +215,9 @@ Immagini originali dei Fogli 1-3 in `tools/libro/fogli_aoh/` (1_9, 2_10, 3_11; g
 ### Foglio 8 «Nascondiglio» (cantina / taverna di Logbor) – combattimento tattico (voce 267)
 - Nuovo foglio 108: Combattente Pesante, Plasmavita, Sgherri Armati e Infetti con segnalini fungo, bordo Entresol, rinforzi, Sprone con 4+ PG. Carte E12–E15, A27–A34 trascritte (tools/libro/note/foglio8_cantina.md).
 - **Ipotesi mie da verificare**: la mappatura dei simboli del Foglio (cerchi = rinforzi Sgherri, pentagoni = Infetti, rombi = Élite, triangoli = partenza Gruppo), il significato di {C2} (metà dei PG), il simbolo «C» = numero di PG nei danni, il muro/arredi bloccati (tavolo e cassa). Sprite dei nemici ritagliati dalle carte. L'azione offensiva «Tussle» del Foglio non è ancora disponibile ai PG.
+
+## Foglio 7 — Nido dei Faderay (foglio 107, voce 293)
+- Combattimento tattico: Faderay Ribelle (E10, 10C+15 PF, Resistenza mischia −3, Ghiaccio +3, attraversa i PG), carte AoH_A12/AoH_A13 (ID rinominati per non collidere con ItW), Rodeo (E11/A14) quando qualcuno è sul dorso.
+- Azioni PG: Saltare sul dorso (rombo + Faderay su cerchio), Fischietto, Saltare giù, Attirarlo giù (segno O), voce 372 (Scudo di Brillanza).
+- Ipotesi: bordi invalicabili, danni delle caselle pericolo e simboli letti a mano da 7_15.webp; non verificato visivamente in 3D.
+- Foglio 5 (Taskmaster) ancora bloccato: manca la Scheda 16 di AoH (quella inviata era di SoL).

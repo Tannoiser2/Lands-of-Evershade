@@ -3816,11 +3816,10 @@
 ]
 },
 {
-"scontro_astratto": {
-"vittoria": 448,
-"sconfitta": -106,
-"diff": 9,
-"danni": 4
+"combatti": {
+"foglio": 107,
+"vittoria": 317,
+"sconfitta": 331
 }
 }
 ],

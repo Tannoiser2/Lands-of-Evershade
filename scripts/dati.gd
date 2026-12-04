@@ -261,6 +261,7 @@ const GRIGLIE := {
 	13: {"x0": 0.0699, "x1": 0.8463, "y0": 0.0619, "y1": 0.9327, "nx": 16, "ny": 9},
 	15: {"x0": 0.23, "x1": 0.87, "y0": 0.165, "y1": 0.7205, "nx": 7, "ny": 6},
 	6: {"x0": 0.1838, "x1": 0.9296, "y0": 0.1190, "y1": 0.7712, "nx": 8, "ny": 7},
+	107: {"x0": 0.0155, "x1": 0.6651, "y0": 0.0889, "y1": 0.7292, "nx": 7, "ny": 7},
 	108: {"x0": 0.165, "x1": 0.807, "y0": 0.0828, "y1": 0.731, "nx": 7, "ny": 7},
 	103: {"x0": 0.1527, "x1": 0.8877, "y0": 0.0915, "y1": 0.8258, "nx": 8, "ny": 8},
 }
@@ -275,6 +276,18 @@ const FOGLIO108 := {
 	"rombi": [Vector2i(0, 3), Vector2i(5, 1)],
 	"triangoli": [Vector2i(4, 3), Vector2i(2, 4), Vector2i(3, 4), Vector2i(4, 4), Vector2i(3, 5), Vector2i(4, 5)],
 	"pericoli": [Vector2i(2, 5)],
+}
+
+## AoH Foglio 7, «Nido dei Faderay» (colonna, riga). Rombi = piattaforme (si salta sul dorso da lì), cerchi = dove atterra il Faderay,
+## casa = partenza del Faderay, triangoli = partenza del Gruppo. I bordi sono invalicabili a piedi.
+const FOGLIO107 := {
+	"pericoli": {Vector2i(3, 0): 1, Vector2i(5, 1): 3, Vector2i(0, 2): 3, Vector2i(2, 3): 2, Vector2i(3, 3): 2, Vector2i(5, 3): 1, Vector2i(6, 4): 1, Vector2i(0, 5): 2, Vector2i(3, 6): 2, Vector2i(4, 6): 3},
+	"rombi": [Vector2i(0, 0), Vector2i(1, 0), Vector2i(0, 1), Vector2i(6, 5), Vector2i(5, 6), Vector2i(6, 6)],
+	"cerchi": [Vector2i(2, 0), Vector2i(1, 1), Vector2i(0, 2), Vector2i(5, 5)],
+	"casa": Vector2i(6, 0),
+	"triangoli": [Vector2i(1, 5), Vector2i(2, 5), Vector2i(3, 5), Vector2i(0, 6), Vector2i(1, 6), Vector2i(2, 6)],
+	"bordi": [[Vector2i(1, 0), Vector2i(2, 0)], [Vector2i(1, 0), Vector2i(1, 1)], [Vector2i(0, 1), Vector2i(1, 1)], [Vector2i(0, 1), Vector2i(0, 2)], [Vector2i(5, 5), Vector2i(6, 5)], [Vector2i(5, 5), Vector2i(5, 6)]],
+	"nota372": Vector2i(0, 0),
 }
 
 const FOGLIO103 := {
@@ -370,6 +383,8 @@ const NEMICI := {
 	"pesante": {"nome": "Combattente Pesante", "carta": "AoH_E13", "pf_c": 6, "pf_extra": 5, "arm": "meta", "diff": 8, "elite": true, "mazzo": ["A28", "A29"]},
 	"infetti": {"nome": "Infetti", "carta": "AoH_E14", "pf": 1, "arm": "meta", "diff": 8, "mazzo": ["A30", "A31"]},
 	"plasmavita": {"nome": "Plasmavita", "carta": "AoH_E15", "pf_c": 4, "pf_extra": 6, "arm": "meta", "diff": 9, "elite": true, "mazzo": ["A32", "A33", "A34"]},
+	"rogue": {"nome": "Faderay Ribelle", "carta": "AoH_E10", "pf_c": 10, "pf_extra": 15, "arm": "meta", "diff": 10, "elite": true, "mazzo": ["AoH_A12", "AoH_A13"]},
+	"dorso": {"nome": "Dorso del Faderay", "carta": "AoH_E11", "ambiente": true},
 	"altri": {"nome": "Altri Scavatori", "carta": "AoH_E03", "ambiente": true},
 }
 ## Carte di Attivazione dei Nemici: azioni in ordine. danni: fissi, più metà dei Personaggi se "meta".
@@ -399,6 +414,9 @@ const ATTIVAZIONI := {
 	"A19": [{"att": {"nome": "Colpo", "bers": "sole", "mischia": true, "danni": 2, "perC": true}}, {"muovi": 3, "verso": "sole"}, {"att": {"nome": "Colpo", "bers": "sole", "mischia": true, "danni": 2, "perC": true}}],
 	"A26": [{"muovi": 3, "verso": "vicino", "nome": "Avanzata"}, {"att": {"nome": "Colpo Maldestro", "mischia": true, "bers": "vicino", "danni": 3, "perC": true, "diff_piu": 2}}],
 	"A12": [{"muovi": 3, "verso": "sole", "nome": "Avanzata"}, {"att": {"nome": "Fendente Goffo", "mischia": true, "bers": "sole", "danni": 1}}],
+	"AoH_A12": [{"muovi": 8, "verso": "vicino", "nome": "Volo"}, {"att": {"nome": "Colpo di Coda", "mischia": true, "bers": "vicino", "danni": 4, "fisso": true, "tutti": true, "raggio": 1, "spinta": 1}}],
+	"AoH_A13": [{"muovi": 4, "verso": "vicino", "nome": "Volo"}, {"att": {"nome": "Pungiglione Perforante", "bers": "sole", "danni": 5, "fisso": true, "quanti": "C", "raggio": 2, "grande": 2, "ignora": 5}}],
+	"AoH_A14": [{"rodeo": 1, "nome": "Rodeo del Faderay"}],
 	"A27": [{"muovi": 3, "verso": "vicino", "nome": "Avanzata"}, {"att": {"nome": "Randellata", "mischia": true, "bers": "vicino", "danni": 2, "perC": true}}],
 	"A28": [{"att": {"nome": "Lancio", "bers": "luna", "danni": 2, "perC": true, "grande": 2}}, {"zuffa": 1, "nome": "Zuffa"}],
 	"A29": [{"muovi": 3, "verso": "sole", "nome": "Avanzata"}, {"zuffa": 1, "nome": "Zuffa"}, {"rinforza": "sgherri", "nome": "Rinforzi"}],

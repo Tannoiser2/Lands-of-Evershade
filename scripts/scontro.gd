@@ -43,6 +43,8 @@ var ign_arm := false      # l'attacco ignora l'Armatura del bersaglio
 var da_porta = null        # un Personaggio è entrato in una casella di uscita
 var prossima_etichetta := 1
 var mazzo_servitori: Array = []
+var nido := false            # AoH Foglio 7, «Nido dei Faderay»
+var bordi: Array = []
 var cantina := false         # AoH Foglio 8, «Nascondiglio»
 var funghi: Array = []       # segnalini lasciati dagli Infetti sconfitti
 var burrowers := false      # AoH Foglio 3, «Scontro nella Caverna»
@@ -79,7 +81,7 @@ func _piccoli() -> Array:
 
 func a_cella(c: Vector2i):
 	for u in unita:
-		if u["cella"] == c and not u.get("ko", false):
+		if u["cella"] == c and not u.get("ko", false) and not u.get("fuori", false):
 			return u
 	return null
 
@@ -88,6 +90,11 @@ func dentro(c: Vector2i) -> bool:
 
 ## Bordo speciale Entresol (Foglio 8): invalicabile fra le colonne 4 e 5, righe 1-5.
 func _bordo(a: Vector2i, b: Vector2i) -> bool:
+	if nido:
+		for e in bordi:
+			if (e[0] == a and e[1] == b) or (e[0] == b and e[1] == a):
+				return true
+		return false
 	if not cantina:
 		return false
 	return a.y == b.y and a.y >= 1 and a.y <= 5 and min(a.x, b.x) == 4 and max(a.x, b.x) == 5
@@ -203,7 +210,7 @@ func _finito():
 		if trono:
 			if fase2 and marcatori <= 0:
 				return true
-		elif int(cfg["foglio"]) in [6, 10, 108]:
+		elif int(cfg["foglio"]) in [6, 10, 108, 107]:
 			if in_piedi().is_empty():
 				return false
 			if unita.filter(func(u): return u["tipo"] == "nemico" and elite_ids.has(u["id"])).is_empty():
@@ -283,6 +290,7 @@ func _attiva_scelto(da_attivare: Array) -> void:
 
 func _attiva_pg(u: Dictionary) -> void:
 	attivati.append(u)
+	u["lure"] = 0
 	var g: Dictionary = u["pg"]
 	# le carte tornano sul lato chiaro; Comando solo pagando 1 Fato
 	var scure: Array = usate[g["nome"]]
@@ -320,6 +328,33 @@ func _attiva_pg(u: Dictionary) -> void:
 				var amici := _comandabili(u, k)
 				ops.append({"e": "%s (CAR, difficoltà 8: fa attivare subito un compagno)" % k["nome"], "attiva": not amici.is_empty() and not scure.has(c), "carta": c})
 				cosa.append(c)
+		if nido:
+			if u.get("dorso", false):
+				ops = []
+				cosa = []
+				for c in g["carte"]:
+					var k2: Dictionary = Dati.CARTE[c]
+					if k2["tipo"] == "att" and k2["arma"] == g["arma"]:
+						ops.append({"e": "%s (dal dorso: Armatura ignorata, +3 danni)" % k2["nome"], "attiva": not scure.has(c), "carta": c})
+						cosa.append(c)
+				ops.append({"e": "Usare il Fischietto (INT o CAR, difficoltà 10: sposta il Faderay)"})
+				cosa.append("fischietto")
+				ops.append({"e": "Saltare giù (su un rombo libero entro 2 caselle dal Faderay)"})
+				cosa.append("giu")
+			else:
+				var fad_n: Array = unita.filter(func(k): return k.get("id", "") == "rogue")
+				var su_rombo: bool = Dati.FOGLIO107["rombi"].has(u["cella"])
+				var in_cerchio: bool = not fad_n.is_empty() and Dati.FOGLIO107["cerchi"].has(fad_n[0]["cella"])
+				ops.append({"e": "Saltare sul dorso del Faderay (richiede un rombo per voi e il Faderay su un cerchio; FOR o AGI, difficoltà 8, servono 2 successi)", "attiva": su_rombo and in_cerchio and pgs().filter(func(k): return k.get("dorso", false)).size() < 5})
+				cosa.append("sudorso")
+				ops.append({"e": "Usare il Fischietto (INT o CAR, difficoltà 10: sposta il Faderay)", "attiva": not fad_n.is_empty()})
+				cosa.append("fischietto")
+				if m.s["segni"].has("O") and not fad_n.is_empty():
+					ops.append({"e": "Attirarlo giù (INT o CAR, difficoltà 8, +1 dado con Addestrare Animali o Intrattenitore: ignorate Resistenza, e con 2 successi anche l'Armatura)"})
+					cosa.append("lure")
+				if u["cella"] == Dati.FOGLIO107["nota372"]:
+					ops.append({"e": "Esaminare i resti del banchetto (voce 372)"})
+					cosa.append("372")
 		if generico and int(cfg["foglio"]) == 7:
 			var vicini_n: Array = nemici().filter(func(n): return n["tipo"] == "nemico" and dist(n["cella"], u["cella"]) == 1)
 			ops.append({"e": "Spingere giù dalla piattaforma (FOR, difficoltà 9: spinge di tanti passi quanti i successi un Nemico accanto)", "attiva": not vicini_n.is_empty()})
@@ -367,6 +402,19 @@ func _attiva_pg(u: Dictionary) -> void:
 			if j >= celle.size():
 				continue
 			_sposta(u, celle[j])
+		elif a == "sudorso":
+			await _salta_sul_dorso(u)
+		elif a == "giu":
+			await _salta_giu(u)
+		elif a == "fischietto":
+			await _fischietto(u)
+		elif a == "372":
+			await _interagisci_372(u)
+		elif a == "lure":
+			var rl: Dictionary = await _tira({"chi": g, "att": ["INT", "CAR"], "diff": 8, "bonus": [{"q": 1, "chiavi": ["Addestrare Animali", "Intrattenitore"]}], "soglia": 1,
+				"titolo": "Attirarlo giù: INT o CAR, difficoltà 8.", "supporti": _supporti(u, false)})
+			u["lure"] = 2 if int(rl["succ"]) >= 2 else (1 if int(rl["succ"]) >= 1 else 0)
+			m.nota("%s attira il Faderay: %s." % [g["nome"], "ignora Armatura e Resistenza" if u["lure"] == 2 else ("ignora la Resistenza" if u["lure"] == 1 else "nessun effetto")])
 		elif a == "spingi":
 			await _spingi_nemico(u)
 		elif a == "catena":
@@ -415,6 +463,8 @@ func _comandabili(u: Dictionary, k: Dictionary) -> Array:
 	return in_piedi().filter(func(x): return x != u and not attivati.has(x) and dist(x["cella"], u["cella"]) <= int(k["raggio"]))
 
 func _bersagli(u: Dictionary, carta: String) -> Array:
+	if u.get("dorso", false):
+		return nemici().filter(func(x): return x.get("id", "") == "rogue")
 	var mischia: bool = Dati.CARTE[carta]["arma"] == "mischia"
 	return nemici().filter(func(x):
 		var d := dist(x["cella"], u["cella"])
@@ -423,6 +473,10 @@ func _bersagli(u: Dictionary, carta: String) -> Array:
 func _sposta(u: Dictionary, a: Vector2i) -> void:
 	registro.append({"chi": _nome(u), "da": u["cella"], "a": a})
 	u["cella"] = a
+	if nido and u.get("id", "") == "rogue":
+		for k in pgs():
+			if k.get("dorso", false):
+				k["cella"] = a
 	if cantina and funghi.has(a):
 		funghi.erase(a)
 		var best: Variant = null
@@ -435,7 +489,7 @@ func _sposta(u: Dictionary, a: Vector2i) -> void:
 		m.nota("Il segnalino fungo si sposta nella casella vuota più vicina.")
 	if fuga and u["tipo"] == "pg" and uscite.has(a) and not m.s["segni"].has("H"):
 		da_porta = u
-	if burrowers and u["tipo"] == "pg":
+	if (burrowers or nido) and u["tipo"] == "pg":
 		if danger.has(a):
 			var g3: Dictionary = u["pg"]
 			g3["pf"] = max(0, g3["pf"] - int(danger[a]))
@@ -618,6 +672,20 @@ func _ferisci_nemico(u: Dictionary, n: Dictionary, danni: int, divinum := false,
 	if n.get("id", "") == "valerius" and u["pg"]["chiavi"].has("Oscurità"):
 		danni += 3
 		m.nota("Valerius è debole all'Oscurità: 3 danni in più.")
+	if n.get("id", "") == "rogue":
+		var dorso: bool = u.get("dorso", false)
+		if dorso:
+			danni += 3
+			ignora = true
+			m.nota("Dal dorso: Armatura ignorata e 3 danni in più.")
+		if u["pg"]["chiavi"].has("Ghiaccio"):
+			danni += 3
+			m.nota("Il Faderay è debole al Ghiaccio: 3 danni in più.")
+		if int(u.get("lure", 0)) >= 2:
+			ignora = true
+		if not distanza and not dorso and int(u.get("lure", 0)) < 1:
+			danni = max(0, danni - 3)
+			m.nota("Il Faderay resiste alle armi da mischia: 3 danni in meno.")
 	if n.get("id", "") == "plasmavita":
 		if u["pg"]["chiavi"].has("Fuoco") or u["pg"]["chiavi"].has("Tuono"):
 			danni += 3
@@ -869,6 +937,9 @@ func _prepara_generico() -> void:
 	if int(cfg["foglio"]) == 108:
 		await _prepara_cantina()
 		return
+	if int(cfg["foglio"]) == 107:
+		await _prepara_nido()
+		return
 	var f: Dictionary = Dati.FOGLIO15 if trono else Dati.FOGLIO10 if archivio else (Dati.FOGLIO6 if magazzino else (Dati.FOGLIO7 if discesa else Dati.FOGLIO4))
 	if discesa:
 		vuoti = f["vuoti"].duplicate()
@@ -975,11 +1046,17 @@ func _ordina(da: Vector2i, criterio: String, lista: Array) -> Array:
 		return a["pg"]["pf"] > b["pg"]["pf"])
 	return l
 
+func visibili() -> Array:
+	return in_piedi().filter(func(u): return not u.get("dorso", false))
+
 func _attiva_generico(carta: String) -> void:
 	if in_piedi().is_empty():
 		return
 	if fuga and carta in ["servitore", "guardia", "cattura", "raduno13"]:
 		await _attiva_fuga(carta)
+		return
+	if carta == "dorso":
+		await _rodeo()
 		return
 	if carta == "sprone":
 		m.nota("Sprone: i Nemici Élite si attivano di nuovo.")
@@ -1059,7 +1136,10 @@ func _esegui_azioni(x: Dictionary, azioni: Array) -> void:
 			if criterio == "uscita":
 				_muovi_nemico_gen(x, _uscita_vicina(x["cella"]), int(az["muovi"]), false)
 			else:
-				var b: Dictionary = _ordina(x["cella"], criterio, in_piedi())[0]
+				var vis: Array = visibili()
+				if vis.is_empty():
+					continue
+				var b: Dictionary = _ordina(x["cella"], criterio, vis)[0]
 				_muovi_nemico_gen(x, b["cella"], int(az["muovi"]), az.has("via"))
 		elif az.has("copertura"):
 			var b: Dictionary = _ordina(x["cella"], "vicino", in_piedi())[0]
@@ -1162,6 +1242,129 @@ func _esegui_azioni(x: Dictionary, azioni: Array) -> void:
 			m.nota("Ferocia: si risolve la carta di Attivazione successiva.")
 			await _attiva_elite(x["id"])
 
+func _rodeo() -> void:
+	var sul: Array = pgs().filter(func(k): return k.get("dorso", false) and not k.get("ko", false))
+	if sul.is_empty():
+		return
+	var fad: Dictionary = unita.filter(func(k): return k.get("id", "") == "rogue")[0]
+	m.nota("Rodeo del Faderay: chi è sul dorso deve tenersi forte.")
+	for t in sul:
+		var g: Dictionary = t["pg"]
+		var extra := (2 if g["chiavi"].has("Intrattenitore") else 0) - (1 if g["chiavi"].has("Grande") else 0) - sul.size()
+		var r: Dictionary = await _tira({"chi": g, "att": ["AGI"], "diff": 8, "bonus": [], "extra": extra, "soglia": 1,
+			"titolo": "Rodeo: AGI, difficoltà 8 (−1 dado se Grande, −1 per ogni Personaggio sul dorso, +2 con Intrattenitore). Un successo: 1 Terrore; altrimenti 2 danni e cadete."})
+		if int(r["succ"]) >= 1:
+			await m.terrore(g)
+		else:
+			g["pf"] = max(0, g["pf"] - 2)
+			m.nota("%s cade dal dorso e perde 2 PF (%d PF)." % [g["nome"], g["pf"]])
+			t["dorso"] = false
+			t["fuori"] = false
+			t["cella"] = _cella_vuota_vicino(fad["cella"], 2, false)
+			if g["pf"] <= 0:
+				t["ko"] = true
+				g["fato"] = min(10, g["fato"] + 1)
+				g["ferite"] += 1
+	if pgs().filter(func(k): return k.get("dorso", false)).is_empty():
+		linea.erase("dorso")
+	m.aggiornato.emit()
+
+## Casella vuota a distanza R (Chebyshev) dal punto indicato; con `rombo` false evita i rombi.
+func _cella_vuota_vicino(da: Vector2i, r: int, rombo: bool) -> Vector2i:
+	var best: Variant = null
+	var campo := cammino(da)
+	for c in campo:
+		if cheb(c, da) <= r and a_cella(c) == null and (rombo == Dati.FOGLIO107["rombi"].has(c)):
+			if best == null or cheb(c, da) > cheb(best, da):
+				best = c
+	if best == null:
+		for c in campo:
+			if a_cella(c) == null:
+				return c
+		return da
+	return best
+
+func _salta_sul_dorso(u: Dictionary) -> void:
+	var g: Dictionary = u["pg"]
+	var fad: Dictionary = unita.filter(func(k): return k.get("id", "") == "rogue")[0]
+	var r: Dictionary = await _tira({"chi": g, "att": ["FOR", "AGI"], "diff": 8, "bonus": [{"q": 1, "chiavi": ["Addestrare Animali", "Tempra", "Furtività"]}], "soglia": 1,
+		"titolo": "Saltare sul suo dorso: FOR o AGI, difficoltà 8. Servono 2 successi.", "supporti": _supporti(u, false)})
+	if int(r["succ"]) >= 2:
+		u["dorso"] = true
+		u["fuori"] = true
+		u["cella"] = fad["cella"]
+		if not linea.has("dorso"):
+			linea.append("dorso")
+		m.nota("%s balza sul dorso del Faderay: da qui ignora l'Armatura e infligge 3 danni in più, ma non può che attaccarlo, usare il Fischietto o saltare giù." % g["nome"])
+	else:
+		g["pf"] = max(0, g["pf"] - 2)
+		m.nota("%s sbaglia il salto, cade e perde 2 PF (%d PF)." % [g["nome"], g["pf"]])
+		u["cella"] = _cella_vuota_vicino(fad["cella"], 1, false)
+		if g["pf"] <= 0:
+			u["ko"] = true
+			g["fato"] = min(10, g["fato"] + 1)
+			g["ferite"] += 1
+	m.aggiornato.emit()
+
+func _salta_giu(u: Dictionary) -> void:
+	var fad: Dictionary = unita.filter(func(k): return k.get("id", "") == "rogue")[0]
+	var libere: Array = Dati.FOGLIO107["rombi"].filter(func(c): return a_cella(c) == null and cheb(c, fad["cella"]) <= 2)
+	if libere.is_empty():
+		m.nota("Non c'è nessun rombo libero entro 2 caselle: non si può saltare giù.")
+		return
+	var j: int = await m.chiedi({"tipo": "casella", "titolo": "Saltare giù", "testo": "Toccate un rombo libero entro 2 caselle dal Faderay.",
+		"opzioni": libere.map(func(x): return {"e": "Colonna %d, riga %d" % [x.x + 1, x.y + 1], "cella": x}) + [{"e": "Annulla"}], "attivo": u["pg"]["nome"]})
+	if j >= libere.size():
+		return
+	u["dorso"] = false
+	u["fuori"] = false
+	u["cella"] = libere[j]
+	if pgs().filter(func(k): return k.get("dorso", false)).is_empty():
+		linea.erase("dorso")
+	m.aggiornato.emit()
+
+func _fischietto(u: Dictionary) -> void:
+	var g: Dictionary = u["pg"]
+	var fad: Dictionary = unita.filter(func(k): return k.get("id", "") == "rogue")[0]
+	var r: Dictionary = await _tira({"chi": g, "att": ["INT", "CAR"], "diff": 10, "bonus": [{"q": 1, "chiavi": ["Addestrare Animali", "Arte", "Inganno", "Selvaggio"]}], "soglia": 1,
+		"titolo": "Usare il Fischietto: INT o CAR, difficoltà 10. Con almeno C successi spostate il Faderay di tanti passi quanti i successi; con la metà, di 2.", "supporti": _supporti(u, false)})
+	var passi := 0
+	if int(r["succ"]) >= m.n_pg():
+		passi = int(r["succ"])
+	elif int(r["succ"]) >= _meta():
+		passi = 2
+	if passi <= 0:
+		m.nota("Il Faderay ignora il fischio.")
+		return
+	var mosse := raggiungibili(fad["cella"], passi, func(k): return false)
+	var celle: Array = mosse.keys()
+	if celle.is_empty():
+		return
+	var j: int = await m.chiedi({"tipo": "casella", "titolo": "Il Faderay si sposta", "testo": "Spostate il Faderay di al massimo %d caselle." % passi,
+		"opzioni": celle.map(func(x): return {"e": "Colonna %d, riga %d" % [x.x + 1, x.y + 1], "cella": x}) + [{"e": "Resta dov'è"}], "attivo": g["nome"]})
+	if j < celle.size():
+		_sposta(fad, celle[j])
+
+func _interagisci_372(u: Dictionary) -> void:
+	var g: Dictionary = u["pg"]
+	m.nota("In cima alla formazione rocciosa trovate i resti del banchetto di un Faderay. Tra ossa e stracci qualcosa luccica.")
+	if not m._possiede("Scudo di Brillanza"):
+		m.s["scudo_brillanza"] = true
+		g["zaino"].append("Scudo di Brillanza")
+		m.nota("%s prende lo Scudo di Brillanza." % g["nome"])
+	var i: int = await m.chiedi({"tipo": "scelta", "titolo": "Il sentiero ripido", "testo": "Vedete anche un sentiero ripido per scendere a terra.",
+		"opzioni": [{"e": "Scendere per il sentiero (2 Terrore, 1 con Intrattenitore): vi mettete in un cerchio libero entro 2 caselle dal Faderay"}, {"e": "Restare"}], "attivo": g["nome"]})
+	if i == 0:
+		for k in (1 if g["chiavi"].has("Intrattenitore") else 2):
+			await m.terrore(g)
+		var fad: Dictionary = unita.filter(func(k): return k.get("id", "") == "rogue")[0]
+		var cerchi: Array = Dati.FOGLIO107["cerchi"].filter(func(c): return a_cella(c) == null and cheb(c, fad["cella"]) <= 2)
+		if cerchi.is_empty():
+			cerchi = Dati.FOGLIO107["cerchi"].filter(func(c): return a_cella(c) == null)
+		if not cerchi.is_empty():
+			_sposta(u, cerchi[0])
+	m.aggiornato.emit()
+
 func _via_da(da: Vector2i, a: Vector2i) -> Vector2i:
 	var d: Vector2i = a - da
 	if abs(d.x) >= abs(d.y):
@@ -1209,7 +1412,7 @@ func _muovi_nemico_gen(x: Dictionary, verso: Vector2i, passi: int, via: bool) ->
 	if not via and dist(x["cella"], verso) <= 1:
 		return
 	var campo := cammino(verso)
-	var attraversa: bool = x.get("id", "") == "valerius" or x.get("id", "") == "valerius2"
+	var attraversa: bool = x.get("id", "") == "valerius" or x.get("id", "") == "valerius2" or x.get("id", "") == "rogue"
 	var mosse := raggiungibili(x["cella"], passi, func(k): return k["tipo"] == "pg" and not attraversa)
 	if x.get("id", "") == "femmina":
 		for c0 in Dati.FOGLIO103["fonti"]:
@@ -1228,19 +1431,25 @@ func _muovi_nemico_gen(x: Dictionary, verso: Vector2i, passi: int, via: bool) ->
 		_sposta(x, best)
 
 func _danni(a: Dictionary) -> int:
+	if a.get("fisso", false):
+		return int(a["danni"])
 	if a.get("perC", false):
 		return int(a["danni"]) + m.n_pg()
 	return int(a["danni"]) + _meta()
 
 func _attacco_nemico(x: Dictionary, a: Dictionary) -> void:
-	var cand: Array = in_piedi()
-	if a.get("mischia", false):
+	var cand: Array = visibili() if nido else in_piedi()
+	if a.has("raggio"):
+		cand = cand.filter(func(k): return cheb(k["cella"], x["cella"]) <= int(a["raggio"]))
+	elif a.get("mischia", false):
 		cand = cand.filter(func(k): return dist(k["cella"], x["cella"]) == 1)
 	senza_bersaglio = cand.is_empty()
 	if cand.is_empty():
 		return
 	var ordinati := _ordina(x["cella"], a["bers"], cand)
 	var quanti: int = _meta() if str(a.get("quanti", "1")) == "meta" else (m.n_pg() if str(a.get("quanti", "1")) == "C" else 1)
+	if a.get("tutti", false):
+		quanti = 99
 	var diff: int = int(Dati.NEMICI[x["id"]]["diff"]) + int(a.get("diff_piu", 0))
 	ign_arm = a.get("ignora", 0) > 0
 	for t in ordinati.slice(0, quanti):
@@ -1665,6 +1874,37 @@ func _rovescia_vaso(u: Dictionary) -> void:
 
 
 ## ---------- AoH Foglio 3: Scontro nella Caverna ----------
+
+func _prepara_nido() -> void:
+	generico = true
+	nido = true
+	var c: int = m.n_pg()
+	var f: Dictionary = Dati.FOGLIO107
+	nx = 7
+	ny = 7
+	bordi = f["bordi"].duplicate()
+	danger = f["pericoli"]
+	celle_gruppo = f["triangoli"].duplicate()
+	elite_ids = ["rogue"]
+	var d: Dictionary = Dati.NEMICI["rogue"]
+	var pf: int = int(d["pf_c"]) * c + int(d["pf_extra"])
+	if OS.get_environment("LOE_DEBOLE") != "":
+		pf = 2
+	unita.append({"tipo": "nemico", "id": "rogue", "cella": f["casa"], "pf": pf, "pfmax": pf})
+	mazzi["rogue"] = []
+	linea = ["rogue"]
+	if c >= 4:
+		linea.append("sprone")
+	cfg["bianchi"] = 2
+	cfg["neri"] = 2
+	for g in m.vivi():
+		usate[g["nome"]] = []
+		var libere: Array = celle_gruppo.filter(func(x): return a_cella(x) == null)
+		var i: int = await m.chiedi({"tipo": "casella", "titolo": "Schieramento", "testo": "Dove parte %s? Scegliete una casella con il triangolo." % g["nome"],
+			"opzioni": libere.map(func(x): return {"e": "Colonna %d, riga %d" % [x.x + 1, x.y + 1], "cella": x})})
+		unita.append({"tipo": "pg", "pg": g, "cella": libere[i]})
+		m.aggiornato.emit()
+	m.nota("Inizia il Combattimento nel nido: il Faderay Ribelle (%d PF). Obiettivo: sconfiggerlo." % pf)
 
 func _prepara_cantina() -> void:
 	generico = true

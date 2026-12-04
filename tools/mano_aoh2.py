@@ -397,8 +397,8 @@ V['298']=[T('Gli abitanti di Formicaio implorano il vostro aiuto: di recente div
 V['291']=[T('Formicaio è buia e silenziosa. I senzatetto e i poveri si nascondono nelle loro tane, terrorizzati dalla bestia.',
  'Vi sembra di cogliere un’ombra, più scura del cielo stellato, che saetta veloce sopra i deserti…'),{'scelta':[
  op('Attirate giù il Faderay e tendetegli un’imboscata – Inizierà una battaglia.',vai(293)),op('Andate via',F6())]}]
-V['293']=[T('L’esca funziona come previsto. Suonate la campanella d’argento e il Faderay tentato compare presto all’orizzonte. Volteggia sopra di voi mentre continuate a suonare, scendendo gradualmente di quota. Alla fine si tuffa dritto su di voi, esattamente come avevate pianificato.'),
- {'scontro_astratto':{'vittoria':284,'sconfitta':291,'diff':9,'danni':5}}]
+V['293']=[T('L’esca funziona come previsto. Suonate la campanella d’argento e il Faderay tentato compare presto all’orizzonte. Vi gira sopra mentre continuate a suonare, abbassando gradualmente il volo. Alla fine si tuffa dritto su di voi, esattamente come avevate pianificato.'),
+ {'combatti':{'foglio':107,'vittoria':317,'sconfitta':331}}]
 V['307']=[T('I residenti di Formicaio hanno lasciato il corpo del senzatetto dove l’hanno trovato: in una tana rocciosa poco profonda ai margini delle Fadelands, piena di rifiuti e detriti. Il fetore che esce dalla cavità è così orribile che è difficile costringersi a entrare.'),{'scelta':[
  op('Entrate nel buco e studiate il corpo',tiro(['INT'],10,['Fadelands','Investigation','Medicine','Nature'],[ok('C',ter(),vai(316)),ko(ter(),SOLE(),FC())])),
  op('Cambiate idea e andate dal bambino testimone',vai(314)),op('Andate via',FC())]}]
@@ -663,8 +663,6 @@ V['447']=[{'scelta':[op('Studiate il panorama',vai(405)),op('Andate alle costruz
 V['405']=[T('Ammirate lo splendido panorama dell’Avamposto del Pellicano di notte. All’improvviso notate un pallido bagliore azzurrognolo nell’orbita della testa gigante e staccata di Peliago che giace nel distretto del Becco Assetato. La luce non somiglia a una torcia né a una lampada. Vi chiedete che cosa stia accadendo laggiù…'),PISTA('Visitate la testa della statua di Peliago di notte.'),vai(443)]
 V['433']=[T('Questa notte la zona è stranamente silenziosa: i cacciatori di brill hanno abbandonato il lavoro, spaventati dalle voci sullo «Spettro». Alzando lo sguardo, le stelle appena sopra l’orizzonte sembrano svanire per un attimo, oscurate da un’ombra che scivola silenziosa nel cielo.'),{'scelta':[
  op('Attirate a terra il Faderay e tendetegli un’imboscata – Inizierà una battaglia.',vai(293)),op('Andate via',F6())]}]
-V['293']=[T('L’esca funziona come previsto. Suonate la campanella d’argento e il Faderay tentato compare presto all’orizzonte. Vi gira sopra mentre continuate a suonare, abbassando gradualmente il volo. Alla fine si tuffa dritto su di voi, esattamente come avevate pianificato.'),
- {'scontro_astratto':{'vittoria':448,'sconfitta':-106,'diff':9,'danni':4}}]
 
 
 # ---------- Notte, parte I ----------
