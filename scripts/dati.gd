@@ -257,6 +257,18 @@ const GRIGLIE := {
 	13: {"x0": 0.0699, "x1": 0.8463, "y0": 0.0619, "y1": 0.9327, "nx": 16, "ny": 9},
 	15: {"x0": 0.23, "x1": 0.87, "y0": 0.165, "y1": 0.7205, "nx": 7, "ny": 6},
 	6: {"x0": 0.1838, "x1": 0.9296, "y0": 0.1190, "y1": 0.7712, "nx": 8, "ny": 7},
+	103: {"x0": 0.1527, "x1": 0.8877, "y0": 0.0915, "y1": 0.8258, "nx": 8, "ny": 8},
+}
+## AoH Foglio 3, «Scontro nella Caverna» (colonna, riga). Triangoli 1-6 = tane dei Piccoli Scavatori; cerchi puntati = fonti di rumore
+## (la Femmina non vi entra); rombi = partenza della Femmina; cerchio 1 = partenza del Gruppo (entro 1 casella); caselle rosse = danni.
+const FOGLIO103 := {
+	"chiuse": [Vector2i(7, 5), Vector2i(0, 7), Vector2i(1, 7), Vector2i(3, 7), Vector2i(5, 7), Vector2i(6, 7), Vector2i(7, 7)],
+	"triangoli": [Vector2i(3, 0), Vector2i(6, 0), Vector2i(0, 2), Vector2i(7, 6), Vector2i(4, 7), Vector2i(2, 7)],
+	"fonti": [Vector2i(1, 2), Vector2i(5, 2), Vector2i(5, 3), Vector2i(2, 4)],
+	"rombi": [Vector2i(4, 3), Vector2i(4, 4)],
+	"partenza": Vector2i(7, 4),
+	"pericoli": {Vector2i(2, 2): 3, Vector2i(2, 3): 3, Vector2i(2, 5): 3, Vector2i(3, 6): 1, Vector2i(4, 6): 2, Vector2i(6, 6): 2},
+	"rumore89": Vector2i(7, 4),
 }
 ## Foglio 6, «Magazzino». Botti numerate 1-4, casse; rombi = Canaglia e Mago, triangoli = Scagnozzi, cerchi 1-6 = Gruppo.
 const FOGLIO6 := {
@@ -336,6 +348,9 @@ const NEMICI := {
 	"cattura": {"nome": "Tentativi di Cattura", "carta": "ItW_E14", "ambiente": true},
 	"raduno13": {"nome": "Raduno", "carta": "EC01", "ambiente": true},
 	"frenesia": {"nome": "Frenesia", "carta": "EC03", "ambiente": true},
+	"femmina": {"nome": "Femmina di Scavatore", "carta": "AoH_E01", "pf_c": 13, "arm": "meta", "diff": 11, "elite": true, "mazzo": ["H01", "H02", "H03"]},
+	"piccoli": {"nome": "Piccoli Scavatori", "carta": "AoH_E02", "pf": 1, "arm": 0, "diff": 8, "ambiente": true, "mazzo": ["H04"]},
+	"altri": {"nome": "Altri Scavatori", "carta": "AoH_E03", "ambiente": true},
 }
 ## Carte di Attivazione dei Nemici: azioni in ordine. danni: fissi, più metà dei Personaggi se "meta".
 ## bers: "sole"/"luna" = chi mostra più icone di quel tipo, "vicino" = il più vicino.
@@ -364,6 +379,16 @@ const ATTIVAZIONI := {
 	"A19": [{"att": {"nome": "Colpo", "bers": "sole", "mischia": true, "danni": 2, "perC": true}}, {"muovi": 3, "verso": "sole"}, {"att": {"nome": "Colpo", "bers": "sole", "mischia": true, "danni": 2, "perC": true}}],
 	"A26": [{"muovi": 3, "verso": "vicino", "nome": "Avanzata"}, {"att": {"nome": "Colpo Maldestro", "mischia": true, "bers": "vicino", "danni": 3, "perC": true, "diff_piu": 2}}],
 	"A12": [{"muovi": 3, "verso": "sole", "nome": "Avanzata"}, {"att": {"nome": "Fendente Goffo", "mischia": true, "bers": "sole", "danni": 1}}],
+	"H01": [{"att": {"nome": "Sputo Acido", "bers": "sole", "danni": 3, "contro": ["Fuoco", 2]}},
+		{"att": {"nome": "Sputo Acido", "bers": "luna", "danni": 3, "contro": ["Fuoco", 2]}}],
+	"H02": [{"muovi": 6, "verso": "luna", "nome": "Avanzata Improvvisa"},
+		{"att": {"nome": "Fendente Lacerante", "mischia": true, "bers": "luna", "danni": 2, "piccolo": 2}},
+		{"se_senza_bersaglio": [{"muovi": 7, "via": "vicino", "nome": "Tenacia"}, {"cura_nemico": 2}]}],
+	"H03": [{"muovi": 2, "verso": "vicino", "nome": "Avanzata"},
+		{"att": {"nome": "Colpo Poderoso", "mischia": true, "bers": "sole", "danni": 5, "piccolo": 2, "ignora": 5, "quanti": "C"}},
+		{"se_senza_bersaglio": [{"altra_carta": 1}]}],
+	"H04": [{"muovi": 2, "verso": "vicino", "nome": "Avanzata"},
+		{"att": {"nome": "Taglio Sotterraneo", "mischia": true, "bers": "vicino", "danni": 1, "contro": ["Sotterraneo", -1]}}],
 }
 
 ## Carte Accampamento. posti: "meta" = fino a metà dei Personaggi (per eccesso).

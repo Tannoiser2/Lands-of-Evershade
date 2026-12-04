@@ -192,3 +192,9 @@ Immagini originali dei Fogli 1-3 in `tools/libro/fogli_aoh/` (1_9, 2_10, 3_11; g
 - Codificate a mano 164 voci (Fadelands, caverna, avamposto della miniera, stagno, pozzo, organo). Voce 85 chiude l’Atto 1 (provvisorio); 117/128 portano a 150 e quindi alla chiusura.
 - Scontro con la Femmina di Scavatore (Foglio 3): versione ASTRATTA (round, attacco, rumore, polvere; PF e danni stimati da me, niente griglia né carte attivazione). Mancano: Avamposto Foglio 4, viaggio della carovana (voci 86-131 e 148-173), Atti 2-6. Ipotesi: Vantaggi/Benedizioni non tracciati; effetti dell’organo (169) non tracciati.
 - Ipotesi mie: posizioni di partenza del Foglio 2 (Gruppo a Stagno 220, Scavatori a Pendio Est 80), geometria approssimata, termini (Scavatori = Burrowers, ecc.) modificabili in blocco.
+
+## AoH Foglio 3 - combattimento tattico (Scavatori)
+- Implementato in scontro.gd (modalita' burrowers, scheda 103, griglia 8x8): Femmina Scavatrice (boss), Giovani Scavatori (token), Altri Scavatori, mazzi H01-H04, azioni Fai Rumore / Crollo del Terreno, Terrore, Spaventati, esiti 66/84/87/228, trigger 89.
+- Non verificato visivamente nel renderer reale (screenshot 3D in timeout su xvfb).
+- Immagini AoH_E01-E03 ancora in inglese; sprite femmina/piccolo sono segnaposto.
+- Assunzioni: cura 2xC per Tempra, spawn meta'+1 per Altri Scavatori, R1 = raggio Chebyshev 1, Fai Rumore richiede casella rumore entro R1, trigger 89 sulla casella (7,4).

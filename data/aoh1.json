@@ -1170,7 +1170,11 @@
 ]
 },
 {
-"scontro_scavatori": 1
+"combatti": {
+"foglio": 103,
+"vittoria": 66,
+"sconfitta": 228
+}
 }
 ],
 "73": [
@@ -5710,8 +5714,12 @@
 ]
 },
 {
-"scontro_scavatori": 1,
-"rumore": 1
+"combatti": {
+"foglio": 103,
+"vittoria": 66,
+"sconfitta": 228,
+"rumore": true
+}
 }
 ],
 "150": [
@@ -5819,8 +5827,12 @@
 "segna": "O"
 },
 {
-"scontro_scavatori": 1,
-"rumore": 1
+"combatti": {
+"foglio": 103,
+"vittoria": 66,
+"sconfitta": 228,
+"rumore": true
+}
 }
 ],
 "228": [

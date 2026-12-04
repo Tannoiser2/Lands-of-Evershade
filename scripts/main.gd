@@ -996,10 +996,16 @@ func _nemici(sc) -> void:
 				d = "marcatori: %d" % sc.marcatori
 			elif Dati.NEMICI[e].get("elite", false):
 				d = "PF %d/%d" % [vivi_e[0]["pf"], vivi_e[0]["pfmax"]] if not vivi_e.is_empty() else "sconfitto"
+				if e == "femmina" and not vivi_e.is_empty():
+					d += " - Terrore %d" % sc.terrore_f
 			elif e == "scagnozzo" or e == "divling" or e == "servitore" or e == "guardia":
 				d = "in campo: %d" % vivi_e.size()
 			elif e == "spinta":
 				d = "marcatori: %d" % sc.spinte
+			elif e == "piccoli":
+				d = "in campo: %d" % vivi_e.size()
+			elif e == "altri":
+				d = "spaventati: %d/%d" % [sc.scared, Motore.n_pg() + 3]
 			if not Dati.NEMICI[e].get("ambiente", false) and vivi_e.is_empty():
 				t.modulate = Color(0.35, 0.35, 0.38)
 		elif e == "assassino":

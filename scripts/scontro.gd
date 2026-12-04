@@ -43,6 +43,14 @@ var ign_arm := false      # l'attacco ignora l'Armatura del bersaglio
 var da_porta = null        # un Personaggio è entrato in una casella di uscita
 var prossima_etichetta := 1
 var mazzo_servitori: Array = []
+var burrowers := false      # AoH Foglio 3, «Scontro nella Caverna»
+var terrore_f := 0          # segnalini Terrore sulla Femmina di Scavatore (ne indeboliscono Armatura e Difficoltà, al massimo 4)
+var scared := 0             # segnalini nello spazio «Scavatori Spaventati»
+var rumore := false         # la carta Fare Rumore (R01) è in gioco
+var sorgenti: Array = []    # fonti di rumore non ancora usate
+var danger := {}            # casella -> danni all'ingresso
+var senza_bersaglio := false
+var esito := ""             # voce da leggere al posto di vittoria/sconfitta ("87" Scavatori spaventati, "84" tane crollate)
 var da_fase2 = null        # Valerius è a 0 PF: la fase 2 comincia al prossimo punto sicuro
 
 func _init(motore, c: Dictionary) -> void:
@@ -56,7 +64,16 @@ func in_piedi() -> Array:
 	return unita.filter(func(u): return u["tipo"] == "pg" and not u.get("ko", false))
 
 func nemici() -> Array:
-	return unita.filter(func(u): return u["tipo"] != "pg" and u.get("id", "") != "valerius2")
+	return unita.filter(func(u): return u["tipo"] != "pg" and u.get("id", "") != "valerius2" and u.get("id", "") != "piccoli")
+
+static func cheb(a: Vector2i, b: Vector2i) -> int:
+	return max(abs(a.x - b.x), abs(a.y - b.y))
+
+func _femmina() -> Array:
+	return unita.filter(func(u): return u.get("id", "") == "femmina")
+
+func _piccoli() -> Array:
+	return unita.filter(func(u): return u.get("id", "") == "piccoli")
 
 func a_cella(c: Vector2i):
 	for u in unita:
@@ -157,6 +174,17 @@ func esegui() -> bool:
 	return false
 
 func _finito():
+	if generico and burrowers:
+		if in_piedi().is_empty():
+			return false
+		if esito == "84":
+			return true
+		if scared >= m.n_pg() + 3:
+			esito = "87"
+			return true
+		if _femmina().is_empty():
+			return true
+		return null
 	if generico:
 		if fuga:
 			if in_piedi().is_empty():
@@ -271,7 +299,7 @@ func _attiva_pg(u: Dictionary) -> void:
 				break
 		var ops := []
 		var cosa := []
-		var mosse := raggiungibili(u["cella"], g["mob"], func(x): return x["tipo"] != "pg")
+		var mosse := raggiungibili(u["cella"], g["mob"], func(x): return x["tipo"] != "pg" and x.get("id", "") != "piccoli")
 		ops.append({"e": "Muovi (fino a %d caselle)" % g["mob"], "attiva": not mosse.is_empty()})
 		cosa.append("muovi")
 		for c in g["carte"]:
@@ -306,6 +334,12 @@ func _attiva_pg(u: Dictionary) -> void:
 			var puo: bool = not Dati.FOGLIO6["casse"].filter(func(c): return not casse_usate.has(c) and dist(c, u["cella"]) <= 1 and not nemici().filter(func(n): return n["tipo"] == "nemico" and dist(n["cella"], c) <= 1).is_empty()).is_empty()
 			ops.append({"e": "Rovesciare le Casse (FOR, difficoltà 10: danni pari ai successi più 3 a un Nemico accanto a una cassa vicina)", "attiva": puo})
 			cosa.append("casse")
+		if burrowers:
+			var vicine: Array = sorgenti.filter(func(c): return cheb(c, u["cella"]) <= 1)
+			ops.append({"e": "Fare rumore (FOR o CAR, difficoltà 9, +2 dadi con Intrattenitore: spaventa gli Scavatori vicino a una fonte di rumore, oppure Terrore sulla Femmina)", "attiva": rumore and not vicine.is_empty()})
+			cosa.append("rumore")
+			ops.append({"e": "Far crollare il terreno (richiede la polvere dwergen; AGI o INT, difficoltà 10, +1 dado con Ingegneria: toglie gli Scavatori intorno a te)", "attiva": m.s["segni"].has("H")})
+			cosa.append("crollo")
 		ops.append({"e": "Esplosione di Divinum (INT e dado Divinum, difficoltà 10; dà 1 Terrore)", "attiva": not divinum_usato, "carta": "DIV"})
 		cosa.append("divinum")
 		var caduti := pgs().filter(func(x): return x.get("ko", false) and dist(x["cella"], u["cella"]) <= 1)
@@ -337,6 +371,10 @@ func _attiva_pg(u: Dictionary) -> void:
 			await _rovescia_casse(u)
 		elif a == "vaso":
 			await _rovescia_vaso(u)
+		elif a == "rumore":
+			await _fare_rumore(u)
+		elif a == "crollo":
+			await _crollo_terreno(u)
 		elif a == "divinum":
 			divinum_usato = true
 			await _divinum(u)
@@ -379,6 +417,17 @@ func _sposta(u: Dictionary, a: Vector2i) -> void:
 	u["cella"] = a
 	if fuga and u["tipo"] == "pg" and uscite.has(a) and not m.s["segni"].has("H"):
 		da_porta = u
+	if burrowers and u["tipo"] == "pg":
+		if danger.has(a):
+			var g3: Dictionary = u["pg"]
+			g3["pf"] = max(0, g3["pf"] - int(danger[a]))
+			m.nota("%s entra in uno spazio pericoloso e perde %d PF (%d PF)." % [g3["nome"], int(danger[a]), g3["pf"]])
+			if g3["pf"] <= 0:
+				u["ko"] = true
+				g3["fato"] = min(10, g3["fato"] + 1)
+				g3["ferite"] += 1
+		if a == Dati.FOGLIO103["rumore89"] and not rumore:
+			_scopri_rumore(a)
 	if u["tipo"] == "pg" and pericolose.has(a):
 		var g: Dictionary = u["pg"]
 		g["pf"] = max(0, g["pf"] - danno_pericolo)
@@ -423,6 +472,8 @@ func _nome(u: Dictionary) -> String:
 	if u["tipo"] == "nemico":
 		if u.get("ritornato", false):
 			return "Figmento Ritornato"
+		if u.get("id", "") == "piccoli":
+			return "Piccolo Scavatore %s" % u["lettera"]
 		if u.get("id", "") == "servitore" or u.get("id", "") == "guardia":
 			return ("Servitore %s" if u["id"] == "servitore" else "Guardia %s") % u["lettera"]
 		return Dati.NEMICI[u["id"]]["nome"] if not u.has("lettera") else ("Divling %s" if u["id"] == "divling" else "Scagnozzo %s") % u["lettera"]
@@ -431,6 +482,8 @@ func _nome(u: Dictionary) -> String:
 	return "Assassino" if u["tipo"] == "assassino" else "Melmoso %s" % u["lettera"]
 
 func _difficolta(n: Dictionary) -> int:
+	if n["tipo"] == "nemico" and n["id"] == "femmina":
+		return max(2, 11 - min(4, terrore_f))
 	if n["tipo"] == "nemico":
 		return int(Dati.NEMICI[n["id"]]["diff"])
 	return 9 if n["tipo"] == "assassino" else 6
@@ -466,7 +519,7 @@ func _attacco(u: Dictionary, carta: String) -> void:
 		"supporti": _supporti(u, false)})
 	if r["succ"] >= 1:
 		var danni: int = r["succ"] + piu
-		_ferisci_nemico(u, n, danni, false, k.get("ignora", false))
+		_ferisci_nemico(u, n, danni, false, k.get("ignora", false), k["arma"] == "distanza")
 	else:
 		m.nota("%s manca %s." % [g["nome"], _nome(n)])
 
@@ -513,10 +566,19 @@ func _armatura(n: Dictionary) -> int:
 		return 0
 	if n.get("ritornato", false):
 		return 2
+	if n["id"] == "femmina":
+		return max(0, int(ceil(m.n_pg() / 2.0)) + 2 - min(4, terrore_f))
 	var a = Dati.NEMICI[n["id"]]["arm"]
 	return int(ceil(m.n_pg() / 2.0)) if str(a) == "meta" else int(a)
 
-func _ferisci_nemico(u: Dictionary, n: Dictionary, danni: int, divinum := false, ignora := false) -> void:
+func _ferisci_nemico(u: Dictionary, n: Dictionary, danni: int, divinum := false, ignora := false, distanza := false) -> void:
+	if n.get("id", "") == "femmina":
+		if divinum:
+			danni = max(0, danni - 3)
+			m.nota("La Femmina resiste al Divinum: 3 danni in meno.")
+		if distanza and not ignora:
+			danni += 2
+			m.nota("La Femmina è debole ai colpi a distanza: l'Armatura cala di 2.")
 	if divinum and n.get("id", "") == "valerius":
 		danni = max(0, danni - 3)
 		m.nota("Valerius resiste al Divinum: 3 danni in meno.")
@@ -758,6 +820,9 @@ func _prepara_generico() -> void:
 	if fuga:
 		await _prepara_fuga()
 		return
+	if int(cfg["foglio"]) == 103:
+		await _prepara_burrowers()
+		return
 	var f: Dictionary = Dati.FOGLIO15 if trono else Dati.FOGLIO10 if archivio else (Dati.FOGLIO6 if magazzino else (Dati.FOGLIO7 if discesa else Dati.FOGLIO4))
 	if discesa:
 		vuoti = f["vuoti"].duplicate()
@@ -881,7 +946,13 @@ func _attiva_generico(carta: String) -> void:
 	if carta == "barili":
 		await _barili()
 		return
-	if carta == "scagnozzo" or carta == "divling":
+	if carta == "femmina":
+		await _attiva_elite("femmina")
+		return
+	if carta == "altri":
+		_altri_scavatori()
+		return
+	if carta == "scagnozzo" or carta == "divling" or carta == "piccoli":
 		var ms: Array = unita.filter(func(x): return x["tipo"] == "nemico" and x["id"] == carta)
 		ms.sort_custom(func(a, b): return a["lettera"] < b["lettera"])
 		for x in ms:
@@ -896,7 +967,7 @@ func _attiva_generico(carta: String) -> void:
 		return
 	if carta == "frenesia":
 		m.nota("Frenesia: il Boss si attiva di nuovo.")
-		await _attiva_elite("valerius2" if fase2 else "valerius")
+		await _attiva_elite("femmina" if burrowers else ("valerius2" if fase2 else "valerius"))
 		return
 	await _attiva_elite(carta)
 
@@ -965,6 +1036,16 @@ func _esegui_azioni(x: Dictionary, azioni: Array) -> void:
 			_evoca(x, m.n_pg() + int(az["evoca"][0]), az["evoca"][1])
 		elif az.has("att"):
 			await _attacco_nemico(x, az["att"])
+		elif az.has("se_senza_bersaglio"):
+			if senza_bersaglio:
+				await _esegui_azioni(x, az["se_senza_bersaglio"])
+		elif az.has("cura_nemico"):
+			var cura: int = int(az["cura_nemico"]) * m.n_pg()
+			x["pf"] = min(int(x["pfmax"]), int(x["pf"]) + cura)
+			m.nota("%s si cura di %d PF (%d/%d)." % [_nome(x), cura, x["pf"], x["pfmax"]])
+		elif az.has("altra_carta"):
+			m.nota("Ferocia: si risolve la carta di Attivazione successiva.")
+			await _attiva_elite(x["id"])
 
 func _muovi_nemico_gen(x: Dictionary, verso: Vector2i, passi: int, via: bool) -> void:
 	if not via and dist(x["cella"], verso) <= 1:
@@ -972,6 +1053,9 @@ func _muovi_nemico_gen(x: Dictionary, verso: Vector2i, passi: int, via: bool) ->
 	var campo := cammino(verso)
 	var attraversa: bool = x.get("id", "") == "valerius" or x.get("id", "") == "valerius2"
 	var mosse := raggiungibili(x["cella"], passi, func(k): return k["tipo"] == "pg" and not attraversa)
+	if x.get("id", "") == "femmina":
+		for c0 in Dati.FOGLIO103["fonti"]:
+			mosse.erase(c0)
 	var best: Vector2i = x["cella"]
 	var bd: int = campo.get(x["cella"], 99)
 	var bp := 0
@@ -994,16 +1078,19 @@ func _attacco_nemico(x: Dictionary, a: Dictionary) -> void:
 	var cand: Array = in_piedi()
 	if a.get("mischia", false):
 		cand = cand.filter(func(k): return dist(k["cella"], x["cella"]) == 1)
+	senza_bersaglio = cand.is_empty()
 	if cand.is_empty():
 		return
 	var ordinati := _ordina(x["cella"], a["bers"], cand)
-	var quanti: int = _meta() if str(a.get("quanti", "1")) == "meta" else 1
+	var quanti: int = _meta() if str(a.get("quanti", "1")) == "meta" else (m.n_pg() if str(a.get("quanti", "1")) == "C" else 1)
 	var diff: int = int(Dati.NEMICI[x["id"]]["diff"]) + int(a.get("diff_piu", 0))
 	ign_arm = a.get("ignora", 0) > 0
 	for t in ordinati.slice(0, quanti):
 		if not unita.has(x):
 			return
 		var danni := _danni(a)
+		if a.has("contro") and t["pg"]["chiavi"].has(a["contro"][0]):
+			danni = max(0, danni + int(a["contro"][1]))
 		if a.has("grande") and t["pg"]["chiavi"].has("Grande"):
 			danni += int(a["grande"])
 		if a.has("piccolo") and t["pg"]["chiavi"].has("Piccolo"):
@@ -1415,3 +1502,127 @@ func _rovescia_vaso(u: Dictionary) -> void:
 	vasi.erase(vaso)
 	chiuse.append(vaso)
 	m.aggiornato.emit()
+
+
+## ---------- AoH Foglio 3: Scontro nella Caverna ----------
+
+func _prepara_burrowers() -> void:
+	generico = true
+	burrowers = true
+	var c: int = m.n_pg()
+	var f: Dictionary = Dati.FOGLIO103
+	nx = 8
+	ny = 8
+	chiuse = f["chiuse"]
+	danger = f["pericoli"]
+	sorgenti = f["fonti"].duplicate()
+	rumore = bool(cfg.get("rumore", false)) or m.s["segni"].has("O")
+	var part: Vector2i = f["partenza"]
+	celle_gruppo = []
+	for dx in range(-1, 2):
+		for dy in range(-1, 2):
+			var cc := part + Vector2i(dx, dy)
+			if dentro(cc):
+				celle_gruppo.append(cc)
+	var pf: int = 13 * c
+	if OS.get_environment("LOE_DEBOLE") != "":
+		pf = 2
+		terrore_f = 4
+	unita.append({"tipo": "nemico", "id": "femmina", "cella": f["rombi"][m.rng.randi() % 2], "pf": pf, "pfmax": pf})
+	mazzi["femmina"] = []
+	elite_ids = ["femmina"]
+	for k in 6:
+		unita.append({"tipo": "nemico", "id": "piccoli", "cella": f["triangoli"][k], "pf": 1, "pfmax": 1, "lettera": str(k + 1)})
+	linea = ["femmina", "piccoli", "altri"]
+	if c >= 4:
+		linea.append("frenesia")
+	cfg["bianchi"] = 1
+	cfg["neri"] = 3
+	for g in m.vivi():
+		usate[g["nome"]] = []
+		var libere: Array = celle_gruppo.filter(func(x): return a_cella(x) == null)
+		var i: int = await m.chiedi({"tipo": "casella", "titolo": "Schieramento", "testo": "Dove parte %s? Scegliete una casella accanto al cerchio 1." % g["nome"],
+			"opzioni": libere.map(func(x): return {"e": "Colonna %d, riga %d" % [x.x + 1, x.y + 1], "cella": x})})
+		unita.append({"tipo": "pg", "pg": g, "cella": libere[i]})
+		m.aggiornato.emit()
+	m.nota("Inizia il Combattimento: la Femmina di Scavatore (%d PF) e i Piccoli Scavatori. Obiettivo: sconfiggere la Femmina, oppure spaventare gli Scavatori (%d segnalini)." % [pf, c + 3])
+
+func _altri_scavatori() -> void:
+	if _piccoli().size() > 7:
+		m.nota("Altri Scavatori: ci sono già troppi Piccoli Scavatori.")
+		return
+	var quanti: int = _meta() + 1
+	var nuovi := 0
+	for k in 6:
+		if nuovi >= quanti:
+			break
+		var cc: Vector2i = Dati.FOGLIO103["triangoli"][k]
+		if a_cella(cc) == null:
+			unita.append({"tipo": "nemico", "id": "piccoli", "cella": cc, "pf": 1, "pfmax": 1, "lettera": str(k + 1)})
+			nuovi += 1
+	m.nota("Altri Scavatori: %d nuovi Piccoli Scavatori escono dalle tane." % nuovi)
+	m.aggiornato.emit()
+
+## Toglie i Piccoli Scavatori entro `raggio` (distanza a quadrato) dalla casella; restituisce quanti.
+func _togli_piccoli(centro: Vector2i, raggio: int) -> int:
+	var tolti := 0
+	for x in _piccoli():
+		if cheb(x["cella"], centro) <= raggio:
+			unita.erase(x)
+			tolti += 1
+	m.aggiornato.emit()
+	return tolti
+
+func _scopri_rumore(cella: Vector2i) -> void:
+	rumore = true
+	if not m.s["segni"].has("O"):
+		m.s["segni"].append("O")
+	var n: int = _togli_piccoli(cella, 1)
+	scared += n
+	terrore_f += 1
+	m.nota("Inciampate in un pezzo di metallo arrugginito: il fragore spaventa gli Scavatori (%d fuggono, segnalini %d/%d) e la Femmina riceve 1 Terrore. Ora potete fare rumore." % [n, scared, m.n_pg() + 3])
+
+func _fare_rumore(u: Dictionary) -> void:
+	var g: Dictionary = u["pg"]
+	var r: Dictionary = await _tira({"chi": g, "att": ["FOR", "CAR"], "diff": 9, "bonus": [{"q": 2, "chiavi": ["Intrattenitore"]}], "soglia": 1,
+		"titolo": "Fare rumore: FOR o CAR, difficoltà 9, +2 dadi con Intrattenitore.", "supporti": _supporti(u, false)})
+	if r["succ"] < 1:
+		m.nota("Il rumore non basta.")
+		return
+	var vicine: Array = sorgenti.filter(func(c): return cheb(c, u["cella"]) <= 1)
+	var i: int = await m.chiedi({"tipo": "scelta", "titolo": "Fare rumore", "testo": "Che effetto cercate?", "attivo": g["nome"],
+		"opzioni": [{"e": "Un segnalino Terrore sulla Femmina"}, {"e": "Svuotare una fonte di rumore e spaventare gli Scavatori vicini (%d successi)" % r["succ"], "attiva": not vicine.is_empty()}]})
+	if i == 0:
+		terrore_f += 1
+		m.nota("La Femmina ottiene 1 Terrore (%d): Armatura e Difficoltà calano." % terrore_f)
+		return
+	var c: Vector2i = vicine[0]
+	if vicine.size() > 1:
+		var j: int = await m.chiedi({"tipo": "casella", "titolo": "Fonte di rumore", "testo": "Toccate la fonte.", "attivo": g["nome"],
+			"opzioni": vicine.map(func(x): return {"e": "Colonna %d, riga %d" % [x.x + 1, x.y + 1], "cella": x})})
+		c = vicine[j]
+	sorgenti.erase(c)
+	var n: int = _togli_piccoli(c, 2 if r["succ"] >= 3 else 1)
+	scared += n
+	m.nota("%d Scavatori fuggono: segnalini %d/%d." % [n, scared, m.n_pg() + 3])
+
+func _crollo_terreno(u: Dictionary) -> void:
+	var g: Dictionary = u["pg"]
+	var r: Dictionary = await _tira({"chi": g, "att": ["AGI", "INT"], "diff": 10, "bonus": [{"q": 1, "chiavi": ["Ingegneria"]}], "soglia": 1,
+		"titolo": "Far crollare il terreno: AGI o INT, difficoltà 10, +1 dado con Ingegneria.", "supporti": _supporti(u, false)})
+	if r["succ"] < 1:
+		g["pf"] = max(0, g["pf"] - 4)
+		m.nota("%s è travolto dal crollo e perde 4 PF (%d PF)." % [g["nome"], g["pf"]])
+		if g["pf"] <= 0:
+			u["ko"] = true
+			g["fato"] = min(10, g["fato"] + 1)
+			g["ferite"] += 1
+		m.aggiornato.emit()
+		return
+	var raggio: int = 2 if r["succ"] >= 3 else 1
+	var n: int = _togli_piccoli(u["cella"], raggio)
+	m.nota("Il terreno crolla: %d Scavatori sepolti." % n)
+	for k in [3, 4, 5]:
+		if cheb(Dati.FOGLIO103["triangoli"][k], u["cella"]) <= raggio:
+			esito = "84"
+			m.nota("Una tana crolla: gli Scavatori fuggono nel caos.")

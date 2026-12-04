@@ -363,8 +363,11 @@ func _passo(p: Dictionary):
 		s["scheda"] = int(p["combatti"].get("foglio", 2))
 		aggiornato.emit()
 		var vinto: bool = await scontro.esegui()
+		var es: String = scontro.esito
 		scontro = null
 		aggiornato.emit()
+		if vinto and es != "":
+			return {"vai": int(es)}
 		return {"vai": p["combatti"]["vittoria"] if vinto else p["combatti"]["sconfitta"]}
 	elif p.has("fine_scontro"):
 		s["scheda"] = 3 if int(s.get("scheda_prima", 0)) == 3 else 0
