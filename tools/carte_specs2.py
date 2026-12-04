@@ -47,14 +47,14 @@ def Sub(y=62): return {"cx": 265, "y": y, "tok": ["*Base*"], "size": 21, "col": 
 ZH = [(100, 10, 400, 100), (400, 14, 556, 50)]
 FL = [475, 20, 494, 44]
 SPECS["C07"] = {"zone": [(100, 12, 400, 72), (400, 14, 556, 50), (100, 270, 480, 392)], "soglia": 30, "icone": [FL, [242, 280, 262, 298]], "linee": Tc("RIPARO SEMPLICE") + [Sub(), UPTO(),
-    Hd(294, "I", " Cura"), Bc(323, "Tira 1D6 e aggiungi la tua STR al risultato."),
+    Hd(294, "I", " Cura"), Bc(323, "Tira 1D6 e aggiungi la tua FOR al risultato."),
     Bc(351, "6+ – Scarti 1 Condizione di *Ferita*.", x=130), Bc(378, "1-5 – Non succede nulla.", x=130)]}
 SPECS["C01"] = {"zone": ZH + [(100, 225, 500, 392)], "soglia": 30, "icone": [FL, [243, 235, 263, 251], [212, 263, 232, 283], [124, 288, 168, 312], [124, 339, 168, 362], [420, 361, 444, 383]],
   "linee": Tc("INFERMERIA", "IMPROVVISATA") + [Sub(90), UPTO(), Hd(249, "I", " Cura"), Bc(277, "Tira per INT", "I", ", +1 dado: *Medicine*, *Survival*,"),
     Bc(304, "I", ": Il Personaggio scelto scarta", x=124), Bc(328, "1 Condizione di *Ferita*,", x=130),
     Bc(355, "I", ": Il Personaggio scelto scarta", x=124), Bc(377, "1 Condizione di *Ferita* e ottiene 1", "I", ".", x=130)]}
 SPECS["C10"] = {"zone": [(100, 12, 400, 72), (400, 14, 556, 50), (100, 250, 500, 392)], "soglia": 30, "icone": [FL, [243, 258, 263, 275], [298, 284, 320, 305], [124, 311, 168, 333], [266, 334, 290, 356], [124, 359, 168, 383], [262, 361, 286, 383]],
-  "linee": Tc("SANTUARIO VUOTO") + [Sub(), UPTO(), Hd(272, "I", " Prega"), Bc(300, "Tira per INT o CHA", "I", "+1 dado: *Lore*,"),
+  "linee": Tc("SANTUARIO VUOTO") + [Sub(), UPTO(), Hd(272, "I", " Prega"), Bc(300, "Tira per INT o CAR", "I", "+1 dado: *Lore*,"),
     Bc(328, "I", ": Tu e un Personaggio scelto", x=124), Bc(351, "potete curare 1", "I", ",", x=130),
     Bc(377, "I", ": Curi 1", "I", ".", x=124)]}
 SPECS["C24"] = {"zone": [(100, 12, 400, 72), (400, 14, 556, 50), (100, 262, 500, 392)], "soglia": 30, "icone": [FL, [232, 273, 251, 291], [175, 338, 194, 356], [302, 364, 326, 386]],
