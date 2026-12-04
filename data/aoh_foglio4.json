@@ -1,0 +1,194 @@
+{
+ "luoghi": {
+  "L’Accesso": {
+   "x": 0.44091796875,
+   "y": 0.8367850098619329,
+   "voce": 230,
+   "cerchio": 0
+  },
+  "Becco Assetato": {
+   "x": 0.49169921875,
+   "y": 0.6819526627218935,
+   "voce": 250,
+   "cerchio": 1
+  },
+  "Mezzombra": {
+   "x": 0.32666015625,
+   "y": 0.6617357001972387,
+   "voce": 290,
+   "cerchio": 1
+  },
+  "Bazar del Relitto Solare": {
+   "x": 0.4580078125,
+   "y": 0.5542406311637081,
+   "voce": 240,
+   "cerchio": 1
+  },
+  "Ala Destra": {
+   "x": 0.287109375,
+   "y": 0.4881656804733728,
+   "voce": 270,
+   "cerchio": 1
+  },
+  "Il Posatoio": {
+   "x": 0.3857421875,
+   "y": 0.4561143984220907,
+   "voce": 260,
+   "cerchio": 1
+  },
+  "Ala Sinistra": {
+   "x": 0.5810546875,
+   "y": 0.46597633136094674,
+   "voce": 280,
+   "cerchio": 1
+  },
+  "Sottofilone": {
+   "x": 0.603515625,
+   "y": 0.621301775147929,
+   "voce": 300,
+   "cerchio": 1
+  },
+  "Formicaio": {
+   "x": 0.1904296875,
+   "y": 0.38461538461538464,
+   "voce": 245,
+   "cerchio": 0
+  },
+  "Sabbie Dorate": {
+   "x": 0.5810546875,
+   "y": 0.32051282051282054,
+   "voce": 245,
+   "cerchio": 0
+  },
+  "Campi dei Pozzi": {
+   "x": 0.6787109375,
+   "y": 0.40927021696252464,
+   "voce": 245,
+   "cerchio": 0
+  },
+  "Distesa Orientale": {
+   "x": 0.1904296875,
+   "y": 0.7100591715976331,
+   "voce": 245,
+   "cerchio": 0
+  },
+  "Terre Sbiadite": {
+   "x": 0.720703125,
+   "y": 0.7938856015779092,
+   "voce": 245,
+   "cerchio": 0
+  },
+  "Filone Madre": {
+   "x": 0.76171875,
+   "y": 0.636094674556213,
+   "voce": 0,
+   "cerchio": 0
+  }
+ },
+ "adiacenze": [
+  [
+   "L’Accesso",
+   "Becco Assetato"
+  ],
+  [
+   "Becco Assetato",
+   "Mezzombra"
+  ],
+  [
+   "Becco Assetato",
+   "Sottofilone"
+  ],
+  [
+   "Becco Assetato",
+   "Bazar del Relitto Solare"
+  ],
+  [
+   "Mezzombra",
+   "Bazar del Relitto Solare"
+  ],
+  [
+   "Mezzombra",
+   "Ala Destra"
+  ],
+  [
+   "Ala Destra",
+   "Bazar del Relitto Solare"
+  ],
+  [
+   "Ala Destra",
+   "Il Posatoio"
+  ],
+  [
+   "Il Posatoio",
+   "Bazar del Relitto Solare"
+  ],
+  [
+   "Il Posatoio",
+   "Ala Sinistra"
+  ],
+  [
+   "Ala Sinistra",
+   "Bazar del Relitto Solare"
+  ],
+  [
+   "Ala Sinistra",
+   "Sottofilone"
+  ],
+  [
+   "Sottofilone",
+   "Bazar del Relitto Solare"
+  ],
+  [
+   "Ala Destra",
+   "Formicaio"
+  ],
+  [
+   "Formicaio",
+   "Sabbie Dorate"
+  ],
+  [
+   "Il Posatoio",
+   "Sabbie Dorate"
+  ],
+  [
+   "Sabbie Dorate",
+   "Campi dei Pozzi"
+  ],
+  [
+   "Ala Sinistra",
+   "Campi dei Pozzi"
+  ],
+  [
+   "Campi dei Pozzi",
+   "Filone Madre"
+  ],
+  [
+   "Sottofilone",
+   "Filone Madre"
+  ],
+  [
+   "Sottofilone",
+   "Terre Sbiadite"
+  ],
+  [
+   "Terre Sbiadite",
+   "L’Accesso"
+  ],
+  [
+   "Terre Sbiadite",
+   "Filone Madre"
+  ],
+  [
+   "Mezzombra",
+   "Distesa Orientale"
+  ],
+  [
+   "Distesa Orientale",
+   "L’Accesso"
+  ],
+  [
+   "Distesa Orientale",
+   "Formicaio"
+  ]
+ ]
+}

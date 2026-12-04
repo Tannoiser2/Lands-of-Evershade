@@ -910,6 +910,11 @@ func _stato() -> void:
 		barra.add_child(_chip("Esposizione al Sole: %d/4" % int(s.get("sole", 0)), Color("e8b060")))
 	elif int(s.get("scheda", 0)) == 102:
 		barra.add_child(_chip("Scavatori: traccia %d/4" % int(s.get("traccia", 1)), Color("e8b060")))
+	elif int(s.get("scheda", 0)) == 104 or int(s.get("scheda", 0)) == 106:
+		barra.add_child(_chip(("Sole: %d/7" if int(s.get("scheda", 0)) == 104 else "Notte: %d/7") % (int(s.get("sole104", 0)) + 1), Color("e8b060")))
+		if int(s.get("giorni", -1)) >= 0:
+			barra.add_child(_chip("Giorni: %d" % int(s["giorni"])))
+		barra.add_child(_chip("Brill: %d" % Motore.brill_totali(), DIVINUM))
 	elif int(s.get("scheda", 0)) == 3:
 		barra.add_child(_chip("Tempo: Fine" if int(s.get("giorni", -1)) == 0 else ("Giorni: %d" % int(s["giorni"]) if int(s.get("giorni", -1)) > 0 else "Senza Tempo")))
 		barra.add_child(_chip("Brill: %d" % Motore.brill_totali(), DIVINUM))

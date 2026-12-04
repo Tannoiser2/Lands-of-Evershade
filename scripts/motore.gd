@@ -206,7 +206,7 @@ func _voce(n: int):
 			nota("Questa parte dell'Atto 3 non è ancora disponibile: si torna alle Azioni del Foglio 5.")
 			return -5
 		nota("Voce %d non presente in questo Atto." % n)
-		if int(s.get("scheda", 0)) in [11, 12, 101, 102]:
+		if int(s.get("scheda", 0)) in [11, 12, 101, 102, 104, 106]:
 			return -int(s["scheda"])
 		return null
 	nota("Voce %d" % n)
@@ -217,7 +217,7 @@ func _voce(n: int):
 		return -int(r["foglio"])
 	if r is Dictionary and r.has("fine"):
 		return null
-	if int(s.get("scheda", 0)) in [3, 5, 11, 12, 14, 101, 102]:
+	if int(s.get("scheda", 0)) in [3, 5, 11, 12, 14, 101, 102, 104, 106]:
 		# una voce senza seguito sul Foglio 3: si torna alle Azioni del Foglio
 		buchi.append(n)
 		return -int(s["scheda"])
@@ -248,7 +248,7 @@ func _passo(p: Dictionary):
 	elif p.has("se_segni_min"):
 		if s["segni"].size() >= int(p["se_segni_min"][0]):
 			return await _passi(p["se_segni_min"][1])
-	elif p.has("sole") or p.has("sole_zero") or p.has("ombre_riduci") or p.has("setup101") or p.has("setup102") or p.has("scavatori") or p.has("nome102") or p.has("memoria_tutti"):
+	elif p.has("sole") or p.has("sole_zero") or p.has("ombre_riduci") or p.has("setup101") or p.has("setup102") or p.has("setup104") or p.has("sole104") or p.has("se_sole104") or p.has("sole104_ultimo") or p.has("giorno104") or p.has("vai_qui") or p.has("foglio_corrente") or p.has("scontro_astratto") or p.has("scavatori") or p.has("nome102") or p.has("memoria_tutti"):
 		return await _passo_aoh(p)
 	elif _passo2_conosce(p):
 		return await _passo2(p)
@@ -410,6 +410,9 @@ func _scelta(opzioni: Array):
 			if rq.has("senza_chiavi") and _gruppo_ha(rq["senza_chiavi"]):
 				attiva = false
 				perche = "non con %s" % " o ".join(rq["senza_chiavi"])
+			if rq.has("brill_meno") and brill_totali() >= int(rq["brill_meno"]):
+				attiva = false
+				perche = "servono meno di %d brill in tutto il Gruppo" % int(rq["brill_meno"])
 			if rq.has("segno") and not s["segni"].has(rq["segno"]):
 				attiva = false
 				perche = "richiede %s nel Tracciato della Storia" % rq["segno"]
@@ -686,7 +689,7 @@ func effetto(g: Dictionary, tipo: String, q: int) -> void:
 			g["ferite"] += q
 			nota("%s ottiene una Condizione Ferita." % g["nome"])
 		"brill":
-			g["brill"] += q
+			g["brill"] = max(0, g["brill"] + q)
 			nota("%s guadagna %d brill." % [g["nome"], q])
 		"fato":
 			g["fato"] = min(10, g["fato"] + q)
@@ -1516,6 +1519,8 @@ func _azione_foglio(n: int):
 		return await _azione_foglio101()
 	if n == 102:
 		return await _azione_foglio102()
+	if n == 104 or n == 106:
+		return await _azione_foglio104(n)
 	if n == 5:
 		return await _azione_foglio5()
 	if n == 8:
@@ -2313,6 +2318,47 @@ func _passo_aoh(p: Dictionary) -> Variant:
 		s["traccia"] = 1
 		nota("Foglio 2: la caverna. Gli Scavatori sono sul Pendio Est.")
 		aggiornato.emit()
+	elif p.has("setup104"):
+		var c: Dictionary = p["setup104"]
+		s["scheda"] = int(c.get("scheda", 104))
+		s["gruppo"] = c.get("gruppo", s.get("gruppo", "L’Accesso"))
+		if not Dati.luoghi(int(s["scheda"])).has(s["gruppo"]):
+			s["gruppo"] = "Il Posatoio"
+		s["missioni"] = c.get("missioni", s.get("missioni", []))
+		s["segnalini"] = []
+		s["sole104"] = int(c.get("sole", 0))
+		if c.has("giorni"):
+			s["giorni"] = int(c["giorni"])
+		nota("Foglio 4: la Distesa del Relitto Solare, di giorno.")
+		aggiornato.emit()
+	elif p.has("se_sole104"):
+		if int(s.get("sole104", 0)) >= int(p["se_sole104"][0]):
+			return await _passi(p["se_sole104"][1])
+	elif p.has("sole104_ultimo"):
+		s["sole104"] = 6
+		nota("Il Sole è all'ultima casella della traccia.")
+		aggiornato.emit()
+	elif p.has("foglio_corrente"):
+		return {"foglio": int(s.get("scheda", 104))}
+	elif p.has("vai_qui"):
+		var lq: Dictionary = Dati.luoghi(int(s.get("scheda", 104))).get(s["gruppo"], {})
+		if int(lq.get("v", 0)) > 0:
+			return {"vai": int(lq["v"])}
+	elif p.has("scontro_astratto"):
+		return {"vai": await _scontro_astratto(p["scontro_astratto"])}
+	elif p.has("giorno104"):
+		var gg: int = int(s.get("giorni", -1))
+		if gg > 0:
+			s["giorni"] = gg - 1
+			nota("Il Tempo avanza: %s." % ("Fine" if int(s["giorni"]) == 0 else "%d giorni" % int(s["giorni"])))
+		elif gg == 0:
+			s.erase("giorni")
+			nota("Il segnalino Tempo (Fine) viene tolto.")
+		aggiornato.emit()
+	elif p.has("sole104"):
+		s["sole104"] = clampi(int(s.get("sole104", 0)) + int(p["sole104"]), 0, 6)
+		nota("Traccia del Sole: casella %d di 7." % (int(s["sole104"]) + 1))
+		aggiornato.emit()
 	elif p.has("scavatori"):
 		for k in int(p["scavatori"]):
 			var r = _scavatori_muovi()
@@ -2371,7 +2417,7 @@ func _azione_foglio101():
 		if a == "cerca":
 			nota("Azione: Cercare in %s." % qui)
 			if not ombra_qui:
-				var r = _passo_aoh({"sole": 1})
+				var r = await _passo_aoh({"sole": 1})
 				if r != null:
 					return r["vai"]
 			return int(l["v"])
@@ -2400,7 +2446,7 @@ func _azione_foglio101():
 			nota("Il Gruppo avanza in %s." % vic[j])
 			aggiornato.emit()
 		if not s["segnalini"].has(s["gruppo"]):
-			var r2 = _passo_aoh({"sole": 2})
+			var r2 = await _passo_aoh({"sole": 2})
 			if r2 != null:
 				_ombre_riduci()
 				return r2["vai"]
@@ -2452,6 +2498,99 @@ func _scavatori_muovi() -> Variant:
 	return null
 
 ## Foglio 2: Muovi (1 spazio, 2 con Luce o Sotterraneo), Aspetta, Esplora.
+## Scontro risolto in forma astratta (finché il tabellone tattico non c'è): tre round di tiri, ognuno col suo attacco migliore.
+func _scontro_astratto(c: Dictionary) -> int:
+	var tot := 0
+	var diff: int = int(c.get("diff", 9))
+	nota("Scontro in forma astratta (il tabellone tattico di questo scontro non è ancora disponibile).")
+	for round_n in range(1, 4):
+		var succ_round := 0
+		for g in vivi():
+			var att: String = "FOR" if int(g["att"].get("FOR", 0)) >= int(g["att"].get("AGI", 0)) else "AGI"
+			var r: Dictionary = await tira({"chi": g, "att": [att], "diff": diff, "bonus": [], "soglia": 1, "titolo": "%s combatte (round %d di 3)." % [g["nome"], round_n]})
+			succ_round += int(r["succ"])
+		tot += succ_round
+		if succ_round < n_pg():
+			for g in vivi():
+				var dn: int = max(0, int(c.get("danni", 4)) - int(g["att"].get("FOR", 0)))
+				g["pf"] = max(1, g["pf"] - dn)
+				nota("%s subisce %d danni (PF %d)." % [g["nome"], dn, g["pf"]])
+		aggiornato.emit()
+	return int(c["vittoria"]) if tot >= 2 * n_pg() else int(c["sconfitta"])
+
+## Foglio 4, la Distesa del Relitto Solare: Viaggia, Esplora, Aspetta; la traccia del Sole ha 7 caselle.
+func _azione_foglio104(sc := 104):
+	while true:
+		if int(s.get("sole104", 0)) >= 6:
+			nota("La traccia è all'ultima casella: non si possono fare nuove Azioni.")
+			return 275 if sc == 104 else 365
+		var qui: String = s["gruppo"]
+		var l: Dictionary = Dati.luoghi(sc).get(qui, {})
+		var sole: int = int(s.get("sole104", 0))
+		var cerchio: bool = bool(l.get("cerchio", false))
+		var passi := 1
+		if cerchio and _gruppo_ha(["Cittadino", "Terre di Mezzo"]):
+			passi = 2
+		elif not cerchio and _gruppo_ha(["Fadelands", "Orientamento"]):
+			passi = 2
+		var ops := [{"e": "Viaggia: la traccia del Sole avanza di 1 e il Gruppo si muove di %d spazio/i" % passi},
+			{"e": "Aspetta: la traccia del Sole avanza del numero che scegliete"}]
+		var cod := ["viaggia", "aspetta"]
+		if sc == 106:
+			ops.append({"e": "Accampatevi: fate l'Accampamento; la traccia arriva alla fine"})
+			cod.append("campo")
+		if int(l.get("v", 0)) > 0:
+			ops.push_front({"e": "Esplora: leggete la voce %d" % int(l["v"])})
+			cod.push_front("esplora")
+		var i := await chiedi({"tipo": "scelta", "titolo": "Avamposto del Pellicano", "testo": "Siete in: %s. Traccia del Sole: casella %d di 7." % [qui, sole + 1], "opzioni": ops})
+		var a: String = cod[i]
+		if a == "esplora":
+			nota("Azione: Esplora %s." % qui)
+			return int(l["v"])
+		if a == "campo":
+			nota("Azione: Accampatevi.")
+			await _campo()
+			s["sole104"] = 6
+			aggiornato.emit()
+			return 365
+		if a == "aspetta":
+			var o2 := []
+			for k in range(1, 7 - sole):
+				o2.append({"e": "Avanza di %d" % k})
+			o2.append({"e": "Annulla"})
+			var j := await chiedi({"tipo": "scelta", "titolo": "Aspettare", "testo": "Di quante caselle avanza il Sole?", "opzioni": o2})
+			if j >= o2.size() - 1:
+				continue
+			s["sole104"] = sole + j + 1
+			nota("Azione: Aspetta (Sole: casella %d di 7)." % (int(s["sole104"]) + 1))
+			aggiornato.emit()
+			continue
+		# viaggia
+		var dist := {qui: 0}
+		var coda := [qui]
+		while not coda.is_empty():
+			var x: String = coda.pop_front()
+			for w in Dati.vicini(x, sc):
+				if not dist.has(w):
+					dist[w] = dist[x] + 1
+					coda.append(w)
+		var vic := []
+		for k in dist:
+			if dist[k] > 0 and dist[k] <= passi:
+				vic.append(k)
+		var ops2 := []
+		for k in vic:
+			ops2.append({"e": "%s (%d)" % [k, dist[k]], "luogo": k})
+		ops2.append({"e": "Annulla"})
+		var j2 := await chiedi({"tipo": "casella", "titolo": "Viaggia", "testo": "Toccate lo spazio di arrivo (fino a %d spazi)." % passi, "opzioni": ops2})
+		if j2 >= vic.size():
+			continue
+		s["gruppo"] = vic[j2]
+		s["sole104"] = sole + 1
+		nota("Azione: Viaggia verso %s (Sole: casella %d di 7)." % [vic[j2], int(s["sole104"]) + 1])
+		aggiornato.emit()
+	return null
+
 func _azione_foglio102():
 	while true:
 		var qui: String = s["gruppo"]

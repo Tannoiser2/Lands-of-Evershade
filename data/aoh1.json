@@ -5729,7 +5729,17 @@
 ]
 },
 {
-"vai": 85
+"se_segno": [
+"U"
+],
+"passi": [
+{
+"vai": 148
+}
+]
+},
+{
+"vai": 155
 }
 ],
 "66": [
@@ -5885,11 +5895,11 @@
 },
 {
 "t": [
-"Congratulazioni! Avete completato l’Atto 1 del Capitolo I di Ashes of Heavens. L’Atto 2 non è ancora disponibile in questa versione."
+"Congratulazioni! Avete completato l’Atto 1 del Capitolo I di Ashes of Heavens."
 ]
 },
 {
-"fine": 1
+"vai": 133
 }
 ],
 "93": [

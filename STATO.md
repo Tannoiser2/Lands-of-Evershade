@@ -198,3 +198,10 @@ Immagini originali dei Fogli 1-3 in `tools/libro/fogli_aoh/` (1_9, 2_10, 3_11; g
 - Non verificato visivamente nel renderer reale (screenshot 3D in timeout su xvfb).
 - Immagini AoH_E01-E03 ancora in inglese; sprite femmina/piccolo sono segnaposto.
 - Assunzioni: cura 2xC per Tempra, spawn meta'+1 per Altri Scavatori, R1 = raggio Chebyshev 1, Fai Rumore richiede casella rumore entro R1, trigger 89 sulla casella (7,4).
+
+## AoH Atto 2 - Avamposto del Pellicano (in corso)
+- Atto 1 ora prosegue con la voce 133: viaggio della carovana (86, 95, 96, 101, 104, 106, 113, 131, 134, 145, 148, 150, 155, 173...), poi l'Avamposto.
+- Foglio 4 (giorno, scheda 104) e Foglio 6 (notte, scheda 106): dati in `data/aoh_foglio4.json` e `aoh_foglio6.json` (generati da `tools/aoh_foglio4.py`; adiacenze lette a occhio dalla mappa). Azioni Viaggia / Esplora / Aspetta (+ Accampati di notte), traccia Sole 7 caselle, fine giornata -> voce 275 (notte) o 365 (alba), Tempo in giorni.
+- Copione `tools/mano_aoh2.py` -> `data/aoh2.json` (testi italiani scritti a mano): ~140 voci. Scontri dell'Atto 2 (Taskmaster/Foglio 5, Faderay/Foglio 7, taverna e cantina/Foglio 8) per ora ASTRATTI (`scontro_astratto`, tre round di tiri), poi da fare tattici.
+- Non implementati: rimandi al Manuale del Giocatore (P1, P3, P14, P22...: storie legate a origini/parole chiave), Vittorie/Obiettivi alternativi, Vantaggi e Benedizioni, Atto 3 in poi (voci 325+, 505+ non presenti: il gioco si ferma con un messaggio).
+- Ipotesi mie: la sconfitta del Faderay (293) torna alla 291; 359 = un Oggetto piccolo a 4 brill (senza il D6); i nomi dei luoghi (Ala Destra/Sinistra, Posatoio, Sottofilone, Formicaio...) sono miei.

@@ -1,0 +1,514 @@
+# Ashes of Heavens, Atto 2: costruisce data/aoh2.json. Testo italiano scritto qui a mano dalla fonte inglese (tools/libro/voci_aoh.json).
+import json,os,sys
+sys.path.insert(0,os.path.dirname(__file__))
+from glossario import CHIAVI
+base=os.path.join(os.path.dirname(__file__),'..')
+def CK(*ks): return [CHIAVI.get(k,k) for k in ks]
+def T(*ps): return {'t':list(ps)}
+def vai(n): return {'vai':n}
+def se(segni,*passi,non=False):
+    d={'se_segno':list(segni),'passi':list(passi)}
+    if non: d['non']=1
+    return d
+def seK(chiavi,*passi): return {'se_chiave':CK(*chiavi),'passi':list(passi)}
+def esp(q): return {'effetto':'esp','q':q}
+def ter(q=1): return {'effetto':'terrore','q':q}
+def ok(m,*passi): return {'min':m,'passi':list(passi)}
+def ko(*passi): return {'ko':1,'passi':list(passi)}
+def op(e,*passi,**rich):
+    o={'e':e,'passi':list(passi)}
+    if rich: o['rich']=rich
+    return o
+def tiro(att,diff,chiavi,esiti,**altro):
+    b=[{'q':1,'chiavi':CK(*chiavi)}] if chiavi else []
+    t={'att':att,'diff':diff,'bonus':b,'esiti':esiti}; t.update(altro); return {'tiro':t}
+def segna(x): return {'segna':x}
+def F4(): return {'foglio':104}
+def SOLE(n=1): return {'sole104':n}
+APPR='L’Accesso'; BAZ='Bazar del Relitto Solare'
+V={}
+# ---------- Viaggio della carovana ----------
+V['133']=[se(['V'],vai(131)),seK(['Ice','Ghiaccio'],vai(95)),vai(104)]
+V['95']=[T('Al calare del buio la piccola carovana si mette in marcia verso l’Avamposto del Pellicano. Alcuni animali e alcune persone, sfiniti dal caldo, dalla sete e dalla fame, faticano a tenere il passo.',
+ 'Fate del vostro meglio per rinfrescare e confortare i viaggiatori più provati con i vostri poteri elementali. In questa parte del mondo anche un soffio di freddo e di umidità è un piccolo miracolo. Nivril è colpita, e le vostre cure sembrano aver evitato una brutta lite, almeno per ora.'),vai(131)]
+V['104']=[T('Al calare del buio la piccola carovana si mette in marcia verso l’Avamposto del Pellicano. Alcuni animali e alcune persone, sfiniti dal caldo, dalla sete e dalla fame, faticano a tenere il passo.',
+ 'Presto scoppia una discussione accesa: alcuni vogliono usare la notte per cercare altre fonti d’acqua. Nivril insiste che il pozzo era l’unica fonte nei dintorni e che cercare è una perdita di tempo, e il tempo potrebbe costare caro. Un solo giorno di ritardo nel raggiungere l’avamposto potrebbe costare altre vite.',
+ 'La tensione sale. Qualcuno porta la mano all’arma. Un ammutinamento sembra imminente!'),{'scelta':[
+ op('Intervenite e cercate di convincere i ribelli a seguire il consiglio di Nivril – Sono agitati e pericolosi, ma tenere unita la carovana può giovare alla vostra sicurezza.',
+  tiro(['CAR'],10,['Diplomacy','Fadelands','Intimidation','Leadership'],[ok('C',vai(101)),ko(vai(106))])),
+ op('Intervenite e cercate di convincere Nivril a lasciar andare i ribelli per conto loro – Dividere la carovana può essere meglio del sangue versato, anche se il vostro gruppo diventerà una preda più facile.',
+  tiro(['CAR'],8,['Diplomacy','Fadelands','Intimidation','Leadership'],[ok('C',vai(86)),ko(vai(96))])),
+ op('Restate in disparte e non vi immischiate',vai(113))]}]
+V['86']=[T('Caleb vi sta accanto, deciso ad aiutare Nivril in cambio di averlo salvato dal sole. Il vostro intervento riesce! Nivril ascolta le vostre ragioni e lascia andare i ribelli.'),segna('U'),vai(173)]
+V['96']=[T('Il vostro intervento fallisce! Scoppia una rissa furiosa tra Nivril, i suoi fedeli e un gruppo di ammutinati. Vi trovate in mezzo. Anche Caleb, che si getta a difendere Nivril con il proprio corpo, disperato di ripagarla per averlo salvato.',
+ 'Quando la polvere si posa, gli ammutinati se ne vanno, indebolendo la carovana.'),segna('U'),{'perdi_pf_att':5,'meno':'FOR'},ter(),vai(173)]
+V['101']=[T('Caleb si unisce a voi e difende Nivril con ardore, per gratitudine di essere stato salvato. Il vostro intervento è efficace. I ribelli si lasciano convincere dalle vostre ragioni e decidono di restare con la carovana. Nivril ve ne è molto grata!'),vai(173)]
+V['106']=[T('La discussione degenera in rissa. Caleb si schiera con voi e protegge Nivril dagli ammutinati con il proprio corpo.',
+ 'Dopo un duro scontro, una parte della carovana si separa, decisa a tentare la fortuna da sola.'),segna('U'),{'perdi_pf_att':5,'meno':'FOR'},ter(),vai(173)]
+V['113']=[T('Gli ammutinati attaccano Nivril. Caleb si getta in mezzo e la protegge con il proprio corpo, disperato di ripagarla per averlo salvato.',
+ 'Dopo un’accesa discussione, gli ammutinati se ne vanno, lasciando la carovana più debole.'),segna('U'),vai(173)]
+V['131']=[T('La prima notte di viaggio passa tranquilla. Il gruppo avanza con nuovo vigore. I mormorii ribelli di alcuni membri della carovana sono stati zittiti, almeno per ora, dall’acqua e dalle provviste raccolte con il vostro aiuto.',
+ 'Per questo Nivril è decisa a percorrere più strada possibile al riparo dell’oscurità. All’alba, stanca, rischia di cadere in una fossa di scavatori. Caleb scatta e la salva prima che possiate reagire. Nivril lo ringrazia, e lui arrossisce dicendo che è il suo modo di ripagarla per averlo tirato fuori dal sole aperto.'),vai(173)]
+V['173']=[T('Passate il giorno in un’altra conca trovata da Nivril, mentre il Sole Infranto scioglie in silenzio il mondo attorno a voi.',
+ 'Al calare della notte, mentre il gruppo si prepara a ripartire, Nivril viene a vedere come state. Parlate brevemente dei vostri ricordi confusi e di ciò che Caleb vi ha raccontato finora. È preoccupata dal continuo riferimento a un elmo nero.',
+ '«L’Elmo Nero è il marchio di Drughan Elmonero», dice, «il mercenario più spietato di questa parte delle Fadelands. I suoi uomini portano quel simbolo. Non li ho mai incontrati, ma ne ho sentite di cotte e di crude su quella banda.»',
+ 'Durante la conversazione non potete fare a meno di notare Caleb che lancia occhiate a Nivril. Quando lei torna ai suoi doveri, il ragazzo si avvicina e dice:',
+ '«Sapete che mi ha tirato fuori lei stessa dal sole aperto? Mi hanno detto che quando mi hanno visto steso allo scoperto nessun altro voleva andare. Non sarei qui oggi se lei non avesse corso il rischio. Vorrei davvero ripagare la sua gentilezza in qualche modo. Ma… ho pochissima esperienza in queste cose. Voi cosa fareste al mio posto?»'),{'scelta':[
+ op('Aiutatelo a creare un bel regalo per Nivril – Con i beni e i materiali delle persone della carovana dovreste riuscire a fare qualcosa di carino. E Caleb è disposto a coprire tutte le spese.',
+  tiro(['AGI'],8,['Alchemy','Artistry','Cityborn','Engineering'],[ok('C+2',vai(128)),ok('C',vai(134)),ko(vai(145))])),
+ op('Aiutatelo a comporre una bella lettera per Nivril – Un biglietto di ringraziamento ben scritto, con una punta di romanticismo, potrebbe essere proprio ciò che serve a Caleb. Il trucco è non esagerare.',
+  tiro(['INT'],8,['Elder','Lore','Noble','Performer'],[ok('C+2',vai(128)),ok('C',vai(134)),ko(vai(145))])),
+ op('Rifiutate di aiutarlo – Non avete né tempo né energie per simili futilità!',vai(150))]}]
+V['134']=[T('I vostri sforzi hanno successo. Nivril sembra piacevolmente sorpresa: nessuno l’aveva mai trattata così. Anche Caleb è grato. Più tardi vedete i due parlare a lungo ai margini del campo, sotto il cielo stellato. Non sapete di cosa, ma Caleb torna da voi con uno strano luccichio negli occhi.'),segna('R'),vai(150)]
+V['145']=[T('Nivril scherza con tono giocoso sulla catastrofe che le presentate, ma sembra apprezzare lo sforzo.',
+ 'Quando se ne va ai suoi doveri, Caleb dice:','«Be’, poteva andare molto peggio. È davvero straordinaria, vero?»'),ter(),vai(150)]
+V['148']=[T('Mentre vi avvicinate alla meta, la tensione nell’aria diventa quasi palpabile.',
+ '«Stiamo lasciando il territorio degli scavatori e dei Faderay», dice Nivril chinandosi verso di voi. «Ma le terre attorno all’Avamposto del Pellicano sono la caccia di altri predatori, più pericolosi. E si nutrono di gruppi piccoli come il nostro.» Poco dopo una banda di banditi cenciosi e affamati esce dall’ombra delle rocce vicine e si lancia contro di voi. Hanno gli occhi folli di disperazione, i capelli sbiancati dal troppo tempo passato nelle Fadelands.'),
+ {'se_oggetto':'Elmo Nero Danneggiato','vai':176},
+ T('La carovana si ferma e organizza in fretta la difesa. Caleb corre in prima fila, con la determinazione dipinta sul volto. Nivril stringe il bastone, lo sguardo concentrato e pronto.',
+ 'Segue un combattimento disperato tra le bianche nubi di polvere sollevate dai piedi dei combattenti. Con vostra sorpresa notate che Caleb è un combattente eccezionale per la sua età.',
+ 'I banditi si accorgono presto di essere in svantaggio e si ritirano dopo un po’. Nivril espira a fondo, il sollievo negli occhi. Caleb vi dà una pacca sulla spalla, riconoscendo in silenzio la vittoria condivisa.'),{'perdi_pf_att':5,'meno':'FOR'},ter(),vai(155)]
+V['176']=[T('Mentre i banditi si avvicinano vi viene un’idea. Se l’elmo nero apparteneva a un mercenario famigerato, forse questi banditi lo riconosceranno? Indossate l’elmo e vi fate incontro. Sconvolti dalla vostra vista, si fermano a distanza di sicurezza, confabulano e battono in ritirata.',
+ 'Vi voltate verso Caleb e vedete un brivido percorrerlo.','«Vi prego. Toglietevelo», dice.','Quando lo fate, è visibilmente sollevato.',
+ '«La vista di quell’affare risveglia ricordi terribili. Non riesco ancora a dargli un senso, ma non voglio rivederlo mai più.»'),esp(1),vai(155)]
+V['155']=[T('Poco prima dell’alba la Distesa del Relitto Solare si apre finalmente davanti a voi: un’enorme pianura costellata di crateri e di rocce cadute dal Regno Superiore, la dimora degli dèi un tempo visibile a occhio nudo come un alone dorato attorno al sole. Nel mezzo si erge una statua colossale, storta e senza testa: il dio pellicano Peliago, che stende le ali su una piccola città fortificata. E accanto alla città vedete un cumulo scintillante di rocce e di architetture dorate in frantumi. Filone Madre! Il più grande frammento noto del Regno Superiore caduto sulla terra.',
+ 'Avvicinandovi all’ingresso notate molte guardie dal volto torvo con i simboli della Gilda degli Scavi. In alto volteggia un Faderay addestrato e armato. Qui, finalmente, siete al sicuro dai banditi.',
+ 'Proprio davanti alla porta Nivril si volta per ringraziarvi dell’aiuto durante il viaggio.'),se(['U'],vai(154)),vai(152)]
+V['152']=[T('«Grazie a voi siamo riusciti a portare tutti qui sani e salvi. Non avrei mai creduto possibile», dice Nivril, e la sua gratitudine prende la forma di una pesante borsa di monete che vi preme in mano.',
+ 'Sospettate che sia buona parte della sua stessa paga.'),{'brill':6},vai(156)]
+V['154']=[T('Nivril conta con cura la ricompensa promessa. Esita un attimo, poi aggiunge una moneta in più.'),{'brill':3},vai(156)]
+V['156']=[se(['R'],se(['S'],se(['U'],vai(178),non=True))),
+ T('Mentre state per separarvi, Nivril vi mette in guardia.',
+ '«Questa città ospita molti che si approfittano di chi cerca brill, di minatori e viaggiatori. E la Gilda degli Scavi, guidata dalla gildamistress Crisandra, impone regole severe. Ogni notte c’è il coprifuoco: chi non è membro della gilda o non ha un permesso di lavoro rilasciato dalla gilda deve lasciare la città. Non fatevi cogliere dalle guardie per strada dopo il calar della notte!»',
+ 'Guardate l’ingresso della città, ora aperto. Il sole sta già sorgendo dietro la statua di Peliago, la cui ombra ora vi protegge dai raggi. Se pensate di visitare il mercato per procurarvi provviste o informarvi sugli aggressori, è meglio farlo presto.',
+ 'Infine è ora di salutarsi. Caleb, spostando il peso da un piede all’altro, annuncia i suoi piani. Ha deciso di restare nelle Fadelands con Nivril. Lei gli ha offerto un posto nel suo piccolo alloggio nel quartiere di Ala Destra.',
+ '«Venite a trovarmi quando volete», dice stringendovi la mano. Subito dopo vi ritrovate soli davanti alla porta della città.',
+ '*Nuova Pista:* potete far visita a Caleb in qualsiasi momento, a casa sua in Ala Destra.'),vai(183)]
+V['178']=[T('Dopo tutto, è il momento di salutarsi. Caleb e Nivril vengono da voi mano nella mano e, un po’ nervosi, rivelano i loro piani. Anche in questo breve viaggio sono diventati molto vicini. Tanto che Nivril ha offerto a Caleb un posto nel suo accogliente alloggio nel quartiere di Ala Destra. Hanno anche intenzione di sposarsi e inizieranno subito a preparare le nozze. Siete invitati a far loro visita ogni volta che potete. Subito dopo si allontanano e vi ritrovate soli davanti alla porta della città, a riflettere sul prossimo passo di questo viaggio in continua evoluzione.',
+ '*Nuova Pista:* potete far visita a Caleb e Nivril in qualsiasi momento, a casa loro in Ala Destra.'),vai(183)]
+V['183']=[T('Guardando lo strano insediamento capite che dovete agire in fretta, sia che intendiate tornare a Evershade sia che vogliate dare la caccia agli aggressori che hanno derubato la vostra spedizione. Con il tempo i ladri venderanno probabilmente il bottino e, come ha detto Nivril, gli stranieri non sono accolti calorosamente. Fermarsi più di qualche giorno potrebbe attirare attenzioni indesiderate di guardie o gilda.',
+ '*Nuovo Obiettivo:* scoprite se gli uomini che vi hanno derubato frequentavano il bazar OPPURE preparatevi lì per un viaggio di ritorno a mani vuote.',
+ '*Nota:* dopo il tramonto scatta il coprifuoco. Chi non è membro della Gilda degli Scavi, o non ha un permesso di lavoro rilasciato dalla gilda, sarà allontanato dall’avamposto.'),
+ {'setup104':{'gruppo':APPR,'missioni':[BAZ],'giorni':7,'sole':0}},F4()]
+
+# ---------- Foglio 4: Avamposto del Pellicano (giorno) ----------
+def NEG(tipo,prezzo): return {'negozio':{'estrai':[['C',tipo]],'prezzo':prezzo}}
+V['150']=[T('La terza notte del viaggio è silenziosa. Le provviste si sono ridotte a nulla. Ogni membro rimasto della carovana comprende la posta in gioco. Dovete raggiungere presto l’avamposto!',
+ 'Quando sorge la luna, che getta un pallido bagliore sul fantasma bianco del paesaggio, Nivril esplora in avanti con ancora più cautela. Dai sussurri degli altri viaggiatori capite che state per entrare in zone frequentate dai banditi.'),se(['U'],vai(148)),vai(155)]
+V['230']=[T('Di giorno l’accesso alla città è inondato dalla piena luce del sole. Una manciata di viaggiatori in ritardo si aggrappa all’argine di terra, che offre appena l’ombra sufficiente per percorrere in sicurezza l’ultimo tratto della strada. Esplorare ora le aree esterne sarebbe estremamente pericoloso. Meglio aspettare la notte!'),{'scelta':[
+ op('Unitevi a un piccolo gruppo di candidati in attesa della prova d’ammissione alla gilda – Scartate il Foglio attuale con tutti i segnalini e i modelli.',{'scheda':0},vai(305),segno='D',senza_segno='T'),
+ op('Unitevi a un gruppo di candidati in attesa della prova di assunzione come minatori – Scartate il Foglio attuale con tutti i segnalini e i modelli.',{'scheda':0},vai(308),segno='E',senza_segno='P'),
+ op('Aspettate la notte – Spostate il segnalino della traccia del Sole all’ultima casella.',{'sole104_ultimo':1},vai(275)),
+ op('Andate via',F4())]}]
+V['245']=[T('Il Sole Infranto brucia le pianure attorno all’Avamposto del Pellicano, dette Distesa del Relitto Solare. Di giorno questa landa bianca e accecante è priva di vita. Strisciate lungo una stretta fascia d’ombra accanto alle mura. In lontananza luoghi intriganti vi chiamano, ma capite che di giorno non c’è modo di raggiungerli. Dovrete tornare di notte.'),F4()]
+V['240']=[{'se_sole104':[6,[se(['P','T'],vai(277),non=True)]]},T('Il Bazar del Relitto Solare è il punto in cui convergono tutte le vie principali dell’Avamposto del Pellicano. Di giorno, quando lavorare nei campi e tra le rovine vicine è impossibile, è così affollato che si riesce a stento a farsi largo tra i vicoli stretti, con una mano sulla borsa.',
+ 'Oltre a innumerevoli bancarelle, grandi e piccole, vedete un negozio gestito da uno shrewick dal naso calvo le cui grida risuonano per tutto il mercato.'),{'scelta':[
+ op('Girate per il mercato in cerca di qualcosa di interessante – Ora potete andare dove volete! La traccia del Sole avanza di 1.',SOLE(),vai(252),segno_o=['P','T']),
+ op('Cercate informazioni sugli aggressori – Richiede un modello Missione in questo spazio.',vai(235),missione='qui'),
+ op('Comprate provviste per il viaggio di ritorno a Evershade – Richiede un modello Missione in questo spazio.',vai(224),missione='qui'),
+ op('Avvicinatevi allo shrewick che grida',vai(75)),
+ op('Cercate armature – La traccia del Sole avanza di 1. Scegliete il tipo (Testa, Torso o Piedi): pescate un Oggetto a caso e potete comprarlo per 5 brill. Poi tornate all’inizio della voce.',SOLE(),{'scelta':[op('Testa',NEG('Testa',5),vai(240)),op('Torso',NEG('Torso',5),vai(240)),op('Piedi',NEG('Piedi',5),vai(240))]}),
+ op('Cercate armi – La traccia del Sole avanza di 1. Pescate un Oggetto a caso: potete comprarlo per 6 brill. Poi tornate all’inizio della voce.',SOLE(),NEG('Mano',6),vai(240)),
+ op('Cercate piccoli oggetti – La traccia del Sole avanza di 1. Pescate un Oggetto a caso: potete comprarlo per 4 brill. Poi tornate all’inizio della voce.',SOLE(),NEG('Piccolo',4),vai(240)),
+ op('Andate via',F4())]}]
+GORMIR_FINE=[{'scelta':[op('Accusate Gormir di imbrogliare',vai(167)),op('Guardate altra merce',vai(75)),op('Andate via',F4())]}]
+V['75']=[T('«Meravigliosi cimeli! Oggetti di potere! Qualcosa per ogni viaggiatore.»',
+ 'Uno shrewick dal muso stranamente calvo fa del suo meglio per rifilare la merce a ogni viandante di passaggio. La maggior parte lo ignora del tutto. Quando vi nota, gli occhi gli brillano più forte.',
+ '«Benvenuti, benvenuti, amici. Siete nuovi, vero? Be’, se chiedete in giro, ogni veterano della Distesa vi dirà che non c’è posto migliore per prepararsi del piccolo negozio di Gormir! Guardate voi stessi! Ho merce INDISPENSABILE per chiunque si avventuri oltre questo avamposto.»'),{'scelta':[
+ op('Comprate il «Braccialetto Rilevasole» (pagate 1 brill) – Un semplice filo di perline lucenti.',vai(172),paga=1),
+ op('Comprate il «Repellente per Scavatori ACME» (pagate 1 brill) – Una boccetta di liquido brunastro.',vai(78),paga=1),
+ op('Comprate il «Talismano Salvavita» (pagate 1 brill) – Una moneta antica e strana a forma di uccello, troppo grande per una mano umana, trasformata in collana e adorna di piume colorate.',vai(69),paga=1),
+ op('Andate via',vai(240))]}]
+V['69']=[T('Gormir vi porge con cura il talismano. Sembra ricavato da un’antica moneta con il segno di un uccello.',
+ '«Bella scelta! Questo ciondolo vi salverà la vita! Potreste nemmeno accorgervi di quando farà il suo dovere, proteggendovi da un’imboscata che altrimenti vi ucciderebbe o da una trappola che scomparirà sotto i vostri piedi grazie al suo potere. E se non funziona come promesso, riportatemelo DI PERSONA e sarete risarciti.»',
+ 'Sospirate. Questa roba non vale niente… o forse sì?'),{'oggetto_unico':'Talismano Salvavita'}]+GORMIR_FINE
+V['78']=[T('Gormir vi porge con cura la boccetta.',
+ '«Vedo che siete un vero viaggiatore, che sa quanto possano essere pericolosi gli scavatori che vagano per le Fadelands. Be’, non dovete più preoccuparvene, no? Le istruzioni sono qui, sul fondo della boccetta.»',
+ 'Leggete le scritte minuscole. Il «repellente» va spruzzato attorno a voi mentre state su roccia solida o su un grosso masso, e funziona finché non vi muovete. Non funziona su sabbia, ghiaia, terreno sciolto, limo…','Sospirate. Questa roba non vale niente.'),{'oggetto_unico':'Repellente per Scavatori ACME'}]+GORMIR_FINE
+V['172']=[T('Gormir vi porge con cura il braccialetto.',
+ '«Bella scelta! Questo gioiellino vi avviserà ogni volta che entrate nel sole mortale delle Fadelands! Le perline brillano forte quando sono esposte alla luce diretta del sole…»',
+ 'Sospirate. Questa roba non vale niente.'),{'oggetto_unico':'Braccialetto Rilevasole'}]+GORMIR_FINE
+V['167']=[T('Lo shrewick arriccia comicamente il naso calvo.',
+ '«Osate accusare il povero Gormir di mentire? Scandaloso! Gormir è un mercante rispettato e autorizzato! E l’oggetto che avete comprato funziona esattamente come promesso, se usato secondo le istruzioni. Ora sparite! Prima che chiami le guardie per diffamazione di un onesto shrewick!»'),vai(240)]
+V['336']=[{'se_sole104':[6,[vai(277)]]},T('Purtroppo questa zona sembra off-limits a chi non è un lavoratore registrato o un membro della Gilda degli Scavi. Le guardie sorvegliano ogni vostro passo e la maggior parte della gente vi tratta da straniero.',
+ '*Nota:* potrete tornare in quest’area ed esplorarne le storie negli Atti successivi, dopo aver ottenuto il permesso di lavoro o l’iscrizione alla Gilda degli Scavi.'),F4()]
+SENZA_PASS=lambda: se(['P','T'],vai(336),non=True)
+V['250']=[{'se_sole104':[6,[se(['P','T'],vai(277),non=True)]]},
+ T('Il Becco Assetato, comodamente situato appena oltre la porta della città, è pieno di locande e taverne pronte a servire i viaggiatori assetati che giungono all’Avamposto del Pellicano dalle sabbie roventi della Distesa del Relitto Solare. Le taverne più in vista circondano l’enorme testa di uccello caduta dalla statua di Peliago: il suo becco spalancato ha dato il nome alla zona.',
+ 'Il quartiere brulica di visitatori e di abitanti, tutti tenuti d’occhio dalle numerose guardie della Gilda degli Scavi.'),{'scelta':[
+ op('Fate visita a Logbor',vai(254),segno='C',senza_segno=['D','E']),
+ op('Cercate un gruppo di cacciatori di brill',vai(251),segno='J',senza_segno='K'),
+ op('Rilassatevi in una taverna (pagate 1 brill) – La traccia del Sole avanza di 1.',SOLE(),vai(246),paga=1),
+ op('Prendete una stanza e riposate (pagate 2 brill) – La traccia del Sole avanza di 3. Fate l’Accampamento. Poi tornate all’inizio della voce.',SOLE(3),{'campo':1},vai(250),paga=2),
+ op('Chiedete di persone con il simbolo dell’elmo nero – Se sono passate di qui, qualcuno alla porta o nelle taverne potrebbe ricordarle.',vai(253)),
+ op('Andate via',F4())]}]
+V['253']=[T('Tutti quelli a cui chiedete delle persone con il simbolo dell’elmo nero cambiano subito argomento o si allontanano in fretta. Non è una conversazione che qualcuno voglia fare in pubblico. Forse una delle tante taverne vicino alla porta ha qualche voce da ascoltare?'),vai(250)]
+V['246']=[T('Passate qualche ora rilassante in una delle taverne stracolme del Becco Assetato. La gente del posto parla soprattutto di cose che già sapete: spedizioni di cacciatori di tesori nella Distesa del Relitto Solare, i quartieri della città e i loro mali, il fastidio del coprifuoco.',
+ 'Gli altri argomenti, quelli non destinati alle orecchie dei forestieri, si discutono in angoli appartati e a bassa voce. Se volete saperne di più dovrete origliare, un’idea piuttosto rischiosa anche mescolandosi alla folla.'),
+ {'effetto':'scarta_terrore','q':1},{'effetto':'cura','q':99},{'scelta':[
+ op('Origliate le varie conversazioni',tiro(['AGI'],9,['Cityborn','Deception','Investigation','Stealth'],[ok('5',vai(234)),ok('3',vai(236)),ok('1',vai(242)),ko(vai(249))])),
+ op('Andate via',F4())]}]
+V['251']=[T('Trovate l’ex ciurma del dwerg nella taverna più economica e squallida del Becco. I cacciatori di brill sono brilli e pronti a deridere il loro ex capo, ma quando capiscono che fate sul serio riguardo alla spedizione, l’espressione sui loro volti si fa cupa. «Non conta quello che quel vecchio taccagno pensa che ci sia là fuori, ma quello che SAPPIAMO che c’è», dice infine uno di loro. «Vedete, alcuni scavatori sono usciti e non sono più tornati. Qualcosa li ha presi. Il vecchio Bosen l’ha visto! E potete fidarvi di Bosen: è il miglior cercatore di tesori che esista. Uno spettro, ha detto! Un fantasma furioso uscito dalle rovine. Cose così sono già capitate!»',
+ 'Si vede che non è una scusa: quelle persone sono davvero terrorizzate. Non torneranno al lavoro finché questo «spettro» si aggirerà per le Sabbie Dorate. Tutto ciò che potete chiedere è dove trovare l’uomo che hanno nominato.',
+ 'Indicano quello che credevate un mucchio di stracci in un angolo. È Bosen, addormentato, ubriaco fradicio. Scuotete il braccio dell’algrim per svegliarlo e gli chiedete cosa ha visto l’altra notte.',
+ '«Un’o-ombra nel buio… Ombra tra le stelle…» mormora. «URLA! Terribili urla che venivano dall’alto…» Mentre Bosen comincia a piangere, capite che mettere insieme la sua storia sarà una sfida, che forse richiede un approccio particolare.'),{'scelta':[
+ op('Bevete con lui e date un senso ai suoi vaneggiamenti – La traccia del Sole avanza di 1.',SOLE(),tiro(['FOR'],10,['Bolgrim','Dwerg','Investigation','Resilience','Vigilance'],[ok('C',vai(296)),ko(T('Vi state ubriacando quanto lui! Il Personaggio che tira sposta una delle sue carte Azione dalla Barra Rapida alla Tasca.'),{'ancora':'scelta'})])),
+ op('Andate via',F4())]}]
+V['252']=[se(['A','B'],T('Non trovate nulla di interessante.'),vai(240)),
+ T('Mentre girate per il bazar, un carro dall’aspetto singolare attira la vostra attenzione: è corazzato e completamente chiuso, con strette feritoie al posto dei finestrini. Sosta vicino ad altri carri, pronto a lasciare presto la città in un’altra carovana diretta a Evershade. Quello che vi blocca è un improvviso formicolio nelle vene. Il vostro Divinum sembra reagire al carro. E quello che avete appena intravisto oltre una feritoia era un lembo di pelle pallida? Un blank, forse? Ma perché tenerli chiusi così?',
+ 'Sentite l’attrazione verso il carro, ma un gruppo di furfanti armati di balestre lo sorveglia. Un attacco diretto e immotivato davanti a tanto pubblico, molti dei quali guardie cittadine, sarebbe un vero suicidio.'),{'scelta':[
+ op('Avvicinatevi furtivamente al carro',tiro(['AGI'],8,['Deception','Sleight of Hand','Stealth','Subterfuge'],[ok('C',vai(233)),ko(vai(367))])),
+ op('Andate via',vai(240))]}]
+V['254']=[T('Trovate Logbor nel suo ufficio, una minuscola stanza sul retro della taverna. È stipata di pile di pergamene e di cimeli di gusto sfarzoso. Logbor ascolta la vostra richiesta senza nemmeno staccare gli occhi da un massiccio registro, indifferente a ogni argomento.',
+ '«Se non riescono a guadagnare abbastanza per mantenersi», dice infine, «non sono altro che un peso in più per noi che lavoriamo duro. L’Avamposto del Pellicano non può permettersi scrocconi. Devono andarsene… o morire.»',
+ 'Logbor alza lo sguardo dalle carte e vi osserva a lungo. Poi allunga il braccio sulla scrivania e posa davanti a voi una piccola borsa di cuoio. Il contenuto tintinna piacevolmente.',
+ '«Ma voi non mi sembrate uno scroccone. Sono sicuro che avete questioni più importanti di cui occuparvi, come me. Quindi… finché vi concentrate sul vostro lavoro e non vi immischiate nel mio… siete benvenuti a entrare nei Campi dei Pozzi come vi pare. Ora i miei vi accompagneranno fuori.»',
+ 'Cosa verrà dopo, vi chiedete: una tassa sull’ombra o sull’aria fresca? Ma tacete: è meglio non dare idee a quest’uomo. Intanto, sulla porta dell’ufficio è comparsa una «scorta» piuttosto numerosa. Che fare?'),{'scelta':[
+ op('Dite a Logbor che ha dimenticato i volti dei suoi avi – I bolgrim riservano questo insulto a chi si allontana troppo dalle vie del suo popolo.',vai(257),chiavi=CK('Bolgrim')),
+ op('Prendete i soldi di Logbor – Ottenete 4 brill. Segnate E.',{'brill':4},segna('E'),F4()),
+ op('Minacciate Logbor di violenza se non lascia in pace i Campi dei Pozzi',vai(256)),
+ op('Andate via',F4())]}]
+V['256']=[se(['A'],se(['B'],vai(301))),T('Prima ancora che finiate la frase, la gente di Logbor porta la mano alle armi. Sembra che una minaccia diretta fosse proprio ciò che il bolgrim aspettava.',
+ 'Una scusa giustificata: la legittima difesa.'),vai(267)]
+V['257']=[T('Appena sente l’imprecazione, Logbor si irrigidisce da capo a piedi. Per un momento avete la sensazione che chiami le guardie all’attacco. Ma alla fine abbassa il capo, sopraffatto dai ricordi. «Avete ragione, fratello. In questa tana di umani avidi ho dimenticato la mia strada. Vi prego, incontratemi ai Campi dei Pozzi di notte, e lasciate che mi faccia perdonare.»',
+ 'Annuite e uscite.'),{'togli_segno':'C'},segna('D'),F4()]
+V['255']=[T('Quando entrate nell’ufficio, l’annoiato impiegato è visibilmente sorpreso. Presto la sorpresa si trasforma in aperta derisione. Venite a sapere che la gilda è nata quando un gruppo di potenti che sfruttavano la Distesa del Relitto Solare si alleò per bloccare nuovi concorrenti.',
+ '«Non si può semplicemente “entrare” nella Gilda degli Scavi», dice l’uomo. «Anche se poteste permettervi la quota d’iscrizione, e ne dubito, il numero di posti nella gilda è fisso. La maggior parte dei membri sceglie un successore che erediti il posto dopo la morte. Potreste aspettare un secolo o due per un posto libero. Ora, siate gentili e sparite!»'),{'scelta':[
+ op('Mostrate la tessera di un membro defunto della gilda e dite che siete qui per prenderne il posto',vai(258),segno='K'),
+ op('Chiedete invece un normale lavoro da minatore',vai(81)),
+ op('Andate via',F4())]}]
+V['258']=[T('Per un attimo l’impiegato resta senza parole. Poi comincia a borbottare sottovoce mentre fruga in uno schedario. Dopo una breve ricerca ammette che avete un autentico certificato di iscrizione alla gilda appartenuto a Lady Orza, organista virtuosa scomparsa anni fa mentre guidava gli scavi in un pericoloso nuovo sito lontano dalla città. Non ha lasciato istruzioni per i successori. Significa che siete liberi di prendere il suo posto.',
+ '«Naturalmente, c’è anche la questione della quota d’iscrizione…»'),{'scelta':[
+ op('Pagate la quota (5 brill)',vai(261),paga=5),
+ op('Dimostrate che portate alla gilda una competenza mineraria inestimabile, invece della quota',tiro(['INT'],9,['Engineering','Lore','Scholarship'],[ok('C',vai(261)),ko(vai(259))])),
+ op('Lasciate la stanza',vai(265))]}]
+V['259']=[T('Le guardie vi picchiano a dovere e vi buttano fuori dal Palazzo della Gilda.'),{'segnalino':'qui'},{'perdi_pf_att':4,'meno':'FOR'},F4()]
+V['261']=[T('L’impiegato sembra sorpreso che le cose siano arrivate fin qui. Vi chiede di aspettare, poi torna con una donna alta dal sorriso gelido che si presenta come Crisandra.',
+ 'Deglutite.','È la capo della gilda e, anche nel vostro breve soggiorno all’Avamposto del Pellicano, avete sentito diverse storie cupe su di lei.',
+ 'Crisandra esamina tutto e, con un sorriso velenoso, ammette che la vostra domanda è in regola. Ma poiché non avete mai guidato alcuna operazione nelle Fadelands, la gilda non può accettarvi finché non vi sarete messi alla prova.',
+ '«E ho proprio il compito che fa per voi», dice. «Nella nostra miniera principale dentro il Filone Madre abbiamo trovato un nuovo corridoio semicrollato. Sembra portare a una specie di camera. Gli sciocchi superstiziosi che lavoravano lì si sono rifiutati di scavare oltre, dicendo di aver sentito strani rumori e tremori sinistri. Andate là, rimettete un po’ d’ordine e finite il lavoro. Allora vi daremo volentieri un posto nella gilda.»',
+ ),{'missione_via':'Il Posatoio'},segna('D'),{'scelta':[
+ op('Accettate e andate subito',vai(305)),
+ op('Dite che dovete prepararvi prima – Quando sarete pronti dovrete andare all’Accesso e entrare nelle miniere. Mettete un modello Missione nello spazio L’Accesso.',{'missione':APPR},F4())]}]
+V['265']=[T('Fuori dal Palazzo della Gilda incontrate inaspettatamente Caleb. Come voi, cerca il permesso di fermarsi a lungo all’Avamposto del Pellicano. Senza, rischia di essere separato da Nivril. Un po’ imbarazzato, chiede se può unirsi a voi, e accettate subito. Finora si è rivelato un prezioso alleato e un sostegno nelle trattative fa sempre comodo.',
+ 'Ammirando gli interni sfarzosi del Palazzo, percorrete l’ampio corridoio principale. Il posto è chiaramente progettato per ricordare ai popolani chi comanda. Lungo la strada incrociate persone che discutono dei problemi della città con i funzionari. Infine notate una fila di operai cenciosi fuori dalla stanza dove si assumono nuovi minatori per molte delle operazioni della gilda. Lì vicino c’è un ufficio molto più bello con la scritta «Domande di Ammissione alla Gilda degli Scavi».'),{'scelta':[
+ op('Cercate di entrare nella Gilda degli Scavi',vai(255)),
+ op('Chiedete un lavoro da minatore e un permesso di lavoro',vai(81)),
+ op('Origliate gli altri visitatori',tiro(['AGI'],9,['Cityborn','Deception','Investigation','Stealth'],[ok('3',vai(351)),ok('1',vai(353)),ko(vai(249))])),
+ op('Andate via',F4())]}]
+V['260']=[T('Qui, sotto l’ombra protettrice della possente statua del dio pellicano, i ricchi membri della Gilda degli Scavi hanno costruito le loro case. Si trovano qui anche la sede della gilda, simile a un palazzo, e qualche negozio esclusivo.',
+ 'Nelle Fadelands imprenditori di discreto successo possono possedere più ricchezze di molti re delle Terre di Mezzo. E amano sbatterle in faccia ai semplici minatori e cacciatori di tesori che visitano il quartiere.',
+ 'Guardando oltre le ville e le case a schiera, verso la massiccia statua di Peliago, notate una lunga scala appesa alla sommità del piedistallo. Ma salirla ora sarebbe inutile: la cima è ancora inondata dalla piena luce del sole…'),
+ se(['P','T'],vai(205)),
+ T('Molti luoghi di questo quartiere centrale sembrano aperti solo ai membri della Gilda degli Scavi o ai lavoratori con permesso. Dovreste darvi da fare per entrare in uno di questi due gruppi, se volete accedere a tutto ciò che quest’area offre…'),{'scelta':[
+ op('Visitate il Palazzo della Gilda',vai(265)),op('Andate via',F4())]}]
+V['270']=[T('Per quasi tutto il giorno il quartiere di Ala Destra è protetto dall’ombra dell’ala destra di Peliago. Le case vicine, però, ricevono un’ora di sole pieno. Per questo hanno muri e tetti spessi, sbiancati dal Sole Infranto. Un patchwork di vecchi teloni protegge le vie principali.',
+ 'In quest’area vive chi non può permettersi un posto all’ombra costante del piedistallo della statua. Nel cuore del quartiere sorge la casa di Nivril, dove ora abita Caleb.'),
+ SENZA_PASS(),se(['A','B'],vai(339),non=True),{'scelta':[op('Visitate Nivril e Caleb',vai(289)),op('Andate via',F4())]}]
+
+
+# ---------- Notte e Atto 2 (parte C) ----------
+def F6(): return {'foglio':106}
+def NOTTE(gr=None,sole=0):
+    d={'scheda':106,'sole':sole}
+    if gr: d['gruppo']=gr
+    return {'setup104':d}
+def TC(att,diff,chiavi,soglia,**k):
+    d={'att':att,'diff':diff,'bonus':[{'q':1,'chiavi':CK(*chiavi)}],'soglia':soglia}; d.update(k); return {'tiro_ciascuno':d}
+def PISTA(t): return {'pista':t}
+V['275']=[T('Il sole tramonta e inizia il coprifuoco. Tutti i negozi chiudono e tutti i commercianti non registrati, i vagabondi e i forestieri lasciano l’Avamposto del Pellicano. Numerosi cacciatori di tesori in cerca di fortuna si avventurano nelle Fadelands per cercare preziosi resti del Regno Superiore. La città ora sembra assopita, ma sarebbe imprudente pensare che sia sicura.'),
+ {'giorno104':1},NOTTE(),
+ se(['P','T'],T('Non avete diritto di restare all’Avamposto del Pellicano dopo il tramonto. Le guardie vi spingono fuori dalla porta.'),NOTTE(APPR),non=True),F6()]
+V['276']=[T('Caleb e Nivril sistemano felici la loro nuova casa. Caleb, però, non ha dimenticato tutto ciò che avete fatto per lui e vi assicura che, se mai avrete bisogno di qualcosa, sarà lì ad aiutarvi.'),F6()]
+V['277']=[T('Mentre il Sole Infranto si avvicina all’orizzonte, sorge un altro pericolo al suo posto: il coprifuoco. Solo i membri della Gilda degli Scavi e i loro lavoratori registrati con targhetta numerata possono restare in città di notte. Pattuglie armate percorrono le strade a caccia di intrusi.',
+ 'Non appartenete a nessuno dei due gruppi privilegiati: dovete lasciare la città interna o nascondervi alle pattuglie finché la folla è ancora relativamente fitta. Ma se vi prendono, risponderete della vostra infrazione.'),{'scelta':[
+ op('Tentate di eludere la pattuglia',tiro(['AGI'],9,['Deception','Stealth','Support Magic'],[ok('C',T('Ci riuscite!'),{'sole104':-1},{'vai_qui':1}),ko(vai(281))])),
+ op('Lasciate che la pattuglia vi scorti fuori città',vai(282))]}]
+V['281']=[T('Avete cercato di superare in astuzia le guardie, ma invano. Vi prendono e dovete subirne le conseguenze: pagare una multa e andarvene in fretta, o farvi sbattere fuori con la forza.'),{'scelta':[
+ op('Pagate la multa (2 brill)',vai(282),paga=2),op('Resistete – Ogni Personaggio subisce 4 danni ridotti dalla sua FOR.',{'perdi_pf_att':4,'meno':'FOR'},vai(282))]}]
+V['282']=[T('Non avete scelta: dovete unirvi agli altri vagabondi, girovaghi e cacciatori di tesori senza un soldo che vengono cacciati oltre le porte per la notte.'),
+ {'setup104':{'scheda':104,'gruppo':APPR,'sole':6}},vai(275)]
+V['283']=[T('Quando chiedete il motivo dei loro tentativi disperati, i poveri con gli specchi vi parlano di furfanti che di notte hanno preso il controllo dei Campi dei Pozzi. Bloccano l’accesso ai pozzi e scacciano le masse assetate.',
+ '«Ci dicono di bagnarci la gola al Becco Assetato!» esclama uno di loro. «Come se avessimo monete! Possibile che nessuno veda che qui moriamo di sete?!»',
+ 'Le guardie cittadine restano impassibili e sorde alle sue grida. Gli ordini sono chiari: di giorno nessuno esce. Se volete aiutare quelle persone dovrete tornare di notte.'),
+ PISTA('Venite ai Campi dei Pozzi di notte per aiutare la gente comune a raggiungere l’acqua.'),F4()]
+V['289']=[{'se_oggetto':'Spadone Nero','vai':10289},vai(358)]
+V['10289']=[T('Nivril e Caleb sono ancora abituati allo stile di vita degli avventurieri delle Fadelands: lavorano di notte e dormono di giorno. Non avete buoni motivi per svegliarli ora. Meglio tornare al calar della notte.'),F4()]
+V['302']=[T('Purtroppo a quest’ora gli alloggi dei minatori sono vuoti. La maggior parte è al lavoro. Dovrete tornare di notte.'),F4()]
+V['301']=[T('Prima ancora che finiate la frase, Logbor fa cenno ai suoi di attaccare. È proprio ciò che gli serviva: una scusa giustificata per sbarazzarsi di voi.',
+ 'Ma i suoi sgherri sono riluttanti a sguainare le armi. «Capo», dice uno, «questi forestieri? Ne abbiamo sentito parlare. Hanno fatto fuori la ciurma di quell’officina losca vicino alla porta. Noi non ci battiamo con loro.»',
+ 'Uno dopo l’altro i furfanti se la svignano. Presto Logbor resta solo.'),vai(338)]
+V['235']=[T('Chiedete in giro per il mercato, ma basta nominare l’elmo nero perché la gente si volti dall’altra parte. È chiaro che nessuno vuole parlarne in pieno giorno con tante orecchie in ascolto.',
+ 'Proprio mentre state per perdere la speranza, notate qualcosa di inatteso. Ai margini estremi del mercato, tra la collezione di ciarpame e rottami di un robivecchi, vedete un grosso forziere! È crepato e sporco, ma inconfondibilmente è quello dei vostri ricordi.'),vai(237)]
+V['224']=[T('Vagate per il mercato cercando provviste e qualcosa che vi ripari dal sole. Purtroppo la corsa all’oro ha fatto salire i prezzi alle stelle. Non volendo spendere tutto quello che avete per qualche giorno di scorte, vi spingete fino al margine del mercato, dove le bancarelle si fanno sempre più povere. Alla fine, proprio in fondo, il vostro sguardo cade sulla bancarella di un robivecchi. Vi bloccate: tra il ciarpame c’è un grosso forziere. È crepato e sporco, ma inconfondibilmente è quello dei vostri ricordi!'),vai(237)]
+V['237']=[T('Il mercante nota subito il vostro interesse per il forziere. Capendo che siete più curiosi della sua provenienza che di comprarlo, sul suo volto passa un’espressione scaltra.',
+ '«Sì, sì. Posso darvi questa informazione… per il modico prezzo di 100 brill.»','Restate senza fiato. Non potete andare avanti senza quell’informazione. E non c’è modo di portare a quell’uomo tanti brill.'),{'scelta':[
+ op('Contrattate offrendo un prezzo più ragionevole (servono 2 brill)',tiro(['CAR'],9,['Charm','Diplomacy'],[ok('C',{'paga':2},vai(243)),ko(vai(232))],extra=2),paga=2),
+ op('Minacciatelo',tiro(['FOR'],9,['Fiendish','Intimidation','Outlandish'],[ok('C+2',vai(243)),ko(vai(232))])),
+ op('Pedinatelo per scoprire chi lo rifornisce – La traccia del Sole avanza di 1.',SOLE(),vai(239)),
+ op('Lasciate l’uomo – Dovrete trovare un altro modo per ottenere questa informazione!',vai(240))]}]
+V['232']=[T('È inutile. L’uomo si arrabbia e vi scaccia dalla bancarella. Dovrete trovare un altro modo per ottenere quell’informazione!'),SOLE(),F4()]
+V['239']=[T('Dopo un po’ compare un gruppo di monelli di strada che portano manciate di rifiuti e trascinano oggetti più pesanti. Il robivecchi sceglie qualcosa per la sua bancarella e consegna loro qualche spicciolo. Poi corrono via. Raggiungere i nativi di queste strade non sarà facile!'),{'scelta':[
+ op('Rincorreteli',tiro(['AGI'],9,['Cityborn','Pathfinding','Small'],[ok('C',vai(226)),ko(T('Dovrete trovare un altro modo per estorcere informazioni sul misterioso forziere e su chi l’ha preso.'),F4())])),
+ op('Ignorateli e andate via',T('Dovrete trovare un altro modo per estorcere informazioni sul misterioso forziere e su chi l’ha preso.'),F4())]}]
+V['226']=[T('Scoprite il nascondiglio dei monelli di strada. Sono solo bambini, ma guardano il vostro arsenale con vivo interesse. Offrono informazioni sulla provenienza del forziere in cambio di una delle vostre armi.',
+ 'Dare oggetti taglienti ai ragazzini sembra rischioso… ma forse servirà loro da lezione.'),{'scelta':[
+ op('Dategli un’arma – Scartate un Oggetto «Mischia» o «Distanza» a scelta.',{'scarta_scelto':1},vai(247)),
+ op('Raccontate un cupo racconto ammonitore sui pericoli di giocare con oggetti taglienti',tiro(['CAR'],8,['Intimidation','Outlandish','Performer'],[ok('C+2',vai(247)),ko(T('Scappano ridendo di voi.'),F4())])),
+ op('Convinceteli ad accettare del cibo',tiro(['INT'],8,['Charm','Cityborn','Diplomacy'],[ok('C+2',vai(247)),ko(T('Scappano ridendo di voi.'),F4())])),
+ op('Andate via',F4())]}]
+V['247']=[T('I ragazzi rivelano che il mercante li manda a rovistare nelle Terre Sbiadite, una discarica dove ogni notte si lasciano rifiuti e morti. Là hanno visto un gruppo di uomini con scudi su cui era dipinto il simbolo dell’elmo nero. Hanno lasciato un forziere vuoto, dall’aria costosa, a sbiadire sotto il sole. I monelli hanno pensato che il robivecchi sarebbe stato interessato a un contenitore così ornato.'),vai(244)]
+V['243']=[T('Il mercante rivela che impiega dei bambini che setacciano le Terre Sbiadite, un luogo dove la gente scarica i rifiuti e lascia i propri morti perché li reclami il sole. Ieri notte questi monelli hanno visto un gruppo di uomini con scudi che portavano il simbolo di un elmo nero. Hanno lasciato quel forziere ornato a sparire sotto il sole. Era già vuoto e rotto, ma abbastanza robusto perché i lavoranti del mercante lo prendessero.'),vai(244)]
+V['244']=[T('Significa che l’oggetto prezioso che vi è stato sottratto è vicino! E con lui i briganti che vi hanno attaccato!',
+ 'Mentre vi allontanate, riflettete sui prossimi passi. Trovare quegli uomini o la refurtiva è fondamentale, ma di notte non si può cercare, per via del coprifuoco dell’Avamposto del Pellicano.',
+ 'Vi serve più tempo qui e l’accesso alle zone riservate, che richiedono l’iscrizione alla Gilda degli Scavi o un permesso di lavoro. Chiedendo in giro scoprite che entrambi si possono ottenere al Palazzo della Gilda, nel quartiere del Posatoio, che funge da municipio.'),
+ {'missione_via':BAZ},{'missione':'Il Posatoio'},segna('Q'),
+ PISTA('Nuovo Obiettivo: trovate il modo di entrare nella Gilda degli Scavi o di ottenere un permesso di lavoro unendovi alla classe dei minatori. Nuova Pista: visitate di notte le Terre Sbiadite, fuori città, e cercate indizi dove è stato trovato il forziere.'),F4()]
+V['233']=[T('Vi avvicinate al carro senza essere notati e sbirciate dentro da una stretta feritoia: una vista inquietante. Dentro c’è qualcuno, ma… gli hanno tagliato le braccia e strappato la lingua. È successo da poco, a giudicare dalle cicatrici fresche sui moncherini… È chiaramente uno schiavo, ma chi vorrebbe averne uno mutilato così? È allora che notate dei segni dorati tremolanti sulla pelle del blank.',
+ 'Un Sacco di Pelle?',
+ 'Avete sentito voci su una pratica orribile, ben peggiore della schiavitù «tipica». Le vittime, brutalmente mutilate e infuse di puro Divinum, diventano recipienti indifesi e viventi di Divinum, detti Sacchi di Pelle, e vengono venduti a ricchi di tutta Evershade. Una volta consegnati, sono macellati e svuotati sul posto. Consumati come prodotti freschi…',
+ 'Che vogliate fermare questo incubo o impadronirvi voi stessi di quel Divinum, tentare di impossessarvi del carro in pieno giorno non finirebbe bene. Dovrete aspettare il tramonto e colpire poco prima che la carovana lasci la città. Molto può accadere nei vicoli bui e stretti che il carro deve percorrere prima di raggiungere le porte…'),
+ segna('A'),PISTA('Se volete tendere un’imboscata al trasporto dei Sacchi di Pelle, tornate di notte.'),vai(240)]
+V['234']=[T('Cogliete un frammento: l’equipaggio di Elmonero è stranamente silenzioso e fuori vista. Alcuni ipotizzano che qualcosa sia andato storto durante l’ultimo colpo. Elmonero stesso non si vede più.'),PISTA('Drughan Elmonero, un famoso mercenario, sembra scomparso. La sua banda è allo sbando.'),vai(236)]
+V['236']=[T('Origliate una conversazione sul Filone Madre, il più grande frammento del Regno Superiore, da cui la città ha prosperato. Dicono che stia cominciando a esaurirsi. La gilda spreme i minatori fino all’osso, eppure la resa cala di giorno in giorno.',
+ 'Tutti sognano di scoprire un nuovo ricco filone. Di notte le Sabbie Dorate sono piene di cercatori disperati. Si dice che uno di loro faccia sogni profetici che lo guidano.'),
+ PISTA('Visitate le Sabbie Dorate di notte se volete partecipare alla corsa al brill.'),vai(242)]
+V['242']=[T('Origliate un frammento su uno strano carro corazzato e chiuso vicino al mercato, in attesa di partire per Evershade. Le guardie non lasciano avvicinare nessuno… Deve contenere qualcosa di inestimabile!'),
+ PISTA('Cercate il misterioso carro ben difeso da qualche parte nel Bazar del Relitto Solare.'),F4()]
+V['249']=[T('Avreste dovuto leggere meglio l’ambiente! Gli abitanti dell’Avamposto del Pellicano sono vigili e chiaramente ansiosi per qualcuno che ficca il naso nei loro affari privati. Vi accusano di spiare per la Gilda degli Scavi, e la pena abituale per questo crimine è il linciaggio.'),SOLE(2),{'perdi_pf_att':5,'meno':'FOR'},F4()]
+V['81']=[T('Tu e Caleb vi unite a un cupo gruppo di reclute scalcagnate in attesa di essere assunte. I funzionari della gilda vi scrutano chiedendovi della vostra esperienza. Poi rivelano il compito che deciderà la vostra prova. «Nella nostra miniera principale dentro il Filone Madre abbiamo trovato un nuovo corridoio semicrollato. Sembra portare a una specie di camera. Gli sciocchi superstiziosi che lavoravano lì si sono rifiutati di scavare oltre, dicendo di aver sentito strani rumori e tremori sinistri. Andate là e finite il loro lavoro. Poi potrete prendere il loro posto nella nostra organizzazione.»',
+ 'Poi vi dicono che tutti i volenterosi di affrontare la prova devono radunarsi alla porta della città, all’Accesso. Qualcuno verrà a prendervi la sera per condurvi nelle miniere.'),segna('E'),{'missione_via':'Il Posatoio'},{'missione':APPR},
+ PISTA('Unitevi a un gruppo di altri candidati appena fuori dalle porte della città, all’Accesso.'),F4()]
+V['205']=[T('Molti luoghi di questo quartiere centrale sembrano aperti solo ai membri della Gilda degli Scavi o ai lavoratori con permesso. Per fortuna siete tra i pochi fortunati.'),{'scelta':[
+ op('Visitate gli Archivi della Gilda',vai(342),segno='T'),
+ op('Lavorate per la gilda – Il lavoro di scartoffie, noioso da morire, che riservano ai nuovi membri va bene solo per chi è disperato. La traccia del Sole avanza di 2. Ottenete 2 brill. Scegliete ancora.',SOLE(2),{'brill':2},{'ancora':'scelta'},segno='T',brill_meno=2),
+ op('Visitate un alchimista locale',vai(264)),
+ op('Andate via',F4())]}]
+V['305']=[T('Caleb vi raggiunge presto, visibilmente ansioso.','«Non possiamo fallire. Se fallisco, non potrò restare in città con Nivril. Ed è l’unica cosa che ho, ora che il sole mi ha portato via i ricordi!»',
+ 'Lo rassicurate, promettendogli il vostro sostegno. Dopo un po’ arriva un osservatore della gilda con un gruppo di guardie, che vi guida attraverso la città fino all’ingresso del Filone Madre.',
+ 'Entrate nelle caverne e nei pozzi mozzafiato del Filone Madre, un tempo palazzo scavato nella roccia del Regno Superiore, ora una rumorosa miniera. Le guardie vi indirizzano verso una zona di lavori nuova e remota. Lì, tra frammenti di architettura ultraterrena, raggiungete un corridoio crollato. Un gruppo di minatori stanchi e imbronciati riposa qui. Ci si aspetta che guidiate quella banda di straccioni a liberare il corridoio. L’osservatore segnala che è ora di mettersi al lavoro e di guadagnarvi il Lasciapassare della gilda!'),{'scelta':[
+ op('Strapazzateli e intimidite i minatori perché lavorino di più',tiro(['FOR'],8,['Close Combat','Intimidation','Leadership'],[ok('C',vai(306)),ko(vai(309))])),
+ op('Convinceteli a lavorare raccontando dei tesori che potrebbero essere sul punto di scoprire',tiro(['CAR'],8,['Engineering','Lore','Scholarship'],[ok('C',vai(306)),ko(vai(309))]))]}]
+V['308']=[T('Caleb vi raggiunge presto, visibilmente ansioso.','«Non possiamo fallire. Se fallisco, non potrò restare in città con Nivril. Ed è l’unica cosa che ho, ora che il sole mi ha portato via i ricordi!»',
+ 'Lo rassicurate come meglio potete. Dopo un po’ arriva un osservatore della gilda, scortato da alcune guardie. Guidano il vostro gruppo per le strade silenziose della città fino all’ingresso del Filone Madre.',
+ 'Entrate nelle caverne e nei pozzi mozzafiato del Filone Madre, un tempo palazzo scavato nella roccia del Regno Superiore, ora una rumorosa miniera. Le guardie vi indirizzano verso una zona di lavori nuova e remota. Lì, tra frammenti di architettura ultraterrena, raggiungete un corridoio crollato. L’osservatore dichiara che il vostro compito è liberare l’ingresso della camera che sperano si trovi dall’altra parte. È ora di guadagnarvi il permesso di lavoro!',
+ 'Purtroppo il lavoro è faticosissimo e procede lentamente. Gli altri operai sono demotivati e alcuni sono chiaramente spaventati dai misteriosi suoni che echeggiano ripetutamente dalla parete che state cercando di sfondare.'),{'scelta':[
+ op('Prendete la guida e scavate voi stessi il buco',tiro(['FOR'],8,['Engineering','Resilience','Rural','Subterranean'],[ok('C',vai(306)),ko(vai(311))])),
+ op('Cantate una canzone orecchiabile sullo scavare buche per far lavorare tutti più in fretta',tiro(['CAR'],8,['Charm','Performer'],[ok('C',vai(306)),ko(vai(311))],extra=None))]}]
+V['309']=[T('I minatori si ribellano alla vostra tirannia e vi attaccano. Presto arrivano gli esecutori della gilda a sedare i disordini, ma l’osservatore non è colpito.',
+ 'Avete fallito il compito! La vostra unica possibilità ora è chiedere umilmente un lavoro da semplice manovale.'),NOTTE(APPR,5),F6()]
+V['311']=[T('Nulla di ciò che provate sembra funzionare. Il lavoro è sfibrante e il caposquadra non concede riposo. Fare il minatore nella Distesa del Relitto Solare è un destino cupo. Non siete sicuri che il vostro corpo regga.'),
+ TC(['FOR'],10,['Medicine','Resilience','Rural','Support Magic','Survival'],2,ferita=1),vai(306)]
+V['306']=[T('Successo! I minatori cominciano finalmente a fare progressi. Presto raggiungono la parete da cui provengono suoni inquietanti. Il rumore del lavoro li copre. Alla fine un minatore perde l’equilibrio dopo un colpo e il piccone sfonda in una camera vuota. L’uomo sbircia con cautela dentro la sala, ma barcolla indietro con una creatura dorata simile a un ragno attaccata al volto, le zampe meccaniche che dilaniano la carne.',
+ 'Prima che possiate correre in aiuto dell’uomo, altri automi si riversano dall’apertura. Siete incappati in una camera piena di servitori attivi del Regno Superiore.','Inizia una battaglia!'),
+ {'scontro_astratto':{'vittoria':315,'sconfitta':324,'diff':9,'danni':5}}]
+V['324']=[T('Sconfitta. Il Sorvegliante vi abbatte e seguite il resto della battaglia da terra, quasi incoscienti per il dolore. Dopo un po’ arrivano rinforzi dai pozzi vicini. Insieme, minatori e guardie abbattono il Sorvegliante, ma a caro prezzo…'),ter(2),{'togli_segno':'F'},vai(315)]
+V['315']=[T('Il Sorvegliante si ferma.','Ricordava la fondazione del Regno Superiore. Ha vissuto epoche oltre ogni immaginazione. Ha visto i volti degli dèi viventi.','Ma siete stati voi a porre fine alla creatura.',
+ 'Sul sito dello scavo scende il silenzio. Solo grida lontane e allarmi lo rompono: il crollo del Sorvegliante echeggia in tutto il Filone Madre.',
+ 'Cercate di riprendervi dalla battaglia. Dalla camera un tempo sigillata escono deboli fili di Divinum, che si fondono con il vostro corpo e lo rafforzano…'),esp(1),{'oggetto_unico':'Aculeo del Sorvegliante'},se(['F'],{'oggetto_casuale':1}),vai(57)]
+V['57']=[T('Presto nel corridoio arriva un rappresentante della gilda, affiancato da mercenari pesantemente armati e corazzati. Istintivamente portate la mano all’arma quando li vedete.',
+ 'Ognuno porta sullo scudo il simbolo di un elmo nero! Dunque è stata la gilda ad assoldare chi ha quasi finito per uccidervi! I mercenari non vi badano; hanno gli occhi fissi su Caleb, come se avessero visto un fantasma. All’improvviso uno di loro si inginocchia davanti al ragazzo e grida:',
+ '«Mio signore! Siete tornato! Siamo ai vostri ordini.»'),{'togli_segni':['K','U']},esp(2),{'scheda':0},
+ T('CAPITOLO I COMPLETATO! Avete concluso l’Atto 2 del Capitolo I dell’avventura Ashes of Heavens. L’Atto 3 non è ancora disponibile in questa versione.'),{'fine':1}]
+V['49']=[T('Gravemente feriti, siete costretti a ritirarvi dall’officina. Viste le botte che avete preso, i proprietari del locale sembrano certi che non tornerete mai più.','Siete ansiosi di dimostrare loro il contrario.'),
+ {'effetto':'brill','q':-2},NOTTE('Becco Assetato',2),F6()]
+V['310']=[{'se_oggetto':'Pungiglione di Faderay','vai':318},se(['H'],se(['I'],vai(318))),se(['I'],vai(291)),se(['H'],vai(322)),
+ T('Di notte le fessure e i buchi nella roccia di Formicaio brillano di fuochi da campo. In queste nicchie e tane rocciose vivono i senza dimora dell’Avamposto del Pellicano: i senzatetto, i malati, i disoccupati. Di giorno si nascondono dalla mortale cascata di luce, guardando il mondo esterno evaporare centimetro per centimetro. Di notte cercano soprattutto qualcosa da mangiare. Di recente la loro vita dura è diventata ancora più pericolosa. Una creatura terrorizza la zona, rapendo la gente direttamente dai rifugi e dalle tane.'),{'scelta':[
+ op('Chiedete di un Fungo Profondo – Formicaio è crivellato di caverne profonde. Se questo esemplare si trova da qualche parte, questo è un buon posto per cercarlo.',vai(312),segno='U',senza_segno='V'),
+ op('Chiedete della misteriosa creatura che dà la caccia alla gente della zona',vai(298)),
+ op('Andate via',F6())]}]
+V['312']=[T('Gli abitanti di Formicaio colgono subito l’occasione. Una donna anziana e scaltra vi dice che sanno dove si trova un fungo del genere e che potete averne quanto volete se li aiuterete con il loro problema: di recente diversi membri della loro piccola comunità sono stati vittime di attacchi.',
+ 'Per primo, un poveretto che viveva in una tana poco profonda ai margini di Formicaio è stato sbranato due giorni fa, in pieno giorno. Hanno sentito le sue grida orribili ma non hanno potuto raggiungerlo a causa della mortale luce del sole. Dopo il tramonto hanno trovato solo un corpo mutilato. Poco dopo due adulti sono spariti da un’altra tana, lasciando solo un bambino traumatizzato che resta in silenzio…'),{'scelta':[
+ op('Chiedete di vedere il corpo della vittima',vai(307)),op('Chiedete di essere condotti dal bambino',vai(314)),op('Ignorateli e andate via',F6())]}]
+V['314']=[T('Vi portano dal bambino, vittima dell’attacco. È un ragazzino di circa otto anni, rannicchiato a dondolarsi nell’angolo più profondo di un’alcova buia. Un’occhiata al suo stato basta a capire che non sarà facile ottenere informazioni.'),{'scelta':[
+ op('Calmate il ragazzino e convincetelo a raccontare la sua storia',tiro(['CAR'],10,['Charm','Clergy','Medicine'],[ok('C',SOLE(),vai(321)),ko(ter(),SOLE(2),F6())])),
+ op('Cambiate idea e andate a vedere il cadavere',vai(307)),op('Andate via',F6())]}]
+V['321']=[T('Il bambino alla fine si apre e rivela un racconto straziante. Una sera, mentre la famiglia si preparava a dormire, le fauci di un Faderay sono comparse all’improvviso all’ingresso della loro piccola nicchia rocciosa. La bestia ha afferrato la madre e il fratello maggiore e li ha portati via nel buio.'),
+ {'se_oggetto':'Pungiglione di Faderay','vai':284},
+ T('Consolate il bambino come meglio potete. Girando per la città avete visto Faderay addestrati posarsi di tanto in tanto sulla cima del piedistallo di Peliago. Un paio di volte li avete visti perfino trasportare passeggeri. Potrebbe essere uno di loro a fare strage dei locali? Dovete interrogare i loro addestratori. Ma salire sul piedistallo sarà possibile solo dopo il tramonto.'),
+ segna('H'),PISTA('Visitate di notte le Stalle dei Faderay in cima alla statua di Peliago.'),F6()]
+V['316']=[T('I risultati dell’autopsia sul corpo in decomposizione sono inquietanti. Il disegno delle ferite e i chiari segni di pasto indicano che è stato un Faderay. Ma è molto strano! I Faderay selvatici di solito cacciano di giorno e non si avvicinano alle abitazioni umane.'),
+ {'se_oggetto':'Pungiglione di Faderay','vai':284},
+ T('In città avete visto Faderay addestrati posarsi di tanto in tanto sulla cima del piedistallo di Peliago. Un paio di volte li avete visti anche trasportare passeggeri. Potrebbe essere una di queste creature a divorare i locali? Dovete interrogare i loro addestratori. Ma salire sul piedistallo sarà possibile solo dopo il tramonto.'),
+ segna('H'),PISTA('Visitate di notte le Stalle dei Faderay in cima alla statua di Peliago.'),F6()]
+V['318']=[T('I poveri di Formicaio festeggiano come possono la vittoria sulla creatura che li tormentava. I falò ardono e mandano il fumo in alto nella notte stellata. Risate e musica di strumenti improvvisati riempiono l’aria.','Passa un po’ prima che riusciate a sgattaiolare via dai festeggiamenti.'),SOLE(),{'effetto':'scarta_terrore','q':1},F6()]
+V['319']=[T('Uno dei cacciatori di brill spicca tra la folla. Un vecchio dwerg scarmigliato, così dedito al suo lavoro da non aver notato che le sue mani hanno cominciato a sanguinare per il martellare ostinato. Sembra che non sarà la roccia a cedere per prima…'),{'scelta':[op('Controllate come sta',vai(357)),op('Ignoratelo e andate via',F6())]}]
+V['320']=[se(['J'],se(['K'],{'se_oggetto':'Pungiglione di Faderay','vai':333},vai(433))),
+ se(['J'],se(['K'],vai(337),non=True)),
+ se(['J','K'],vai(319),non=True),
+ T('Granelli di pura brillanza, intrisi di luce solare, scintillano ancora nelle sabbie anche dopo il tramonto, immergendo il deserto in un debole bagliore dorato. Le cosiddette Sabbie Dorate sono punteggiate di rovine cadute dai Regni Superiori.',
+ 'Gruppi di cacciatori di brill lavorano qui, e ogni masso più grande è già rivendicato da chi spera di trovarvi dentro un tesoro sepolto. C’è poco da fare per voi qui.'),F6()]
+V['322']=[T('Gli abitanti di Formicaio attendono con ansia i vostri progressi sulla bestia che rapisce la gente di notte. Molti hanno troppa paura per dormire e nessun altro ha mostrato interesse. La vostra pista attuale sono le stalle dei Faderay in cima alla statua di Peliago.'),F6()]
+V['323']=[T('Al termine della notte, ammaccati ed esausti, andate agli uffici della miniera nel quartiere di Sottofilone. È questa la vita all’Avamposto del Pellicano? Lavoro sfibrante e burocrazia insopportabile? In una sala affollata e rumorosa vi avvicinate a un caposquadra che sta rimproverando un operaio ferito. Gli mostrate il foglio della gilda. Alza gli occhi al cielo e vi porta a un bancone sporco, spazzando via cianfrusaglie. Estrae una lunga pergamena, un calamaio e una penna. «Facciamola finita. La gilda esige che i documenti di ogni lavoratore siano in ordine. Dunque, dove siete nati?»'),vai(295)]
+
+
+# ---------- Atto 2, parte D: alchimista, archivi, combattimenti, mattino ----------
+def FC(): return {'foglio_corrente':1}
+def GIORNO(sole=0): return {'setup104':{'scheda':104,'sole':sole}}
+V['365']=[T('Spunta l’alba e il sole mortale sorge sulle Fadelands. I cacciatori di tesori affluiscono all’Avamposto del Pellicano e le taverne e i mercati locali si riempiono presto. I minatori vanno al lavoro nell’ombra sicura del Filone Madre. A vegliare su tutto c’è Peliago senza testa, le cui mostruose ali danno ombra vitale alla città sottostante.'),GIORNO(),F4()]
+V['358']=[T('Quando Nivril apre la porta noti che è stanca e che chiaramente non dorme da un po’. Vi fa entrare in casa e vi conduce in una piccola stanza dove Caleb siede in uno strano stupore. Quando infine riuscite a strappargli qualche parola, dice di non riuscire a credere a ciò che è successo nella miniera. Da allora, però, ha chiesto in giro e ha scoperto altri due tratti distintivi di Drughan Elmonero: una larga cicatrice sull’avambraccio e una spada con il pomolo a forma di pugno. Caleb vi mostra la cicatrice, poi indica lo spadone sul letto davanti a lui: quello che aveva quando Nivril lo trovò nei deserti. Il pomolo è davvero un pugno chiuso. Caleb lotta con l’idea di essere stato un mostro che ha ucciso e derubato tanta gente. Gli spiegate che quelle azioni appartenevano a una persona completamente diversa. Sembra aiutare un poco. Alla fine della visita Caleb insiste perché prendiate la spada. «Non sopporto di guardarla, sapendo quante vite innocenti ha spezzato. Forse nelle vostre mani farà del bene.»',
+ 'Nivril vi accompagna alla porta e vi chiede di tornare più tardi, quando Caleb avrà avuto più tempo per riprendersi.'),{'oggetto_unico':'Spadone Nero'},{'segnalino':'qui'},F4()]
+V['367']=[T('Le guardie notano il vostro interesse per il carro. Prima ancora che possiate manomettere le porte o dare una migliore occhiata dalla feritoia, alzano le balestre e prendono la mira. Nessun avvertimento, nessuna minaccia: solo quadrelli che volano dritti verso di voi.'),{'perdi_pf_att':4,'meno':'AGI'},SOLE(),FC()]
+V['264']=[se(['U'],se(['V'],se(['W'],vai(266)))),se(['U'],vai(263)),
+ T('L’alchimista si rivela un allegro fayling che saetta per il suo laboratorio disordinato anche mentre parla. Con commovente onestà ammette di adorare mescolare ingredienti e inventare nuove pozioni. Purtroppo, gli è più difficile ricordare poi cosa ha mescolato e come…',
+ 'Fruga in un mucchio di fogli sciolti coperti di scarabocchi. Alla fine ne prende uno con un sorriso trionfante.',
+ '«Eccola! Questa è uno dei miei best seller. Garantita per rimettere un po’ d’ordine nelle menti sconvolte dal Sole Infranto.»',
+ 'Poi legge la ricetta e la sua espressione cambia.','«Oh. Oooh! Non va bene.»','Corre a una delle sue credenze, sospira e si volta di nuovo verso di voi.',
+ '«Avevo dimenticato che, con questa pazza corsa all’oro che stiamo vivendo in città, questa settimana ho già curato una dozzina di poveretti. La pozione richiede due ingredienti fondamentali che al momento non ho. Per fortuna non sono così difficili da trovare…»',
+ 'Il fayling vi spiega che per preparare una dose gli serve un fungo locale che cresce in luoghi umidi e bui, come le grotte di Formicaio o i pozzi dei Campi dei Pozzi.',
+ 'Gli serve anche un oggetto intriso di Divinum selvatico. Se ne trovano in molte rovine. Le Sabbie Dorate sono un buon posto dove cercare, ma dovrebbero esserci altri modi per procurarsi un simile ninnolo.'),
+ segna('U'),PISTA('Nuovo Obiettivo: portate all’Alchimista fayling un Fungo Profondo e un oggetto intriso di Divinum selvatico.'),se(['V'],se(['W'],vai(266))),
+ T('*Nota:* ci sono molti modi per ottenere ciascuno di questi oggetti dentro e attorno all’Avamposto del Pellicano. Esplorate di più per scoprirli.'),FC()]
+V['263']=[T('Il fayling è deluso che non abbiate ancora raccolto tutti gli ingredienti. Avrebbe finito in un attimo se non fosse impegnato a preparare sette diversi infusi contemporaneamente.',
+ '«Datevi da fare!» dice. «I vostri ricordi perduti di certo non si schiariranno col tempo!»'),{'scelta':[
+ op('Proponete di modificare la formula in modo che usi uno solo degli ingredienti – Richiede «Alchimia» o «Erudizione» e V oppure W.',vai(14),chiavi=CK('Alchemy','Scholarship'),segno_o=['V','W']),
+ op('Andate via',FC())]}]
+V['266']=[T('Il fayling è felicissimo di vedere che avete tutti gli ingredienti. Vi avverte che, una volta preparata, la pozione va bevuta in fretta. Chiede se deve cominciare a prepararla ora. Ci riflettete un momento. Non è certo cosa farà la pozione ai vostri ricordi o a quelli di Caleb. Se c’è ancora qualcosa di importante da finire, forse è meglio farlo prima…'),{'scelta':[
+ op('Dite all’alchimista di procedere – Questa scelta porta la storia oltre il punto di non ritorno. Se c’è ancora qualcosa che volete fare all’Avamposto del Pellicano, andate via e tornate più tardi.',vai(213)),
+ op('Dite all’alchimista di aspettare e andate via – Dovrete tornare dall’alchimista fayling per far progredire la storia. Se non c’è un modello Missione nel Posatoio, mettetene uno.',{'missione':'Il Posatoio'},FC())]}]
+V['14']=[T('Suggerite a fayling un modo ingegnoso per sostituire uno degli ingredienti con qualcosa dagli scaffali stracolmi del suo laboratorio.','All’inizio sembra perplesso. Poi si illumina.','«Sì. SÌ! Potrebbe funzionare.»',
+ 'Mentre prende l’ingrediente, vi avverte che l’elisir scade in fretta. Dovete berlo presto dopo la preparazione.','«Siete pronti ad andare fino in fondo?» chiede.',
+ 'Un attimo di esitazione. L’effetto della pozione sulla memoria, vostra o di Caleb, è incerto. Capite che, se ci sono compiti che volete ancora portare a termine in città, è meglio occuparsene prima.'),{'scelta':[
+ op('Dite all’alchimista di procedere – Questa scelta porta la storia oltre il punto di non ritorno. Se c’è ancora qualcosa che volete fare all’Avamposto del Pellicano, andate via e tornate più tardi.',vai(213)),
+ op('Dite all’alchimista di aspettare e andate via – Dovrete tornare dall’alchimista fayling per far progredire la storia. Mettete un modello Missione nel Posatoio.',{'missione':'Il Posatoio'},FC())]}]
+V['213']=[T('L’alchimista lavora per un po’, i piedi che si trascinano attorno a un grande alambicco. Quando le prime gocce di elisir riempiono una piccola fiala, la ricevete come compenso per i vostri sforzi.',
+ '«Vi prego, siate prudenti con quell’elisir! Meglio portarlo in un posto sicuro e con un amico fidato vicino. Potrebbe causare qualche malessere e, be’, un pizzico di follia temporanea. E ricordate: niente rimborsi una volta che è giù per la gola! Non smetterò mai di sottolinearlo perché, dopo averlo bevuto, alcuni riscoprono ricordi che avrebbero preferito lasciare dimenticati. E ricordate la trance… be’, può sembrare piuttosto inquietante. Ma non dovete interromperla! Più dura, più ricordi riuscirà a far riaffiorare!»',
+ 'Mentre lasciate l’officina, soppesando la fiala, vi chiedete se ci sia qualcuno di cui potete fidarvi che non approfitti della vostra vulnerabilità quando la pozione farà effetto. Vi vengono in mente solo Caleb e Nivril.',
+ 'Mentre vi dirigete verso la loro casa in Ala Destra, le parole di Fayling vi risuonano in mente. All’improvviso vi viene un’idea audace.',
+ 'Quando arrivate e Caleb apre la porta, gli mostrate la fiala e spiegate il suo scopo. Caleb capisce subito le implicazioni. Se la beve, ricorderà TUTTO: dove si trova il nascondiglio della sua ciurma, cosa hanno rubato e per chi lavoravano. E, soprattutto, potrebbe fingere di rientrare tra loro aiutandovi in segreto.',
+ 'Eppure il rischio è innegabile.','Caleb teme che recuperare i ricordi lo trasformi di nuovo in Elmonero. Disprezza quel crudele mercenario e vuole vivere come un semplice artigiano con Nivril. Invitare il vecchio Elmonero a tornare nella sua mente è una prospettiva scoraggiante.',
+ 'D’altra parte lo avete portato sano e salvo all’Avamposto del Pellicano. Fidandosi del vostro giudizio, lascia a voi la decisione…'),
+ {'togli_segni':['Q','R','S','U','V','W']},{'scelta':[
+ op('Lasciate che Caleb beva la pozione – Caleb e Drughan Elmonero diventeranno una cosa sola, dandovi facile accesso al nascondiglio dei suoi ex alleati.',vai(268)),
+ op('Bevete voi la pozione – Dovrete pescare indizi nelle profondità dei vostri ricordi, sperando di trovare informazioni sufficienti per procedere.',vai(278))]}]
+V['268']=[T('Nivril non è convinta del piano, ma Caleb la rassicura. Insieme preparate per lui un letto morbido e una corda per legarlo nel caso si renda conto all’improvviso di essere Drughan Elmonero e decida di uccidervi.',
+ 'Poi il ragazzo beve la pozione. Subito il suo corpo si tende come una corda d’arco…'),segna('W'),vai(279)]
+V['278']=[T('Caleb è visibilmente sollevato che non gli chiediate di ingerire la pozione. Insieme a Nivril vi prepara un letto morbido. E un lungo pezzo di corda, nel caso vi agitaste troppo. La paura vi striscia nell’anima mentre Nivril si avvicina con l’elisir, ma è troppo tardi per tirarsi indietro. Presto le porte dei vostri ricordi si spalancheranno: nel bene o nel male.'),segna('R'),vai(279)]
+V['279']=[{'togli_segni':['A','B','C','D','E','H','I','J','K']},{'scheda':0},esp(1),T('Congratulazioni! Avete completato l’Atto 3 del Capitolo II di questa avventura. L’Atto 4 non è ancora disponibile in questa versione.'),{'fine':1}]
+V['296']=[T('Vi sedete con Bosen e ascoltate, cercando di dare un senso a ciò che dice. E il senso arriva, lentamente, un sorso alla volta. Qualche notte fa l’algrim lavorava in un frammento remoto delle rovine del Regno Superiore, cercando di scoprire un ingresso sepolto. Un suo compagno scavava dall’altra parte delle macerie, a non più di un paio di passi. Accadde in un lampo: qualcosa si tuffò dal cielo notturno e afferrò l’uomo. Bosen ricorda solo una forma enorme, simile a un aquilone, che risaliva verso le stelle e urla di agonia da qualche punto in alto.'),
+ {'se_oggetto':'Pungiglione di Faderay','vai':297},
+ T('Cercate di consolare l’algrim traumatizzato, ma potete fare poco per alleviare il suo dolore. Riconoscete però la forma d’aquilone di cui parla Bosen. Avete visto Faderay addestrati posarsi sulla cima del piedistallo di Peliago, a volte anche con dei passeggeri. Avete visto le ombre che proiettano. E avete visto le loro fauci tonde irte di denti. Che una di quelle bestie stia dando la caccia ai cacciatori di brill? Dovreste far visita ai Custodi dei Faderay che risiedono in cima al monumento, ma salire lassù è possibile solo dopo il tramonto.'),
+ {'togli_segno':'J'},segna('K'),PISTA('Visitate di notte le stalle dei Faderay in cima alla statua di Peliago.'),F4()]
+V['297']=[T('Ora tutto torna. I cacciatori di brill erano tormentati da un Faderay selvatico, lo stesso che infestava i senza nulla di Formicaio. Ma ora la bestia non c’è più.',
+ 'Tornate dai cacciatori di brill spaventati al Becco Assetato e mostrate loro la punta a forma di pugnale della coda che avete tagliato dalla carcassa del Faderay, come garanzia di sicurezza. Anche se visibilmente sollevati, esitano ancora prima di accettare di aiutare il vecchio prospettore dwerg a inseguire il suo sogno. Alla fine accettano per una notte, non un’ora di più. Dovete incontrarli alle Sabbie Dorate dopo il tramonto.'),
+ PISTA('Incontrate di notte il vecchio prospettore e i cacciatori di brill, vicino alle Sabbie Dorate.'),segna('K'),F4()]
+V['298']=[T('Gli abitanti di Formicaio implorano il vostro aiuto: di recente diversi membri della loro piccola comunità sono stati vittime di attacchi. Prima un poveretto che viveva in una tana poco profonda ai margini di Formicaio è stato sbranato due giorni fa, in pieno giorno. Hanno sentito le sue grida orribili ma non hanno potuto raggiungerlo per via del sole mortale. Quando vi sono andati dopo il tramonto hanno trovato solo un corpo mutilato. Poco dopo due adulti sono scomparsi da un’altra tana in circostanze simili, lasciando solo un bambino traumatizzato che resta in silenzio…'),{'scelta':[
+ op('Chiedete di vedere il corpo della vittima',vai(307)),op('Chiedete di essere condotti dal bambino',vai(314)),op('Ignorateli e andate via',F6())]}]
+V['291']=[T('Formicaio è buia e silenziosa. I senzatetto e i poveri si nascondono nelle loro tane, terrorizzati dalla bestia.',
+ 'Vi sembra di cogliere un’ombra, più scura del cielo stellato, che saetta veloce sopra i deserti…'),{'scelta':[
+ op('Attirate giù il Faderay e tendetegli un’imboscata – Inizierà una battaglia.',vai(293)),op('Andate via',F6())]}]
+V['293']=[T('L’esca funziona come previsto. Suonate la campanella d’argento e il Faderay tentato compare presto all’orizzonte. Volteggia sopra di voi mentre continuate a suonare, scendendo gradualmente di quota. Alla fine si tuffa dritto su di voi, esattamente come avevate pianificato.'),
+ {'scontro_astratto':{'vittoria':284,'sconfitta':291,'diff':9,'danni':5}}]
+V['307']=[T('I residenti di Formicaio hanno lasciato il corpo del senzatetto dove l’hanno trovato: in una tana rocciosa poco profonda ai margini delle Fadelands, piena di rifiuti e detriti. Il fetore che esce dalla cavità è così orribile che è difficile costringersi a entrare.'),{'scelta':[
+ op('Entrate nel buco e studiate il corpo',tiro(['INT'],10,['Fadelands','Investigation','Medicine','Nature'],[ok('C',ter(),vai(316)),ko(ter(),SOLE(),FC())])),
+ op('Cambiate idea e andate dal bambino testimone',vai(314)),op('Andate via',FC())]}]
+V['284']=[T('Ora tutto torna. Queste povere persone erano tormentate da un Faderay selvatico, lo stesso che infestava i cercatori di brill delle Sabbie Dorate. Lo rivelate alla gente della zona, presentando la prova della vostra vittoria.',
+ 'Iniziano i festeggiamenti mentre le fiamme crepitano alte, spargendo scintille nel cielo stellato.',
+ 'Essendo l’eroe della serata siete obbligati a trattenervi un po’. A un certo punto una donna anziana si avvicina e vi regala un bellissimo fungo dei tunnel più profondi sotto Formicaio, punteggiato di brillanza.'),
+ segna('H'),segna('I'),segna('V'),esp(1),{'effetto':'scarta_terrore','q':1},SOLE(2),
+ se(['U'],se(['V'],se(['W'],T('Ecco fatto, avete entrambi gli ingredienti! Siete pronti a tornare dall’alchimista fayling. *Nuova Pista:* tornate all’officina dell’alchimista nel Posatoio e create l’elisir che altera i ricordi.')))),F6()]
+V['286']=[T('La caduta vi lascia scossi. Ci mettete un attimo a riprendervi. Gli scavatori però non aspettano. Le bestie vi caricano in numero schiacciante: non avete alcuna possibilità. Non puntano subito alla gola: vi trascinano invece nelle profondità dei loro tunnel e verso il nido, ancora sommerso dal ruscello sotterraneo.',
+ 'L’inondazione vi salva inaspettatamente la vita: quando uno scavatore si tuffa, deve allentare la morsa d’acciaio delle mascelle. In uno di quei momenti ne approfittate per liberarvi e sfuggire sia alla bestia sia all’acqua soffocante.',
+ 'Feriti e quasi affogati, vi ritrovate nel buio della tana, senza altra scelta che seguirla alla cieca, con gli strilli di un inseguimento folle che risuonano dietro di voi. Perdete ogni senso dello spazio e del tempo vagando nel labirinto umido, finché emergete in un ampio tunnel scavato dall’uomo. Non c’è modo di sapere dove porti: potete solo sperare che non sia di nuovo la caverna e non dritto tra le fauci degli scavatori. Correte avanti.'),
+ {'effetto':'ferita','q':1},vai(64)]
+V['295']=[T('Vi chiede alcune informazioni di base. Come si chiamavano i vostri genitori? Quanti anni avete? Dove avete imparato il mestiere? Con vostra sorpresa trovare le risposte a domande apparentemente ovvie diventa difficile.',
+ 'Recuperare ogni informazione è come un viaggio in una fitta nebbia. Solo ora scoprite che il sole ha danneggiato anche i ricordi sepolti più in profondità.',
+ 'L’uomo aggrotta la fronte per i ritardi, ma poi nota qualcosa. Chinandosi, vi esamina attentamente gli occhi e dice:',
+ '«Siete stati toccati dal sole, vero? Dev’esserci molto che non ricordate. Lo Sbiadimento non è uno scherzo. Dovrete badare a voi stessi se volete essere in forma per lavorare. Per fortuna qui c’è un alchimista che prepara una pozione che aiuta chi è stato colpito dal sole. Andate da lui appena potete. Fa un buono sconto ai locali.»',
+ 'Con ciò vi porge un foglietto con l’indirizzo dell’officina dell’alchimista nel Posatoio. Poi finisce le pratiche, le sigilla e vi stringe la mano.'),
+ se(['D'],vai(304)),
+ T('Voi e i vostri compagni ricevete ciondoli personalizzati con numeri che vi identificano come minatori registrati dell’Avamposto del Pellicano. Mentre uscite vi investe un’ondata di sollievo. Ora siete liberi di girare e di fermarvi quanto volete. Naturalmente qualcuno finirà per notare che non assolvete a nessun dovere, ma per allora pensate di essere lontani da qui.',
+ 'Riflettete sulla prossima mossa.',
+ 'Il permesso dà accesso agli alloggi dei minatori. Poiché gli uomini di Elmonero si sono fatti vedere in miniera, chi vi lavora potrebbe sapere di più su di loro o sul contenuto del vostro forziere rubato.',
+ 'Potreste anche seguire altre piste scoperte. C’è la questione dell’alchimista, il cui indirizzo stringete ancora. E vale la pena controllare Caleb, che aveva visibilmente difficoltà…'),
+ segna('P'),{'missione_via':'Il Posatoio'},{'missione':'Il Posatoio'},NOTTE('Sottofilone',0),F6()]
+V['338']=[T('Vedendo quanto è diventata disperata la sua situazione, Logbor cade in ginocchio davanti a voi.',
+ '«Pietà, ora lo vedo… È acqua che dovrebbe scorrere all’Avamposto del Pellicano, non sangue. Non versiamone più! I Campi dei Pozzi resteranno aperti a tutti. Incontratemi là dopo il tramonto e vedrete!»'),{'togli_segno':'C'},segna('D'),F4()]
+V['342']=[T('Entrate nell’Archivio poco illuminato, l’aria densa di odore di polvere e inchiostro. A una scrivania ingombra di carte il Custode dell’Archivio alza lo sguardo, il peso del lavoro infinito visibile nei suoi occhi stanchi.'),{'scelta':[
+ op('Cercate negli archivi della città',tiro(['INT'],9,['Investigation','Scholarship','Vigilance'],[ok('C',vai(345)),ko(SOLE(),FC())])),
+ op('Lasciate l’edificio',FC())]}]
+V['345']=[T('Non è ciò che c’è nei documenti a infastidirvi, ma ciò che manca. Evidentemente alcune spese, entrate e certe registrazioni della gilda non compaiono nei libri.',
+ 'Chiedete con aria innocente all’Archivista dove potreste trovare il resto delle spese correnti. Sorride in modo misterioso e vi chiede di aspettare.',
+ 'Torna affiancato da qualche sgherro torvo e da Crisandra, la gildamistress. Stavolta non sorride. Comincia invece un interrogatorio molto dettagliato, decisa a sapere perché cercate quei dati. Dovete trovare in fretta una storia convincente!'),
+ tiro(['CAR'],10,['Charm','Deception','Noble','Outlandish'],[ok('C',vai(355)),ko(vai(343))])]
+V['343']=[T('Riuscite a disinnescare la situazione quel tanto che basta per non farvi uccidere dagli scagnozzi della gilda. Tuttavia vi picchiano duramente e, per precauzione, vi confiscano il lasciapassare della gilda. In cambio vi danno una normale tessera di lavoratore. Siete stati retrocessi!'),
+ {'effetto':'ferita','q':1},{'togli_segno':'T'},segna('P'),vai(355)]
+V['355']=[T('Avete smosso un vespaio, ma almeno siete ancora vivi e potete andarvene liberamente.',
+ 'Di nuovo in strada capite che cercare informazioni sulle operazioni clandestine della gilda non vi porterà da nessuna parte. Servono nuove piste. Vi chiedete quanta conoscenza resti confusa nella vostra mente, e soprattutto in quella di Caleb, che era il capo della banda di mercenari e lavorava a stretto contatto con la gilda. Forse è ora di procurarsi l’elisir che ripristina la memoria dall’alchimista del Posatoio…'),
+ {'missione_via':'Sottofilone'},PISTA('Nuovo Obiettivo: visitate l’alchimista nel Posatoio e ottenete il suo elisir speciale.'),FC()]
+V['351']=[T('Un minatore cerca di convincere i funzionari di essere entrato in una camera segreta dentro il piedistallo di Peliago. Afferma di aver visto sale buie, corridoi e porte massicce con una fessura per un disco con il simbolo di un uccello. Non sa però spiegare in modo coerente come sia entrato o uscito. I funzionari lo liquidano come un pazzo e lo buttano fuori.'),
+ PISTA('Se il racconto del minatore è vero, cercate un oggetto rotondo a forma di uccello.'),vai(353)]
+V['353']=[T('Origliate un uomo cencioso che dice di essere venuto fin da Formicaio, una colonia di mendicanti fuori dalle mura della città, e chiede a gran voce un’udienza con la gildamistress Crisandra. Secondo lui qualcosa rapisce le persone che passano lì la notte.',
+ 'I funzionari lo liquidano, dicendo che Formicaio è fuori dalla protezione della gilda.'),
+ PISTA('Visitate Formicaio di notte se volete aiutarne la gente.'),{'scelta':[
+ op('Cercate di entrare nella Gilda degli Scavi',vai(255)),op('Chiedete un lavoro da minatore e un permesso di lavoro',vai(81)),op('Andate via',F4())]}]
+V['356']=[T('La donna vi racconta la sua storia.',
+ 'Un paio d’anni fa il suo amato figlioletto morì in un incidente. Poco dopo trovò un bambino blank che vagava per i deserti, della stessa età di suo figlio. Pensò fosse un segno degli dèi. Lo accolse, lo crebbe tra gli umani e gli diede perfino il nome del figlio defunto: Zaram.',
+ 'In cambio Zaram lavorò sodo e vissero bene. Purtroppo un giorno andò a lavorare in miniera e non tornò più. Eppure la miniera sostiene che Zaram non si sia mai presentato al turno. La donna ha cercato dappertutto per l’Avamposto del Pellicano il suo ragazzo scomparso. Di recente, al Bazar del Relitto Solare, ha sentito distintamente la sua voce! Purtroppo non si è ripetuta e non è riuscita a trovarne la fonte. Promettete alla donna che terrete d’occhio Zaram.'),
+ PISTA('Cercate nel Bazar del Relitto Solare qualsiasi segno di Zaram.'),{'scelta':[op('Visitate Nivril e Caleb',vai(289)),op('Andate via',F4())]}]
+V['339']=[T('Un’anziana si aggira per il quartiere, avvicinando chiunque sembri una spada a noleggio. Implorando aiuto, cerca di mettere in mano a chi incontra un paio di monete d’argento ammaccate. La gente la scaccia con disprezzo…'),{'scelta':[
+ op('Avvicinate l’anziana',vai(356)),op('Visitate Nivril e Caleb',vai(289)),op('Andate via',F4())]}]
+
+
+V['241']=[T('Il freddo della notte vi fa rinvenire poco prima di mezzanotte. Giacete, picchiati e legati, tra le macerie che la gente porta in questa discarica perché il sole le divori. In lontananza sentite dei passi: un gruppo di monelli di strada è arrivato per rovistare tra i rifiuti. Nonostante il bavaglio, riuscite ad attirarne l’attenzione. Dopo una bella dose di risate e di scherno per la vostra posizione pietosa, finalmente tagliano le vostre corde.',
+ 'Vivrete un altro giorno. Tuttavia Logbor di certo non vi darà un’altra occasione di raggiungerlo e di intralciare i suoi «affari» ai Campi dei Pozzi. Sembra che non abbiate altri mezzi per cercare di ripristinare l’accesso libero all’acqua della città, ma restano molte altre piste da seguire.'),
+ {'togli_segno':'C'},segna('E'),F6()]
+V['304']=[T('Ricevete un decreto ornato che concede a voi e a tutti i vostri compagni, Caleb compreso, i pieni privilegi di membri della gilda. Mentre uscite vi pervade un senso di libertà. Siete liberi di esplorare e di trattenervi quanto volete! Naturalmente qualcuno finirà per notare che non assolvete a nessun dovere, ma per allora pensate di essere lontani…',
+ 'Riflettete sulla prossima mossa.',
+ 'L’iscrizione alla gilda dà accesso agli archivi vicini. Poiché la gente di Elmonero lavorava chiaramente per la gilda, gli archivi potrebbero contenere informazioni su di loro, sul loro nascondiglio e sul prezioso carico rubato. Potreste anche seguire altre piste scoperte. C’è la questione dell’alchimista, il cui indirizzo stringete ancora. E vale la pena controllare Caleb, che aveva visibilmente difficoltà con la sconvolgente rivelazione di essere stato Elmonero.'),
+ {'togli_segni':['D','E']},segna('T'),esp(1),{'missione':'Il Posatoio'},
+ PISTA('Nuovo Obiettivo: visitate di notte l’archivio della gilda nel Posatoio per proseguire l’indagine principale. Potete anche seguire le altre piste trovate finora, visitare l’alchimista nella stessa zona per curare l’esposizione al sole, o controllare Caleb nel suo alloggio in Ala Destra.'),{'scelta':[
+ op('Prendete una stanza e riposate (2 brill) – Dopo tutto quello che avete passato meritate una pausa… Mettete il Gruppo al Becco Assetato. Il Sole alla terza casella. Fate l’Accampamento.',{'campo':1},{'setup104':{'scheda':104,'gruppo':'Becco Assetato','sole':2}},F4(),paga=2),
+ op('Proseguite senza riposare – Mettete il Gruppo al Posatoio. Il Sole alla prima casella.',{'setup104':{'scheda':104,'gruppo':'Il Posatoio','sole':0}},F4())]}]
+V['267']=[T('Valeva la pena ficcare il naso negli angoli bui dell’Avamposto del Pellicano? Sta per scoprirlo a vostre spese. Scoppia una rissa!'),
+ {'scontro_astratto':{'vittoria':269,'sconfitta':271,'diff':9,'danni':5}}]
+V['269']=[se(['B'],vai(335)),se(['C'],vai(273))]
+V['271']=[se(['B'],vai(49)),se(['C'],vai(274))]
+V['273']=[T('Quando l’ultimo scagnozzo cade sul pavimento della taverna, l’atteggiamento di Logbor cambia all’istante, come se la sua arroganza fosse morta insieme alla sua guardia.'),esp(1),{'oggetto_casuale':1},{'brill':3},vai(338)]
+V['274']=[T('Gravemente feriti, cadete sul pavimento polveroso della taverna. Lottate per non scivolare nel buio, mentre il mondo attorno a voi appare e scompare. Le mani violente degli sgherri di Logbor che vi strappano l’equipaggiamento. La ruvidezza della corda con cui vi legano. Il gelo della notte e gli scossoni della strada mentre vi caricano su un carro e vi portano alle Terre Sbiadite, dove il sole spietato presto cancellerà ogni prova del loro crimine: la vostra stessa esistenza.'),
+ {'effetto':'brill','q':-2},NOTTE('Terre Sbiadite',2),vai(241)]
+V['186']=[T('Travestiti da facchini e carichi di secchi d’acqua entrate nella cantina e vi trovate in una camera buia e puzzolente. Notate tre schiavi incatenati alle pareti: sono stati trasformati in Sacchi di Pelle da poco, a giudicare dalle ferite aperte dove avrebbero dovuto avere braccia, lingue e occhi. Vene dorate di Divinum guizzano sulla loro pelle tra rivoli di sangue secco. Un gruppo di schiavisti, comandati da un sorvegliante bruto, fa la guardia mentre il cupo plasmavita cura le ferite dei Sacchi di Pelle. In un angolo buio della stanza, coperto da un telo sudicio, giace un mucchio di vasi rotti: i corpi di coloro che non sono sopravvissuti alla «conversione» o forse sono stati giudicati inadatti alla vendita. Siete sconvolti dalla vista e dal fetore, che attira l’attenzione del sorvegliante. Capisce subito che siete intrusi. Al suo comando gli sgherri afferrano le armi e si lanciano avanti. Mentre il plasmavita canta sottovoce, il mucchio di cadaveri in fondo alla stanza comincia a muoversi…',
+ 'Capite che, se perdete questo scontro, potreste presto unirvi al gruppo di mutilati incatenati alle pareti.'),
+ se(['D'],vai(191)),vai(267)]
+V['191']=[T('Irrompete, ma i proprietari di questa losca officina sono riluttanti a sguainare le armi.',
+ '«Capo», dice uno di loro, «questi forestieri? Ne abbiamo sentito parlare. Si dice che abbiano sbudellato la ciurma di Logbor al Becco Assetato. Noi non ci battiamo con loro!»',
+ 'Dalla loro uscita segreta sul retro la maggior parte degli sgherri se la svigna. Grazie a questo, il combattimento che segue è molto a senso unico.'),vai(335)]
+V['335']=[T('Gli schiavisti non ci sono più e i Sacchi di Pelle approfittano del caos per fuggire.',
+ 'Perquisite la cantina e capite il suo scopo: non è il laboratorio in cui si creano i Sacchi di Pelle, ma solo un «magazzino» per chi è sopravvissuto al processo e attende il trasporto. La vera officina è ancora da trovare.',
+ 'Mentre setacciate la camera in cerca di indizi sull’altro luogo, fate una scoperta orribile in uno dei cassetti. È pieno di targhette di lavoratori rilasciate dalla Gilda degli Scavi, alcune visibilmente vecchie… C’è anche una lettera di aspetto recente sigillata con il simbolo di un elmo. «La fortuna continua! Ho due pelli fresche per voi, già infuse: degli sciocchi cacciatori di brill sono incappati in una pozza di Divinum tra le rovine. Le stiamo trattando. Saranno pronte a breve. Luogo e ora dell’incontro restano gli stessi, così come il pagamento: in gemme. D.B.»',
+ 'Mentre piegate la lettera, riflettendo sul contenuto, un debole bagliore tra il mucchio di targhette di lavoratori attira la vostra attenzione. Una delle targhette dei minatori è incrostata di decine di minuscoli cristalli, ciascuno con una goccia dorata di Divinum. Osservate per un po’ lo scintillio ipnotico. Poi mettete via l’oggetto e lasciate la cantina putrida.'),
+ se(['U'],T('Potrebbe essere l’oggetto intriso di Divinum di cui l’alchimista aveva bisogno per finire il lavoro!')),esp(1),{'oggetto_casuale':1},{'brill':3},segna('A'),segna('W'),
+ se(['U'],se(['V'],se(['W'],T('Ecco fatto, avete entrambi gli ingredienti! Siete pronti a tornare dall’alchimista fayling. *Nuova Pista:* tornate all’officina dell’alchimista nel Posatoio e create l’elisir che altera i ricordi.')))),FC()]
+V['337']=[T('Il vecchio prospettore dwerg aspetta ancora che parliate alla sua squadra di scavo. Potete trovarli in una delle taverne del Becco Assetato durante il giorno.'),FC()]
+
+
+# ---------- Quartieri (giorno e notte), parte E ----------
+V['280']=[SENZA_PASS(),T('Ala Sinistra sta al sicuro all’ombra dell’ala sinistra di Peliago… per gran parte della giornata. Quelle poche ore di sole diretto rendono la zona poco desiderabile, ma chi non ha monete per comprare casa altrove non può lamentarsi. Così fortificano le abitazioni a bunker, in parte interrate, con muri robusti e tetti ancora più robusti.',
+ 'Ci sono pochi punti di interesse nella zona, tra cui un piccolo tempio di Erid e una porta che collega questo lato dell’Avamposto del Pellicano ai Campi dei Pozzi, l’unica fonte pubblica d’acqua della città. Benché la porta sia chiusa di giorno, alcuni poveri disperati, con specchi e altri oggetti riflettenti, si sono radunati supplicando le guardie di farli accedere ai pozzi. I custodi però sono irremovibili: anche protetti, camminare sotto il sole aperto è troppo pericoloso.'),{'scelta':[
+ op('Cercate il luogo descritto dal blank – La traccia del Sole avanza di 2.',SOLE(2),vai(303),senza_segno='A',segno='B'),
+ op('Curatevi (1 brill) – Il Personaggio scelto scarta una Condizione Ferita, Sbiancato dal Sole o Trauma. Scegliete ancora.',{'effetto':'scarta_condizione','q':1},{'ancora':'scelta'},paga=1),
+ op('Indagate sul trambusto',vai(283)),op('Andate via',F4())]}]
+V['290']=[SENZA_PASS(),
+ T('Mezzombra è il quartiere più sfortunato dell’Avamposto del Pellicano, una zona pericolosa sotto la punta danneggiata dell’ala di Peliago, esposta ogni giorno a diverse ore di sole diretto. Nessuno sceglierebbe di vivere qui, quindi Mezzombra è la casa dei più poveri. Fanno quel che possono per proteggersi dai raggi mortali, ripararsi in profondi scavi; i più disperati ammucchiano qualunque macerie siano riusciti a trovare per seppellirsi sotto e sopravvivere fino al tramonto. Ancora un giorno, sperano. Un giorno, e quando verrà la notte partiranno di nuovo per la Distesa e questa volta troveranno un tesoro che cambierà finalmente il loro destino.'),
+ se(['J'],se(['K'],vai(337),non=True)),se(['J','K'],vai(347),non=True),F4()]
+V['300']=[SENZA_PASS(),T('Sottofilone è il quartiere all’ombra del più grande frammento noto del Regno Superiore, il celebre Filone Madre. Questa roccia infranta, ancora adorna di rovine di palazzi dorati, è stata setacciata e scavata a fondo da minatori e cacciatori di tesori.',
+ 'Chi continua a lavorarci scava per lo più in profondità nella montagna, ma qualcuno vaga anche per le strade e si avvicina discretamente ai viaggiatori, offrendo reliquie e manufatti contrabbandati dalla miniera.'),{'scelta':[
+ op('Controllate le reliquie in vendita',vai(359),segnalini_qui=[0,0]),
+ op('Mescolatevi ai minatori e chiedete loro degli uomini di Elmonero e del loro nascondiglio',vai(302),segno='P'),
+ op('Lavorate in miniera – Questo lavoro orribile e soporifero è solo per i più disperati. La traccia del Sole avanza di 3. Ottenete 1 brill. Scegliete ancora.',SOLE(3),{'brill':1},{'ancora':'scelta'},segno='P',brill_meno=2),
+ op('Andate via',F4())]}]
+V['359']=[{'segnalino':'qui'},T('Tra le reliquie in vendita qualcosa potrebbe interessarvi.'),{'negozio':{'estrai':[['C','Piccolo']],'prezzo':4}},F4()]
+V['330']=[T('A quest’ora il viavai dei viaggiatori si spegne nell’Ala Destra, ma il quartiere è tutt’altro che silenzioso. Si accendono luci in molte case, perché la gente di qui, che di giorno evita il Sole Infranto, tende a condurre una vita notturna.',
+ 'Da qualche parte al centro della zona c’è la casa di Nivril, dove ora vive Caleb.'),{'scelta':[op('Visitate Nivril e Caleb',vai(272)),op('Andate via',F6())]}]
+V['340']=[T('Di notte il Posatoio è tranquillo e pacifico. I cacciatori di tesori si avventurano nella Distesa del Relitto Solare mentre i membri della gilda partono a sorvegliare le spedizioni oltre l’avamposto. Il Palazzo della Gilda è chiuso, ma nella finestra dell’Archivio della Gilda brilla ancora una luce. Dalla vicina officina dell’alchimista giungono suoni di lavoro frenetico.',
+ 'Una scala di corda che sale al piedistallo della statua ondeggia nella brezza notturna. È una salita lunga e scoraggiante, ma almeno non dovete più temere il sole.'),{'scelta':[
+ op('Visitate gli Archivi della Gilda',vai(342),segno='T'),op('Visitate un alchimista locale',vai(264),segno_o=['P','T']),op('Andate via',F6())]}]
+V['350']=[T('Qui attorno è tranquillo, tutto il contrario dei vicini Campi dei Pozzi, dove c’è trambusto presso la porta che conduce all’antico letto del fiume. Un gruppo di uomini armati ha sbarrato il passaggio alla folla venuta ai pozzi per placare la sete.'),{'scelta':[op('Andate via',F6())]}]
+V['360']=[T('Con la folla vivace di visitatori andata via (non possono restare entro le mura di notte) il mercato non ha nessuno da servire. Il bazar giace assopito e stranamente silenzioso.'),se(['A'],se(['B'],vai(366),non=True)),
+ T('Il misterioso carro pesante che sostava ai margini del mercato non c’è più: solo due profondi solchi conducono verso le porte della città.'),F6()]
+V['370']=[T('Di notte Mezzombra è vuota e silenziosa.'),F6()]
+V['380']=[T('Sottofilone ospita gli alloggi dei minatori e l’ingresso al Filone Madre. A quest’ora la maggior parte dei minatori riposa dopo i lunghi turni.'),{'scelta':[
+ op('Mescolatevi ai minatori e chiedete loro degli uomini di Elmonero e del loro nascondiglio',vai(383),segno='P'),op('Andate via',F6())]}]
+
+json.dump(V,open(f'{base}/data/aoh2.json','w'),ensure_ascii=False,indent=0)
+print(len(V),'voci')
