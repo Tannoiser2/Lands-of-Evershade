@@ -186,3 +186,9 @@ La campagna prosegue dalla fine dell'Atto 1 (voce 85: «Continuate» o «Fermate
 Immagini originali dei Fogli 1-3 in `tools/libro/fogli_aoh/` (1_9, 2_10, 3_11; gli altri cinque sono sul Mac in `estratto/out/carte/AoH/`).
 - Griglia irregolare di spazi sulla sabbia; numeri cerchiati 1, 2, 3, 4 e ∞ = «ombre» (le rocce): `Sun Exposure` ha 4 caselle. Voci sul foglio: 15 (in basso), 20 (carro, ovest), 30 (baratro, centro), 40 (cavallo, nord), 50 (Faderay, est). Partenza: triangolo in basso a sinistra (spazio «10x9_19»); Missione in alto. Due caselle Riposo.
 - Azioni: **Riposare all'ombra** (serve casella Riposo libera; se nel tuo spazio c'è un segnalino, azzera la traccia Esposizione al Sole, segnalino in Riposo, vai all'11). **Cercare** (se nello spazio non ci sono segnalini +1 Esposizione; vai alla voce indicata). **Strisciare oltre**: ogni Personaggio tira FOR o AGI d10 (d7 con Mappa); somma i successi + 1 per ogni membro con Brillanza, Fadelands, Orientamento, Tempra o Sopravvivenza; 2 successi+libro = muovi di 2, 1 = muovi di 1, X = ognuno guadagna 1 Fatica; se lo spazio non ha segnalini +2 Esposizione; scarta segnalini dagli spazi col numero più alto (mai gli ∞); se la traccia è piena vai al 10, altrimenti scegli di nuovo.
+
+## AoH Atto 1 – stato (aggiornamento)
+- Motore: campagne separate (`Dati.usa`), Foglio 1 (101: ombre, Esposizione al Sole, Sunbleached) e Foglio 2 (102: caverna, anello Scavatori, traccia 1-4).
+- Codificate a mano 84 voci (`tools/mano_aoh1.py` -> `data/aoh1.json`). Voce 85 chiude l'Atto 1 con messaggio.
+- Mancano ~75 voci raggiungibili (83, 136-248: scontri con gli Scavatori sul Foglio 3, Avamposto Foglio 4, tane, Nivril). Le voci non codificate ripiegano sul foglio.
+- Ipotesi mie: posizioni di partenza del Foglio 2 (Gruppo a Stagno 220, Scavatori a Pendio Est 80), geometria approssimata, termini (Scavatori = Burrowers, ecc.) modificabili in blocco.
