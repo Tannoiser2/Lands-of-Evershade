@@ -2891,7 +2891,7 @@
 "combatti": {
 "foglio": 105,
 "vittoria": 57,
-"sconfitta": 324
+"sconfitta": 376
 }
 }
 ],
@@ -2941,6 +2941,50 @@
 {
 "t": [
 "Aspettate che la parete sia crollata del tutto, poi attaccate il Sovrintendente.",
+"Inizia il Combattimento."
+]
+},
+{
+"combatti": {
+"foglio": 116,
+"vittoria": 315,
+"sconfitta": 324
+}
+}
+],
+"375": [
+{
+"t": [
+"Tutti i minatori ora hanno lasciato il sito di scavo. Mentre vi preparate ad andarvene, da un buco nella parete notate perché i servitori fossero così aggressivi: la stanza nascosta ospita un Sovrintendente, un antico e raro automa che dirigeva i servitori minori e difendeva il Regno Superiore dagli intrusi.",
+"Sconfiggerlo non era la vostra missione e potreste lasciarlo alla gilda. Ma sapete che il suo rifugio è rimasto chiuso dal crollo del Regno Superiore. Potreste essere i primi a esplorarlo!"
+]
+},
+{
+"scelta": [
+{
+"e": "Restate e combattete",
+"passi": [
+{
+"vai": 369
+}
+]
+},
+{
+"e": "Vi ritirate dal sito di scavo",
+"passi": [
+{
+"vai": 57
+}
+]
+}
+]
+}
+],
+"363": [
+{
+"t": [
+"Il tremore e le vibrazioni fanno crollare la parete, rivelando un’altra camera. Al centro, avvolto nella polvere, c’è il Sovrintendente: un antico automa che dirigeva i servitori minori e difendeva il Regno Superiore dai visitatori indesiderati. Deve pensare che siate intrusi nel regno degli dèi!",
+"Sarà di certo un avversario ostico, ma sapete anche che il suo rifugio è rimasto chiuso dal crollo del Regno Superiore. Potreste essere i primi a esplorarlo!",
 "Inizia il Combattimento."
 ]
 },

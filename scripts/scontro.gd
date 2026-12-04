@@ -203,7 +203,7 @@ func _finito():
 		if in_piedi().is_empty():
 			return false
 		if esito == "" and integrita <= 0:
-			esito = "346"
+			esito = "363" if fase5 == 1 else "346"
 		if esito != "":
 			_salva_stato_miniera()
 			return true
@@ -2233,7 +2233,12 @@ func _controlla_minatori() -> void:
 			for g in m.vivi():
 				g["esp"] += 1
 			m.nota("Segnate F nel Tracciato della Storia; ogni Personaggio ottiene 1 Esperienza.")
-		esito = "334"
+		var bonus: int = morti_servi / 2
+		if bonus > 0:
+			var primo: Dictionary = m.vivi()[0]
+			primo["brill"] += bonus
+			m.nota("Ricavate %d brill dai resti dei Servitori." % bonus)
+		esito = "375"
 		return
 	da_ritiro = true
 
