@@ -4175,15 +4175,12 @@
 "355": [
 {
 "t": [
-"Avete smosso un vespaio, ma almeno siete ancora vivi e potete andarvene liberamente.",
-"Di nuovo in strada capite che cercare informazioni sulle operazioni clandestine della gilda non vi porterà da nessuna parte. Servono nuove piste. Vi chiedete quanta conoscenza resti confusa nella vostra mente, e soprattutto in quella di Caleb, che era il capo della banda di mercenari e lavorava a stretto contatto con la gilda. Forse è ora di procurarsi l’elisir che ripristina la memoria dall’alchimista del Posatoio…"
+"Avete smosso un vespaio, ma almeno siete ancora vivi e liberi di andarvene.",
+"Di nuovo in strada capite che cercare informazioni sulle operazioni clandestine della gilda non porterà a nulla. Servono nuove piste. Vi chiedete quanta conoscenza resti confusa nelle vostre menti, e soprattutto in quella di Caleb, che guidava la banda di mercenari e lavorava a stretto contatto con la gilda. Forse è il momento di cercare l’elisir che restituisce i ricordi presso l’alchimista del Posatoio…"
 ]
 },
 {
-"missione_via": "Sottofilone"
-},
-{
-"pista": "Nuovo Obiettivo: visitate l’alchimista nel Posatoio e ottenete il suo elisir speciale."
+"pista": "Visitate l’alchimista nel Posatoio e ottenete il suo elisir speciale."
 },
 {
 "foglio_corrente": 1
@@ -6950,6 +6947,623 @@
 "passi": [
 {
 "foglio": 106
+}
+]
+}
+]
+}
+],
+"382": [
+{
+"t": [
+"In un lampo sferrate il colpo letale e guardate il volto privo di tratti del blank contorcersi dal dolore mentre cade a terra. Era sorpreso, vi chiedete? O non si aspettava altro? Quando i fili dorati di Divinum cominciano a spuntare dal corpo morto e a fluire verso le vostre vene, dimenticate tutto di Zaram e della sua misera vita."
+]
+},
+{
+"divinum": "tutti"
+},
+{
+"vai": 389
+}
+],
+"384": [
+{
+"t": [
+"Lasciate riposare Zaram per un po’ e poi lo riaccompagnate a casa, dalla donna che lo ha accolto. La sua «madre» trasale vedendo quel guscio mutilato sulla porta.",
+"«Zaram? Figlio mio! Che cosa ti hanno fatto?» grida abbracciandolo.",
+"Parlano a lungo usando una tavoletta d’argilla, e la donna versa più lacrime a ogni parola scritta. Alla fine annuisce e va a prendere da un’altra stanza una piccola scatola di quercia. Dentro c’è una fiala.",
+"«L’ho comprata per me quando ho perso il mio primo figlio», spiega, sollevando la fiala davanti agli occhi. «Senza di lui non mi restava nulla in questo mondo… poi ho trovato Zaram. Fragile come un bambino smarrito… Il mio povero, dolce ragazzo.»",
+"Accarezza la guancia di Zaram e gli porge la fiala, e capite che cosa sta per fare il blank. Cercate di convincerlo a cambiare idea.",
+"«Quale vita potrebbe avere che valga la pena di essere vissuta?» interviene la madre, trattenendo le lacrime. «È una sua decisione, l’ultima forma di indipendenza che gli resta. Dovete rispettarla!»",
+"Si dicono gli addii e si versano altre lacrime. Poi Zaram beve il veleno. Presto fili dorati di Divinum cominciano a spuntare dal suo corpo morto, in cerca di un nuovo contenitore, e si legano al vostro corpo.",
+"«Grazie», sussurra la donna, coprendo il viso immobile del figlio con un pezzo di stoffa. «Avete restituito la vita a Zaram, anche se solo per un poco…»",
+"Ve ne andate, decisi a trovare gli autori della tragedia a cui avete appena assistito."
+]
+},
+{
+"divinum": "scelto"
+},
+{
+"sole104": 1
+},
+{
+"setup104": {
+"scheda": 106,
+"gruppo": "Ala Destra",
+"sole": 0
+}
+},
+{
+"vai": 389
+}
+],
+"389": [
+{
+"t": [
+"Avete segnato il destino del blank, ma all’Avamposto del Pellicano ci sono altri Skinbag. Esiste anche un luogo in cui avviene la loro orribile trasformazione in gusci mutilati. Ci sono persone che la eseguono… Se volete trovarle, dovete indagare nella zona di giorno, quando è più facile nascondersi tra la folla."
+]
+},
+{
+"pista": "Visitate l’Ala Sinistra di giorno e cercate di trovare il covo dei mercanti di schiavi."
+},
+{
+"se_segno": [
+"U"
+],
+"passi": [
+{
+"vai": 392
+}
+]
+},
+{
+"foglio": 106
+}
+],
+"392": [
+{
+"t": [
+"Un laboratorio progettato per trasformare le persone in contenitori di Divinum sembra un posto dove trovare anche oggetti carichi di potere. Proprio ciò che ha menzionato l’alchimista…"
+]
+},
+{
+"foglio": 106
+}
+],
+"435": [
+{
+"t": [
+"I Custodi dei Faderay vi liquidano. Tuttavia il lieve irrigidirsi delle loro posture e l’occhiata rapida che si scambiano suggeriscono che c’è qualcosa che non vogliono farvi sapere. Tornano al loro gioco, il popolare «Poker di Dadi delle Fadelands». Mentre i dadi rotolano e le monete tintinnano sul tavolo, pensate a come estorcere le informazioni. Attaccare o anche solo minacciare membri della Gilda degli Scavi è fuori questione…"
+]
+},
+{
+"scelta": [
+{
+"e": "Offrite di giocare a dadi per le informazioni e giocate onestamente – Il gioco sembra semplice, ma potreste perdere qualche moneta se i dadi non vi assistono.",
+"passi": [
+{
+"vai": 436
+}
+]
+},
+{
+"e": "Offrite di giocare a dadi per le informazioni e barate – Sembrano giocatori esperti. Sarà molto difficile truffarli.",
+"passi": [
+{
+"vai": 438
+}
+]
+},
+{
+"e": "Andate via",
+"passi": [
+{
+"foglio": 106
+}
+]
+}
+]
+}
+],
+"436": [
+{
+"t": [
+"Prendete nove dadi D12 e dividetene in tre gruppi da tre. Uno è il vostro, gli altri due sono dei custodi. Tirate e confrontate: tris, scala, coppia, dado più alto. (Nella versione digitale il round è risolto con una prova.)"
+]
+},
+{
+"tiro": {
+"att": [
+"CAR"
+],
+"diff": 9,
+"bonus": [],
+"esiti": [
+{
+"min": "C",
+"passi": [
+{
+"vai": 437
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"t": [
+"Perdete il round e 1 brill."
+]
+},
+{
+"brill_perdi": 1
+},
+{
+"vai": 10436
+}
+]
+}
+]
+}
+}
+],
+"10436": [
+{
+"scelta": [
+{
+"e": "Giocate un altro round",
+"passi": [
+{
+"vai": 436
+}
+]
+},
+{
+"e": "Tentate invece di barare",
+"passi": [
+{
+"vai": 438
+}
+]
+},
+{
+"e": "Andate via",
+"passi": [
+{
+"vai": 443
+}
+]
+}
+]
+}
+],
+"438": [
+{
+"t": [
+"I Custodi dei Faderay vi osservano da vicino: un gioco di prestigio non sarà facile sotto una simile sorveglianza…"
+]
+},
+{
+"tiro": {
+"att": [
+"AGI"
+],
+"diff": 10,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Inganno",
+"Destrezza di Mano",
+"Furto"
+]
+}
+],
+"esiti": [
+{
+"min": "C",
+"passi": [
+{
+"vai": 437
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"vai": 439
+}
+]
+}
+]
+}
+}
+],
+"439": [
+{
+"t": [
+"Vi beccano con le mani nel sacco! Scoppia una brutta rissa, dopo la quale decidete che è meglio lasciare la zona per un po’."
+]
+},
+{
+"perdi_pf_att": 4,
+"meno": "FOR"
+},
+{
+"sole104": 2
+},
+{
+"setup104": {
+"scheda": 104,
+"gruppo": "Il Posatoio",
+"sole": 0
+}
+},
+{
+"foglio": 104
+}
+],
+"437": [
+{
+"t": [
+"Quando l’ultimo dado smette di rotolare, segnando la sconfitta dei Custodi dei Faderay, quelli serrano i pugni e digrignano i denti. Ma onorano la loro parte della scommessa.",
+"«Di recente abbiamo portato un piccolo da addestrare», spiega uno dei custodi. «Un animale dannatamente intelligente. Ma due volte più cattivo degli altri! Quel furbo imparò tutti i trucchi in un attimo, ma fingeva solo di essere addestrato per ottenere ciò che voleva.» Il custode si arrotola la manica, mostrando una ferita infetta. «E quello che voleva era assaggiare la pelle di noi custodi. Cattivi morsicatori, quelle razze. Quando quel diavolo piatto ha inghiottito intero uno dei nostri amici, abbiamo deciso di abbatterlo… Ma è scappato e non è più tornato.»",
+"Potrebbe darsi che il Faderay fuggito abbia preso gusto alla carne, o che cerchi vendetta per l’addestramento, certo fatto a colpi di frusta.",
+"«Volete prendere quel bastardo?» Il custode vi porge una piccola campanella d’argento. «Provate questa. Faceva parte dell’addestramento della razza. Suonate e dovrebbe venire in cerca di vendetta.»"
+]
+},
+{
+"se_segno": [
+"K"
+],
+"passi": [
+{
+"se_segno": [
+"J"
+],
+"passi": [
+{
+"vai": 454
+}
+],
+"non": 1
+}
+]
+},
+{
+"se_segno": [
+"H"
+],
+"passi": [
+{
+"se_segno": [
+"I"
+],
+"passi": [
+{
+"vai": 452
+}
+],
+"non": 1
+}
+]
+},
+{
+"foglio": 106
+}
+],
+"442": [
+{
+"t": [
+"Vi scacciano con risate crudeli, e uno di loro dice: «Gli sta bene, a quella dannata bestia. L’ho nutrita da quando era più piccola della mia mano. E guardate come mi ha ripagato!»",
+"Agita verso di voi il moncone della mano sinistra.",
+"«Se credete che queste creature abbiano un briciolo di compassione, ho una statua di Peliago da vendervi!»",
+"Ridono tutti, senza interrompere la partita."
+]
+},
+{
+"segnalini_via_qui": 1
+},
+{
+"scelta": [
+{
+"e": "Chiedete loro del Faderay ribelle",
+"passi": [
+{
+"vai": 435
+}
+],
+"rich": {
+"segno_o": [
+"H",
+"K"
+]
+}
+},
+{
+"e": "Andate via",
+"passi": [
+{
+"vai": 443
+}
+]
+}
+]
+}
+],
+"444": [
+{
+"t": [
+"Vi avvicinate alla baracca. Dentro è buio, ma notate due Custodi dei Faderay sdraiati a un tavolo traballante a giocare a dadi. Le loro mani e i loro volti sono pieni di cicatrici, e le uniformi impolverate portano i sigilli della Gilda degli Scavi.",
+"Vi lanciano un’occhiata ostile ma non interrompono la partita."
+]
+},
+{
+"scelta": [
+{
+"e": "Chiedete del Faderay ribelle che minaccia Formicaio",
+"passi": [
+{
+"vai": 435
+}
+],
+"rich": {
+"segno": "H",
+"senza_segno": "I"
+}
+},
+{
+"e": "Chiedete del Faderay ribelle che minaccia i cacciatori di brill",
+"passi": [
+{
+"vai": 435
+}
+],
+"rich": {
+"segno": "K",
+"senza_segno": "J"
+}
+},
+{
+"e": "Dite loro che il loro animale più grande soffre",
+"passi": [
+{
+"vai": 442
+}
+],
+"rich": {
+"segnalino": "qui"
+}
+},
+{
+"e": "Giocate d’azzardo con loro – Il gioco si chiama Poker di Dadi delle Fadelands, e sembra un bel modo di perdere qualche moneta!",
+"passi": [
+{
+"vai": 900
+}
+]
+},
+{
+"e": "Chiedete ai custodi un passaggio su uno dei Faderay (1 brill) – Non c’è modo più rapido per spostarsi per l’avamposto! Mettete il Gruppo in qualsiasi spazio tranne Filone Madre.",
+"passi": [
+{
+"foglio": 106
+}
+],
+"rich": {
+"paga": 1
+}
+},
+{
+"e": "Andate via",
+"passi": [
+{
+"vai": 443
+}
+]
+}
+]
+}
+],
+"445": [
+{
+"t": [
+"Il Faderay inquieto indossa un complicato insieme di imbracature. Nell’ombra vicina vedete una piattaforma di legno con una pesante balestra montata su un cuscinetto girevole che sembra adattarsi all’imbracatura. Questo Faderay non è un semplice animale da soma, capite: è una macchina da guerra!",
+"Osservando meglio l’imbracatura scoprite il motivo dell’agitazione della bestia: una delle catene, distesa sul dorso e sotto le ali, è stretta troppo. Anelli di metallo penetrano alla base della sua pinna enorme ma delicata, facendo soffrire l’animale a ogni movimento.",
+"Il Faderay ferito sibila un avvertimento mentre cercate di avvicinarvi di lato. Sapete bene che, senza le catene, vi inghiottirebbe intero."
+]
+},
+{
+"segnalino": "qui",
+"se_zero": 1
+},
+{
+"scelta": [
+{
+"e": "Mostrate al Faderay che non intendete fargli del male e alleviate il suo dolore",
+"passi": [
+{
+"sole104": 1
+},
+{
+"tiro": {
+"att": [
+"CAR"
+],
+"diff": 9,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Addestrare Animali",
+"Medicina",
+"Natura",
+"Rurale"
+]
+}
+],
+"esiti": [
+{
+"min": 4,
+"passi": [
+{
+"vai": 446
+}
+]
+},
+{
+"min": 2,
+"passi": [
+{
+"t": [
+"Tenta di mordere! Ritraete le mani e ve ne andate appena in tempo."
+]
+},
+{
+"vai": 443
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"t": [
+"Vi morde!"
+]
+},
+{
+"perdi_pf_att": 4,
+"meno": "AGI"
+},
+{
+"vai": 443
+}
+]
+}
+]
+}
+}
+]
+},
+{
+"e": "Andate via",
+"passi": [
+{
+"vai": 443
+}
+]
+}
+]
+}
+],
+"446": [
+{
+"t": [
+"Vi avvicinate con cautela alla bestia e allungate lentamente la mano verso l’imbracatura per slacciarla. Il Faderay sbatte nervosamente le ali, ansimando di dolore, ma si calma subito quando allentate la presa della catena. Guardando nei suoi occhi scuri e imperscrutabili non sapete se il Faderay capisca il vostro gesto o abbia alcuna idea di concetti come la gratitudine."
+]
+},
+{
+"segna": "O"
+},
+{
+"segnalini_via_qui": 1
+},
+{
+"vai": 443
+}
+],
+"401": [
+{
+"t": [
+"Vedete quello che sembra un alone dorato posato su un pezzo di stoffa scura e scintillante con una gemma radiosa al centro. Poi, quando la scala di questa visione vi colpisce, capite di guardare gli ultimi minuti del Regno Superiore. L’alone attorno al sole simile a una gemma è fatto di palazzi collegati degli dèi, giardini lussureggianti e templi magnifici. Tutto sta morendo, le strutture cadono a pezzi e si sciolgono nella luce selvaggia del Sole Infranto. Mentre il Regno Superiore muore, alcune sue parti si staccano e sfrecciano verso il mondo lontano: il vostro mondo. Vedete dèi sepolti in sarcofagi protetti dalla magia sfrecciare nel vuoto. Vedete giganteschi costrutti meccanici portare in salvo preziosi profughi.",
+"Poi la visione cambia. Siete in profondità sottoterra, davanti a una porta intricata che custodisce qualcosa di importante. Un viaggiatore stanco la chiude e rimuove dal meccanismo di apertura un oggetto tondo a forma di uccello.",
+"Intravedete la strana serratura: un piccolo labirinto con servitori meccanici ancora più piccoli che spingono e tirano sfere magnetiche verso quattro fori.",
+"Poi la visione finisce. Siete di nuovo nella testa vuota del dio, stranamente rinvigoriti."
+]
+},
+{
+"sole104": 1
+},
+{
+"se_segnalini_meno": 1,
+"passi": [
+{
+"effetto": "favori",
+"q": 1
+}
+]
+},
+{
+"segnalino": "qui",
+"se_zero": 1
+},
+{
+"vai": 403
+}
+],
+"900": [
+{
+"t": [
+"Mettete 3 brill in questo spazio. Prendete nove dadi D12 e dividetene in tre gruppi. (Nella versione digitale il round è risolto con una prova.)"
+]
+},
+{
+"tiro": {
+"att": [
+"CAR"
+],
+"diff": 9,
+"bonus": [],
+"esiti": [
+{
+"min": "C",
+"passi": [
+{
+"brill": 1
+},
+{
+"vai": 10900
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"t": [
+"Perdete il round."
+]
+},
+{
+"brill_perdi": 1
+},
+{
+"vai": 10900
+}
+]
+}
+]
+}
+}
+],
+"10900": [
+{
+"scelta": [
+{
+"e": "Giocate ancora",
+"passi": [
+{
+"vai": 900
+}
+]
+},
+{
+"e": "Andate via",
+"passi": [
+{
+"vai": 443
 }
 ]
 }

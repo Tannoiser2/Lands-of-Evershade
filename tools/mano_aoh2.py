@@ -630,8 +630,6 @@ V['344']=[T('Alla fine individuate un piccolo santuario addossato al muro del qu
  op('Aiutate Hogra a organizzare una campagna di reclutamento per rimpolpare i ranghi – Ci vorrà un giorno intero! Il segnalino Tempo avanza di 1.',{'giorno104':1},vai(364)),
  op('Cambiate idea e assalite voi stessi la cantina – Inizierà una battaglia.',vai(186)),
  op('Andate via',F6())]}]
-V['377']=[T('Non riuscite a convincerla.'),vai(355)] if False else None
-del V['377']
 
 
 # ---------- Notte, parte H ----------
@@ -667,6 +665,62 @@ V['433']=[T('Questa notte la zona è stranamente silenziosa: i cacciatori di bri
  op('Attirate a terra il Faderay e tendetegli un’imboscata – Inizierà una battaglia.',vai(293)),op('Andate via',F6())]}]
 V['293']=[T('L’esca funziona come previsto. Suonate la campanella d’argento e il Faderay tentato compare presto all’orizzonte. Vi gira sopra mentre continuate a suonare, abbassando gradualmente il volo. Alla fine si tuffa dritto su di voi, esattamente come avevate pianificato.'),
  {'scontro_astratto':{'vittoria':448,'sconfitta':-106,'diff':9,'danni':4}}]
+
+
+# ---------- Notte, parte I ----------
+V['382']=[T('In un lampo sferrate il colpo letale e guardate il volto privo di tratti del blank contorcersi dal dolore mentre cade a terra. Era sorpreso, vi chiedete? O non si aspettava altro? Quando i fili dorati di Divinum cominciano a spuntare dal corpo morto e a fluire verso le vostre vene, dimenticate tutto di Zaram e della sua misera vita.'),{'divinum':'tutti'},vai(389)]
+V['384']=[T('Lasciate riposare Zaram per un po’ e poi lo riaccompagnate a casa, dalla donna che lo ha accolto. La sua «madre» trasale vedendo quel guscio mutilato sulla porta.',
+ '«Zaram? Figlio mio! Che cosa ti hanno fatto?» grida abbracciandolo.',
+ 'Parlano a lungo usando una tavoletta d’argilla, e la donna versa più lacrime a ogni parola scritta. Alla fine annuisce e va a prendere da un’altra stanza una piccola scatola di quercia. Dentro c’è una fiala.',
+ '«L’ho comprata per me quando ho perso il mio primo figlio», spiega, sollevando la fiala davanti agli occhi. «Senza di lui non mi restava nulla in questo mondo… poi ho trovato Zaram. Fragile come un bambino smarrito… Il mio povero, dolce ragazzo.»',
+ 'Accarezza la guancia di Zaram e gli porge la fiala, e capite che cosa sta per fare il blank. Cercate di convincerlo a cambiare idea.',
+ '«Quale vita potrebbe avere che valga la pena di essere vissuta?» interviene la madre, trattenendo le lacrime. «È una sua decisione, l’ultima forma di indipendenza che gli resta. Dovete rispettarla!»',
+ 'Si dicono gli addii e si versano altre lacrime. Poi Zaram beve il veleno. Presto fili dorati di Divinum cominciano a spuntare dal suo corpo morto, in cerca di un nuovo contenitore, e si legano al vostro corpo.',
+ '«Grazie», sussurra la donna, coprendo il viso immobile del figlio con un pezzo di stoffa. «Avete restituito la vita a Zaram, anche se solo per un poco…»',
+ 'Ve ne andate, decisi a trovare gli autori della tragedia a cui avete appena assistito.'),
+ {'divinum':'scelto'},SOLE(),{'setup104':{'scheda':106,'gruppo':'Ala Destra','sole':0}},vai(389)]
+V['389']=[T('Avete segnato il destino del blank, ma all’Avamposto del Pellicano ci sono altri Skinbag. Esiste anche un luogo in cui avviene la loro orribile trasformazione in gusci mutilati. Ci sono persone che la eseguono… Se volete trovarle, dovete indagare nella zona di giorno, quando è più facile nascondersi tra la folla.'),
+ PISTA('Visitate l’Ala Sinistra di giorno e cercate di trovare il covo dei mercanti di schiavi.'),se(['U'],vai(392)),F6()]
+V['392']=[T('Un laboratorio progettato per trasformare le persone in contenitori di Divinum sembra un posto dove trovare anche oggetti carichi di potere. Proprio ciò che ha menzionato l’alchimista…'),F6()]
+V['355']=[T('Avete smosso un vespaio, ma almeno siete ancora vivi e liberi di andarvene.',
+ 'Di nuovo in strada capite che cercare informazioni sulle operazioni clandestine della gilda non porterà a nulla. Servono nuove piste. Vi chiedete quanta conoscenza resti confusa nelle vostre menti, e soprattutto in quella di Caleb, che guidava la banda di mercenari e lavorava a stretto contatto con la gilda. Forse è il momento di cercare l’elisir che restituisce i ricordi presso l’alchimista del Posatoio…'),
+ PISTA('Visitate l’alchimista nel Posatoio e ottenete il suo elisir speciale.'),FC()]
+V['435']=[T('I Custodi dei Faderay vi liquidano. Tuttavia il lieve irrigidirsi delle loro posture e l’occhiata rapida che si scambiano suggeriscono che c’è qualcosa che non vogliono farvi sapere. Tornano al loro gioco, il popolare «Poker di Dadi delle Fadelands». Mentre i dadi rotolano e le monete tintinnano sul tavolo, pensate a come estorcere le informazioni. Attaccare o anche solo minacciare membri della Gilda degli Scavi è fuori questione…'),{'scelta':[
+ op('Offrite di giocare a dadi per le informazioni e giocate onestamente – Il gioco sembra semplice, ma potreste perdere qualche moneta se i dadi non vi assistono.',vai(436)),
+ op('Offrite di giocare a dadi per le informazioni e barate – Sembrano giocatori esperti. Sarà molto difficile truffarli.',vai(438)),
+ op('Andate via',F6())]}]
+V['436']=[T('Prendete nove dadi D12 e dividetene in tre gruppi da tre. Uno è il vostro, gli altri due sono dei custodi. Tirate e confrontate: tris, scala, coppia, dado più alto. (Nella versione digitale il round è risolto con una prova.)'),
+ {'tiro':{'att':['CAR'],'diff':9,'bonus':[],'esiti':[ok('C',vai(437)),ko(T('Perdete il round e 1 brill.'),{'brill_perdi':1},vai(10436))]}}]
+V['10436']=[{'scelta':[op('Giocate un altro round',vai(436)),op('Tentate invece di barare',vai(438)),op('Andate via',vai(443))]}]
+V['438']=[T('I Custodi dei Faderay vi osservano da vicino: un gioco di prestigio non sarà facile sotto una simile sorveglianza…'),tiro(['AGI'],10,['Deception','Sleight of Hand','Thiefcraft'],[ok('C',vai(437)),ko(vai(439))])]
+V['439']=[T('Vi beccano con le mani nel sacco! Scoppia una brutta rissa, dopo la quale decidete che è meglio lasciare la zona per un po’.'),{'perdi_pf_att':4,'meno':'FOR'},SOLE(2),{'setup104':{'scheda':104,'gruppo':'Il Posatoio','sole':0}},F4()]
+V['437']=[T('Quando l’ultimo dado smette di rotolare, segnando la sconfitta dei Custodi dei Faderay, quelli serrano i pugni e digrignano i denti. Ma onorano la loro parte della scommessa.',
+ '«Di recente abbiamo portato un piccolo da addestrare», spiega uno dei custodi. «Un animale dannatamente intelligente. Ma due volte più cattivo degli altri! Quel furbo imparò tutti i trucchi in un attimo, ma fingeva solo di essere addestrato per ottenere ciò che voleva.» Il custode si arrotola la manica, mostrando una ferita infetta. «E quello che voleva era assaggiare la pelle di noi custodi. Cattivi morsicatori, quelle razze. Quando quel diavolo piatto ha inghiottito intero uno dei nostri amici, abbiamo deciso di abbatterlo… Ma è scappato e non è più tornato.»',
+ 'Potrebbe darsi che il Faderay fuggito abbia preso gusto alla carne, o che cerchi vendetta per l’addestramento, certo fatto a colpi di frusta.',
+ '«Volete prendere quel bastardo?» Il custode vi porge una piccola campanella d’argento. «Provate questa. Faceva parte dell’addestramento della razza. Suonate e dovrebbe venire in cerca di vendetta.»'),
+ se(['K'],se(['J'],vai(454),non=True)),se(['H'],se(['I'],vai(452),non=True)),F6()]
+
+V['442']=[T('Vi scacciano con risate crudeli, e uno di loro dice: «Gli sta bene, a quella dannata bestia. L’ho nutrita da quando era più piccola della mia mano. E guardate come mi ha ripagato!»','Agita verso di voi il moncone della mano sinistra.','«Se credete che queste creature abbiano un briciolo di compassione, ho una statua di Peliago da vendervi!»','Ridono tutti, senza interrompere la partita.'),{'segnalini_via_qui':1},{'scelta':[op('Chiedete loro del Faderay ribelle',vai(435),segno_o=['H','K']),op('Andate via',vai(443))]}]
+V['444']=[T('Vi avvicinate alla baracca. Dentro è buio, ma notate due Custodi dei Faderay sdraiati a un tavolo traballante a giocare a dadi. Le loro mani e i loro volti sono pieni di cicatrici, e le uniformi impolverate portano i sigilli della Gilda degli Scavi.','Vi lanciano un’occhiata ostile ma non interrompono la partita.'),{'scelta':[
+ op('Chiedete del Faderay ribelle che minaccia Formicaio',vai(435),segno='H',senza_segno='I'),
+ op('Chiedete del Faderay ribelle che minaccia i cacciatori di brill',vai(435),segno='K',senza_segno='J'),
+ op('Dite loro che il loro animale più grande soffre',vai(442),segnalino='qui'),
+ op('Giocate d’azzardo con loro – Il gioco si chiama Poker di Dadi delle Fadelands, e sembra un bel modo di perdere qualche moneta!',vai(900)),
+ op('Chiedete ai custodi un passaggio su uno dei Faderay (1 brill) – Non c’è modo più rapido per spostarsi per l’avamposto! Mettete il Gruppo in qualsiasi spazio tranne Filone Madre.',F6(),paga=1),
+ op('Andate via',vai(443))]}]
+V['445']=[T('Il Faderay inquieto indossa un complicato insieme di imbracature. Nell’ombra vicina vedete una piattaforma di legno con una pesante balestra montata su un cuscinetto girevole che sembra adattarsi all’imbracatura. Questo Faderay non è un semplice animale da soma, capite: è una macchina da guerra!',
+ 'Osservando meglio l’imbracatura scoprite il motivo dell’agitazione della bestia: una delle catene, distesa sul dorso e sotto le ali, è stretta troppo. Anelli di metallo penetrano alla base della sua pinna enorme ma delicata, facendo soffrire l’animale a ogni movimento.',
+ 'Il Faderay ferito sibila un avvertimento mentre cercate di avvicinarvi di lato. Sapete bene che, senza le catene, vi inghiottirebbe intero.'),{'segnalino':'qui','se_zero':1},{'scelta':[
+ op('Mostrate al Faderay che non intendete fargli del male e alleviate il suo dolore',SOLE(),tiro(['CAR'],9,['Animal Handling','Medicine','Nature','Rural'],[ok(4,vai(446)),ok(2,T('Tenta di mordere! Ritraete le mani e ve ne andate appena in tempo.'),vai(443)),ko(T('Vi morde!'),{'perdi_pf_att':4,'meno':'AGI'},vai(443))])),
+ op('Andate via',vai(443))]}]
+V['446']=[T('Vi avvicinate con cautela alla bestia e allungate lentamente la mano verso l’imbracatura per slacciarla. Il Faderay sbatte nervosamente le ali, ansimando di dolore, ma si calma subito quando allentate la presa della catena. Guardando nei suoi occhi scuri e imperscrutabili non sapete se il Faderay capisca il vostro gesto o abbia alcuna idea di concetti come la gratitudine.'),segna('O'),{'segnalini_via_qui':1},vai(443)]
+V['401']=[T('Vedete quello che sembra un alone dorato posato su un pezzo di stoffa scura e scintillante con una gemma radiosa al centro. Poi, quando la scala di questa visione vi colpisce, capite di guardare gli ultimi minuti del Regno Superiore. L’alone attorno al sole simile a una gemma è fatto di palazzi collegati degli dèi, giardini lussureggianti e templi magnifici. Tutto sta morendo, le strutture cadono a pezzi e si sciolgono nella luce selvaggia del Sole Infranto. Mentre il Regno Superiore muore, alcune sue parti si staccano e sfrecciano verso il mondo lontano: il vostro mondo. Vedete dèi sepolti in sarcofagi protetti dalla magia sfrecciare nel vuoto. Vedete giganteschi costrutti meccanici portare in salvo preziosi profughi.',
+ 'Poi la visione cambia. Siete in profondità sottoterra, davanti a una porta intricata che custodisce qualcosa di importante. Un viaggiatore stanco la chiude e rimuove dal meccanismo di apertura un oggetto tondo a forma di uccello.',
+ 'Intravedete la strana serratura: un piccolo labirinto con servitori meccanici ancora più piccoli che spingono e tirano sfere magnetiche verso quattro fori.','Poi la visione finisce. Siete di nuovo nella testa vuota del dio, stranamente rinvigoriti.'),SOLE(),
+ {'se_segnalini_meno':1,'passi':[{'effetto':'favori','q':1}]},{'segnalino':'qui','se_zero':1},vai(403)]
+V['900']=[T('Mettete 3 brill in questo spazio. Prendete nove dadi D12 e dividetene in tre gruppi. (Nella versione digitale il round è risolto con una prova.)'),
+ {'tiro':{'att':['CAR'],'diff':9,'bonus':[],'esiti':[ok('C',{'brill':1},vai(10900)),ko(T('Perdete il round.'),{'brill_perdi':1},vai(10900))]}}]
+V['10900']=[{'scelta':[op('Giocate ancora',vai(900)),op('Andate via',vai(443))]}]
 
 json.dump(V,open(f'{base}/data/aoh2.json','w'),ensure_ascii=False,indent=0)
 print(len(V),'voci')
