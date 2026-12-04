@@ -5613,6 +5613,89 @@
 "vai": 103
 }
 ],
+"135": [
+{
+"t": [
+"Osservando meglio il sipario schiumoso dell’acqua che cade, capite che qualcosa non va. Ma cosa?"
+]
+},
+{
+"tiro": {
+"att": [
+"INT"
+],
+"diff": 10,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Inganno",
+"Indagine"
+]
+}
+],
+"esiti": [
+{
+"min": 1,
+"passi": [
+{
+"vai": 158
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"t": [
+"Non notate nulla."
+]
+},
+{
+"scavatori": 1
+},
+{
+"foglio": 102
+}
+]
+}
+]
+}
+}
+],
+"158": [
+{
+"t": [
+"Allungate la mano attraverso l’acqua che cade, aspettandovi di toccare la solida roccia dietro. Con vostra sorpresa non incontrate resistenza: dietro la cascata c’è uno spazio vuoto. Un’indagine più attenta svela una scoperta ancora più sorprendente: un sentiero nascosto che porta da qualche parte, sull’altro lato della cascata."
+]
+},
+{
+"segna": "F"
+},
+{
+"vai": 142
+}
+],
+"83": [
+{
+"t": [
+"Se c’è una cosa che avete imparato finora, è che gli Scavatori sono particolarmente sensibili al rumore. Potete usarlo a vostro vantaggio: gli attrezzi da miniera sparsi qua e là potrebbero fare al caso."
+]
+},
+{
+"vai": 71
+}
+],
+"150": [
+{
+"t": [
+"La terza notte del viaggio è silenziosa. Le provviste si sono ridotte a nulla. Ogni membro rimasto della carovana comprende la posta in gioco. Dovete raggiungere presto l’avamposto!"
+]
+},
+{
+"vai": 85
+}
+],
 "85": [
 {
 "t": [

@@ -189,6 +189,6 @@ Immagini originali dei Fogli 1-3 in `tools/libro/fogli_aoh/` (1_9, 2_10, 3_11; g
 
 ## AoH Atto 1 – stato (aggiornamento)
 - Motore: campagne separate (`Dati.usa`), Foglio 1 (101: ombre, Esposizione al Sole, Sunbleached) e Foglio 2 (102: caverna, anello Scavatori, traccia 1-4).
-- Codificate a mano 84 voci (`tools/mano_aoh1.py` -> `data/aoh1.json`). Voce 85 chiude l'Atto 1 con messaggio.
-- Mancano ~75 voci raggiungibili (83, 136-248: scontri con gli Scavatori sul Foglio 3, Avamposto Foglio 4, tane, Nivril). Le voci non codificate ripiegano sul foglio.
+- Codificate a mano 164 voci (Fadelands, caverna, avamposto della miniera, stagno, pozzo, organo). Voce 85 chiude l’Atto 1 (provvisorio); 117/128 portano a 150 e quindi alla chiusura.
+- Mancano: scontro con gli Scavatori (voce 71, Foglio 3), Avamposto Foglio 4, viaggio della carovana (voci 86-131 e 148-173), Atti 2-6. Ipotesi: Vantaggi/Benedizioni non tracciati; effetti dell’organo (169) non tracciati.
 - Ipotesi mie: posizioni di partenza del Foglio 2 (Gruppo a Stagno 220, Scavatori a Pendio Est 80), geometria approssimata, termini (Scavatori = Burrowers, ecc.) modificabili in blocco.
