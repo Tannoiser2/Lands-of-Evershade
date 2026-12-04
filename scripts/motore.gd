@@ -612,7 +612,7 @@ func tira(spec: Dictionary) -> Dictionary:
 			if h != g:
 				var k := 0
 				for b in spec["bonus"]:
-					if int(b["q"]) > 0:
+					if int(b["q"]) > 0 and b.has("chiavi"):
 						for c in b["chiavi"]:
 							if h["chiavi"].has(c):
 								k += 1
