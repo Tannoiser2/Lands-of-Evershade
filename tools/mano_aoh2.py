@@ -722,5 +722,14 @@ V['900']=[T('Mettete 3 brill in questo spazio. Prendete nove dadi D12 e dividete
  {'tiro':{'att':['CAR'],'diff':9,'bonus':[],'esiti':[ok('C',{'brill':1},vai(10900)),ko(T('Perdete il round.'),{'brill_perdi':1},vai(10900))]}}]
 V['10900']=[{'scelta':[op('Giocate ancora',vai(900)),op('Andate via',vai(443))]}]
 
+
+# ---------- lotto J ----------
+V['452']=[T('Avete tutte le informazioni che vi servono: è probabile che il Faderay fuggito, intelligente e vendicativo, sia quello che tormenta la gente dell’Avamposto del Pellicano. Con la campanella dei custodi in tasca, un piano prende forma quasi subito. È ora di tornare a Formicaio!'),
+ {'togli_segno':'H'},segna('I'),PISTA('Tornate a Formicaio e cercate di attirare e sconfiggere il Faderay selvatico.'),F6()]
+V['454']=[T('Sapete tutto ciò che c’è da sapere: lo «Spettro» che tormenta i cacciatori di brill è probabilmente il Faderay fuggito. Con la campanella dei custodi in tasca, un piano prende forma quasi subito. È ora di tornare alle Sabbie Dorate e affrontare la bestia!'),
+ segna('J'),PISTA('Andate alle Sabbie Dorate e attirate il Faderay ribelle perché vi attacchi!'),vai(443)]
+V['448']=[T('Il Faderay si rivela un nemico temibile, ma niente che non possiate gestire. Presto giace immobile nella sabbia, come un gigantesco specchio tra le dune. Tagliate la punta della sua coda, un aculeo che farebbe un ottimo pugnale. Vi servirà come prova della vittoria. Poco dopo entrate nella pessima taverna del Becco Assetato e gettate il trofeo del Faderay sul tavolo davanti ai cacciatori di brill. Sono così sorpresi che non badano alle bevande rovesciate. Meglio battere il ferro finché è caldo, quindi, prima che possano inventare una scusa, li accompagnate in fretta dal prospettore dwerg alle Sabbie Dorate.'),
+ esp(1),{'effetto':'cura','q':0},{'effetto':'scarta_terrore','q':1},{'dai_oggetto':'Pungiglione del Faderay'},{'oggetto_casuale':1},SOLE(),vai(333)]
+
 json.dump(V,open(f'{base}/data/aoh2.json','w'),ensure_ascii=False,indent=0)
 print(len(V),'voci')
