@@ -33,6 +33,11 @@ var libro: PanelContainer
 var dorso: ColorRect
 var _bottoni: Array = []
 var compatto := false
+var _resto: Array = []
+var _gen := 0
+var _n_parti := 0
+var _parte := 0
+var _pagina_base := ""
 var mano_sotto: PanelContainer
 var mano_sotto_box: HBoxContainer
 var carte_sotto := false
@@ -600,6 +605,7 @@ func _mostra() -> void:
 		n.queue_free()
 	mano_sotto.visible = false
 	_bottoni.clear()
+	_gen += 1
 	if r.is_empty():
 		return
 	# Con le carte sotto il tavolo e in combattimento il libro sparisce: il tavolo occupa tutta la larghezza
@@ -671,7 +677,10 @@ func _mostra() -> void:
 		var b := _bottone(et, dim, compatto)
 		b.disabled = not o[i].get("attiva", true)
 		var idx: int = r["opzioni"].find(o[i])
-		b.pressed.connect(Motore.rispondi.bind(idx))
+		if tipo == "leggi" and not compatto:
+			b.pressed.connect(_avanti.bind(idx))
+		else:
+			b.pressed.connect(Motore.rispondi.bind(idx))
 		_bottoni.append(b)
 		if compatto:
 			b.custom_minimum_size = Vector2(400, 46)
@@ -681,6 +690,10 @@ func _mostra() -> void:
 	if compatto:
 		mano_sotto.visible = true
 		mano_sotto_box.add_child(lat)
+	_resto = []
+	_n_parti = 1
+	_parte = 1
+	_pagina_base = pagina.text
 	_stato()
 	var fade: Control = mano_sotto if compatto else libro
 	fade.modulate.a = 0.0
@@ -688,16 +701,85 @@ func _mostra() -> void:
 	if not compatto:
 		_adatta.call_deferred()
 
-## Riduce il corpo del testo finché sta nella pagina: niente barre di scorrimento.
+## Altezza del testo a capo alla larghezza data (stima prudente, sincrona).
+func _altezza(t: String, dim: int, largo: float) -> float:
+	var s := f_testo.get_multiline_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, largo, dim)
+	var righe := s.y / (dim * 1.25)
+	return (s.y + righe * 4.0) * 1.04 + 6.0
+
+## Il testo deve stare nella pagina senza scorrere: riduce il corpo fino a 22 e, se ancora non basta
+## (soprattutto sui tablet), divide la pagina in più parti che si sfogliano con "Continua".
 func _adatta() -> void:
 	if not testo.visible:
 		return
+	var gen := _gen
 	await get_tree().process_frame
-	var dim: int = testo.get_theme_font_size("normal_font_size")
-	while dim > 18 and testo.get_content_height() > testo.size.y:
-		dim -= 1
-		testo.add_theme_font_size_override("normal_font_size", dim)
+	await get_tree().process_frame
+	if gen != _gen:
+		return
+	# prima le opzioni: se sono troppo alte schiacciano il testo, quindi rimpiccioliscono quanto serve
+	var bt: Array = opzioni.get_children().filter(func(x): return x is Button)
+	var dim_o := 25
+	if not bt.is_empty():
+		dim_o = bt[0].get_theme_font_size("font_size")
+	var voluto: float = _altezza(testo.text, 24, testo.size.x - 4.0) + 12.0 if testo.text != "" else 0.0
+	var iter := 0
+	while dim_o > 17 and iter < 10 and (testo.size.y < minf(voluto, 320.0) or libro.get_combined_minimum_size().y > size.y):
+		dim_o -= 1
+		iter += 1
+		for b in bt:
+			if is_instance_valid(b):
+				b.add_theme_font_size_override("font_size", dim_o)
+				b.custom_minimum_size.y = 0
 		await get_tree().process_frame
+		await get_tree().process_frame
+		if gen != _gen:
+			return
+	var largo := testo.size.x - 4.0
+	var alto := testo.size.y - 4.0
+	var narr: bool = Motore.richiesta.get("tipo", "") == "leggi"
+	var dim := 30 if narr else 27
+	var tutto := testo.text
+	while dim > 22 and _altezza(tutto, dim, largo) > alto:
+		dim -= 1
+	testo.add_theme_font_size_override("normal_font_size", dim)
+	if _altezza(tutto, dim, largo) <= alto:
+		return
+	if not narr:
+		while dim > 17 and _altezza(tutto, dim, largo) > alto:
+			dim -= 1
+		testo.add_theme_font_size_override("normal_font_size", dim)
+		return
+	# divisione in parti per frasi
+	var pezzi: Array = []
+	for par in tutto.split("\n\n"):
+		var fr := par.split(". ")
+		for k in fr.size():
+			pezzi.append(fr[k] + (". " if k < fr.size() - 1 else "") + ("\n\n" if k == fr.size() - 1 else ""))
+	var parti: Array = []
+	var cur := ""
+	for p in pezzi:
+		if cur != "" and _altezza((cur + p).strip_edges(), dim, largo) > alto:
+			parti.append(cur.strip_edges())
+			cur = ""
+		cur += p
+	if cur.strip_edges() != "":
+		parti.append(cur.strip_edges())
+	if parti.size() <= 1:
+		return
+	_n_parti = parti.size()
+	_parte = 1
+	_resto = parti.slice(1)
+	testo.text = parti[0]
+	pagina.text = "%s  ·  parte 1 di %d" % [_pagina_base, _n_parti] if _pagina_base != "" else "parte 1 di %d" % _n_parti
+
+func _avanti(idx: int) -> void:
+	if _resto.is_empty():
+		Motore.rispondi(idx)
+		return
+	_parte += 1
+	testo.text = _resto.pop_front()
+	pagina.text = "%s  ·  parte %d di %d" % [_pagina_base, _parte, _n_parti] if _pagina_base != "" else "parte %d di %d" % [_parte, _n_parti]
 
 func _dadi(d: Dictionary, diff: int) -> Control:
 	var v := VBoxContainer.new()
