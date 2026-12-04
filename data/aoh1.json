@@ -2474,6 +2474,100 @@
 ]
 }
 ],
+"136": [
+{
+"t": [
+"Scegliete una tana di dimensioni modeste, e ben presto si rivela una scelta saggia. Il tunnel sale in pendenza, quasi come un pozzo, e la sua strettezza vi aiuta nella scalata. Vi porta fino al ripiano più alto della caverna: un esito fortunato, ma gli Scavatori sono irritati dall’odore estraneo che aleggia nei loro tunnel."
+]
+},
+{
+"gruppo": "Avamposto Minerario 140"
+},
+{
+"scavatori": 1
+},
+{
+"foglio": 102
+}
+],
+"137": [
+{
+"t": [
+"Frugate tra i resti della vita quotidiana dei minatori e trovate un pezzo di grossa corda, sfuggita al marciume onnipresente. Ciò che attira la vostra attenzione, però, sono i segni di una lotta recente: qualcosa è stato trascinato attraverso il campo da poco. Tracce fresche portano a est, e forse vale la pena seguirle."
+]
+},
+{
+"segna": "P"
+},
+{
+"foglio": 102
+}
+],
+"138": [
+{
+"t": [
+"Le tane scendono ripide verso il basso, con le pareti umide e scivolose e il fondo allagato da un’acqua che scorre con violenza."
+]
+},
+{
+"gruppo": "Pendio Est 80"
+},
+{
+"foglio": 102
+}
+],
+"140": [
+{
+"t": [
+"La parte centrale del ripiano superiore domina l’avamposto minerario sottostante. Un tempo da qui scendeva un ascensore, ma ora la piattaforma è bloccata a metà strada tra i livelli. Carrelli vuoti, qualche barile e casse di attrezzi da miniera sono ancora sul bordo, in attesa di essere calati.",
+"La squadra dell’ascensore accampava in questo punto; i resti delle loro tende sono sparsi attorno a un focolare spento da tempo. Ora sembra che qui vivano soltanto gli Scavatori."
+]
+},
+{
+"scelta": [
+{
+"e": "Esplorate il vecchio accampamento",
+"passi": [
+{
+"vai": 137
+}
+]
+},
+{
+"e": "Esaminate i carrelli",
+"passi": [
+{
+"vai": 127
+}
+]
+},
+{
+"e": "Esaminate l’ascensore",
+"passi": [
+{
+"vai": 119
+}
+]
+},
+{
+"e": "Esplorate le tane",
+"passi": [
+{
+"vai": 132
+}
+]
+},
+{
+"e": "Andate via",
+"passi": [
+{
+"foglio": 102
+}
+]
+}
+]
+}
+],
 "85": [
 {
 "t": [

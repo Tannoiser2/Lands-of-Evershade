@@ -6,7 +6,7 @@ sys.path.insert(0,os.path.dirname(__file__))
 from glossario import CHIAVI
 base=os.path.join(os.path.dirname(__file__),'..')
 TR={}
-for f in ['trA1_0.json','trA1_1.json']:
+for f in ['trA1_0.json','trA1_1.json','trA1_2.json']:
     TR.update(json.load(open(f'{base}/tools/libro/{f}')))
 RULE=re.compile(r'\s*(Ogni Personaggio senza|Ogni Personaggio guadagna|Andate al|Muovete gli|Segnate|Scartate il|Collocate il|Posizionate la|Prendete un).*$')
 def pulisci(p):
