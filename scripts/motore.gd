@@ -533,7 +533,8 @@ func _tiro_storia(t: Dictionary):
 		soglie.sort()
 		var descr := "Tiro su %s, difficoltà %d. " % [" o ".join(t["att"]), t["diff"]]
 		for b in t["bonus"]:
-			descr += "%+d dado con %s. " % [b["q"], ", ".join(b["chiavi"])]
+			if b.has("chiavi"):
+				descr += "%+d dado con %s. " % [b["q"], ", ".join(b["chiavi"])]
 		descr += "Servono %s successi. Gli altri Personaggi con una delle parole chiave aiutano con i dadi del bonus." % " oppure ".join(soglie.map(func(x): return str(x)))
 		if t.has("piu_offerte") and int(s["offerte"]) > 0:
 			descr += " Le %d offerte lasciate qui valgono un successo ciascuna." % int(s["offerte"])
@@ -1401,6 +1402,8 @@ func _passo2(p: Dictionary):
 		aggiornato.emit()
 	elif p.has("perdi_pf_att"):
 		for g in vivi():
+			if p.has("mob_max") and int(g["mob"]) > int(p["mob_max"]):
+				continue
 			var rid := 0
 			for mk in (p["meno"] if p["meno"] is Array else [p["meno"]]):
 				rid = max(rid, int(g["att"].get(mk, 0)))
@@ -2166,7 +2169,7 @@ func _foglio9():
 
 ## Un Personaggio con una certa parola chiave tira anche il dado Divinum: successi più dado contro un totale.
 func _tiro_div(t: Dictionary):
-	var possono := vivi().filter(func(x): return t["solo"].any(func(c): return x["chiavi"].has(c)))
+	var possono := vivi().filter(func(x): return t["solo"].is_empty() or t["solo"].any(func(c): return x["chiavi"].has(c)))
 	if possono.is_empty():
 		return {"vai": t["ko"]}
 	var chi := 0
@@ -2184,7 +2187,7 @@ func _tiro_ciascuno(t: Dictionary):
 	var falliti := 0
 	for g in vivi():
 		var descr := "%s tira su %s, difficoltà %d: servono %d successi, altrimenti %s." % [g["nome"], " o ".join(t["att"]), t["diff"], t["soglia"],
-			("diventa Sunbleached" if t.has("sunbleached") else ("subisce %d Ferita/e" % int(t["ferita"]) if t.has("ferita") else ("%d danni meno la sua %s" % [t["danni"], t["meno"]] if t.has("meno") else "perde %d PF" % int(t["danni"]))))]
+			("diventa Sunbleached" if t.has("sunbleached") else ("subisce %d Ferita/e" % int(t["ferita"]) if t.has("ferita") else ("%d danni meno la sua %s" % [t["danni"], t["meno"]] if t.has("meno") else ("l'Allerta avanza di %d" % int(t["allerta"]) if t.has("allerta") else "perde %d PF" % int(t["danni"])))))]
 		var r: Dictionary = await tira({"chi": g, "att": t["att"], "diff": t["diff"], "bonus": t["bonus"], "soglia": int(t["soglia"]), "titolo": descr})
 		if r["succ"] < int(t["soglia"]):
 			falliti += 1

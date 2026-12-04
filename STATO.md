@@ -221,3 +221,8 @@ Immagini originali dei Fogli 1-3 in `tools/libro/fogli_aoh/` (1_9, 2_10, 3_11; g
 - Azioni PG: Saltare sul dorso (rombo + Faderay su cerchio), Fischietto, Saltare giù, Attirarlo giù (segno O), voce 372 (Scudo di Brillanza).
 - Ipotesi: bordi invalicabili, danni delle caselle pericolo e simboli letti a mano da 7_15.webp; non verificato visivamente in 3D.
 - Foglio 5 (Taskmaster) ancora bloccato: manca la Scheda 16 di AoH (quella inviata era di SoL).
+
+## Atto 4 – Filone (Foglio 9)
+- Foglio 9 (scheda 109): spazi, Allerta 0–9 (9 → voce 542), Esplora/Riposa. Dati in data/aoh_foglio9.json.
+- Voci 498–640 e 651 in tools/mano_aoh3.py (rigenera data/aoh3.json). Mancano 652–704 (rifugio di Elmonero, Foglio 10), Atto 5, Atto 6.
+- Passi nuovi: mob_max in perdi_pf_att, allerta in tiro_ciascuno, togli_segni.

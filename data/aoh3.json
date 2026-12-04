@@ -1273,11 +1273,11 @@
 "chiavi": [
 "Atletica"
 ]
-},
-{
-"q": 2,
-"segno": "T"
 }
+],
+"extra_se_segno": [
+"T",
+2
 ],
 "esiti": [
 {
@@ -3000,6 +3000,1599 @@
 "passi": [
 {
 "foglio": 109
+}
+]
+}
+]
+}
+],
+"600": [
+{
+"t": [
+"Arrivate alla base della statua e alzate lo sguardo verso il gigante di pietra spezzato che incombe su di voi. La piattaforma del balcone si staglia in alto. Quando lo sguardo torna a terra, notate un corpo sul pavimento, in una pozza di sangue e carne schiacciata. La vista orribile, che vi rivolta lo stomaco, vi costringe a distogliere gli occhi e a concentrarvi su altri dettagli della camera: un enorme portale di pietra su una parete e un tunnel scavato nella roccia nella direzione opposta."
+]
+},
+{
+"scelta": [
+{
+"e": "Esaminate la grande statua",
+"passi": [
+{
+"vai": 598
+}
+]
+},
+{
+"e": "Esaminate il cadavere",
+"passi": [
+{
+"vai": 595
+}
+]
+},
+{
+"e": "Percorrete il corridoio",
+"passi": [
+{
+"vai": 589
+}
+]
+},
+{
+"e": "Attraversate il portale",
+"passi": [
+{
+"vai": 586
+}
+]
+},
+{
+"e": "Andate via",
+"passi": [
+{
+"foglio": 109
+}
+]
+}
+]
+}
+],
+"601": [
+{
+"t": [
+"Il vostro attacco improvviso non uccide il Sacco di Pelle all’istante. I fulmini che lo avvolgono si intensificano: molti lampi d’oro rimbalzano sul rivestimento di brillanza, caricandolo oltre la sua capacità e illuminando l’intera stanza che comincia a tremare.",
+"L’esplosione vi scaglia via prima che possiate finire ciò che avevate iniziato. A mezz’aria, però, sentite un’ondata di Divinum infondere nuova forza nelle vostre vene. L’impatto deve aver ucciso il Sacco di Pelle. Il Personaggio che ha tirato migliora il suo dado Divinum e ottiene 1 Ferita. Ogni altro Personaggio subisce 8 danni, ridotti dalla sua INT.",
+"Non c’è altro da scoprire in questa camera macabra."
+]
+},
+{
+"divinum": "scelto"
+},
+{
+"effetto": "ferita",
+"q": 1
+},
+{
+"perdi_pf_att": 8,
+"meno": "INT"
+},
+{
+"vai": 587
+}
+],
+"602": [
+{
+"t": [
+"Lo scudo di fulmini dorati che avvolge l’uomo si affievolisce piano e la smorfia di tensione sul suo volto si scioglie. Quando capisce finalmente che non siete una minaccia, crolla. Questa tremolante dimostrazione di potere gli ha tolto tutte le forze che gli restavano nel corpo tormentato. Ora potete avvicinarvi al Sacco di Pelle e decidere il suo destino."
+]
+},
+{
+"scelta": [
+{
+"e": "Fate una pausa e portatelo con voi – Dopo un breve riposo tornate nel corridoio da cui siete arrivati. Ottenete la carta Compagno: Sacco di Pelle senza nome.",
+"passi": [
+{
+"segna": "SK"
+},
+{
+"vai": 587
+}
+]
+},
+{
+"e": "Convincete Caleb a portare l’uomo in superficie – Richiede S nel Tracciato della Storia",
+"passi": [
+{
+"vai": 619
+}
+],
+"rich": {
+"segno": "S"
+}
+},
+{
+"e": "Uccidetelo di sorpresa per impadronirvi del suo Divinum – FOR o AGI, difficoltà 8; potete aggiungere il dado Divinum. Servono almeno 1 successo e successi più dado Divinum pari a 7 o più.",
+"passi": [
+{
+"tiro_div": {
+"att": [
+"FOR",
+"AGI"
+],
+"diff": 8,
+"bonus": [],
+"solo": [],
+"totale": 7,
+"ok": 597,
+"ko": 601
+}
+}
+]
+},
+{
+"e": "Lasciatelo stare – Mentre vi voltate vedete la fioca luce di speranza spegnersi nello sguardo dell’unico occhio del Sacco di Pelle.",
+"passi": [
+{
+"vai": 608
+}
+]
+}
+]
+}
+],
+"604": [
+{
+"se_segnalino": "Base della Statua",
+"vai": 587
+},
+{
+"t": [
+"Infilarsi nella stretta fessura si rivela meno difficile del previsto. Dall’altra parte scoprite un lungo corridoio stretto rivestito di piastrelle di pura brillanza, incise con strane iscrizioni il cui significato vi sfugge. Le piastrelle non cedono ai vostri tentativi di strapparle.",
+"Proseguendo inciampate in una massiccia lastra incassata nella parete, fissata in scanalature, probabilmente fatta per scorrere di lato."
+]
+},
+{
+"scelta": [
+{
+"e": "Proseguite lungo il corridoio – Mettete il Gruppo nella Base della Statua.",
+"passi": [
+{
+"gruppo": "Base della Statua"
+},
+{
+"foglio": 109
+}
+]
+},
+{
+"e": "Spostate la lastra e guardate cosa c’è dietro – L’Allerta avanza di 1 (di 2 se non avete «Grande»). Mettete un segnalino nella Base della Statua.",
+"passi": [
+{
+"allerta": 1
+},
+{
+"se_chiave": [
+"Grande"
+],
+"non": 1,
+"passi": [
+{
+"allerta": 1
+}
+]
+},
+{
+"segnalino": "Base della Statua",
+"se_zero": 1
+},
+{
+"vai": 607
+}
+]
+}
+]
+}
+],
+"605": [
+{
+"t": [
+"Le piastrelle di brillanza sembrano reagire intensamente alle scariche di Divinum: è probabile che ogni ulteriore uso di questo potere le carichi del tutto, ma non si può sapere cosa accadrà allora."
+]
+},
+{
+"scelta": [
+{
+"e": "Convincetelo che non avete cattive intenzioni – CAR, difficoltà 8, +1 dado: «Fascino», «Comando»; −1 dado: «Grande», «Intimidire»",
+"passi": [
+{
+"tiro": {
+"att": [
+"CAR"
+],
+"diff": 8,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Fascino",
+"Comando"
+]
+},
+{
+"q": -1,
+"chiavi": [
+"Grande",
+"Intimidazione"
+]
+}
+],
+"esiti": [
+{
+"min": "C",
+"passi": [
+{
+"vai": 602
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"vai": 601
+}
+]
+}
+]
+}
+}
+]
+},
+{
+"e": "Uccidetelo per impadronirvi del suo Divinum – FOR o AGI, difficoltà 8; potete aggiungere il dado Divinum. Servono almeno 1 successo e successi più dado Divinum pari a 7 o più.",
+"passi": [
+{
+"tiro_div": {
+"att": [
+"FOR",
+"AGI"
+],
+"diff": 8,
+"bonus": [],
+"solo": [],
+"totale": 7,
+"ok": 597,
+"ko": 601
+}
+}
+]
+},
+{
+"e": "Lasciatelo stare",
+"passi": [
+{
+"vai": 608
+}
+]
+}
+]
+}
+],
+"607": [
+{
+"t": [
+"Spostate con cautela la lastra, rivelando un passaggio verso una camera nascosta rivestita delle stesse strane piastrelle di brillanza. Ciò che scoprite assomiglia più a un macello che a un palazzo. Il pavimento è coperto di sangue e alcuni cadaveri contorti giacciono nella pozza scarlatta. Un altro corpo è appoggiato a una parete… quest’uomo è vivo, capite. Seminudo ed emaciato, ha le braccia amputate con cura e bocca e occhi cuciti. Tremolanti scariche di Divinum lo avvolgono. I fulmini dorati si intensificano al vostro avvicinarsi, schiantandosi contro le piastrelle di brillanza e illuminandole di tutti i colori che conoscete, e di altri ancora."
+]
+},
+{
+"se_segno": [
+"A"
+],
+"passi": [
+{
+"vai": 10607
+}
+]
+},
+{
+"se_segno": [
+"B"
+],
+"passi": [
+{
+"vai": 10607
+}
+]
+},
+{
+"t": [
+"Non avete mai visto una simile crudeltà, ma ne avete sentito parlare. Quest’uomo è stato catturato, mutilato e riempito di Divinum per diventare ciò che chiamano «Sacco di Pelle»: un recipiente vivente e indifeso, colmo di potere divino, da comprare e consumare da parte di qualche ricco collezionista."
+]
+},
+{
+"vai": 10607
+}
+],
+"10607": [
+{
+"se_segno": [
+"S"
+],
+"passi": [
+{
+"vai": 611
+}
+]
+},
+{
+"se_chiave": [
+"Arcano"
+],
+"passi": [
+{
+"vai": 605
+}
+]
+},
+{
+"se_div_min": 10,
+"vai": 605
+},
+{
+"scelta": [
+{
+"e": "Convincetelo che non avete cattive intenzioni – CAR, difficoltà 8, +1 dado: «Fascino», «Comando»",
+"passi": [
+{
+"tiro": {
+"att": [
+"CAR"
+],
+"diff": 8,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Fascino",
+"Comando"
+]
+}
+],
+"esiti": [
+{
+"min": "C",
+"passi": [
+{
+"vai": 602
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"vai": 601
+}
+]
+}
+]
+}
+}
+]
+},
+{
+"e": "Uccidetelo per impadronirvi del suo Divinum – FOR o AGI, difficoltà 8; potete aggiungere il dado Divinum. Servono almeno 1 successo e successi più dado Divinum pari a 7 o più (il bonus dell’arma scelta non è ancora considerato).",
+"passi": [
+{
+"tiro_div": {
+"att": [
+"FOR",
+"AGI"
+],
+"diff": 8,
+"bonus": [],
+"solo": [],
+"totale": 7,
+"ok": 597,
+"ko": 601
+}
+}
+]
+},
+{
+"e": "Lasciatelo stare",
+"passi": [
+{
+"vai": 608
+}
+]
+}
+]
+}
+],
+"608": [
+{
+"t": [
+"La crudeltà di dare speranza a quest’uomo solo per strappargliela finisce per spezzare lo spirito del Sacco di Pelle. I fulmini si intensificano mentre attorno a lui si condensa energia grezza; molti lampi d’oro rimbalzano sul rivestimento di brillanza, caricandolo oltre la sua capacità e illuminando l’intera stanza che comincia a tremare. Riuscite a lasciare la camera un attimo prima dell’eruzione. Quando la polvere si posa, date un’occhiata dentro, ma sia il Sacco di Pelle sia il Divinum che conteneva sono svaniti."
+]
+},
+{
+"vai": 587
+}
+],
+"609": [
+{
+"t": [
+"Riuscite a spaventare gli scavatori prima che si accorgano della vostra posizione vulnerabile e ne approfittino. Le bestie si ritirano nelle loro tane, lasciando libera la via… per ora."
+]
+},
+{
+"se_luogo": "Stanza Dimezzata",
+"passi": [
+{
+"gruppo": "Stanza Divisa"
+},
+{
+"foglio": 109
+}
+]
+},
+{
+"se_luogo": "Stanza Divisa",
+"passi": [
+{
+"gruppo": "Stanza Dimezzata"
+},
+{
+"foglio": 109
+}
+]
+},
+{
+"foglio": 109
+}
+],
+"610": [
+{
+"t": [
+"Il pavimento qui è coperto di polvere, sollevata dal recente crollo. Questo strato grigio ha conservato chiaramente tracce che portano in tutte le direzioni. Alcune vanno verso un corridoio bloccato da un unico enorme masso. Altre verso un tunnel incrinato, con pareti che portano segni simili a giganteschi artigli. Infine, le ultime tracce si avvicinano al passaggio coperto da un fitto strato di macerie. In mezzo a tutto ciò c’è anche una voragine squarciata nel centro della stanza. Chiunque sia stato qui, non capite dove si sia diretto, ma sapere che qualcuno è passato di qui è già un’informazione preziosa."
+]
+},
+{
+"scelta": [
+{
+"e": "Percorrete il corridoio con le crepe",
+"passi": [
+{
+"vai": 599
+}
+]
+},
+{
+"e": "Infilatevi nel corridoio bloccato",
+"passi": [
+{
+"vai": 604
+}
+]
+},
+{
+"e": "Percorrete il corridoio pieno di macerie",
+"passi": [
+{
+"vai": 613
+}
+]
+},
+{
+"e": "Esplorate la voragine",
+"passi": [
+{
+"vai": 617
+}
+]
+},
+{
+"e": "Andate via",
+"passi": [
+{
+"foglio": 109
+}
+]
+}
+]
+}
+],
+"611": [
+{
+"t": [
+"Caleb, chiaramente scosso, si scosta e si appoggia alla parete mentre vomita.",
+"«Quello è un Sacco di Pelle», dice, asciugandosi l’angolo della bocca con la manica. «Appena fatto e pronto per il trasporto in superficie. L’hanno cucito per essere sicuri che non usasse il Divinum che gli hanno messo dentro… Immagino che in qualche modo sia riuscito a riaprire un occhio. Non sono sicuro che ci sia un modo per aiutarlo, però…»"
+]
+},
+{
+"se_chiave": [
+"Arcano"
+],
+"passi": [
+{
+"vai": 605
+}
+]
+},
+{
+"se_div_min": 10,
+"vai": 605
+},
+{
+"scelta": [
+{
+"e": "Convincetelo che non avete cattive intenzioni – CAR, difficoltà 8, +1 dado: «Fascino», «Comando»",
+"passi": [
+{
+"tiro": {
+"att": [
+"CAR"
+],
+"diff": 8,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Fascino",
+"Comando"
+]
+}
+],
+"esiti": [
+{
+"min": "C",
+"passi": [
+{
+"vai": 602
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"vai": 601
+}
+]
+}
+]
+}
+}
+]
+},
+{
+"e": "Uccidetelo per impadronirvi del suo Divinum – FOR o AGI, difficoltà 8; potete aggiungere il dado Divinum. Servono almeno 1 successo e successi più dado Divinum pari a 7 o più (il bonus dell’arma scelta non è ancora considerato).",
+"passi": [
+{
+"tiro_div": {
+"att": [
+"FOR",
+"AGI"
+],
+"diff": 8,
+"bonus": [],
+"solo": [],
+"totale": 7,
+"ok": 597,
+"ko": 601
+}
+}
+]
+},
+{
+"e": "Lasciatelo stare",
+"passi": [
+{
+"vai": 608
+}
+]
+}
+]
+}
+],
+"613": [
+{
+"t": [
+"A ogni passo i cumuli di macerie si alzano finché non potete più proseguire. Scavare il crollo richiederebbe moltissimo tempo. Dovete trovare un’altra strada.",
+"Se nello spazio Crollo non c’è un segnalino, mettetene uno."
+]
+},
+{
+"segnalino": "Crollo",
+"se_zero": 1
+},
+{
+"vai": 610
+}
+],
+"614": [
+{
+"t": [
+"Prima che decidiate come agire, un’altra bestia compare all’ingresso della tana. È un vecchio maschio, con le squame striate d’argento e di grigio. Vi guarda dritto negli occhi ed emette un cupo e profondo brontolio. Il resto del branco, che già annusava l’aria in cerca del vostro odore, si ferma di colpo e arretra un poco.",
+"Capite di aver appena ricevuto di nuovo un salvacondotto… Che siano gli scavatori che avete incontrato nella caverna?"
+]
+},
+{
+"se_luogo": "Stanza Dimezzata",
+"passi": [
+{
+"gruppo": "Stanza Divisa"
+},
+{
+"foglio": 109
+}
+]
+},
+{
+"se_luogo": "Stanza Divisa",
+"passi": [
+{
+"gruppo": "Stanza Dimezzata"
+},
+{
+"foglio": 109
+}
+]
+},
+{
+"foglio": 109
+}
+],
+"616": [
+{
+"t": [
+"Scendete sul fondo del bacino per rovistare tra la vegetazione morta e i detriti metallici, ma non trovate nulla di valore. Frustrati, risalite imprecando per il tempo prezioso perso."
+]
+},
+{
+"foglio": 109
+}
+],
+"617": [
+{
+"t": [
+"La fenditura ha portato alla luce una struttura inferiore della rovina caduta, facendo crollare la volta di uno stretto corridoio sottostante. I detriti bloccano un’estremità, ma potete seguire il passaggio mentre scende in pendenza."
+]
+},
+{
+"scelta": [
+{
+"e": "Percorrete il corridoio – Mettete il Gruppo nella Stanza Semicircolare.",
+"passi": [
+{
+"gruppo": "Stanza Semicircolare"
+},
+{
+"foglio": 109
+}
+]
+},
+{
+"e": "Tornate indietro",
+"passi": [
+{
+"vai": 610
+}
+]
+}
+]
+}
+],
+"618": [
+{
+"t": [
+"Percorrete un ampio corridoio coperto di grandi lastre di pietra. Le pareti sono ornate di affreschi, benché per lo più crepati. Raffigurano scene di vita quotidiana: un gruppo di esseri che condividono un pasto, indulgendo in poesia e musica. Era così la vita nel Regno Superiore? In fondo al corridoio vedete aprirsi uno spazio più grande.",
+"Mettete il Gruppo nello spazio Affresco."
+]
+},
+{
+"gruppo": "Affresco"
+},
+{
+"foglio": 109
+}
+],
+"619": [
+{
+"t": [
+"A Caleb non piace l’idea di allontanarsi da voi, ma accetta con riluttanza. Un gesto simile è appena una goccia nell’oceano delle riparazioni che deve fare per espiare i suoi errori passati, ma è un inizio.",
+"Mentre scompare nell’oscurità sostenendo con delicatezza il Sacco di Pelle sfinito, tornate nel corridoio che vi ha portato in questo luogo cupo. Togliete S dal Tracciato della Storia. Segnate K."
+]
+},
+{
+"togli_segno": "S"
+},
+{
+"segna": "K"
+},
+{
+"vai": 587
+}
+],
+"620": [
+{
+"se_segno": [
+"U"
+],
+"passi": [
+{
+"se_segno": [
+"V"
+],
+"passi": [
+{
+"vai": 622
+}
+]
+}
+]
+},
+{
+"t": [
+"Questa spaziosa camera è vittima delle proprie dimensioni. Una delle massicce travi che sostenevano il soffitto è crollata, devastando il pavimento sottostante. Ora riposa appoggiata a una parete punteggiata di macchie bianche leggermente concave: segni di luce solare letale che in qualche modo trova la strada fin qui.",
+"La trave centrale del soffitto è intatta e regge un’unica enorme ciotola d’acciaio appesa a spesse catene. Culla ancora una pianta antica; i suoi germogli pallidi e deboli pendono oltre il bordo della ciotola. Sembrano muoversi e contorcersi.",
+"Un bacino poco profondo divide la camera in due. Sul fondo scoprite i resti di altri giardini pensili: ciotole crepate e catene spezzate coperte da un groviglio di germogli secchi. Il terreno è umido, in certi punti persino paludoso, come se il bacino fosse stato usato come serbatoio d’acqua fino a poco tempo fa. Lo scopo originale della stanza resta un mistero."
+]
+},
+{
+"scelta": [
+{
+"e": "Salite fino al passaggio",
+"passi": [
+{
+"vai": 636
+}
+]
+},
+{
+"e": "Percorrete il corridoio",
+"passi": [
+{
+"vai": 628
+}
+]
+},
+{
+"e": "Esaminate la pianta appesa – Richiede nessun segnalino in questo spazio",
+"passi": [
+{
+"vai": 623
+}
+],
+"rich": {
+"senza_segnalino": "qui"
+}
+},
+{
+"e": "Esaminate il fondo della spaccatura – L’Allerta avanza di 1.",
+"passi": [
+{
+"allerta": 1
+},
+{
+"vai": 616
+}
+]
+},
+{
+"e": "Andate via",
+"passi": [
+{
+"foglio": 109
+}
+]
+}
+]
+}
+],
+"621": [
+{
+"t": [
+"Dissipate le ombre che avvolgono il soffitto, rivelando gli affreschi in tutto il loro splendore… e la loro vergogna. Sono gravemente scrostati, con profonde crepe che attraversano l’intera volta come un’immensa, abissale ragnatela. L’intera struttura sembra così fragile che altre scosse potrebbero farla crollare.",
+"Segnate H nel Tracciato della Storia."
+]
+},
+{
+"segna": "H"
+},
+{
+"vai": 640
+}
+],
+"622": [
+{
+"t": [
+"I segni sulle pareti indicano che questa camera subisce davvero una regolare esposizione alla luce del giorno, ma non vedete crepe o fessure naturali che possano servire da ingresso al rifugio di Elmonero. Non è il posto che cercate: dovete trovarne uno che corrisponda a tutti gli indizi."
+]
+},
+{
+"scelta": [
+{
+"e": "Esaminate la pianta appesa – Richiede nessun segnalino in questo spazio",
+"passi": [
+{
+"vai": 623
+}
+],
+"rich": {
+"senza_segnalino": "qui"
+}
+},
+{
+"e": "Salite fino al passaggio",
+"passi": [
+{
+"vai": 636
+}
+]
+},
+{
+"e": "Percorrete il corridoio",
+"passi": [
+{
+"vai": 628
+}
+]
+},
+{
+"e": "Esaminate il fondo della spaccatura – L’Allerta avanza di 1.",
+"passi": [
+{
+"allerta": 1
+},
+{
+"vai": 616
+}
+]
+},
+{
+"e": "Andate via",
+"passi": [
+{
+"foglio": 109
+}
+]
+}
+]
+}
+],
+"623": [
+{
+"t": [
+"Guardandola da vicino, la pianta si rivela ancora più strana di quanto sembrasse. I suoi germogli non si muovono davvero, ma sembrano cambiare stato: da rigidi getti legnosi che si inarcano oltre il bordo della ciotola a flaccidi tentacoli carnosi che penzolano languidi per un momento, per poi irrigidirsi di nuovo. L’unica caratteristica che mantengono, in qualunque stato, sono spine spesse come un pollice.",
+"Questa trasformazione continua dà l’impressione di un respiro debole. Mettete un segnalino in questo spazio."
+]
+},
+{
+"segnalino": "qui",
+"se_zero": 1
+},
+{
+"se_chiave": [
+"Natura"
+],
+"non": 1,
+"passi": [
+{
+"t": [
+"Questa curiosità non ha valore per voi."
+]
+},
+{
+"foglio": 109
+}
+]
+},
+{
+"t": [
+"La strana vite sembra fragile: si sta seccando. Versate le vostre scorte d’acqua nel terreno nel tentativo impulsivo di rianimarla, ma è ben lontano dal bastare. Non potete fare altro per salvare questa pianta, ma forse potreste sfruttarla?",
+"Guardate i germogli cambiare forma; una volta staccato dalla pianta madre, ogni getto si fissa in uno stato. Prima di raccogliere il germoglio più lungo e sano, dovete scegliere quale forma preferite che mantenga."
+]
+},
+{
+"scelta": [
+{
+"e": "Spezzate il germoglio rigido – Ottenete l’Oggetto Germoglio Rigido.",
+"passi": [
+{
+"dai_oggetto": "Germoglio Rigido"
+},
+{
+"foglio": 109
+}
+]
+},
+{
+"e": "Spezzate il germoglio flaccido – Ottenete l’Oggetto Germoglio Flessibile.",
+"passi": [
+{
+"dai_oggetto": "Germoglio Flessibile"
+},
+{
+"foglio": 109
+}
+]
+},
+{
+"e": "Rispettate la pianta e lasciatela stare – Ogni Personaggio ottiene 3 Fato.",
+"passi": [
+{
+"effetto": "fato",
+"q": 3
+},
+{
+"foglio": 109
+}
+]
+}
+]
+}
+],
+"624": [
+{
+"t": [
+"Questa macchina incredibile deve aver sfondato le pareti durante la caduta… ma perché era qui? A che scopo serviva? Sgomberare i detriti attorno all’artiglio richiederebbe giorni, tempo che non avete. Notate però che l’artiglio è graffiato e ammaccato, come se qualcuno avesse cercato di smontarlo. In un punto trovate le iniziali «A+W» incise in un cuore con qualcosa di affilato. Tutto ciò suggerisce che qualcuno venga qui regolarmente."
+]
+},
+{
+"vai": 630
+}
+],
+"625": [
+{
+"t": [
+"Ripercorrete il corridoio che vi ha portato alla stanza rotonda, poi risalite la spaccatura all’altra estremità, emergendo di nuovo presso le macerie di un crollo recente.",
+"Mettete il Gruppo nello spazio Crollo."
+]
+},
+{
+"gruppo": "Crollo"
+},
+{
+"foglio": 109
+}
+],
+"627": [
+{
+"t": [
+"Scendete nello stretto baratro del pavimento spezzato per esplorare, ma non trovate nulla di valore. La risalita lungo il pendio richiede più tempo di quanto valesse l’intera impresa.",
+"L’Allerta avanza di 1."
+]
+},
+{
+"allerta": 1
+},
+{
+"foglio": 109
+}
+],
+"628": [
+{
+"t": [
+"Arrivate a una scala a chiocciola. Alcuni gradini sono incrinati o rotti: dovrete camminare con attenzione. Per fortuna non è una discesa lunga e in fondo alle scale c’è un passaggio che prosegue."
+]
+},
+{
+"scelta": [
+{
+"e": "Avanzate con cautela – Ogni Personaggio tira AGI, difficoltà 8, +1 dado: «Furtività», «Sopravvivenza». Servono 2 successi, altrimenti l’Allerta avanza di 1. Poi il Gruppo va nel Crollo e prende un’Azione dal Foglio 9.",
+"passi": [
+{
+"tiro_ciascuno": {
+"att": [
+"AGI"
+],
+"diff": 8,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Furtività",
+"Sopravvivenza"
+]
+}
+],
+"soglia": 2,
+"allerta": 1
+}
+},
+{
+"gruppo": "Crollo"
+},
+{
+"foglio": 109
+}
+]
+},
+{
+"e": "Tornate indietro",
+"passi": [
+{
+"foglio": 109
+}
+]
+}
+]
+}
+],
+"629": [
+{
+"t": [
+"Il piedistallo ospitava un tempo una statua che è crollata e si è frantumata; i frammenti sono sparsi tutt’attorno. Tra gli intagli sui pezzi rotti riconoscete forme familiari che si ripetono: visi sottili e orecchie a punta di alf. Mettete un segnalino in questo spazio."
+]
+},
+{
+"segnalino": "qui",
+"se_zero": 1
+},
+{
+"se_chiave": [
+"Antico"
+],
+"passi": [
+{
+"t": [
+"Sono di certo tratti alf, ma c’è qualcosa di inadatto in essi, qualcosa di alieno e selvaggio, quasi… innaturale. Ottenete 1 Fato."
+]
+},
+{
+"effetto": "fato",
+"q": 1
+},
+{
+"segna": "y1"
+}
+]
+},
+{
+"se_chiave": [
+"Yawning Depths",
+"Selvaggio"
+],
+"passi": [
+{
+"t": [
+"Mentre esaminate i frammenti della statua, cercando di immaginarla intera, una forma che emerge nella vostra mente vi ricorda i totem costruiti dalle genti selvagge che abitano le regioni più remote e ostili di Evershade. Questi volti rappresentano le creature primogenite del mondo. Secondo i selvaggi e le loro leggende, questi esseri sono nati nelle profondità della terra e sono emersi in superficie come schiudendosi da un uovo colossale. Poi si sono diffusi su tutte le terre, plasmando il mondo a loro piacimento e dandogli la forma che ha oggi. Eppure perché un simile totem sarebbe qui, nel cuore delle rovine del Regno Superiore? Non è stato portato qui: si fonde perfettamente con la stanza e si accorda con l’opera d’arte che avete trovato prima. Capite che il totem si ergeva qui, su questo piedistallo, quando la struttura faceva ancora parte dell’anello divino che circondava il sole non ancora spezzato… Ottenete 1 Fato."
+]
+},
+{
+"effetto": "fato",
+"q": 1
+},
+{
+"segna": "y2"
+}
+]
+},
+{
+"se_chiave": [
+"Clero",
+"Sapere",
+"Terre di Mezzo"
+],
+"passi": [
+{
+"t": [
+"Alzando lo sguardo dai frammenti della statua e guardandovi attorno, vi coglie una familiarità inquietante. Avete già incontrato luoghi come questo. Se le macerie fossero sostituite da file di panche, la polvere spazzata via e le pareti addobbate… se solo ci fossero persone sedute qui, rivolte alla statua con tutta la loro umiltà… questa camera somiglierebbe al tempio della Buona Signora Luada a Whitewell. Un luogo di culto nel Regno Superiore! Ma come è possibile? Chi adoravano gli stessi dèi? Ottenete 1 Fato."
+]
+},
+{
+"effetto": "fato",
+"q": 1
+},
+{
+"segna": "y3"
+}
+]
+},
+{
+"se_segno": [
+"y1"
+],
+"passi": [
+{
+"se_segno": [
+"y2"
+],
+"passi": [
+{
+"se_segno": [
+"y3"
+],
+"passi": [
+{
+"vai": 10629
+}
+]
+}
+]
+}
+]
+},
+{
+"vai": 10630
+}
+],
+"10629": [
+{
+"togli_segni": [
+"y1",
+"y2",
+"y3"
+]
+},
+{
+"vai": 637
+}
+],
+"10630": [
+{
+"togli_segni": [
+"y1",
+"y2",
+"y3"
+]
+},
+{
+"vai": 640
+}
+],
+"630": [
+{
+"se_segno": [
+"U"
+],
+"passi": [
+{
+"se_segno": [
+"V"
+],
+"passi": [
+{
+"vai": 638
+}
+]
+}
+]
+},
+{
+"t": [
+"Qui si incontrano due ampi corridoi: uno porta alle scale e verso l’alto, l’altro lo incrocia e continua verso il basso. La zona è devastata: una voragine spacca il pavimento a metà e la parete all’incrocio è crollata, sfondata da un enorme meccanismo. Il suo disegno ricorda gli automi che avete già incontrato, i servitori, ma le dimensioni sono incomparabili. Vi chiedete quale fosse il suo scopo…"
+]
+},
+{
+"scelta": [
+{
+"e": "Esaminate la grande parte del servitore",
+"passi": [
+{
+"vai": 624
+}
+]
+},
+{
+"e": "Proseguite lungo il corridoio",
+"passi": [
+{
+"vai": 618
+}
+]
+},
+{
+"e": "Salite le scale",
+"passi": [
+{
+"vai": 632
+}
+]
+},
+{
+"e": "Esplorate la voragine",
+"passi": [
+{
+"vai": 635
+}
+]
+},
+{
+"e": "Andate via",
+"passi": [
+{
+"foglio": 109
+}
+]
+}
+]
+}
+],
+"632": [
+{
+"t": [
+"Entrate in un’ampia scalinata e salite con cautela, perché molti degli antichi gradini sono rotti e coperti dai detriti rocciosi di un soffitto crollato. In cima alle scale si apre un enorme portale.",
+"Mettete il Gruppo nella Base della Statua."
+]
+},
+{
+"gruppo": "Base della Statua"
+},
+{
+"foglio": 109
+}
+],
+"633": [
+{
+"t": [
+"A metà della scalata vi bloccate. Avete davvero visto qualcosa muoversi nella bocca oscura della tana? Alcune bestie emergono dai tunnel come a confermare il vostro sospetto. Vi aggrappate alla parete sperando che non abbiano ancora sentito il vostro odore. Che fare?"
+]
+},
+{
+"se_segno": [
+"G"
+],
+"passi": [
+{
+"vai": 614
+}
+]
+},
+{
+"scelta": [
+{
+"e": "Spaventatele – L’Allerta avanza di 1. CAR, difficoltà 9, +1 dado: «Addestrare Animali», «Intimidire», «Luce». Se fallite, ogni Personaggio subisce danni pari a metà di C più 2, ridotti dalla sua FOR; poi prendete un’Azione dal Foglio 9.",
+"passi": [
+{
+"allerta": 1
+},
+{
+"tiro": {
+"att": [
+"CAR"
+],
+"diff": 9,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Addestrare Animali",
+"Intimidazione",
+"Luce"
+]
+}
+],
+"esiti": [
+{
+"min": "C",
+"passi": [
+{
+"vai": 609
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"perdi_pf_att": 2,
+"meno": "FOR",
+"piu_meta": 1
+},
+{
+"foglio": 109
+}
+]
+}
+]
+}
+}
+]
+},
+{
+"e": "Ritiratevi subito – Ogni Personaggio con MOB 6 o meno subisce 5 danni, ridotti dalla sua AGI. Poi prendete un’Azione dal Foglio 9.",
+"passi": [
+{
+"perdi_pf_att": 5,
+"meno": "AGI",
+"mob_max": 6
+},
+{
+"foglio": 109
+}
+]
+}
+]
+}
+],
+"634": [
+{
+"t": [
+"La crepa naturale è presente nel sito, ma non vedete nemmeno un raggio di sole in questa stanza. Non è il posto che cercate: dovete trovarne uno che corrisponda a tutti gli indizi."
+]
+},
+{
+"scelta": [
+{
+"e": "Esaminate la stanza e il piedistallo – Richiede nessun segnalino in questo spazio",
+"passi": [
+{
+"vai": 629
+}
+],
+"rich": {
+"senza_segnalino": "qui"
+}
+},
+{
+"e": "Date un’occhiata alla volta – Richiede «Fuoco» o «Luce»",
+"passi": [
+{
+"vai": 621
+}
+],
+"rich": {
+"chiavi": [
+"Fuoco",
+"Luce"
+]
+}
+},
+{
+"e": "Esaminate la voragine",
+"passi": [
+{
+"vai": 627
+}
+]
+},
+{
+"e": "Tornate indietro attraverso il corridoio",
+"passi": [
+{
+"vai": 625
+}
+]
+}
+]
+}
+],
+"635": [
+{
+"t": [
+"Numerose impronte di stivali pesanti segnano il bordo della spaccatura e sul fondo giacciono matasse di corda: non vi serve altro incoraggiamento per scendere a esplorare.",
+"Il premio si rivela presto: un breve passaggio scende dalla fenditura e termina in un portale marcato con il simbolo di un elmo nero."
+]
+},
+{
+"se_segno": [
+"S"
+],
+"passi": [
+{
+"t": [
+"Fissate il simbolo dell’elmo, poi Caleb, poi di nuovo il simbolo. Lui scrolla le spalle. «È nascosto, no?»"
+]
+}
+]
+},
+{
+"scelta": [
+{
+"e": "Entrate dal portale",
+"passi": [
+{
+"vai": 651
+}
+]
+},
+{
+"e": "Tornate indietro",
+"passi": [
+{
+"foglio": 109
+}
+]
+}
+]
+}
+],
+"636": [
+{
+"t": [
+"Avvicinandovi al passaggio di pietra, non trovate alcun corridoio oltre se non il fondo di un’altra voragine. Esaminate la spaccatura e concludete che risalire una delle pareti sarebbe una scalata sorprendentemente facile… se non fosse per due fattori. Primo, vedete i segni freschi degli artigli degli scavatori, che sapete essere strumenti e armi efficienti. Ancora più allarmanti sono le macchie bianche, leggermente concave, che punteggiano il luogo: la luce mortale del sole potrebbe penetrare più a fondo del colpo di una bestia."
+]
+},
+{
+"scelta": [
+{
+"e": "Risalite – AGI, difficoltà 9, +1 dado: «Brillanza», «Orientamento». Se fallite, ottenete la Condizione Sunbleached (se l’avete già, 1 Ferita) e prendete un’Azione dal Foglio 9.",
+"passi": [
+{
+"tiro": {
+"att": [
+"AGI"
+],
+"diff": 9,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Splendore",
+"Orientamento"
+]
+}
+],
+"esiti": [
+{
+"min": "C",
+"passi": [
+{
+"vai": 633
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"effetto": "sunbleached",
+"q": 1
+},
+{
+"foglio": 109
+}
+]
+}
+]
+}
+}
+]
+},
+{
+"e": "Tornate indietro",
+"passi": [
+{
+"foglio": 109
+}
+]
+}
+]
+}
+],
+"637": [
+{
+"t": [
+"La consapevolezza vi colpisce con una chiarezza quasi illuminante: il Regno Superiore ospitava un proprio culto, o forse un’intera religione, straordinariamente simile alle credenze primitive e antiche di Evershade. Gli dèi erano più simili a voi di quanto immaginiate? E davvero non si consideravano dèi? Le rovine del Regno Superiore devono ancora custodire molti segreti inimmaginabili.",
+"Ogni Personaggio ottiene 1 Beneficio Maggiore."
+]
+},
+{
+"effetto": "favori",
+"q": 1
+},
+{
+"foglio": 109
+}
+],
+"638": [
+{
+"t": [
+"Questo posto corrisponde di certo a tutti gli indizi! L’ingresso al rifugio di Elmonero dovrebbe essere vicino!"
+]
+},
+{
+"scelta": [
+{
+"e": "Esaminate la grande parte del servitore",
+"passi": [
+{
+"vai": 624
+}
+]
+},
+{
+"e": "Proseguite lungo il corridoio",
+"passi": [
+{
+"vai": 618
+}
+]
+},
+{
+"e": "Salite le scale",
+"passi": [
+{
+"vai": 632
+}
+]
+},
+{
+"e": "Esplorate la voragine",
+"passi": [
+{
+"vai": 635
+}
+]
+},
+{
+"e": "Andate via",
+"passi": [
+{
+"foglio": 109
+}
+]
+}
+]
+}
+],
+"640": [
+{
+"se_segno": [
+"U"
+],
+"passi": [
+{
+"se_segno": [
+"V"
+],
+"passi": [
+{
+"vai": 634
+}
+]
+}
+]
+},
+{
+"t": [
+"Entrate in una camera oblunga che si arrotonda all’estremità opposta. Al centro di questo spazio semicircolare c’è un piedistallo vuoto e l’alto soffitto a volta sopra di esso è decorato da affreschi; i dettagli vi sfuggono, nascosti dalle ombre.",
+"Un pilastro della camera vicina è crollato con tale forza da sfondare la parete e frantumare il pavimento, creando una spaccatura enorme al centro della stanza."
+]
+},
+{
+"scelta": [
+{
+"e": "Esaminate la stanza e il piedistallo – Richiede nessun segnalino in questo spazio",
+"passi": [
+{
+"vai": 629
+}
+],
+"rich": {
+"senza_segnalino": "qui"
+}
+},
+{
+"e": "Date un’occhiata alla volta – Richiede «Fuoco» o «Luce»",
+"passi": [
+{
+"vai": 621
+}
+],
+"rich": {
+"chiavi": [
+"Fuoco",
+"Luce"
+]
+}
+},
+{
+"e": "Esaminate la voragine",
+"passi": [
+{
+"vai": 627
+}
+]
+},
+{
+"e": "Tornate indietro attraverso il corridoio",
+"passi": [
+{
+"vai": 625
 }
 ]
 }
