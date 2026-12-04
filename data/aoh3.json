@@ -6740,5 +6740,3137 @@
 {
 "vai": 810
 }
+],
+"802": [
+{
+"se_segno": [
+"U"
+],
+"passi": [
+{
+"vai": 805
+}
+]
+},
+{
+"se_segno": [
+"V"
+],
+"passi": [
+{
+"vai": 805
+}
+]
+},
+{
+"t": [
+"Fate il primo passo nelle Fadelands. Vi attendono molti giorni di viaggio pericoloso, ma con il grande disco di Luada appeso sull’orizzonte orientale, almeno non dovete preoccuparvi di perdere la strada.",
+"Intanto Avamposto Pellicano ferve di attività. Cavalieri di Faderay e squadre di inseguitori si dirigono nelle terre desolate con un’unica direttiva: trovarvi a ogni costo. Chrysandra, capo della Gilda degli Scavi, sta davanti a una spessa gabbia di sbarre di ferro, circondata da custodi coperti da tute riflettenti.",
+"«È ora», dice. «Liberate il gatto.»",
+"Mettete il Gazewraith (modello 39) nello spazio Avamposto Pellicano (D1). Mettete un modello Pericolo nello spazio di partenza della traccia Inseguimento (S), poi fatelo avanzare di 1. Nota: questo modello rappresenta le squadre di ricerca a terra e in volo che si muoveranno lentamente verso est, cercando di accerchiarvi."
+]
+},
+{
+"gaze_pone": "D1"
+},
+{
+"danger_prog": 0
+},
+{
+"danger_prog": 1
+},
+{
+"foglio": 113
+}
+],
+"805": [
+{
+"t": [
+"Fate il primo passo nelle Fadelands. Vi attendono molti giorni di viaggio pericoloso, ma con il grande disco di Luada appeso sull’orizzonte orientale, almeno non dovete preoccuparvi di perdere la strada.",
+"Intanto Avamposto Pellicano è sommerso dal caos. Mentre gli esecutori della gilda lottano per riprendere il controllo della città, cavalieri di Faderay si dirigono nelle terre desolate con un’unica direttiva: trovarvi a ogni costo. Chrysandra, capo della Gilda degli Scavi, sta davanti a una spessa gabbia di sbarre di ferro, circondata da custodi coperti da tute riflettenti.",
+"«È ora», dice. «Liberate il gatto.»",
+"Mettete il Gazewraith (modello 39) in Avamposto Pellicano (D1). Mettete un modello Pericolo nello spazio di partenza (S) della traccia Inseguimento."
+]
+},
+{
+"gaze_pone": "D1"
+},
+{
+"danger_prog": 0
+},
+{
+"foglio": 113
+}
+],
+"806": [
+{
+"t": [
+"Fuggire a Evershade sembra l’obiettivo ovvio, ma significherebbe tornare al punto da cui siete partiti settimane fa. Per fortuna ricordate ancora il motivo principale del vostro viaggio nelle Fadelands: l’incarico accettato da Vimeron di Halfcairn. Vimeron si aspetta ancora che gli consegniate la corazza. E la ricompensa enorme vi aspetta ancora…",
+"Nuovo Obiettivo: consegnare la Corazza Recuperata a Halfcairn (spazio più a destra del Foglio 13)."
+]
+},
+{
+"vai": 802
+}
+],
+"803": [
+{
+"t": [
+"Disperati di avvicinarvi il più possibile a casa, volate finché non raggiungete gli ultimi raggi del Sole Spezzato. Poco dopo che si è tuffato sotto l’orizzonte, il costrutto precipita come un sasso. Gli strumenti si guastano uno dopo l’altro, senza lasciarvi modo di attutire la caduta. Alla fine la statua si schianta nelle Fadelands con tale violenza che venite scagliati contro il soffitto della stanza.",
+"Ogni Personaggio subisce 6 danni, ridotti dalla sua FOR."
+]
+},
+{
+"perdi_pf_att": 6,
+"meno": "FOR"
+},
+{
+"vai": 804
+}
+],
+"804": [
+{
+"t": [
+"Strisciate fuori dai rottami di Peliago, ora contorti e sepolti nel fondo di un canyon bianco. La notte è appena iniziata. In base alla memoria delle mappe e alla vista dall’alto delle Fadelands, siete a diversi giorni di viaggio dalla sicurezza di Evershade. E ogni giorno dovrete finire in un posto con abbastanza ombra prima dell’alba.",
+"Peggio, la vostra corazza, che riuscite a estrarre dai detriti dell’uccello, si sta scaricando in fretta. Capite che nel lungo viaggio la corazza sarà più un peso che un aiuto. Con pochi minuti di carica a notte non aiuterà molto negli spostamenti e vi rallenterà di sicuro, a meno che non troviate un mezzo di trasporto.",
+"Togliete il segnalino Tempo. Mettete i Fogli 13 e 14 affiancati. Mettete il Gruppo nello spazio C2 e la Corazza Recuperata nello spazio Carico."
+]
+},
+{
+"tempo_via": 1
+},
+{
+"setup113": {
+"gruppo": "C2"
+}
+},
+{
+"se_segno": [
+"Z"
+],
+"passi": [
+{
+"vai": 806
+}
+]
+},
+{
+"vai": 802
+}
+],
+"808": [
+{
+"t": [
+"Riuscite ad atterrare con la statua di Peliago sul fondo di un lungo canyon piatto. Purtroppo l’impatto è abbastanza duro da rendere il magnifico meccanismo incapace di volare di nuovo. Uscite proprio mentre inizia la notte. In base alle mappe e alla vista sulle Fadelands siete a diversi giorni di distanza dalla sicurezza di Evershade. E ogni giorno dovrete finire in un posto con abbastanza ombra prima dell’alba.",
+"Peggio, la corazza che avete estratto dai detriti si sta scaricando in fretta: nel lungo viaggio sarà più un peso che un aiuto, a meno che non troviate un mezzo di trasporto.",
+"Mettete i Fogli 13 e 14 affiancati, il Gruppo in C2 e la Corazza Recuperata nel Carico."
+]
+},
+{
+"tempo_via": 1
+},
+{
+"setup113": {
+"gruppo": "C2"
+}
+},
+{
+"se_segno": [
+"Z"
+],
+"passi": [
+{
+"vai": 806
+}
+]
+},
+{
+"vai": 802
+}
+],
+"809": [
+{
+"t": [
+"Il corridoio scende ancora, ben sotto il livello del piedistallo. I tunnel proseguono tortuosi, in parte sepolti e incrinati. Alla fine raggiungete il termine del percorso più lontano. Strizzate gli occhi contro il bagliore riflesso del sole al tramonto che arriva dall’alto. Qui finisce il bordo del frammento del Regno Superiore che regge la statua, il Filone e Avamposto Pellicano. Oltre, un ripido pendio bianco sale verso le Fadelands…",
+"Mentre il sole tramonta, salite sulle terre desolate. Il disco di Luada pende nel cielo lontano a est, come un gigantesco fronte di tempesta di pietra che ripara le terre sottostanti. Notate però anche una serie di impronte fresche che scompaiono nella sabbia bianca. Chi ha lasciato la tomba prima di voi si è diretto a nord…",
+"Nuova Pista: potete cercare il passeggero dello strano sarcofago nei luoghi a nord. Questo però renderà più difficile sfuggire all’inseguimento.",
+"Nota: gli spazi dei Fogli 13 e 14 hanno indicatori d’Ombra. Terminare il movimento in uno spazio senza la luna vi prosciugherà lentamente."
+]
+},
+{
+"setup113": {
+"gruppo": "D2"
+}
+},
+{
+"se_segno": [
+"Z"
+],
+"passi": [
+{
+"vai": 806
+}
+]
+},
+{
+"vai": 802
+}
+],
+"810": [
+{
+"t": [
+"Mentre gli occhi si abituano alla luce fioca, notate che il sarcofago è socchiuso, proprio come la porta sul lato opposto della stanza. Oltre, corridoi scendono e vanno a nord, sotto le terre desolate… Vi avvicinate con cautela al sarcofago. Sembra fatto per un umanoide alto. Contiene ancora uno strano liquido e lì vicino ci sono impronte umide, non ancora del tutto asciutte.",
+"Chiunque fosse dentro si è svegliato da poco! Forse i tremori e le esplosioni nel Filone e in città sono bastati a destarlo dal sonno?"
+]
+},
+{
+"se_segno": [
+"T"
+],
+"passi": [
+{
+"t": [
+"Caleb ride sbirciando nel sarcofago. Vedendo la vostra sorpresa, osserva: «Vorrei vedere la faccia di Blackhelm se scoprisse che questo “caveau del tesoro” è solo una tomba»."
+]
+}
+]
+},
+{
+"vai": 811
+}
+],
+"811": [
+{
+"t": [
+"Dopo aver esaminato il sarcofago tornate alle strane consolle. La più grande mostra uno schema dell’intera statua, segnato con simboli rossi e verdi che non sapete decifrare. Vi chiedete se sia possibile muovere questa colossale macchina… Magari potreste persino usarla per coprire parte del viaggio verso Evershade? Ma e Avamposto Pellicano? Non volete pensare a quante vite potrebbero andare perdute se lo faceste…"
+]
+},
+{
+"scelta": [
+{
+"e": "Muovete la statua di Peliago – INT, difficoltà 10, +1 dado: «Arcano», «Ingegneria», «Sapere», «Erudizione».",
+"passi": [
+{
+"tiro": {
+"att": [
+"INT"
+],
+"diff": 10,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Arcano",
+"Ingegneria",
+"Sapere",
+"Erudizione"
+]
+}
+],
+"esiti": [
+{
+"min": 2,
+"passi": [
+{
+"vai": 815
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"vai": 817
+}
+]
+}
+]
+}
+}
+]
+},
+{
+"e": "Proseguite lungo il corridoio",
+"passi": [
+{
+"vai": 809
+}
+]
+}
+]
+}
+],
+"813": [
+{
+"t": [
+"L’atterraggio si rivela molto più difficile del previsto. La macchina diventa più pesante e meno controllabile a ogni secondo, mentre la brillanza che la alimenta perde carica. Alla fine vi schiantate al suolo con enorme forza, scavando il fondo del lungo canyon.",
+"Ogni Personaggio subisce 5 danni, ridotti dalla sua FOR o INT."
+]
+},
+{
+"perdi_pf_att": 5,
+"meno": [
+"FOR",
+"INT"
+]
+},
+{
+"vai": 804
+}
+],
+"815": [
+{
+"t": [
+"Il gigantesco Peliago comincia a muoversi. Il suo guscio di pietra si incrina e si sbriciola mentre il meccanismo rivestito di brillanza all’interno spiega le ali. Il metallo assorbe la luce del sole. Presto brilla ed è leggero come l’aria. Poi Peliago si strappa dal piedistallo e prende il volo, lasciando Avamposto Pellicano senza il suo protettore.",
+"Folle terrorizzate corrono verso il Nido, ancora riparato all’ombra del piedistallo. Ma non sentite più le loro grida disperate. Volate sulle Fadelands nel bagliore del sole serale, con il disco scuro di Luada incombente sull’orizzonte orientale come una nube di tempesta. Sotto il disco, nel crepuscolo perenne, c’è la vostra casa. Evershade.",
+"Purtroppo diventa presto chiaro che non arriverete così lontano. Al tramonto compaiono simboli rossi luminosi sulle consolle. L’energia di Peliago si sta esaurendo! Capite che la brillanza di cui è fatto diventerà presto un mucchio di metallo pesante e immobile.",
+"Segnate Q nel Tracciato della Storia."
+]
+},
+{
+"segna": "Q"
+},
+{
+"scelta": [
+{
+"e": "Tentate di atterrare – AGI, difficoltà 10, +1 dado: «Addestrare Animali», «Arcano», «Ingegneria», «Destrezza di Mano».",
+"passi": [
+{
+"tiro": {
+"att": [
+"AGI"
+],
+"diff": 10,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Addestrare Animali",
+"Arcano",
+"Ingegneria",
+"Destrezza di Mano"
+]
+}
+],
+"esiti": [
+{
+"min": "C",
+"passi": [
+{
+"vai": 808
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"vai": 813
+}
+]
+}
+]
+}
+}
+]
+},
+{
+"e": "Volate finché potete",
+"passi": [
+{
+"vai": 803
+}
+]
+}
+]
+}
+],
+"817": [
+{
+"t": [
+"Il gigantesco Peliago comincia a muoversi. Il suo guscio di pietra si incrina e si sbriciola mentre il meccanismo rivestito di brillanza all’interno spiega goffamente le ali. Il metallo assorbe la luce del sole. Presto brilla ed è leggero come l’aria. Poi Peliago tenta di strapparsi dal piedistallo e prendere il volo.",
+"Purtroppo non riuscite a capire come controllarlo. All’improvviso l’uccello barcolla, perde l’equilibrio e cade dal piedistallo, sollevando un’enorme nube di polvere ed esponendo al sole altra parte di Avamposto Pellicano.",
+"Folle in preda al panico corrono verso il Nido, ancora riparato dall’ombra del piedistallo. Ma non le sentite, sepolti tra i rottami contorti e pieni di lividi. Aspettate il calare della notte, poi vi fate strada verso la distesa bianca delle Fadelands e iniziate la fuga…",
+"Ogni Personaggio subisce 4 danni, ridotti dalla sua FOR. Mettete i Fogli 13 e 14 affiancati, il Gruppo nello spazio Sabbie Dorate (D2) e la Corazza Recuperata nel Carico."
+]
+},
+{
+"perdi_pf_att": 4,
+"meno": "FOR"
+},
+{
+"tempo_via": 1
+},
+{
+"setup113": {
+"gruppo": "D2"
+}
+},
+{
+"se_segno": [
+"Z"
+],
+"passi": [
+{
+"vai": 806
+}
+]
+},
+{
+"vai": 802
+}
+],
+"819": [
+{
+"t": [
+"Non c’è altro da trovare in queste rovine…"
+]
+},
+{
+"foglio": 113
+}
+],
+"820": [
+{
+"se_segnalini_n": 4,
+"passi": [
+{
+"foglio": 113
+}
+]
+},
+{
+"se_segnalini_n": 3,
+"passi": [
+{
+"vai": 819
+}
+]
+},
+{
+"se_segnalini_n": 2,
+"passi": [
+{
+"vai": 823
+}
+]
+},
+{
+"se_segnalini_n": 1,
+"passi": [
+{
+"vai": 821
+}
+]
+},
+{
+"t": [
+"Pietre bianche circondano un grande frammento del Regno Superiore, incastonato in un vasto cratere."
+]
+},
+{
+"scelta": [
+{
+"e": "Perlustrate la zona – Ci vorrà tempo. INT, difficoltà 8, +1 dado: «Indagine», «Vigilanza», «Selvaggio». Se riuscite mettete un segnalino in questo spazio.",
+"passi": [
+{
+"tiro": {
+"att": [
+"INT"
+],
+"diff": 8,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Indagine",
+"Vigilanza",
+"Selvaggio"
+]
+}
+],
+"esiti": [
+{
+"min": "C",
+"passi": [
+{
+"segnalino": "qui"
+},
+{
+"vai": 821
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"tempo_passa": 1
+}
+]
+}
+]
+}
+}
+]
+},
+{
+"e": "Andate via",
+"passi": [
+{
+"foglio": 113
+}
+]
+}
+]
+}
+],
+"821": [
+{
+"t": [
+"Scoprite una trappola per lupi abilmente camuffata vicino all’ingresso del complesso, probabilmente lasciata da schiavisti o cercatori di brillanza. Sul fondo giace privo di sensi un uomo un po’ più alto della media, di mezza età, dalla pelle stranamente giallastra e con lunghi capelli chiari. Indossa pezzi di uno strano materiale.",
+"Tirarlo fuori non sarà facile: dovrete scendere sulla superficie infida fino in fondo, poi aiutarlo a risalire. Anche con una corda è un compito difficile che potrebbe richiedere parecchio tempo."
+]
+},
+{
+"scelta": [
+{
+"e": "Tirate fuori l’uomo privo di sensi dalla trappola – AGI, difficoltà 8, +1 dado: «Atletica», «Medicina», «Sopravvivenza». Se riuscite mettete un segnalino in questo spazio.",
+"passi": [
+{
+"tiro": {
+"att": [
+"AGI"
+],
+"diff": 8,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Atletica",
+"Medicina",
+"Sopravvivenza"
+]
+}
+],
+"esiti": [
+{
+"min": "C",
+"passi": [
+{
+"segnalino": "qui"
+},
+{
+"vai": 823
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"t": [
+"Cadete e perdete un sacco di tempo. Chi ha tirato perde 2 PF."
+]
+},
+{
+"perdi_pf_ultimo": 2
+},
+{
+"tempo_passa": 1
+}
+]
+}
+]
+}
+}
+]
+},
+{
+"e": "Andate via",
+"passi": [
+{
+"foglio": 113
+}
+]
+}
+]
+}
+],
+"822": [
+{
+"t": [
+"Altre pianure vuote si estendono davanti a voi. Notate però tracce che indicano il passaggio di un viaggiatore solitario."
+]
+},
+{
+"scelta": [
+{
+"e": "Cercate le tracce – Richiede nessun segnalino in questo spazio. Mettete un segnalino. INT, difficoltà 9, +1 dado: «Indagine», «Vigilanza», «Selvaggio».",
+"passi": [
+{
+"segnalino": "qui"
+},
+{
+"tiro": {
+"att": [
+"INT"
+],
+"diff": 9,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Indagine",
+"Vigilanza",
+"Selvaggio"
+]
+}
+],
+"esiti": [
+{
+"min": "C",
+"passi": [
+{
+"vai": 825
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"tempo_passa": 1
+}
+]
+}
+]
+}
+}
+],
+"rich": {
+"senza_segnalino": "qui"
+}
+},
+{
+"e": "Andate via",
+"passi": [
+{
+"foglio": 113
+}
+]
+}
+]
+}
+],
+"823": [
+{
+"t": [
+"Cercate di parlare con l’uomo, ma parla un antico dialetto. La sua immensa quantità di Divinum suggerisce che sia davvero un sopravvissuto del Regno Superiore. Ma era un dio? Un eroe? Un demone? Comunicare è difficile e lui ha poca pazienza con voi. Ha chiaramente intenzione di continuare a esplorare questo frammento di rovine, anche se dal numero di tracce umane sospettate che troverà solo sale vuote e altre trappole preparate per cercatori di tesori avidi."
+]
+},
+{
+"scelta": [
+{
+"e": "Comunicate con lui – Non sarà facile. CAR, difficoltà 8, +1 dado: «Diplomazia», «Sapere», «Erudizione». Se riuscite mettete un segnalino in questo spazio.",
+"passi": [
+{
+"tiro": {
+"att": [
+"CAR"
+],
+"diff": 8,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Diplomazia",
+"Sapere",
+"Erudizione"
+]
+}
+],
+"esiti": [
+{
+"min": "C",
+"passi": [
+{
+"segnalino": "qui"
+},
+{
+"vai": 843
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"tempo_passa": 1
+}
+]
+}
+]
+}
+}
+]
+},
+{
+"e": "Andate via",
+"passi": [
+{
+"foglio": 113
+}
+]
+}
+]
+}
+],
+"824": [
+{
+"t": [
+"Le vaste pianure a nord-est di Avamposto Pellicano sono vuote e offrono poca protezione dal sole, tranne un largo canyon."
+]
+},
+{
+"scelta": [
+{
+"e": "Cercate le tracce – Richiede nessun segnalino in questo spazio. Mettete un segnalino. INT, difficoltà 9, +1 dado: «Indagine», «Vigilanza», «Selvaggio».",
+"passi": [
+{
+"segnalino": "qui"
+},
+{
+"tiro": {
+"att": [
+"INT"
+],
+"diff": 9,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Indagine",
+"Vigilanza",
+"Selvaggio"
+]
+}
+],
+"esiti": [
+{
+"min": "C",
+"passi": [
+{
+"vai": 827
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"vai": 10824
+}
+]
+}
+]
+}
+}
+],
+"rich": {
+"senza_segnalino": "qui"
+}
+},
+{
+"e": "Fermatevi qui a riposare – Questo posto è troppo vicino alla città! Non potete restare qui più di una volta o vi scopriranno. Fate l’Accampamento. Segnate J. Poi scegliete di nuovo.",
+"passi": [
+{
+"campo": 1
+},
+{
+"segna": "J"
+},
+{
+"ancora": "scelta"
+}
+],
+"rich": {
+"senza_segno": "J"
+}
+},
+{
+"e": "Andate via",
+"passi": [
+{
+"foglio": 113
+}
+]
+}
+]
+}
+],
+"10824": [
+{
+"vai": 824
+}
+],
+"825": [
+{
+"vai": 827
+}
+],
+"826": [
+{
+"t": [
+"Le tracce portano a nord.",
+"Nuova Pista: il passeggero di Peliago è andato più a nord."
+]
+},
+{
+"foglio": 113
+}
+],
+"827": [
+{
+"t": [
+"Vi imbattete nelle orme di qualcuno sulle sabbie sbiancate dal sole. Assomigliano esattamente alle tracce trovate attorno al sarcofago nella statua di Peliago.",
+"Portano a nord per un tratto e poi svaniscono quando raggiungono un tratto di rocce lisce come il vetro…",
+"Nuova Pista: il passeggero di Peliago è andato più a nord."
+]
+},
+{
+"foglio": 113
+}
+],
+"828": [
+{
+"se_segno": [
+"D"
+],
+"passi": [
+{
+"vai": 829
+}
+]
+},
+{
+"t": [
+"Incontrate un piccolo gruppo di vuoti semi-civilizzati. Tagliati fuori dalla civiltà, hanno osservato Avamposto Pellicano da lontano e hanno cercato di imitarlo. Vivono in capanne bianche dalle pareti spesse, rinnovate ogni giorno con l’argilla di un fiume sotterraneo nelle grotte vicine. Hanno persino costruito una rozza versione della statua di Peliago ai margini dell’insediamento.",
+"Cercano di imitare gli umani e sembrano piuttosto creduloni…"
+]
+},
+{
+"scelta": [
+{
+"e": "Convinceteli a farvi riposare nelle loro capanne – Non potete restare troppo in un posto solo, o le forze della Gilda vi troveranno. Fate l’Accampamento. Segnate C. Poi il tempo passa.",
+"passi": [
+{
+"campo": 1
+},
+{
+"segna": "C"
+},
+{
+"tempo_passa": 1
+}
+],
+"rich": {
+"senza_segno": "C"
+}
+},
+{
+"e": "Convinceteli che i veri umani danno la caccia ai Gazewraith – Potrebbero rendere la vita più difficile alla bestia, ma probabilmente subiranno perdite. INT, difficoltà 9, +1 dado: «Fascino», «Inganno», «Comando», «Intrattenitore». Se riuscite spostate il Gazewraith di 2 spazi e segnate D.",
+"passi": [
+{
+"tiro": {
+"att": [
+"INT"
+],
+"diff": 9,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Fascino",
+"Inganno",
+"Comando",
+"Intrattenitore"
+]
+}
+],
+"esiti": [
+{
+"min": "C",
+"passi": [
+{
+"gaze_pone": {
+"raggio": 2
+}
+},
+{
+"segna": "D"
+},
+{
+"foglio": 113
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"t": [
+"Vi vedono attraverso e vi cacciano via."
+]
+},
+{
+"tempo_passa": 1
+}
+]
+}
+]
+}
+}
+]
+},
+{
+"e": "Andate via",
+"passi": [
+{
+"foglio": 113
+}
+]
+}
+]
+}
+],
+"829": [
+{
+"t": [
+"I vuoti sono diventati diffidenti con voi e rifiutano di parlare ancora."
+]
+},
+{
+"foglio": 113
+}
+],
+"834": [
+{
+"t": [
+"Le vaste pianure a nord-est di Avamposto Pellicano sono aride e offrono poca protezione dal sole. La maggior parte degli edifici qui è sepolta sotto spessi strati di sabbia bianca."
+]
+},
+{
+"scelta": [
+{
+"e": "Tendete un’imboscata al Gazewraith – Richiede nessun segnalino in questo spazio. Con un po’ di lavoro potreste riorganizzare le rovine per creare un imbuto da cui balzare sulla bestia. Mettete un segnalino.",
+"passi": [
+{
+"segnalino": "qui"
+},
+{
+"vai": 837
+}
+],
+"rich": {
+"senza_segnalino": "qui"
+}
+},
+{
+"e": "Scavate le rovine – Richiede nessun H. Potrebbero ancora contenere artefatti interessanti. FOR, difficoltà 8, +1 dado: «Indagine», «Resilienza», «Vigilanza».",
+"passi": [
+{
+"tiro": {
+"att": [
+"FOR"
+],
+"diff": 8,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Indagine",
+"Tempra",
+"Vigilanza"
+]
+}
+],
+"esiti": [
+{
+"min": "C",
+"passi": [
+{
+"vai": 835
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"t": [
+"Cadete in una buca e perdete molto tempo per uscirne."
+]
+},
+{
+"tempo_passa": 1
+}
+]
+}
+]
+}
+}
+],
+"rich": {
+"senza_segno": "H"
+}
+},
+{
+"e": "Accampatevi – Richiede nessun J. Questo posto è troppo vicino alla città! Non potete restare qui più di una volta. Fate l’Accampamento. Segnate J. Poi il tempo passa.",
+"passi": [
+{
+"campo": 1
+},
+{
+"segna": "J"
+},
+{
+"tempo_passa": 1
+}
+],
+"rich": {
+"senza_segno": "J"
+}
+},
+{
+"e": "Andate via",
+"passi": [
+{
+"foglio": 113
+}
+]
+}
+]
+}
+],
+"835": [
+{
+"t": [
+"Trovate un antico artefatto! Ottenete 1 Oggetto casuale. Segnate H nel Tracciato della Storia."
+]
+},
+{
+"dai_oggetto": "Reperto Antico"
+},
+{
+"segna": "H"
+},
+{
+"foglio": 113
+}
+],
+"837": [
+{
+"t": [
+"Lavorate senza sosta, spostando pietre per creare il punto d’imboscata perfetto. Poi vi nascondete tra le rovine e aspettate. Il Gazewraith arriva. Annusa le pietre, gira intorno alle rovine un paio di volte… poi semplicemente si sdraia su una duna vicina, in attesa.",
+"Lo stomaco si stringe. Balzate fuori contro la bestia, ma questa si allontana al sicuro.",
+"Nuova Pista: per tendere un’imboscata al Gazewraith con successo dovete farlo in un posto da cui non possa sfuggire o muoversi. Mettete il Gazewraith in un punto qualsiasi entro 2 spazi dal vostro."
+]
+},
+{
+"gaze_pone": {
+"raggio": 2
+}
+},
+{
+"foglio": 113
+}
+],
+"842": [
+{
+"t": [
+"Qualche carovana ha fatto una brutta fine in questo punto. Frammenti sbriciolati di carri sopravvivono nell’ombra alla base di grandi massi."
+]
+},
+{
+"scelta": [
+{
+"e": "Usate i frammenti dei carri per costruire un carretto per la corazza – Richiede nessun segnalino in questo spazio. INT, difficoltà 8, +1 dado: «Artigianato», «Ingegneria», «Rurale». Se riuscite: portare questa pesante corazza sarà molto più facile. Un segnalino nel Trasporto e uno in questo spazio.",
+"passi": [
+{
+"tiro": {
+"att": [
+"INT"
+],
+"diff": 8,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Artigianato",
+"Ingegneria",
+"Rurale"
+]
+}
+],
+"esiti": [
+{
+"min": "C",
+"passi": [
+{
+"trasporto": 1
+},
+{
+"segnalino": "qui"
+},
+{
+"foglio": 113
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"tempo_passa": 1
+}
+]
+}
+]
+}
+}
+],
+"rich": {
+"senza_segnalino": "qui"
+}
+},
+{
+"e": "Andate via",
+"passi": [
+{
+"foglio": 113
+}
+]
+}
+]
+}
+],
+"843": [
+{
+"t": [
+"Parola dopo parola riuscite a comunicare con l’uomo. Sembra confuso. Ignora le vostre domande e ripete che deve trovare i suoi compagni. Chiede aiuto per cercare nelle rovine. Temendo che possa cadere in un’altra trappola lo aiutate. Ma non trovate altro che sale saccheggiate molto tempo fa e un sarcofago forzato decenni o secoli fa.",
+"Vedendo solo polvere nella tomba, l’uomo è sconvolto. Dopo un momento di dolore accenna che c’è un’altra rovina lì vicino. Dentro: un terzo sarcofago. Intende andarci e poi dirigersi verso Evershade.",
+"Ogni Personaggio ottiene 1 Esperienza."
+]
+},
+{
+"effetto": "esp",
+"q": 1
+},
+{
+"scelta": [
+{
+"e": "Chiedetegli di unirsi a voi – Per quanto confuso, è anche un potente essere celeste. Potrebbe valere la pena tenerlo al vostro fianco.",
+"passi": [
+{
+"vai": 845
+}
+]
+},
+{
+"e": "Lasciate che continui da solo la ricerca – Nelle vaste distese sbiancate delle Fadelands è improbabile che lo rivediate. Nota: non lo incontrerete più.",
+"passi": [
+{
+"foglio": 113
+}
+]
+}
+]
+}
+],
+"845": [
+{
+"t": [
+"Accetta di unirsi a voi, ma a una condizione: lungo la strada verso Evershade visiterete anche un altro frammento di rovine simile, da qualche parte a sud-est.",
+"Segnate F nel Tracciato della Storia. Mettete un segnalino nel vostro spazio."
+]
+},
+{
+"segna": "F"
+},
+{
+"segnalino": "qui"
+},
+{
+"foglio": 113
+}
+],
+"848": [
+{
+"t": [
+"Finora pensavate che le Fadelands fossero prive di vita, a parte astuti cercatori di tesori e alcune creature come Faderay o scavatori, adattate a queste condizioni dure. Per questo, quando vedete una mandria di cammelli che pascolano licheni, non credete ai vostri occhi!",
+"Queste creature intelligenti si sono adattate a trattare le Fadelands come i pericolosi deserti di Evershade da cui provengono. Di giorno si riparano all’ombra delle rocce o dei canyon profondi. Di notte leccano l’umidità dalle pietre e cercano nelle fessure arbusti e funghi sopravvissuti qui.",
+"Nei deserti di Evershade erano apprezzati come cavalcature e bestie da soma. Uno di loro potrebbe aiutarvi a trasportare i carichi pesanti…"
+]
+},
+{
+"scelta": [
+{
+"e": "Fate amicizia con un cammello da usare come bestia da soma – CAR, difficoltà 8, +1 dado: «Addestrare Animali», «Sapere», «Natura», «Sopravvivenza». Se riuscite: portare il carico sarà molto più facile. Un segnalino nel Trasporto. Il tempo passa.",
+"passi": [
+{
+"tiro": {
+"att": [
+"CAR"
+],
+"diff": 8,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Addestrare Animali",
+"Sapere",
+"Natura",
+"Sopravvivenza"
+]
+}
+],
+"esiti": [
+{
+"min": "C",
+"passi": [
+{
+"trasporto": 1
+},
+{
+"tempo_passa": 1
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"tempo_passa": 1
+}
+]
+}
+]
+}
+}
+]
+},
+{
+"e": "Andate via",
+"passi": [
+{
+"foglio": 113
+}
+]
+}
+]
+}
+],
+"849": [
+{
+"se_segno": [
+"H"
+],
+"passi": [
+{
+"t": [
+"Non c’è altro da trovare qui!"
+]
+},
+{
+"tempo_passa": 1
+}
+]
+},
+{
+"t": [
+"Trovate un antico artefatto! Ottenete 1 Oggetto casuale. Segnate H nel Tracciato della Storia."
+]
+},
+{
+"dai_oggetto": "Reperto Antico"
+},
+{
+"segna": "H"
+},
+{
+"foglio": 113
+}
+],
+"850": [
+{
+"se_segno": [
+"G"
+],
+"passi": [
+{
+"vai": 851
+}
+]
+},
+{
+"vai": 852
+}
+],
+"851": [
+{
+"t": [
+"Un paio di scavatori vi osservano da lontano ma alla fine decidono di non attaccare. Vi chiedete se abbiate fatto qualcosa per meritare il favore di queste strane creature…"
+]
+},
+{
+"foglio": 113
+}
+],
+"852": [
+{
+"t": [
+"Gli scavatori aumentano di numero, circondandovi da ogni lato. Dovete prepararvi a combattere oppure ritirarvi dal loro territorio, il che aggiungerebbe distanza e vi costerebbe tempo prezioso."
+]
+},
+{
+"scelta": [
+{
+"e": "Combatteteli – Ogni Personaggio subisce 4 danni, ridotti dalla sua FOR.",
+"passi": [
+{
+"perdi_pf_att": 4,
+"meno": "FOR"
+},
+{
+"foglio": 113
+}
+]
+},
+{
+"e": "Evitateli – Ci vorrà molto tempo.",
+"passi": [
+{
+"vai": 860
+}
+]
+}
+]
+}
+],
+"856": [
+{
+"t": [
+"La maggior parte degli edifici qui è sepolta sotto spessi strati di sabbia bianca."
+]
+},
+{
+"scelta": [
+{
+"e": "Accampatevi – Richiede nessun segnalino in questo spazio. Non potete restare qui più di una volta o vi scopriranno. Fate l’Accampamento. Segnate J. Mettete un segnalino nel vostro spazio. Poi il tempo passa.",
+"passi": [
+{
+"campo": 1
+},
+{
+"segna": "J"
+},
+{
+"segnalino": "qui"
+},
+{
+"tempo_passa": 1
+}
+],
+"rich": {
+"senza_segnalino": "qui"
+}
+},
+{
+"e": "Tendete un’imboscata al Gazewraith – Con un po’ di lavoro potreste riorganizzare le rovine per creare un imbuto da cui balzare sulla bestia.",
+"passi": [
+{
+"vai": 837
+}
+]
+},
+{
+"e": "Scavate le rovine – Richiede nessun H. FOR, difficoltà 8, +1 dado: «Indagine», «Resilienza», «Vigilanza».",
+"passi": [
+{
+"tiro": {
+"att": [
+"FOR"
+],
+"diff": 8,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Indagine",
+"Tempra",
+"Vigilanza"
+]
+}
+],
+"esiti": [
+{
+"min": "C",
+"passi": [
+{
+"vai": 849
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"t": [
+"Cadete in una buca e perdete molto tempo per uscirne."
+]
+},
+{
+"tempo_passa": 1
+}
+]
+}
+]
+}
+}
+],
+"rich": {
+"senza_segno": "H"
+}
+},
+{
+"e": "Andate via",
+"passi": [
+{
+"foglio": 113
+}
+]
+}
+]
+}
+],
+"858": [
+{
+"se_segnalini_n": 1,
+"passi": [
+{
+"t": [
+"Qui non c’è altro da fare."
+]
+},
+{
+"foglio": 113
+}
+]
+},
+{
+"t": [
+"Vi imbattete nel falò di un gruppo di vecchi cercatori di brillanza. Potete restare con loro per la giornata. Potete mettere un segnalino nel vostro spazio. Se lo fate, fate l’Accampamento."
+]
+},
+{
+"scelta": [
+{
+"e": "Restate con loro – Mettete un segnalino e fate l’Accampamento.",
+"passi": [
+{
+"segnalino": "qui"
+},
+{
+"campo": 1
+},
+{
+"foglio": 113
+}
+]
+},
+{
+"e": "Andate via",
+"passi": [
+{
+"foglio": 113
+}
+]
+}
+]
+}
+],
+"860": [
+{
+"t": [
+"Vi ritirate e aggirate il territorio degli scavatori in un ampio arco."
+]
+},
+{
+"tempo_passa": 1
+}
+],
+"866": [
+{
+"t": [
+""
+]
+},
+{
+"t": [
+"Pietre bianche circondano un grande frammento del Regno Superiore, incastonato in un vasto cratere."
+]
+},
+{
+"se_segno": [
+"F"
+],
+"passi": [
+{
+"t": [
+"Lo strano Viandante del Regno Superiore insiste per cercare in quest’area. Dalle sue parole capite che qualcuno di importante per lui potrebbe essere qui."
+]
+}
+]
+},
+{
+"scelta": [
+{
+"e": "Perlustrate la zona – Richiede nessun E. Ci vorrà tempo. Mettete un segnalino nel vostro spazio. INT, difficoltà 9, +1 dado: «Indagine», «Vigilanza», «Selvaggio».",
+"passi": [
+{
+"segnalino": "qui"
+},
+{
+"tiro": {
+"att": [
+"INT"
+],
+"diff": 9,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Indagine",
+"Vigilanza",
+"Selvaggio"
+]
+}
+],
+"esiti": [
+{
+"min": "C",
+"passi": [
+{
+"vai": 869
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"tempo_passa": 1
+}
+]
+}
+]
+}
+}
+],
+"rich": {
+"senza_segno": "E"
+}
+},
+{
+"e": "Andate via",
+"passi": [
+{
+"foglio": 113
+}
+]
+}
+]
+}
+],
+"869": [
+{
+"t": [
+"Trovate un sarcofago simile a quello in cui era l’uomo, ma non si apre. Il viaggiatore insiste per prenderlo e portarlo a Evershade. Trascinare qualcosa di così pesante sarà però una sfida.",
+"Segnate E nel Tracciato della Storia. Ogni Personaggio ottiene 1 Esperienza. Mettete un modello Missione in questo spazio."
+]
+},
+{
+"segna": "E"
+},
+{
+"effetto": "esp",
+"q": 1
+},
+{
+"scelta": [
+{
+"e": "Portate con voi il sarcofago – Senza un modo di trasportare carichi pesanti vi rallenterà molto! Mettete il modello Missione nello spazio Carico. Nota: se avete più oggetti nel Carico che segnalini nel Trasporto, la Marcia forzata non è disponibile.",
+"passi": [
+{
+"cargo_pone": "Sarcofago"
+},
+{
+"foglio": 113
+}
+]
+},
+{
+"e": "Andate via",
+"passi": [
+{
+"foglio": 113
+}
+]
+}
+]
+}
+],
+"870": [
+{
+"t": [
+"Per fortuna conoscete già un sentiero in quest’area. Mettete il Gruppo in uno spazio adiacente con la luna (ombra). Poi il tempo passa."
+]
+},
+{
+"gruppo_ombra113": 1
+},
+{
+"tempo_passa": 1
+}
+],
+"871": [
+{
+"t": [
+"L’uomo chiude gli occhi e, guidato dal Divinum, vi conduce attraverso il labirinto."
+]
+},
+{
+"vai": 873
+}
+],
+"872": [
+{
+"se_segno": [
+"S"
+],
+"passi": [
+{
+"vai": 870
+}
+]
+},
+{
+"t": [
+"Vi imbattete in una foresta di cristalli e guglie verticali. La luce del Sole Spezzato ha eroso rocce e terreno, ma ha lasciato cristalli lucenti nascosti all’interno. Ora il passaggio somiglia all’attraversamento di un caotico salone di specchi. Tra tanti riflessi è difficile dire quale sia la strada vera e quale solo un’illusione…"
+]
+},
+{
+"scelta": [
+{
+"e": "Chiedete al Viandante di guidarvi – Richiede F. Se avete E: vai a 871; altrimenti vai a 891.",
+"passi": [
+{
+"se_segno": [
+"E"
+],
+"passi": [
+{
+"vai": 871
+}
+]
+},
+{
+"vai": 891
+}
+],
+"rich": {
+"segno": "F"
+}
+},
+{
+"e": "Usate la corazza per aprirvi un varco nel labirinto – Richiede la Corazza Recuperata nel Carico.",
+"passi": [
+{
+"vai": 873
+}
+],
+"rich": {
+"cargo": "Corazza Recuperata"
+}
+},
+{
+"e": "Tracciate voi la via – INT, difficoltà 8, +1 dado: «Arcano», «Orientamento», «Vigilanza».",
+"passi": [
+{
+"tiro": {
+"att": [
+"INT"
+],
+"diff": 8,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Arcano",
+"Orientamento",
+"Vigilanza"
+]
+}
+],
+"esiti": [
+{
+"min": "C",
+"passi": [
+{
+"vai": 873
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"t": [
+"Fallite e siete costretti a ritirarvi dal sole che sorge."
+]
+},
+{
+"vai": 10872
+}
+]
+}
+]
+}
+}
+]
+},
+{
+"e": "Andate via",
+"passi": [
+{
+"vai": 10872
+}
+]
+}
+]
+}
+],
+"10872": [
+{
+"t": [
+"Ogni Personaggio ottiene 1 Terrore. Mettete il Gruppo in uno spazio adiacente senza la luna. Poi il tempo passa."
+]
+},
+{
+"effetto": "terrore",
+"q": 1
+},
+{
+"gruppo_non_ombra113": 1
+},
+{
+"tempo_passa": 1
+}
+],
+"873": [
+{
+"segna": "S"
+},
+{
+"gruppo_ombra113": 1
+},
+{
+"tempo_passa": 1
+}
+],
+"876": [
+{
+"t": [
+"I canyon stretti e le fenditure sembrano posti perfetti per un’imboscata!"
+]
+},
+{
+"scelta": [
+{
+"e": "Tendete un’imboscata al Gazewraith – Richiede nessun segnalino in questo spazio e un Gazewraith in gioco. Mettete un segnalino.",
+"passi": [
+{
+"segnalino": "qui"
+},
+{
+"vai": 877
+}
+],
+"rich": {
+"senza_segnalino": "qui",
+"gaze": 1
+}
+},
+{
+"e": "Andate via",
+"passi": [
+{
+"foglio": 113
+}
+]
+}
+]
+}
+],
+"877": [
+{
+"t": [
+"Aspettate che il Gazewraith si avvicini e gli tendete un’imboscata, ferendo la bestia e costringendola a ritirarsi per un po’. Mettete il Gazewraith in un punto qualsiasi a sinistra di un modello Pericolo. Togliete tutti i segnalini dalla traccia Sguardo Maligno. Il tempo passa."
+]
+},
+{
+"gaze_pone": {
+"sinistra_pericolo": 1
+}
+},
+{
+"evil_azzera": 1
+},
+{
+"tempo_passa": 1
+}
+],
+"878": [
+{
+"se_segno": [
+"I"
+],
+"passi": [
+{
+"t": [
+"Non c’è altro da trovare qui!"
+]
+},
+{
+"foglio": 113
+}
+]
+},
+{
+"t": [
+"Trovate un antico artefatto! Ottenete 1 Oggetto casuale. Segnate I nel Tracciato della Storia."
+]
+},
+{
+"dai_oggetto": "Reperto Antico"
+},
+{
+"segna": "I"
+},
+{
+"foglio": 113
+}
+],
+"881": [
+{
+"t": [
+"Nivril si fa avanti, osservando il pendio. Dice di aver aiutato le sue carovane ad affrontare ostacoli simili nelle Fadelands. Ci vorrà tempo, ma può arrampicarsi avanti, fissando corde guida che aiuteranno molto la vostra salita."
+]
+},
+{
+"vai": 892
+}
+],
+"883": [
+{
+"t": [
+"Vi concedete un breve riposo alla base del pendio, discutendo quale via prendere. All’improvviso una massa enorme si stacca dalle scogliere lontane a ovest. Taglia il cielo stellato, diventando sempre più grande. Alla fine riconoscete il gigantesco Faderay curato dai custodi alla statua di Peliago!",
+"In groppa ci sono diverse persone, un palanchino con l’emblema della Gilda degli Scavi e una pesante balestra ora puntata su di voi. Capite che il capo della gilda aveva previsto il vostro tentativo di tornare a Evershade. Ora vi ha colti allo scoperto. Un potente dardo fende l’aria e si pianta nel terreno accanto a voi, sollevando schegge bianche come vetro.",
+"Non potete combattere questa creatura mentre vola in alto. Dovete pareggiare le sorti e far scendere in qualche modo il Faderay."
+]
+},
+{
+"vai": 885
+}
+],
+"885": [
+{
+"scelta": [
+{
+"e": "Chiedete al Viandante di aiutarvi a far scendere il Faderay – Richiede F. Può usare il Divinum per costringerlo ad atterrare, ma dovrà esporsi al fuoco nemico.",
+"passi": [
+{
+"vai": 886
+}
+],
+"rich": {
+"segno": "F"
+}
+},
+{
+"e": "Usate la corazza per abbattere il Faderay – Richiede la Corazza Recuperata nel Carico. AGI, difficoltà 8, +1 dado: «Tiro», «Destrezza di Mano».",
+"passi": [
+{
+"tiro": {
+"att": [
+"AGI"
+],
+"diff": 8,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Tiro",
+"Destrezza di Mano"
+]
+}
+],
+"esiti": [
+{
+"min": 2,
+"passi": [
+{
+"vai": 886
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"vai": 879
+}
+]
+}
+]
+}
+}
+],
+"rich": {
+"cargo": "Corazza Recuperata"
+}
+},
+{
+"e": "Convincete il Faderay gigante ad atterrare vicino a voi – Richiede O. L’avete aiutato in passato. Si ricorderà di voi? CAR, difficoltà 8, +1 dado: «Addestrare Animali», «Natura», «Intrattenitore».",
+"passi": [
+{
+"tiro": {
+"att": [
+"CAR"
+],
+"diff": 8,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Addestrare Animali",
+"Natura",
+"Intrattenitore"
+]
+}
+],
+"esiti": [
+{
+"min": 3,
+"passi": [
+{
+"vai": 886
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"vai": 879
+}
+]
+}
+]
+}
+}
+],
+"rich": {
+"segno": "O"
+}
+},
+{
+"e": "Colpite voi il Faderay gigante – Che abbiate un solido arco lungo o solo una fionda improvvisata, servirebbe un colpo miracoloso. AGI, difficoltà 11, +1 dado: «Tiro».",
+"passi": [
+{
+"tiro": {
+"att": [
+"AGI"
+],
+"diff": 11,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Tiro"
+]
+}
+],
+"esiti": [
+{
+"min": "C",
+"passi": [
+{
+"vai": 886
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"t": [
+"Ogni Personaggio ottiene 1 Fato."
+]
+},
+{
+"effetto": "fato",
+"q": 1
+},
+{
+"vai": 879
+}
+]
+}
+]
+}
+}
+]
+}
+]
+}
+],
+"879": [
+{
+"t": [
+"Il Faderay fa un altro passaggio, sparandovi dall’alto… Ogni Personaggio subisce 5 danni, ridotti dalla sua AGI. Se un Personaggio ha tre Condizioni, vai a 887."
+]
+},
+{
+"perdi_pf_att": 5,
+"meno": "AGI"
+},
+{
+"se_tre_condizioni": 887
+},
+{
+"vai": 885
+}
+],
+"887": [
+{
+"t": [
+"Vedendovi sufficientemente indeboliti, il Cavaliere di Raggi fa atterrare la bestia lì vicino. Gli sgherri della gilda si lanciano su di voi e sopraffanno rapidamente il vostro gruppo."
+]
+},
+{
+"vai": 888
+}
+],
+"888": [
+{
+"t": [
+"Mentre giacete incoscienti, i membri della gilda vi perquisiscono, prendendo tutto ciò che ha valore. Poi se ne vanno lasciandovi legati su una roccia esposta, perché il sole finisca il lavoro.",
+"E così la storia finisce come era iniziata: con il sole nascente delle Fadelands che vi cancella lentamente dall’esistenza. Per fortuna le corde cedono prima che la mente vi abbandoni del tutto. Riuscite a liberarvi e a barcollare verso l’ombra più vicina. Avete perso tutto, ma almeno nessuno vi insegue più… Quando arriva la notte emergete lentamente dal vostro nascondiglio, decisi a raggiungere Evershade questa notte stessa, o morire provandoci.",
+"Se avete la Corazza Recuperata, scartatela. Ogni Personaggio sposta tutti gli Oggetti disponibili nelle sue Tasche. F: il Viandante non è più con voi. Togliete F. T: Caleb e Nivril sono stati riportati all’Avamposto. Togliete T."
+]
+},
+{
+"perdi_oggetto": "Corazza Recuperata"
+},
+{
+"togli_segni": [
+"F",
+"T"
+]
+},
+{
+"vai": 895
+}
+],
+"889": [
+{
+"t": [
+"Dopo il vostro primo giorno di Viaggio capite di sentirvi molto più stanchi di quanto la marcia appena compiuta suggerirebbe. È come se il deserto bianco vi prosciugasse la forza vitale, goccia dopo goccia. A volte sentite uno sguardo freddo e malvagio fisso sulla schiena e vi voltate con le armi in pugno, solo per vedere nient’altro che deserto. Nei vostri viaggi avete sentito parlare di una sola creatura che potrebbe causare una cosa simile. Uno dei cacciatori più pericolosi di questo mondo, uno che fa tremare persino i viaggiatori esperti. Un Gazewraith.",
+"Quando un Gazewraith fissa i suoi quattro occhi sulla preda, comincia a seguirla e a nutrirsi della sua energia. Finché la tiene in vista, ne succhia lentamente la forza vitale fino a non lasciare nulla. Quando la preda è troppo debole per combattere o muoversi, si avvicina e la divora con facilità.",
+"E ora una di queste creature ha iniziato a seguirvi come un’ombra, una macchia scura talvolta visibile in lontananza sulla superficie bianca delle Fadelands. Se restate in vista della bestia, non rivedrete mai Evershade. A meno che, naturalmente, non trasformiate il cacciatore in preda. Ma servirebbe un buon posto per tendere l’imboscata: un luogo dove non possa vedervi da miglia di distanza e sia costretta a passare per una strozzatura naturale.",
+"Segnate B nel Tracciato della Storia. Nuova Pista: se vagate troppo a lungo nelle terre desolate il Gazewraith vi ucciderà. Potete provare a tendergli un’imboscata in un luogo vantaggioso, ma non sarà facile e alcuni tentativi potrebbero fallire."
+]
+},
+{
+"segna": "B"
+},
+{
+"tempo_passa": 1
+}
+],
+"890": [
+{
+"t": [
+"Evershade è finalmente in vista! Purtroppo la sfida più grande è ancora davanti a voi. Da sei secoli il Sole Spezzato divora la superficie del mondo, centimetro dopo centimetro. Di conseguenza le terre abitate, un tempo riparate dalla luce del sole, ora si trovano centinaia di metri sopra le distese desolate. A esse portano ripidi e infidi pendii creati dalla luce del sole che è scivolata sopra e sotto il disco di Luada in momenti diversi del giorno.",
+"Ricordate vagamente di aver usato corde guida e aiuti per scendere nelle Fadelands. Ora non potete contare su un simile aiuto, ed è una salita."
+]
+},
+{
+"se_segno": [
+"T"
+],
+"passi": [
+{
+"vai": 881
+}
+]
+},
+{
+"vai": 892
+}
+],
+"891": [
+{
+"t": [
+"Il Viandante si oppone. Dovevate prima esplorare l’ultimo frammento di rovine! Non vi aiuterà a dirigervi verso Evershade finché non lo avrete fatto…",
+"Mettete il Gruppo in uno spazio collegato senza la luna. Poi il tempo passa."
+]
+},
+{
+"gruppo_non_ombra113": 1
+},
+{
+"tempo_passa": 1
+}
+],
+"892": [
+{
+"t": [
+"Vi fermate a pensare un momento. Sembra ovvio che una volta tornati a Evershade non ci sarà modo di tornare giù in queste terre desolate…"
+]
+},
+{
+"scelta": [
+{
+"e": "Lasciate le Fadelands – Nota: questo farà progredire la storia.",
+"passi": [
+{
+"vai": 883
+}
+]
+},
+{
+"e": "Riposate brevemente prima di salire – Fate l’Accampamento.",
+"passi": [
+{
+"campo": 1
+},
+{
+"vai": 883
+}
+]
+},
+{
+"e": "Restate nelle Fadelands – Avete ancora cose da fare quaggiù.",
+"passi": [
+{
+"foglio": 113
+}
+]
+}
+]
+}
+],
+"894": [
+{
+"t": [
+"Evershade è finalmente in vista! Purtroppo la sfida più grande è ancora davanti a voi. Da sei secoli il Sole Spezzato divora la superficie del mondo, centimetro dopo centimetro. Le terre abitate un tempo riparate dalla luce ora si trovano centinaia di metri sopra le distese desolate. Fortunatamente un sentiero stretto e tortuoso taglia da queste parti: i vostri occhi acuti lo avevano notato da tempo. Aiuterà molto la salita.",
+"Se non c’è un segnalino in questo spazio, mettetene uno."
+]
+},
+{
+"segnalino": "qui",
+"se_zero": 1
+},
+{
+"vai": 892
+}
+],
+"895": [
+{
+"t": [
+"Ora dovete conquistare il pendio infido che vi separa dal bordo di Evershade sopra le terre desolate…"
+]
+},
+{
+"scelta": [
+{
+"e": "Usate un sentiero segreto – Richiede un segnalino in questo spazio.",
+"passi": [
+{
+"vai": 898
+}
+],
+"rich": {
+"segnalini_qui": [
+1,
+9
+]
+}
+},
+{
+"e": "Chiedete a Nivril di guidarvi un’ultima volta – Richiede T. È più che felice di aiutarvi per ricambiare la vostra gentilezza.",
+"passi": [
+{
+"vai": 898
+}
+],
+"rich": {
+"segno": "T"
+}
+},
+{
+"e": "Arrampicatevi da soli – FOR, difficoltà 10, +1 dado: «Atletica», «Orientamento», «Sopravvivenza», «Selvaggio». Servono almeno 2 successi.",
+"passi": [
+{
+"tiro": {
+"att": [
+"FOR"
+],
+"diff": 10,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Atletica",
+"Orientamento",
+"Sopravvivenza",
+"Selvaggio"
+]
+}
+],
+"esiti": [
+{
+"min": 2,
+"passi": [
+{
+"vai": 898
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"t": [
+"Perdete la presa e rotolate giù per un tratto del pendio. Ci vuole troppo tempo! Il sole sta per sorgere. Non avete scelta: continuare o morire. Ogni Personaggio ottiene una Condizione Ferita."
+]
+},
+{
+"effetto": "ferita",
+"q": 1
+},
+{
+"ancora": "scelta"
+}
+]
+}
+]
+}
+}
+]
+}
+]
+}
+],
+"898": [
+{
+"t": [
+"Riuscite a raggiungere la cima poco prima dell’alba. Sdraiati all’ombra di Luada, sulla rada erba pallida che orla il bordo di Evershade, guardate gli alberi lontani. Quasi vi viene da piangere al pensiero di aver lasciato volontariamente questo posto per avventurarvi nell’inferno delle Fadelands.",
+"Mettete il Gruppo nello spazio più a destra del Foglio 13."
+]
+},
+{
+"tempo_via": 1
+},
+{
+"gruppo": "E9"
+},
+{
+"vai": 905
+}
+],
+"884": [
+{
+"t": [
+"La maggior parte degli edifici qui è sepolta sotto spessi strati di sabbia bianca."
+]
+},
+{
+"scelta": [
+{
+"e": "Tendete un’imboscata al Gazewraith – Richiede nessun segnalino in questo spazio. Con un po’ di lavoro potreste riorganizzare le rovine per creare un imbuto da cui balzare sulla bestia. Mettete un segnalino nel vostro spazio.",
+"passi": [
+{
+"segnalino": "qui"
+},
+{
+"vai": 837
+}
+],
+"rich": {
+"senza_segnalino": "qui"
+}
+},
+{
+"e": "Scavate le rovine – Potrebbero ancora contenere artefatti interessanti. FOR, difficoltà 8, +1 dado: «Indagine», «Resilienza», «Vigilanza».",
+"passi": [
+{
+"tiro": {
+"att": [
+"FOR"
+],
+"diff": 8,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Indagine",
+"Tempra",
+"Vigilanza"
+]
+}
+],
+"esiti": [
+{
+"min": "C",
+"passi": [
+{
+"vai": 878
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"t": [
+"Cadete in una buca e perdete molto tempo per uscirne."
+]
+},
+{
+"tempo_passa": 1
+}
+]
+}
+]
+}
+}
+]
+},
+{
+"e": "Accampatevi – Richiede nessun segnalino Brill in questo spazio. Mettete un segnalino Brill. Fate l’Accampamento. Poi il tempo passa.",
+"passi": [
+{
+"segnalino": "qui"
+},
+{
+"campo": 1
+},
+{
+"tempo_passa": 1
+}
+],
+"rich": {
+"senza_segnalino": "qui"
+}
+},
+{
+"e": "Andate via",
+"passi": [
+{
+"foglio": 113
+}
+]
+}
+]
+}
+],
+"886": [
+{
+"t": [
+"Il Faderay atterra sulla landa lì vicino. I suoi custodi intessono in fretta la magia mentre il balestriere continua a farvi fuoco addosso. Non avete molto tempo! Potrebbe essere la vostra unica occasione. Vi lanciate e saltate sulla schiena della creatura. Un attimo dopo si alza in volo…",
+"(Nella versione digitale lo scontro sulla groppa del Faderay è risolto a round: a ogni round scegliete un’Azione. Tre colpi a segno contro la Capogilda Chrysandra vi danno la vittoria; tre round falliti vi fanno cadere. Se avete T, gli sgherri della gilda esitano a colpire un membro legale della gilda.)"
+]
+},
+{
+"togli_segni": [
+"gm1",
+"gm2",
+"gm3",
+"fr1",
+"fr2",
+"fr3",
+"rm"
+]
+},
+{
+"segna": "rm"
+},
+{
+"vai": 10886
+}
+],
+"10886": [
+{
+"scelta": [
+{
+"e": "Attaccate la Capogilda – FOR o AGI, difficoltà 10, +1 dado: «Corpo a Corpo», «Tiro». Servono almeno C successi.",
+"passi": [
+{
+"tiro": {
+"att": [
+"FOR",
+"AGI"
+],
+"diff": 10,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Corpo a Corpo",
+"Tiro"
+]
+}
+],
+"esiti": [
+{
+"min": "C",
+"passi": [
+{
+"vai": 10887
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"vai": 10888
+}
+]
+}
+]
+}
+}
+]
+},
+{
+"e": "Usate le redini del Faderay (853) – CAR, difficoltà 10, +2 dadi con O, +1 dado: «Addestrare Animali». Con 3 successi il Faderay fa una manovra che scaraventa la Capogilda; con 1 non succede nulla; se fallite, 2 Terrore.",
+"passi": [
+{
+"tiro": {
+"att": [
+"CAR"
+],
+"diff": 10,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Addestrare Animali"
+]
+}
+],
+"esiti": [
+{
+"min": 3,
+"passi": [
+{
+"vai": 10887
+}
+]
+},
+{
+"min": 1,
+"passi": [
+{
+"vai": 10886
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"effetto": "terrore",
+"q": 2
+},
+{
+"vai": 10888
+}
+]
+}
+],
+"extra_se_segno": [
+"O",
+2
+]
+}
+}
+]
+},
+{
+"e": "Intimidite il Cavaliere di Raggi (861) – Richiede che sia ancora lì. CAR, difficoltà 10, +2 dadi: «Intimidire». Con 2 successi un colpo alla Capogilda e il Cavaliere sparisce.",
+"passi": [
+{
+"togli_segno": "rm"
+},
+{
+"tiro": {
+"att": [
+"CAR"
+],
+"diff": 10,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Intimidazione"
+]
+}
+],
+"esiti": [
+{
+"min": 2,
+"passi": [
+{
+"vai": 10887
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"effetto": "terrore",
+"q": 2
+},
+{
+"vai": 10888
+}
+]
+}
+]
+}
+}
+],
+"rich": {
+"segno": "rm"
+}
+},
+{
+"e": "Sparate con la balestra della Capogilda (862) – INT, difficoltà 10, +2 dadi: «Ingegneria», +1 dado: «Tiro». Con 2 successi la colpite; se fallite la balestra esplode: 3 danni.",
+"passi": [
+{
+"tiro": {
+"att": [
+"INT"
+],
+"diff": 10,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Ingegneria",
+"Tiro"
+]
+}
+],
+"esiti": [
+{
+"min": 2,
+"passi": [
+{
+"vai": 10887
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"perdi_pf": 3
+},
+{
+"vai": 10888
+}
+]
+}
+]
+}
+}
+]
+}
+]
+}
+],
+"10887": [
+{
+"t": [
+"Un colpo a segno! La Capogilda barcolla."
+]
+},
+{
+"se_segno": [
+"gm2"
+],
+"passi": [
+{
+"vai": 880
+}
+]
+},
+{
+"se_segno": [
+"gm1"
+],
+"passi": [
+{
+"segna": "gm2"
+},
+{
+"vai": 10886
+}
+]
+},
+{
+"segna": "gm1"
+},
+{
+"vai": 10886
+}
+],
+"10888": [
+{
+"t": [
+"Il Faderay vira all’improvviso e un nuovo assalto vi colpisce. Ogni Personaggio subisce 4 danni, ridotti dalla sua FOR."
+]
+},
+{
+"perdi_pf_att": 4,
+"meno": "FOR"
+},
+{
+"se_segno": [
+"fr2"
+],
+"passi": [
+{
+"vai": 882
+}
+]
+},
+{
+"se_segno": [
+"fr1"
+],
+"passi": [
+{
+"segna": "fr2"
+},
+{
+"vai": 10886
+}
+]
+},
+{
+"segna": "fr1"
+},
+{
+"vai": 10886
+}
+],
+"880": [
+{
+"t": [
+"Avete sconfitto il capo della Gilda degli Scavi! Senza il suo padrone, il Faderay atterra nelle terre desolate e, non trovando modo di farlo rialzare in volo, decidete di liberarlo. Non avete ancora vinto. Gli sgherri della gilda vi cercano ancora e c’è ancora l’ultimo ostacolo davanti a voi, reso ancora più temibile dalle ferite subite nello scontro.",
+"Ottenete 1 Oggetto casuale. Ogni Personaggio ottiene 2 Esperienza. Scartate il Foglio 15."
+]
+},
+{
+"dai_oggetto": "Reperto Antico"
+},
+{
+"effetto": "esp",
+"q": 2
+},
+{
+"togli_segni": [
+"gm1",
+"gm2",
+"gm3",
+"fr1",
+"fr2",
+"fr3",
+"rm"
+]
+},
+{
+"vai": 895
+}
+],
+"882": [
+{
+"t": [
+"Il vostro attacco disperato finisce in un fallimento. Feriti e scaraventati giù dalla schiena del Faderay, colpite la dura superficie bianca delle Fadelands e perdete i sensi."
+]
+},
+{
+"vai": 888
+}
+],
+"905": [
+{
+"se_cargo": "Sarcofago",
+"passi": [
+{
+"se_segno": [
+"F"
+],
+"passi": [
+{
+"vai": 908
+}
+]
+}
+]
+},
+{
+"se_segno": [
+"F"
+],
+"passi": [
+{
+"vai": 907
+}
+]
+},
+{
+"vai": 909
+}
+],
+"907": [
+{
+"t": [
+"Il misterioso viaggiatore del Regno Superiore vi ringrazia per il viaggio. Ma poiché non lo avete aiutato a recuperare il secondo sarcofago, le vostre strade si dividono qui, per ora. Quando gli chiedete chi sia davvero, sorride.",
+"«Lo saprete presto», risponde.",
+"Poi se ne va."
+]
+},
+{
+"vai": 909
+}
+],
+"908": [
+{
+"t": [
+"Il misterioso viaggiatore del Regno Superiore vi ringrazia per il viaggio e per averlo aiutato a recuperare il sarcofago. Dice che le vostre strade si dividono qui, per ora. Quando gli chiedete chi sia davvero, sorride.",
+"«Lo saprete presto», risponde. «Sappiate che la vostra mano ha contribuito a plasmare eventi che potrebbero ancora cambiare questo mondo.» Poi se ne va, lasciandovi a chiedervi chi abbiate aiutato esattamente, e a quale scopo.",
+"Togliete il modello Missione dal Carico. Segnate K nel Tracciato della Storia."
+]
+},
+{
+"cargo_togli": "Sarcofago"
+},
+{
+"segna": "K"
+},
+{
+"vai": 909
+}
+],
+"909": [
+{
+"t": [
+"Siete tornati nella vostra patria, Evershade. Ma ora?"
+]
+},
+{
+"scelta": [
+{
+"e": "Portate a termine la missione – Richiede la Corazza Recuperata nel Carico e Z. Vimeron di Halfcairn aspetta ancora il suo carico, ignaro di tutti i guai che avete passato.",
+"passi": [
+{
+"vai": 914
+}
+],
+"rich": {
+"cargo": "Corazza Recuperata",
+"segno": "Z"
+}
+},
+{
+"e": "Tornate da Vimeron a mani vuote – Richiede Z. Probabilmente non sarà contento, ma considerando quello che avete passato potrebbe almeno risparmiarvi qualche moneta.",
+"passi": [
+{
+"vai": 913
+}
+],
+"rich": {
+"segno": "Z"
+}
+},
+{
+"e": "Tenete la corazza – Richiede la Corazza Recuperata nel Carico. Sarebbe un peccato rinunciare a qualcosa ottenuto con tanta fatica.",
+"passi": [
+{
+"vai": 912
+}
+],
+"rich": {
+"cargo": "Corazza Recuperata"
+}
+},
+{
+"e": "Andate in cerca di nuove avventure",
+"passi": [
+{
+"vai": 919
+}
+]
+}
+]
+}
+],
+"912": [
+{
+"t": [
+"La corazza è grande e ingombrante e a Evershade non ci sono molti posti in cui ricaricarla. Viaggiare lontano portando un oggetto così grande non è pratico e vi renderà un bersaglio ovvio per signori di confine e banditi. La domanda è: cosa farne?"
+]
+},
+{
+"scelta": [
+{
+"e": "Cambiate idea e restituitela a Vimeron – Richiede Z. Vimeron di Halfcairn aspetta ancora il suo carico.",
+"passi": [
+{
+"vai": 914
+}
+],
+"rich": {
+"segno": "Z"
+}
+},
+{
+"e": "Vendete la corazza – Molti magnati dell’Anello del Grano pagherebbero bene per averne una nel loro esercito. Ottenete 10 brill.",
+"passi": [
+{
+"brill": 10
+},
+{
+"vai": 919
+}
+]
+},
+{
+"e": "Nascondete la corazza – Chissà, magari un giorno ne farete buon uso. Ottenete l’Impresa Corazza Nascosta.",
+"passi": [
+{
+"impresa": "Corazza Nascosta"
+},
+{
+"vai": 919
+}
+]
+}
+]
+}
+],
+"913": [
+{
+"t": [
+"Viaggiate fino a Halfcairn, decisi almeno a riferire il vostro fallimento. Vimeron è distrutto dalla notizia della perdita della corazza. Ma apprezza comunque il coraggio e lo sforzo necessari per tornare da lui con la notizia. Vi paga comunque una parte della ricompensa. E mentre uscite lo sentite borbottare tra sé:",
+"«Mi dispiace, mio signore. Ho fallito. Ma non temere. Troveremo presto un’altra armatura qui. So che sei sveglio. So che stai venendo qui. E giuro che sarò pronto prima che tu arrivi…»",
+"Ottenete 10 brill."
+]
+},
+{
+"brill": 10
+},
+{
+"vai": 919
+}
+],
+"914": [
+{
+"t": [
+"Viaggiate fino a Halfcairn, decisi a portare a termine la missione. Vimeron è al settimo cielo nel vedervi. Mentre vi dà la ricompensa, mormora in modo incoerente:",
+"«Appena in tempo… Ce l’avete fatta appena in tempo! Ora è sveglio. Si è già alzato dal suo sonno. Sta venendo qui. E ora sarò pronto ad accoglierlo!»",
+"Spostate la Corazza Recuperata dal Carico al vostro spazio. Segnate P nel Tracciato della Storia. Ottenete 10 brill."
+]
+},
+{
+"cargo_togli": "Corazza Recuperata"
+},
+{
+"segna": "P"
+},
+{
+"brill": 10
+},
+{
+"vai": 919
+}
+],
+"915": [
+{
+"t": [
+"Nivril e Caleb hanno deciso di restare in una tranquilla città di frontiera ai margini di Evershade. Lì si sono guadagnati da vivere scortando i viaggiatori che volevano vedere almeno uno scorcio del mondo oltre Luada. Questo ha però riaperto vecchie ferite. A ogni viaggio Nivril sentiva sempre più la mancanza delle luminose distese aperte. E per Caleb quelle traversate erano un ricordo del suo passato che continuava a pesargli.",
+"Ma il tempo guarisce e l’esposizione ripetuta al Sole Spezzato ha smussato il filo tagliente dei ricordi. Alla fine hanno capito che ciò che è accaduto quando le loro strade hanno incrociato la vostra è stato probabilmente un bene.",
+"Ottenete l’Impresa Gratitudine di Caleb."
+]
+},
+{
+"impresa": "Gratitudine di Caleb"
+},
+{
+"vai": 933
+}
+],
+"917": [
+{
+"t": [
+"Caleb e Nivril si sono stabiliti insieme in una tranquilla città di frontiera ai margini di Evershade. Per un po’ il futuro è sembrato luminoso, mentre si guadagnavano da vivere scortando i viaggiatori che volevano vedere almeno uno scorcio del mondo oltre Luada. Purtroppo Caleb non riusciva a sfuggire ai tormentosi ricordi del suo passato. Notte dopo notte si svegliava madido di sudore, ricordando ciò che aveva fatto come Blackhelm. Alla fine rabbia e risentimento crebbero in lui, rivolti a chi gli aveva fatto riscoprire il passato. Infine, una mattina sul sentiero, Nivril si svegliò con la cenere fredda e il giaciglio vuoto di Caleb. Sopra c’era un breve biglietto in cui le chiedeva di non cercarlo.",
+"Non molto dopo, sussurri cominciarono a raccogliersi negli avamposti delle Fadelands. Alcuni viaggiatori sostenevano che Blackhelm fosse tornato, con il suo vessillo di nuovo visibile sulle strade verso Avamposto Pellicano. E la cosa più strana era che Blackhelm avrebbe promesso una ricompensa incredibile per qualsiasi informazione su uno strano gruppo che cercava.",
+"Ottenete l’Impresa Vendetta di Blackhelm."
+]
+},
+{
+"impresa": "Vendetta di Blackhelm"
+},
+{
+"vai": 933
+}
+],
+"919": [
+{
+"t": [
+"E così il vostro viaggio oltre l’ombra di Luada è finito. A ogni passo verso il centro del disco le vaste distese abbaglianti delle Fadelands diventano una stretta striscia luminosa all’orizzonte. Eppure il ricordo della luce ardente e il pallido fantasma del mondo oltre resteranno con voi anche nei luoghi più oscuri di Evershade. Come gli echi delle vostre azioni ad Avamposto Pellicano."
+]
+},
+{
+"se_segno": [
+"U"
+],
+"passi": [
+{
+"vai": 924
+}
+]
+},
+{
+"se_segno": [
+"V"
+],
+"passi": [
+{
+"vai": 924
+}
+]
+},
+{
+"vai": 926
+}
+],
+"921": [
+{
+"t": [
+"Caleb si è stabilito da solo in una tranquilla città di frontiera ai margini di Evershade. Per un po’ il futuro è sembrato luminoso, mentre si guadagnava da vivere scortando i viaggiatori che volevano vedere almeno uno scorcio del mondo oltre Luada. Ma il fatto che Nivril sia rimasta nelle Fadelands era una ferita purulenta che non si è mai rimarginata. Notte dopo notte Caleb si svegliava solo, madido di sudore, ricordando ciò che aveva fatto come Blackhelm, o pensando a cosa avrebbe potuto fare meglio come Caleb.",
+"Alla fine rabbia e risentimento crebbero in lui, rivolti a voi. Infine abbandonò Evershade. Non molto dopo, sussurri cominciarono a raccogliersi negli avamposti delle Fadelands. Alcuni viaggiatori sostenevano che Blackhelm fosse tornato, con il suo vessillo di nuovo visibile sulle strade verso Avamposto Pellicano. E la cosa più strana era che Blackhelm avrebbe promesso una ricompensa incredibile per qualsiasi informazione su uno strano gruppo che cercava.",
+"Ottenete l’Impresa Vendetta di Blackhelm."
+]
+},
+{
+"impresa": "Vendetta di Blackhelm"
+},
+{
+"vai": 933
+}
+],
+"922": [
+{
+"t": [
+"Ci sono voluti decenni perché la gente di Evershade ritagliasse un pezzo delle Fadelands da chiamare suo. Ci sono voluti un lavoro e un sacrificio inimmaginabili: le vite degli esploratori morti nelle terre desolate prima di scoprire l’ombra di Peliago, il lavoro massacrante dei minatori del Filone, la fatica quotidiana dei portatori d’acqua e la fatica dei costruttori che riparavano di continuo ciò che il sole distruggeva. Sono bastate poche ore perché tutto si disfacesse.",
+"Con la maggior parte delle difese dal Sole Spezzato distrutte, Avamposto Pellicano è sprofondato nel caos. Carovane di gente sono fuggite dalla città, mentre altri hanno combattuto per ogni preziosa briciola d’ombra e ogni rara goccia d’acqua.",
+"Le scene orribili che ne seguirono furono ripetute a bassa voce per anni, come promemoria che oltre Luada non può esserci vita.",
+"Se avete le Imprese Salvatore o Portatore di Rovina, scartatele. Ottenete l’Impresa Portatore di Rovina delle Fadelands."
+]
+},
+{
+"impresa": "Portatore di Rovina delle Fadelands"
+},
+{
+"vai": 923
+}
+],
+"923": [
+{
+"se_segno": [
+"T"
+],
+"passi": [
+{
+"se_segno": [
+"W"
+],
+"passi": [
+{
+"vai": 917
+}
+]
+}
+]
+},
+{
+"se_segno": [
+"T"
+],
+"passi": [
+{
+"vai": 915
+}
+]
+},
+{
+"se_segno": [
+"R"
+],
+"passi": [
+{
+"vai": 925
+}
+]
+},
+{
+"vai": 921
+}
+],
+"924": [
+{
+"t": [
+"Ci sono voluti decenni perché la gente di Evershade ritagliasse un pezzo delle Fadelands da chiamare suo. Ci sono voluti anche un lavoro e un sacrificio inimmaginabili: le vite degli esploratori, il lavoro massacrante dei minatori, la fatica dei portatori d’acqua e dei costruttori. Ma non sono loro ad aver raccolto i frutti di questa nuova frontiera. La Gilda degli Scavi ha portato l’ingiustizia da cui molti pionieri erano fuggiti proprio nel cuore delle Fadelands. La sua presa sull’avamposto sembrava impossibile da spezzare.",
+"Eppure sono bastate poche ore perché tutto si disfacesse. Quando l’arma segreta che la gilda voleva assicurarsi è stata rivolta contro di lei, quando i suoi centri di potere sono stati ridotti in macerie, la gente di Avamposto Pellicano ha colto l’occasione.",
+"Presto la gilda è stata espulsa e un’incerta alleanza di persone e fazioni ha formato un consiglio cittadino. Il tempo dirà se questo nuovo ordine reggerà tra le scorte d’acqua in calo e le risorse in esaurimento del Filone. Ma qualunque cosa accada, il vostro ruolo in questo cambiamento non sarà dimenticato.",
+"Se avete le Imprese Salvatore o Portatore di Rovina, scartatele. Ottenete l’Impresa Salvatore delle Fadelands."
+]
+},
+{
+"impresa": "Salvatore delle Fadelands"
+},
+{
+"vai": 923
+}
+],
+"925": [
+{
+"t": [
+"La storia di Caleb e Nivril è finita con la morte e la tragedia: un ricordo doloroso che infesterà i vostri sogni a lungo."
+]
+},
+{
+"vai": 933
+}
+],
+"926": [
+{
+"t": [
+"Ci sono voluti decenni perché la gente di Evershade ritagliasse un pezzo delle Fadelands da chiamare suo. Ci sono voluti anche un lavoro e un sacrificio inimmaginabili. E infine gli sforzi concentrati della Gilda degli Scavi.",
+"Una settimana di caos, seminato da forestieri di Evershade, non è bastata a cambiare molto. Dopo il caos causato dalla corazza scatenata, la Gilda degli Scavi si ricostruisce lentamente, puntando alle nuove ricchezze scoperte alla base della statua di Peliago. E sebbene il trasporto dei Sacchi di Pelle ai depravati ricchi di Evershade si sia fermato per un po’, c’è sempre chi non si tira indietro nemmeno davanti al commercio più depravato, purché porti profitto.",
+"Avamposto Pellicano ha continuato a essere un rifugio per i pionieri e uno dei pochi posti nelle Fadelands dove si poteva avere una preziosa goccia d’acqua o una briciola d’ombra, anche a un prezzo incredibile."
+]
+},
+{
+"vai": 923
+}
+],
+"927": [
+{
+"t": [
+"Nella stanza in penombra Vimeron sposta il peso del corpo massiccio da un piede all’altro, con l’attesa che gli si attorciglia come un serpente nel ventre. Accanto a lui la corazza brilla. È lucidata, oliata e ben carica di luce solare. Le sue rune ardenti gettano ora un caldo bagliore sul pavimento di pietra.",
+"Il Viandante osserva l’armatura, sorpreso. Poi gli sfugge una risatina.",
+"«Quindi questa è l’“arma degna di un dio” che mi avevi promesso?», dice. «L’ho già vista. Era portata da chi ha condiviso la mia strada. Senza di loro mi sarei ancora perso nelle terre desolate e la nostra bella amica qui giacerebbe ancora sepolta. Non immaginavo che lavorassero per te!»",
+"Vimeron annuisce e la donna sorride:",
+"«Il mondo è una serie di cerchi che collegano passato e futuro. Ciò che è successo non è stato un semplice caso. Significa che le forze del destino sono già al lavoro qui. Ed è una buona notizia.» Il Viandante posa la mano sulla superficie della corazza. «Allora non facciamoli aspettare. C’è ancora uno che dobbiamo trovare prima che il nostro gruppo sia completo.»",
+"Ottenete l’Impresa Primi Apostoli."
+]
+},
+{
+"impresa": "Primi Apostoli"
+},
+{
+"vai": 950
+}
+],
+"929": [
+{
+"t": [
+"Nella stanza in penombra Vimeron sposta il peso del corpo da un piede all’altro, con l’ansia che gli si attorciglia come un serpente inquieto nel ventre. Accanto a lui la corazza brilla. È lucidata, oliata e ben carica di luce solare. Le sue rune ardenti gettano un caldo bagliore sul pavimento di pietra.",
+"Vimeron spera che il Viandante dei suoi sogni arrivi presto. Immagina il piacere del dio quando vedrà la corazza. Dopotutto, durante i loro incontri, Vimeron gli ha promesso un’«arma degna di un dio» per iniziare la sua importante missione. E non c’è nulla di più distruttivo in tutta Evershade di questa armatura.",
+"I minuti passano. I corridoi, vuoti di servitori e guardie a quest’ora, si fanno silenziosi. Eppure il Viandante non arriva. L’attesa di Vimeron si trasforma in preoccupazione. Poi si insinua un dubbio rodente.",
+"Guarda la corazza, che aspetta il suo nuovo padrone. I sogni erano una menzogna? Impossibile! I suoi colloqui con il Viandante erano così reali, la gloria di ciò che prometteva così travolgente. No. Qualcosa deve averlo trattenuto. Le Fadelands sono vaste e pericolose. Il Viandante è in ritardo, ma verrà. E fino ad allora la corazza resterà qui: una sentinella silenziosa di un futuro in attesa di nascere."
+]
+},
+{
+"vai": 950
+}
+],
+"933": [
+{
+"se_segno": [
+"K"
+],
+"passi": [
+{
+"se_segno": [
+"P"
+],
+"passi": [
+{
+"vai": 927
+}
+]
+}
+]
+},
+{
+"se_segno": [
+"P"
+],
+"passi": [
+{
+"vai": 929
+}
+]
+},
+{
+"vai": 950
+}
+],
+"950": [
+{
+"t": [
+"Mentre le Fadelands diventano solo una striscia luminosa all’orizzonte, schiacciata tra la terra cupa e l’oscurità del cielo, vi fermate un momento. Per un breve istante desiderate di sentire di nuovo il calore delle rocce arse dal sole, vedere l’azzurro del cielo senza nubi e ammirare le stelle nel cielo notturno. Per un breve istante Luada vi sembra meno un riparo e più una prigione.",
+"Ma poi ricordate la sensazione della pelle che si dissolve sotto il sole. Il groviglio orribile che la luce ha lasciato nella vostra memoria. La gente della frontiera è pronta a uccidersi per cose che a Evershade si danno per scontate.",
+"No, ne avete avuto abbastanza per molto, molto tempo. Mentre guardate indietro verso l’oscurità più profonda del centro del disco, e gli occhi si adattano di nuovo alla penombra, sorridete. QUESTA è casa vostra. Qui il vostro destino sarà scritto per intero.",
+"Eppure, anche se il Sole Spezzato cancella ogni ricordo, il silenzioso oblio delle Fadelands è qualcosa che ricorderete vividamente fino all’ultimo momento.",
+"CONGRATULAZIONI! Avete completato l’avventura Ceneri dei Cieli. Ogni Personaggio ottiene 2 Esperienza, perde tutto il Terrore, i Benefici e le Condizioni, ed è curato al massimo; scartate Talismano Salvavita e Corazza Recuperata. Potete riequipaggiarvi e applicare i Perfezionamenti. Togliete tutti i segni dal Tracciato della Storia. Quando siete pronti, continuate con una qualsiasi avventura Esperto. Grazie per aver giocato!"
+]
+},
+{
+"fine_avventura": 1
+}
 ]
 }

@@ -918,6 +918,11 @@ func _stato() -> void:
 	elif int(s.get("scheda", 0)) == 109:
 		barra.add_child(_chip("Allerta: %d/9" % int(s.get("allerta", 0)), Color("c0604a")))
 		barra.add_child(_chip("Brill: %d" % Motore.brill_totali(), DIVINUM))
+	elif int(s.get("scheda", 0)) == 113:
+		var DNOM := ["S", "-", "-", "1", "2", "3", "4", "5", "6", "7", "8", "9"]
+		barra.add_child(_chip("Inseguimento: %s" % DNOM[clampi(int(s.get("danger", 0)), 0, 11)], Color("c0604a")))
+		barra.add_child(_chip("Sguardo Maligno: %d/6" % int(s.get("evil", 0)), Color("8a4ab0")))
+		barra.add_child(_chip("Trasporto: %d" % int(s.get("transp", 0))))
 	elif int(s.get("scheda", 0)) == 3:
 		barra.add_child(_chip("Tempo: Fine" if int(s.get("giorni", -1)) == 0 else ("Giorni: %d" % int(s["giorni"]) if int(s.get("giorni", -1)) > 0 else "Senza Tempo")))
 		barra.add_child(_chip("Brill: %d" % Motore.brill_totali(), DIVINUM))

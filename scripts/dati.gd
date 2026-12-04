@@ -15,6 +15,7 @@ var ANELLO102 := []
 var NOMI102 := {}
 var LUOGHI104 := {}
 var LUOGHI109 := {}
+var LUOGHI113 := {}
 var ADIACENZE104 := []
 var LUOGHI106 := {}
 var ADIACENZE106 := []
@@ -525,18 +526,18 @@ func _ready() -> void:
 			ADIACENZE102 = j2["adiacenze"]
 			ANELLO102 = j2["anello"]
 			NOMI102 = j2["nomi"]
-	for par in [[104, "aoh_foglio4"], [106, "aoh_foglio6"], [109, "aoh_foglio9"]]:
+	for par in [[104, "aoh_foglio4"], [106, "aoh_foglio6"], [109, "aoh_foglio9"], [113, "aoh_foglio13"]]:
 		var f4 := FileAccess.open("res://data/%s.json" % par[1], FileAccess.READ)
 		if f4:
 			var j4 = JSON.parse_string(f4.get_as_text())
 			if j4 is Dictionary:
-				var dst: Dictionary = LUOGHI104 if par[0] == 104 else (LUOGHI109 if par[0] == 109 else LUOGHI106)
+				var dst: Dictionary = LUOGHI104 if par[0] == 104 else (LUOGHI109 if par[0] == 109 else (LUOGHI113 if par[0] == 113 else LUOGHI106))
 				for k in j4["luoghi"]:
 					var l4: Dictionary = j4["luoghi"][k]
-					dst[k] = {"p": Vector2(float(l4["x"]), float(l4["y"])), "v": int(l4["voce"]), "cerchio": int(l4["cerchio"]) == 1, "s": ""}
+					dst[k] = {"p": Vector2(float(l4["x"]), float(l4["y"])), "v": int(l4["voce"]), "cerchio": int(l4["cerchio"]) == 1, "s": "", "tipo": str(l4.get("tipo", "")), "dop": int(l4.get("dop", 0))}
 				if par[0] == 104:
 					ADIACENZE104 = j4["adiacenze"]
-				else:
+				elif par[0] == 106:
 					ADIACENZE106 = j4["adiacenze"]
 	var fs := FileAccess.open("res://data/segreti.json", FileAccess.READ)
 	if fs:
@@ -559,6 +560,8 @@ func luoghi(scheda: int) -> Dictionary:
 		return LUOGHI106
 	if scheda == 109:
 		return LUOGHI109
+	if scheda == 113:
+		return LUOGHI113
 	if scheda == 14:
 		return LUOGHI14
 	if scheda == 12:

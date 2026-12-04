@@ -231,3 +231,8 @@ Immagini originali dei Fogli 1-3 in `tools/libro/fogli_aoh/` (1_9, 2_10, 3_11; g
 - Voci 651–685: rifugio di Elmonero; Foglio 10 (Officina) SEMPLIFICATO a 3 round di tiri (attacco / ricerca di chiave, appunti, attrezzi), poi riparazione; non è il combattimento tattico con carte.
 - Voci 701–734: fuga con la Corazza. Nuovo stato: Pericolo (Basso/Moderato/Alto/Critico, s["dng"]) e cariche della Corazza (s["cariche"]); passi dng_set/dng_prog/dng_riduci/dng_stress/cariche/carica_o_dng; rich cariche_paga/cariche_max; tiro extra_carica.
 - Foglio 12 (Enigma) SEMPLIFICATO (4 case, sequenza spingi-spingi-tira con tiro Divinum, Tempo Fugace) e voce 735 fatti. Mancano: Foglio 11 (serve immagine; voci 740–809), Atto 6 (810–999, Fogli 13–15).
+
+## Atto 6 (Fadelands) e fine di AoH
+- Fogli 13+14 (viaggio): scheda 113 in data/aoh_foglio13.json + assets/img/scheda113.webp (i due fogli affiancati). Griglia 9x5 (righe A–E); le icone d'ombra (S sole pieno = Ferita, P mezz'ombra = 1 Terrore + 1 PF, M luna = sicuro, X bloccato) e i rombi (Gazewraith due volte) sono lette dall'immagine e vanno verificate; i bordi invalicabili NON sono modellati. Regola «Il tempo passa» in _tempo_passa (motore.gd): ombra, Inseguimento (traccia S..9), Gazewraith, Sguardo Maligno.
+- Foglio 15 (Faderay) SEMPLIFICATO a round (3 colpi alla Capogilda / 3 fallimenti), non tattico.
+- Voci 802–950 fatte, compreso l'epilogo (fine_avventura). Mancano ancora: Foglio 11 (voci 740–809), Foglio 5 tattico (Caposquadra) e le voci 334/346/363/369/375.

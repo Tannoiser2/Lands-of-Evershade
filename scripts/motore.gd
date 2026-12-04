@@ -208,7 +208,7 @@ func _voce(n: int):
 			nota("Questa parte dell'Atto 3 non è ancora disponibile: si torna alle Azioni del Foglio 5.")
 			return -5
 		nota("Voce %d non presente in questo Atto." % n)
-		if int(s.get("scheda", 0)) in [11, 12, 101, 102, 104, 106]:
+		if int(s.get("scheda", 0)) in [11, 12, 101, 102, 104, 106, 109, 113]:
 			return -int(s["scheda"])
 		return null
 	nota("Voce %d" % n)
@@ -219,7 +219,7 @@ func _voce(n: int):
 		return -int(r["foglio"])
 	if r is Dictionary and r.has("fine"):
 		return null
-	if int(s.get("scheda", 0)) in [3, 5, 11, 12, 14, 101, 102, 104, 106]:
+	if int(s.get("scheda", 0)) in [3, 5, 11, 12, 14, 101, 102, 104, 106, 109, 113]:
 		# una voce senza seguito sul Foglio 3: si torna alle Azioni del Foglio
 		buchi.append(n)
 		return -int(s["scheda"])
@@ -310,7 +310,7 @@ func _passo(p: Dictionary):
 	elif p.has("segnalino"):
 		var dove: String = s["gruppo"] if p["segnalino"] == "qui" else p["segnalino"]
 		# sul Foglio 3 uno spazio può avere più segnalini, se la voce non dice «se non ce n'è»
-		if not s["segnalini"].has(dove) or (int(s["scheda"]) == 3 and not p.has("se_zero")):
+		if not s["segnalini"].has(dove) or ((int(s["scheda"]) == 3 or int(s["scheda"]) == 113) and not p.has("se_zero")):
 			s["segnalini"].append(dove)
 			nota("Segnalino in: %s." % dove)
 			aggiornato.emit()
@@ -421,6 +421,12 @@ func _scelta(opzioni: Array):
 			if rq.has("cariche_max") and int(s["cariche"]) > int(rq["cariche_max"]):
 				attiva = false
 				perche = "servono %d cariche o meno" % int(rq["cariche_max"])
+			if rq.has("cargo") and not s.get("cargo", []).has(rq["cargo"]):
+				attiva = false
+				perche = "richiede %s nel Carico" % rq["cargo"]
+			if rq.has("gaze") and str(s.get("pericolo", "")) == "":
+				attiva = false
+				perche = "il Gazewraith non è in gioco"
 			if rq.has("segno") and not s["segni"].has(rq["segno"]):
 				attiva = false
 				perche = "richiede %s nel Tracciato della Storia" % rq["segno"]
@@ -813,7 +819,7 @@ func _muovi_nemico():
 ## ---------- Atto 2: Foglio 3, Tempo, Missioni, Accampamento, Segreti ----------
 
 const DNG_NOMI := ["Basso", "Moderato", "Alto", "Critico"]
-const PASSI2 := ["enigma12", "cura_div", "se_fugace_max", "carica_o_dng", "dng_set", "dng_prog", "dng_riduci", "dng_stress", "cariche", "dng_via", "setup109", "allerta", "se_div_min", "se_dado_div", "terrore_se_zero", "terrore_per_oggetto", "limbo", "limbo_azzera", "sunbleached_via", "tempo_imposta", "tempo", "tempo_via", "se_giorni", "se_senza_tempo", "missione", "missione_via", "se_missione", "se_due",
+const PASSI2 := ["perdi_pf_ultimo", "gruppo_ombra113", "gruppo_non_ombra113", "se_tre_condizioni", "se_segnalini_n", "danger_prog", "setup113", "tempo_passa", "gaze_pone", "gaze_via", "evil_azzera", "trasporto", "cargo_pone", "cargo_togli", "se_cargo", "se_gaze", "gruppo_adiacente113", "se_gaze_lontano", "quest_pone", "enigma12", "cura_div", "se_fugace_max", "carica_o_dng", "dng_set", "dng_prog", "dng_riduci", "dng_stress", "cariche", "dng_via", "setup109", "allerta", "se_div_min", "se_dado_div", "terrore_se_zero", "terrore_per_oggetto", "limbo", "limbo_azzera", "sunbleached_via", "tempo_imposta", "tempo", "tempo_via", "se_giorni", "se_senza_tempo", "missione", "missione_via", "se_missione", "se_due",
 	"segnalini_via", "brill", "oggetto_casuale", "perde", "ottieni_carta", "se_ha", "se_piu", "se_luogo", "divinum", "pericolo_dado", "se_pericolo",
 	"campo", "campo_carte", "scontro_scavatori", "gruppo_ripristina", "se_senza_gruppo", "pericolo_zero", "segreto", "segreti", "se_offerte_meno", "offerta", "tiro_div", "tiro_ciascuno", "ferite_divise", "perdi_pf", "cura_ferita",
 	"ora_imposta", "ora", "se_ora", "pista", "brill_succ", "negozio", "vendi", "paga", "dai_oggetto", "se_segnalini_meno", "effetto_senza", "p_se_ha", "perdi_pf_att", "togli_segno", "tmp", "tmp_succ", "perdi_oggetto", "oggetto_unico", "scarta_scelto", "rapido", "dado_mob", "ferita_tiratore", "cunicolo", "cunicolo_vai", "togli_segni", "terrore_senza", "foglio9", "se_oggetto", "se_senza_oggetto", "brill_perdi", "cunicolo_azzera", "manuale_p", "viaggio11", "se_uno", "vola11", "ter12", "servitori_via", "se_sostegno", "se_dado", "gruppo_adiacente", "servitori_raccogli", "se_servitori_qui", "se_servitori_tot", "candele", "servitori_verso", "servitori_muovi", "servitori_ridistribuisci", "servitori_pone", "servitori_in", "segnalini_via_qui", "segnalini_due_se_zero", "se_senza_pericolo", "se_brill_max", "pericoli_sposta", "pericoli", "pericolo_via_qui", "se_pericolo_foglio", "setup14", "sopr_pool", "sopr_pool_chiedi", "sopr_perdi", "vuoto_qui", "se_vuoto_qui", "bordo_apri", "gruppo_oltre", "collisione14", "crolla14", "se_sopr_tot", "div_piu", "fine_avventura", "impresa", "se_impresa"]
@@ -1025,6 +1031,9 @@ func _passo2(p: Dictionary):
 			await chiedi({"tipo": "leggi", "titolo": "Manuale del Giocatore, P%d" % int(p["p"]),
 				"testo": "Avete l'Oggetto %s: la storia prosegue al paragrafo P%d del Manuale del Giocatore. Quel capitolo non è ancora nel gioco: per ora leggetelo sul Manuale e poi continuate." % [p["p_se_ha"], int(p["p"])],
 				"opzioni": [{"e": "Continua"}]})
+	elif p.has("se_segnalini_n"):
+		if s["segnalini"].count(s["gruppo"]) == int(p["se_segnalini_n"]):
+			return await _passi(p["passi"])
 	elif p.has("se_segnalini_meno"):
 		if s["segnalini"].count(s["gruppo"]) < int(p["se_segnalini_meno"]):
 			if p.has("passi"):
@@ -1190,7 +1199,7 @@ func _passo2(p: Dictionary):
 			g["ferite"] = 0
 			g["traumi"] = 0
 			g["pf"] = g["pfmax"]
-			for o in ["Mappa Vestigiale", "Berretto di Pelliccia Cerimoniale", "Cerchietto alla Moda", "Veste Formale", "Scarpe Eleganti", "Insegne Preziose"]:
+			for o in ["Mappa Vestigiale", "Berretto di Pelliccia Cerimoniale", "Cerchietto alla Moda", "Veste Formale", "Scarpe Eleganti", "Insegne Preziose", "Talismano Salvavita", "Corazza Recuperata"]:
 				g["zaino"].erase(o)
 		s["segni"] = []
 		s["fine_avventura"] = true
@@ -1537,6 +1546,71 @@ func _passo2(p: Dictionary):
 				g["zaino"].append(spec_t["oggetto"])
 				nota("%s prende: %s." % [g["nome"], spec_t["oggetto"]])
 				break
+	elif p.has("setup113"):
+		var c13: Dictionary = p["setup113"]
+		s["scheda"] = 113
+		s["gruppo"] = c13.get("gruppo", "C2")
+		s["pericolo"] = c13.get("gaze", "")
+		s["danger"] = int(c13.get("danger", -1))
+		s["evil"] = 0
+		s["transp"] = 0
+		s["cargo"] = ["Corazza Recuperata"]
+		s["segnalini"] = []
+		s["lasciati"] = {}
+		nota("Fogli 13 e 14: il viaggio verso Evershade. Il Gruppo è in: %s." % s["gruppo"])
+		aggiornato.emit()
+	elif p.has("perdi_pf_ultimo"):
+		for g in vivi():
+			if g["nome"] == s.get("ultimo_tiratore", ""):
+				g["pf"] = max(1, g["pf"] - int(p["perdi_pf_ultimo"]))
+				nota("%s perde %d PF." % [g["nome"], int(p["perdi_pf_ultimo"])])
+		aggiornato.emit()
+	elif p.has("gruppo_ombra113") or p.has("gruppo_non_ombra113"):
+		var vuole_ombra: bool = p.has("gruppo_ombra113")
+		var cand3 := _vicini113(s["gruppo"]).filter(func(x): return (Dati.LUOGHI113[x]["tipo"] == "M") == vuole_ombra)
+		if not cand3.is_empty():
+			var ix := 0
+			if cand3.size() > 1:
+				ix = await chiedi({"tipo": "scelta", "titolo": "Dove vi spostate?", "testo": "Spazi adiacenti %s." % ("con la luna (ombra)" if vuole_ombra else "senza la luna"), "opzioni": cand3.map(func(x): return {"e": x})})
+			s["gruppo"] = cand3[ix]
+			nota("Il Gruppo si sposta in %s." % s["gruppo"])
+			aggiornato.emit()
+	elif p.has("se_tre_condizioni"):
+		for g in vivi():
+			if int(g["ferite"]) + int(g["traumi"]) >= 3:
+				return {"vai": int(p["se_tre_condizioni"])}
+	elif p.has("tempo_passa"):
+		return await _tempo_passa()
+	elif p.has("gaze_pone"):
+		s["pericolo"] = _cella_gaze(p["gaze_pone"])
+		nota("Il Gazewraith è in: %s." % s["pericolo"])
+		aggiornato.emit()
+	elif p.has("gaze_via"):
+		s["pericolo"] = ""
+		aggiornato.emit()
+	elif p.has("danger_prog"):
+		s["danger"] = clampi(int(s.get("danger", 0)) + int(p["danger_prog"]), 0, 11)
+		aggiornato.emit()
+	elif p.has("evil_azzera"):
+		s["evil"] = 0
+		aggiornato.emit()
+	elif p.has("trasporto"):
+		s["transp"] = mini(2, int(s.get("transp", 0)) + int(p["trasporto"]))
+		nota("Trasporto: %d." % int(s["transp"]))
+		aggiornato.emit()
+	elif p.has("cargo_pone"):
+		if not s.get("cargo", []).has(p["cargo_pone"]):
+			s["cargo"].append(p["cargo_pone"])
+		aggiornato.emit()
+	elif p.has("cargo_togli"):
+		s["cargo"].erase(p["cargo_togli"])
+		aggiornato.emit()
+	elif p.has("se_cargo"):
+		if s.get("cargo", []).has(p["se_cargo"]):
+			return await _passi(p["passi"])
+	elif p.has("se_gaze"):
+		if str(s.get("pericolo", "")) != "":
+			return await _passi(p["passi"])
 	elif p.has("setup109"):
 		var c9: Dictionary = p["setup109"] if p["setup109"] is Dictionary else {}
 		s["scheda"] = 109
@@ -1704,6 +1778,10 @@ func _azione_foglio(n: int):
 		return await _azione_foglio104(n)
 	if n == 109:
 		return await _azione_foglio109()
+	if n == 113:
+		return await _azione_foglio113()
+	if n == 113:
+		return await _azione_foglio113()
 	if n == 5:
 		return await _azione_foglio5()
 	if n == 8:
@@ -2982,3 +3060,182 @@ func _enigma12(spec: Dictionary) -> void:
 	s["fugace"] = fugace
 	nota("Enigma risolto con %d segnalini in Tempo Fugace." % fugace)
 	aggiornato.emit()
+
+
+## ---- Fogli 13 e 14: il viaggio nelle Fadelands ----
+func _rc(n: String) -> Vector2i:
+	return Vector2i(int(n.substr(1)), "ABCDE".find(n.substr(0, 1)))
+
+func _nome_rc(c: int, r: int) -> String:
+	return "%s%d" % ["ABCDE"[r], c]
+
+func _vicini113(n: String) -> Array:
+	var v: Vector2i = _rc(n)
+	var out := []
+	for d in [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]:
+		var q: Vector2i = v + d
+		if q.x < 1 or q.x > 9 or q.y < 0 or q.y > 4:
+			continue
+		var nm := _nome_rc(q.x, q.y)
+		if Dati.LUOGHI113.has(nm) and Dati.LUOGHI113[nm]["tipo"] != "X":
+			out.append(nm)
+	return out
+
+func _entro113(da: String, n: int) -> Array:
+	var visti := {da: 0}
+	var coda := [da]
+	while not coda.is_empty():
+		var c: String = coda.pop_front()
+		if int(visti[c]) >= n:
+			continue
+		for v in _vicini113(c):
+			if not visti.has(v):
+				visti[v] = int(visti[c]) + 1
+				coda.append(v)
+	var out := []
+	for k in visti:
+		if k != da:
+			out.append(k)
+	return out
+
+func _cella_gaze(spec) -> String:
+	if spec is String and Dati.LUOGHI113.has(spec):
+		return spec
+	var qui: String = s["gruppo"]
+	if spec is Dictionary and spec.has("raggio"):
+		var cand := _entro113(qui, int(spec["raggio"]))
+		if cand.is_empty():
+			return qui
+		return cand[rng.randi() % cand.size()]
+	if spec is Dictionary and spec.has("sinistra_pericolo"):
+		var dcol: int = maxi(0, int(s.get("danger", 0)) - 2)
+		var cand2 := []
+		for k in Dati.LUOGHI113:
+			if Dati.LUOGHI113[k]["tipo"] != "X" and _rc(k).x < maxi(2, dcol):
+				cand2.append(k)
+		return cand2[rng.randi() % cand2.size()] if not cand2.is_empty() else "D1"
+	return qui
+
+## Regola speciale «Il tempo passa» del Foglio 14.
+func _tempo_passa():
+	if not s["segni"].has("B"):
+		return {"vai": 889}
+	var qui: String = s["gruppo"]
+	var cella: Dictionary = Dati.LUOGHI113.get(qui, {})
+	var tipo: String = cella.get("tipo", "M")
+	for g in vivi():
+		if tipo == "S" and not g["zaino"].has("Corazza Recuperata"):
+			await effetto(g, "ferita", 1)
+		elif tipo == "P":
+			await effetto(g, "terrore", 1)
+			g["pf"] = max(1, g["pf"] - 1)
+	if tipo == "S":
+		nota("Pieno sole: chi non ha la Corazza subisce una Ferita.")
+	elif tipo == "P":
+		nota("Mezz'ombra: 1 Terrore e 1 PF a testa.")
+	var dslot: int = int(s.get("danger", -1))
+	if dslot >= 0:
+		var dcol: int = dslot - 2
+		var pcol: int = _rc(qui).x
+		if dcol >= 1 and pcol == dcol:
+			for g in vivi():
+				await effetto(g, "terrore", 2)
+			nota("Gli inseguitori vi hanno raggiunto: 2 Terrore a testa.")
+		elif dcol >= 1 and pcol == dcol - 1:
+			for g in vivi():
+				await effetto(g, "ferita", 1)
+			nota("Gli inseguitori sono alle porte: una Ferita a testa.")
+		s["danger"] = mini(11, dslot + 1)
+	var gz: String = str(s.get("pericolo", ""))
+	if gz != "":
+		var volte := 2 if int(cella.get("dop", 0)) == 1 else 1
+		for k in volte:
+			var a: Vector2i = _rc(gz)
+			var b: Vector2i = _rc(qui)
+			if a == b:
+				break
+			var migliori := []
+			var d0: int = abs(a.x - b.x) + abs(a.y - b.y)
+			for dd in [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]:
+				var q: Vector2i = a + dd
+				if q.x < 1 or q.x > 9 or q.y < 0 or q.y > 4:
+					continue
+				var nm := _nome_rc(q.x, q.y)
+				if not Dati.LUOGHI113.has(nm) or abs(q.x - b.x) + abs(q.y - b.y) >= d0:
+					continue
+				migliori.append(nm)
+			if migliori.is_empty():
+				break
+			var allineati := migliori.filter(func(x): return _rc(x).x == b.x or _rc(x).y == b.y)
+			var pool: Array = allineati if not allineati.is_empty() else migliori
+			gz = pool[rng.randi() % pool.size()]
+		s["pericolo"] = gz
+		nota("Il Gazewraith si avvicina: ora è in %s." % gz)
+		var a2: Vector2i = _rc(gz)
+		var b2: Vector2i = _rc(qui)
+		if a2 == b2:
+			s["evil"] = int(s.get("evil", 0)) + 2
+		elif a2.x == b2.x or a2.y == b2.y:
+			s["evil"] = int(s.get("evil", 0)) + 1
+		if int(s["evil"]) >= 6:
+			for g in vivi():
+				await effetto(g, "ferita", 1)
+			s["evil"] = 0
+			nota("Lo Sguardo Maligno si completa: una Ferita a testa. La traccia si svuota.")
+		else:
+			nota("Sguardo Maligno: %d di 6." % int(s["evil"]))
+	aggiornato.emit()
+	return {"foglio": 113}
+
+func _azione_foglio113():
+	while true:
+		var qui: String = s["gruppo"]
+		var l: Dictionary = Dati.LUOGHI113.get(qui, {})
+		var cargo: Array = s.get("cargo", [])
+		var ops := [{"e": "Marcia: il Gruppo si muove fino a 2 spazi; poi il tempo passa"}]
+		var cod := ["marcia"]
+		if cargo.size() <= int(s.get("transp", 0)):
+			ops.append({"e": "Marcia forzata: fino a 3 spazi, ogni Personaggio perde 1 PF; poi il tempo passa"})
+			cod.append("forzata")
+		if not cargo.is_empty():
+			ops.append({"e": "Lasciate il carico qui (%s)" % ", ".join(cargo)})
+			cod.append("lascia")
+		if not s.get("lasciati", {}).get(qui, []).is_empty():
+			ops.append({"e": "Raccogliete il carico: %s" % ", ".join(s["lasciati"][qui])})
+			cod.append("raccogli")
+		if int(l.get("v", 0)) > 0:
+			ops.push_front({"e": "Esplora: leggete la voce %d" % int(l["v"])})
+			cod.push_front("esplora")
+		var i := await chiedi({"tipo": "scelta", "titolo": "Verso Evershade", "testo": "Siete in %s. Sguardo Maligno %d/6. Carico: %s. Trasporto: %d." % [qui, int(s.get("evil", 0)), ", ".join(cargo) if not cargo.is_empty() else "nulla", int(s.get("transp", 0))], "opzioni": ops})
+		var a: String = cod[i]
+		if a == "esplora":
+			nota("Azione: Esplora %s." % qui)
+			return int(l["v"])
+		if a == "marcia" or a == "forzata":
+			var n: int = 2 if a == "marcia" else 3
+			var dest := _entro113(qui, n)
+			var op2 := dest.map(func(x): return {"e": "%s%s" % [x, " (voce %d)" % int(Dati.LUOGHI113[x]["v"]) if int(Dati.LUOGHI113[x]["v"]) > 0 else ""]})
+			op2.append({"e": "Restate dove siete"})
+			var j := await chiedi({"tipo": "scelta", "titolo": "Dove andate?", "testo": "Spazi raggiungibili entro %d passi." % n, "opzioni": op2})
+			if j < dest.size():
+				s["gruppo"] = dest[j]
+			if a == "forzata":
+				for g in vivi():
+					g["pf"] = max(1, g["pf"] - 1)
+			aggiornato.emit()
+			var rtp = await _tempo_passa()
+			if rtp is Dictionary and rtp.has("vai"):
+				return int(rtp["vai"])
+			return -113
+		if a == "lascia":
+			var d: Dictionary = s.get("lasciati", {})
+			d[qui] = cargo.duplicate()
+			s["lasciati"] = d
+			s["cargo"] = []
+			nota("Lasciate il carico qui.")
+		elif a == "raccogli":
+			s["cargo"] = s["lasciati"][qui].duplicate()
+			s["lasciati"].erase(qui)
+			nota("Raccogliete il carico.")
+		aggiornato.emit()
+	return null
