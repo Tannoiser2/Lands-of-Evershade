@@ -498,7 +498,7 @@ func _ready() -> void:
 		var ja = JSON.parse_string(fa.get_as_text())
 		if ja is Dictionary:
 			copione_aoh = ja
-	for nome_a in ["aoh2"]:
+	for nome_a in ["aoh2", "aoh3"]:
 		var fx := FileAccess.open("res://data/%s.json" % nome_a, FileAccess.READ)
 		if fx:
 			var jx = JSON.parse_string(fx.get_as_text())

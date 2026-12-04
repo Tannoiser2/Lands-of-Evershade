@@ -1406,6 +1406,26 @@ func _passo2(p: Dictionary):
 	elif p.has("se_oggetto"):
 		if _possiede(p["se_oggetto"]):
 			return {"vai": p["vai"]}
+	elif p.has("limbo"):
+		# Limbo doloroso (voce 526): un segnalino in più sul ritratto
+		s["limbo"] = int(s.get("limbo", 0)) + 1
+		var n_l: int = int(s["limbo"])
+		nota("Segnalini sul ritratto: %d." % n_l)
+		var chi: Dictionary = vivi()[0]
+		if n_l == 2:
+			await effetto(chi, "terrore", 2)
+		elif n_l >= 3:
+			await effetto(chi, "ferita", 1)
+		if n_l >= 4:
+			s["limbo"] = 0
+			return {"vai": p["svegli"]}
+		return {"vai": p["vai"]}
+	elif p.has("sunbleached_via"):
+		for g in vivi():
+			g["sunbleached"] = false
+		nota("Ogni Personaggio scarta la Condizione Sunbleached.")
+	elif p.has("limbo_azzera"):
+		s["limbo"] = 0
 	elif p.has("se_senza_oggetto"):
 		if not _possiede(p["se_senza_oggetto"]):
 			return {"vai": p["vai"]}

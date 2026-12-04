@@ -1,0 +1,1082 @@
+{
+"498": [
+{
+"t": [
+"Dopo aver visto ciò che avete passato, nessuno ha voglia di bere la pozione. Eppure è evidente che avete imparato poco. Guardate la fiala che ne contiene ancora e vi chiedete se valga la pena rischiare di nuovo."
+]
+},
+{
+"scelta": [
+{
+"e": "Chiedete a Caleb di bere la pozione – Ci sono ancora cose che pensate di poter scoprire così.",
+"passi": [
+{
+"segna": "W"
+},
+{
+"vai": 505
+}
+],
+"rich": {
+"senza_segno": "W"
+}
+},
+{
+"e": "Bevete voi la pozione – Dovrete pescare indizi nelle profondità dei vostri ricordi, sperando di trovarne abbastanza per andare avanti.",
+"passi": [
+{
+"segna": "R"
+},
+{
+"vai": 505
+}
+],
+"rich": {
+"senza_segno": "R"
+}
+},
+{
+"e": "Proseguite senza che nessun altro beva la pozione – Avete ancora le informazioni raccolte finora: gli sgherri di Elmonero hanno base da qualche parte nel Filone. Deve bastare.",
+"passi": [
+{
+"vai": 500
+}
+]
+}
+]
+}
+],
+"499": [
+{
+"t": [
+"La trance svanisce piano…",
+"Siete di nuovo nella capanna di Caleb e Nivril, circondati dagli amici, con il corpo dolorante per aver tirato le corde.",
+"«Grazie agli dèi!» dice Nivril. «Stavamo per svegliarvi. Sembravate sul punto di morire…»",
+"Mentre vi liberano dai legacci, raccontate loro tutto ciò che avete scoperto. Scartate il segnalino di Attivazione bianco dal ritratto. Ogni Personaggio con la Condizione «Sunbleached» la scarta."
+]
+},
+{
+"sunbleached_via": 1
+},
+{
+"limbo_azzera": 1
+},
+{
+"se_segno": [
+"U"
+],
+"passi": [
+{
+"vai": 511
+}
+]
+},
+{
+"se_segno": [
+"V"
+],
+"passi": [
+{
+"vai": 511
+}
+]
+},
+{
+"vai": 498
+}
+],
+"500": [
+{
+"t": [
+"Ringraziate Caleb e Nivril per l’aiuto.",
+"«Dovremmo andare presto al Filone», dice Caleb. «Più tempo diamo a questi briganti per organizzarsi e usare il contenuto della vostra cassa, peggio sarà.»",
+"Annuite. Ha ragione, ma c’è un’altra domanda: vi fidate ancora di lui, per portarlo con voi?",
+"«Non pensate nemmeno di lasciarmi qui», dice Caleb, vedendovi esitare. «Erano i miei uomini. Li ho spinti io al male che ora tentano. Devo esserci, per fermarli!»"
+]
+},
+{
+"togli_segno": "R"
+},
+{
+"scelta": [
+{
+"e": "Portate Caleb con voi",
+"passi": [
+{
+"vai": 503
+}
+]
+},
+{
+"e": "Lasciate Caleb indietro",
+"passi": [
+{
+"vai": 508
+}
+]
+}
+]
+}
+],
+"503": [
+{
+"t": [
+"È sollevato dalla vostra decisione.",
+"«Non ve ne pentirete», dice. Insieme preparate le vostre cose, salutate Nivril e partite per il Filone.",
+"All’alba vi mescolate alla folla di minatori diretta al lavoro nell’imponente massa del Filone. Una volta dentro, vi separate con discrezione dal gruppo e vi dirigete verso le sezioni profonde e deserte della miniera dove, secondo le vostre informazioni, si trova il nascondiglio segreto: il luogo in cui gli uomini di Drughan Elmonero hanno portato l’oggetto della vostra cassa."
+]
+},
+{
+"segna": "S"
+},
+{
+"vai": 501
+}
+],
+"508": [
+{
+"t": [
+"Caleb non accetta bene la decisione. Discutete a lungo e, quando capisce che non cambierete idea, vi caccia da casa sua.",
+"Sapendo chi era e che cosa ha fatto, non pensereste mai di scendere con lui nelle profondità mortali del Filone. Senza Caleb, però, ciò che sapete su dove cercare una volta dentro è molto vago…",
+"All’alba vi mescolate alla folla di minatori diretta al lavoro nell’imponente massa del Filone. Una volta dentro, vi separate con discrezione dal gruppo e vi dirigete verso le sezioni profonde e deserte della miniera dove, secondo le vostre informazioni, si trova il nascondiglio segreto: il luogo in cui gli uomini di Drughan Elmonero hanno portato l’oggetto della vostra cassa."
+]
+},
+{
+"vai": 501
+}
+],
+"504": [
+{
+"t": [
+"Caleb beve la pozione. Il suo corpo si tende subito come una corda d’arco. Gli occhi si rovesciano, mostrando solo il bianco. È uno spettacolo cupo.",
+"Nivril si preoccupa e vi chiede di svegliarlo. Ma ricordate le istruzioni di Fayling: chi è in trance non va disturbato il più a lungo possibile…"
+]
+},
+{
+"scelta": [
+{
+"e": "Calmatela – CAR, difficoltà 9, +1 dado: «Fascino», «Diplomazia», «Anziano»",
+"passi": [
+{
+"tiro": {
+"att": [
+"CAR"
+],
+"diff": 9,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Fascino",
+"Diplomazia",
+"Antico"
+]
+}
+],
+"esiti": [
+{
+"min": 2,
+"passi": [
+{
+"vai": 507
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"vai": 510
+}
+]
+}
+]
+}
+}
+]
+},
+{
+"e": "Trattenete anche lei – FOR, difficoltà 9, +1 dado: «Intimidire», «Grande», «Comando»",
+"passi": [
+{
+"tiro": {
+"att": [
+"FOR"
+],
+"diff": 9,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Intimidazione",
+"Grande",
+"Comando"
+]
+}
+],
+"esiti": [
+{
+"min": 2,
+"passi": [
+{
+"vai": 507
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"vai": 510
+}
+]
+}
+]
+}
+}
+]
+}
+]
+}
+],
+"505": [
+{
+"se_segno": [
+"W"
+],
+"passi": [
+{
+"vai": 504
+}
+]
+},
+{
+"t": [
+"Nivril e Caleb ricontrollano i vostri legacci e vi danno l’elisir da bere. Gli avvertimenti di Fayling vi risuonano nelle orecchie: la trance può essere brutale, ma più a lungo la sopportate, più ricordi riprenderete.",
+"Mettete un segnalino di Attivazione bianco su uno dei ritratti. Questo Personaggio beve la pozione. D’ora in poi, finché il Libro delle Storie non dice altrimenti, solo il giocatore che controlla questo Personaggio fa le scelte, e ne subisce le conseguenze."
+]
+},
+{
+"limbo_azzera": 1
+},
+{
+"vai": 521
+}
+],
+"506": [
+{
+"se_segno": [
+"U"
+],
+"passi": [
+{
+"vai": 536
+}
+]
+},
+{
+"t": [
+"Seguendo i fili tenui dei ricordi, arrivate all’inizio di questa sfortunata avventura. Vi vedete…"
+]
+},
+{
+"scelta": [
+{
+"e": "Mentre conducete trattative delicate con un barone predone delle Terre di Confine – Dovete recitare la parte di un mercenario esperto, bilanciando complimenti astuti e un pizzico di minaccia perché non vi calpesti.",
+"passi": [
+{
+"vai": 516
+}
+]
+},
+{
+"e": "Mentre curate i preparativi di un grande viaggio nelle Fadelands – Ogni parte dei preparativi è sulle vostre spalle: pozioni e balsami per sopravvivere alla distesa, animali da soma, carri da ispezionare, vecchi registri di viaggio, mance a vari funzionari.",
+"passi": [
+{
+"vai": 519
+}
+]
+},
+{
+"e": "Mentre esplorate da soli la discesa migliore da Evershade alle Fadelands – Richiede un lungo, faticoso viaggio solitario in cui sfidare gli elementi, sopportare disagi e tenere gli occhi aperti sui pericoli della frontiera.",
+"passi": [
+{
+"vai": 522
+}
+]
+},
+{
+"e": "Mentre cercate disperatamente di svegliarvi – Le visioni vi hanno provato. È ora di tornare al mondo reale!",
+"passi": [
+{
+"vai": 499
+}
+]
+}
+]
+}
+],
+"507": [
+{
+"t": [
+"Le convulsioni di Caleb peggiorano. Il suo corpo si surriscalda e geme di dolore. Cominciate a chiedervi se non si sia andati troppo oltre…"
+]
+},
+{
+"scelta": [
+{
+"e": "Cercate di raffreddarlo e alleviare il dolore – INT, difficoltà 8, +1 dado: «Alchimia», «Arcano», «Medicina», «Natura»",
+"passi": [
+{
+"tiro": {
+"att": [
+"INT"
+],
+"diff": 8,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Alchimia",
+"Arcano",
+"Medicina",
+"Natura"
+]
+}
+],
+"esiti": [
+{
+"min": "C",
+"passi": [
+{
+"vai": 509
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"vai": 510
+}
+]
+}
+]
+}
+}
+]
+},
+{
+"e": "Svegliatelo",
+"passi": [
+{
+"vai": 510
+}
+]
+}
+]
+}
+],
+"509": [
+{
+"t": [
+"Inaspettatamente i legacci di Caleb si spezzano. Si libera e comincia a dimenarsi per la stanza, scalciando alla cieca, combattendo nemici invisibili e gridando ordini con una voce non sua, con un ghigno sadico. Eppure i suoi occhi restano vuoti: non ha interrotto la trance."
+]
+},
+{
+"segna": "U"
+},
+{
+"scelta": [
+{
+"e": "State fuori dalla sua strada e spostate gli oggetti perché non si faccia male – AGI, difficoltà 9, +1 dado: «Addestrare Animali», «Atletica», «Gioco di Mano»",
+"passi": [
+{
+"tiro": {
+"att": [
+"AGI"
+],
+"diff": 9,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Addestrare Animali",
+"Atletica",
+"Destrezza di Mano"
+]
+}
+],
+"esiti": [
+{
+"min": "C",
+"passi": [
+{
+"vai": 513
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"vai": 510
+}
+]
+}
+]
+}
+}
+]
+},
+{
+"e": "Svegliatelo",
+"passi": [
+{
+"vai": 510
+}
+]
+}
+]
+}
+],
+"510": [
+{
+"t": [
+"La trance svanisce piano…"
+]
+},
+{
+"se_segno": [
+"U"
+],
+"passi": [
+{
+"se_segno": [
+"V"
+],
+"passi": [
+{
+"vai": 515
+}
+]
+}
+]
+},
+{
+"se_segno": [
+"U"
+],
+"passi": [
+{
+"vai": 520
+}
+]
+},
+{
+"se_segno": [
+"V"
+],
+"passi": [
+{
+"vai": 520
+}
+]
+},
+{
+"vai": 525
+}
+],
+"511": [
+{
+"t": [
+"Avete scoperto altri indizi sulla vostra missione segreta e sulla posizione del nascondiglio di Drughan. E considerato quello che avete passato, non ha senso far correre agli altri lo stesso rischio e la stessa agonia.",
+"Gettate via il resto della pozione. Ogni Personaggio ottiene 1 Esperienza."
+]
+},
+{
+"effetto": "esp",
+"q": 1
+},
+{
+"vai": 500
+}
+],
+"512": [
+{
+"se_chiave": [
+"Corpo a Corpo",
+"Arte della Guerra"
+],
+"passi": [
+{
+"t": [
+"Di lotta e di combattimento sapete molto. La visione è vivida, reale. Ci giocate per un po’, poi decidete che è ora di andare avanti. Ci sono molti altri frammenti interessanti di memoria da esplorare."
+]
+},
+{
+"vai": 506
+}
+]
+},
+{
+"t": [
+"Di combattimento sapete poco. Mentre provate ad aggiungere dettagli, la visione diventa subito sfocata e goffa."
+]
+},
+{
+"vai": 526
+}
+],
+"513": [
+{
+"t": [
+"Poi Caleb crolla in ginocchio al centro della stanza, alternando singhiozzi e parole in una voce completamente straniera. Chi è diventato? Nivril non regge e corre ad abbracciarlo.",
+"Caleb alza gli occhi verso di lei: hanno uno strano sguardo alieno. Poi estrae un pugnale dalla cintura e si getta su di lei."
+]
+},
+{
+"segna": "V"
+},
+{
+"tiro": {
+"att": [
+"AGI"
+],
+"diff": 10,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Corpo a Corpo",
+"Grande",
+"Magia di Supporto",
+"Vigilanza"
+]
+}
+],
+"esiti": [
+{
+"min": 2,
+"passi": [
+{
+"vai": 514
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"vai": 517
+}
+]
+}
+]
+}
+}
+],
+"514": [
+{
+"t": [
+"Per fortuna reagite in tempo e parate il colpo. Pochi istanti dopo lo sguardo di Caleb torna normale.",
+"Le gambe di Caleb cedono e vi precipitate a sostenerlo."
+]
+},
+{
+"vai": 510
+}
+],
+"515": [
+{
+"t": [
+"Un successo pieno!",
+"Caleb vomita, ma presto si riprende. Sono riemersi ricordi che non avrebbe mai voluto vedere, ma ne è valsa la pena: ora ricorda tutto. Riprendendo fiato, racconta con voce rotta ciò che ha rivisto.",
+"Sembra che il vostro gruppo trasportasse un carico di valore incredibile: un’intera Armatura di Brillanza! La Gilda degli Scavi lo aveva saputo grazie alla sua rete di spie e aveva assoldato Drughan per catturarla.",
+"Con l’armatura la gilda voleva aprire un caveau nascosto nei corridoi inesplorati sotto il piedistallo di Peliago, sperando di trovare nuovi depositi di brillanza che sostituissero il Filone esaurito e assicurassero il futuro dell’Avamposto del Pellicano.",
+"Ma Drughan aveva un piano suo. Non intendeva consegnare l’armatura: voleva nasconderla nella sua base nei profondi tunnel del Filone, attivarla e imparare a usarla lui stesso, poi aprire il caveau al posto della gilda.",
+"Poiché gli uomini di Elmonero hanno ottenuto l’armatura senza consegnarla alla gilda, stanno portando avanti il suo piano. Inoltre l’armatura probabilmente non è ancora del tutto operativa: altrimenti l’avrebbero già usata.",
+"Caleb ricorda l’area del Filone dove si trovava l’ingresso nascosto del rifugio: aveva accesso alla luce diretta del sole e l’ingresso era celato in una larga crepa nel pavimento. Dovete raggiungere quel posto in fretta: non vorrete certo affrontare un’armatura pienamente operativa."
+]
+},
+{
+"vai": 500
+}
+],
+"516": [
+{
+"se_chiave": [
+"Fascino",
+"Inganno",
+"Diplomazia",
+"Intimidazione",
+"Indagine",
+"Comando",
+"Intrattenitore"
+],
+"passi": [
+{
+"t": [
+"Le trattative con l’uomo chiamato Vimeron di Halfcairn sono davvero dure e vi costringono a tirare fuori molti trucchi e a recitare ruoli diversi. Ma finiscono con un successo. Chiudete un accordo: ricchezze incredibili per un compito incredibilmente pericoloso, guidare una spedizione degli uomini di Vimeron alla città dwergen nascosta fuori da Evershade, specializzata nella forgiatura della brillanza. Là dovete ritirare un’arma segreta e potente e portarla a Halfcairn.",
+"Vimeron vi avverte che il compito può essere pericoloso. Ha saputo che la potente Gilda degli Scavi della Distesa del Relitto Solare ha una spia tra i fabbri e potrebbe conoscere l’oggetto…"
+]
+},
+{
+"segna": "Z"
+},
+{
+"vai": 534
+}
+]
+},
+{
+"t": [
+"Provate a immaginare di affrontare questo barone predone in una trattativa all’ultimo sangue, ma avete poca esperienza reale di cose simili. La visione diventa subito goffa e surreale."
+]
+},
+{
+"vai": 526
+}
+],
+"517": [
+{
+"t": [
+"Non reagite in tempo! Caleb, o meglio Drughan Elmonero, affonda il coltello nel petto di Nivril. I suoi occhi si spalancano e una lacrima le scivola sulla guancia. Poi crolla senza vita. Pochi istanti dopo il volto di Drughan torna quello di Caleb. Vede la strage, fissa le mani insanguinate ed emette un lamento disperato e gutturale. Cercate di fermarlo, ma è sostenuto da una forza formidabile e inumana. Si pianta il pugnale nel collo e resta immobile.",
+"Non solo non avete ottenuto informazioni nuove, ma avete contribuito alla morte di due giovani. Con disgusto versate il resto della pozione.",
+"La storia di Caleb e Nivril finisce qui e vi lascia una sola disperata opzione: addentrarvi nelle vaste profondità del Filone, sperando contro ogni speranza di trovare il rifugio di Drughan senza indizi. All’alba vi mescolate alla folla di minatori diretta al lavoro. Una volta dentro, vi separate con discrezione dal gruppo e vi dirigete verso le sezioni profonde e deserte della miniera dove, secondo le vostre informazioni, si trova il nascondiglio segreto."
+]
+},
+{
+"segna": "R"
+},
+{
+"vai": 501
+}
+],
+"518": [
+{
+"se_chiave": [
+"Tiro",
+"Natura",
+"Sotterfugio"
+],
+"passi": [
+{
+"t": [
+"Di tracce, natura selvaggia e caccia sapete molto. La visione è vivida, reale. Ci giocate per un po’, poi decidete che è ora di andare avanti. Ci sono molti altri frammenti interessanti di memoria da esplorare…"
+]
+},
+{
+"vai": 506
+}
+]
+},
+{
+"t": [
+"Di caccia nelle terre selvagge sapete pochissimo. Mentre provate ad aggiungere dettagli, la visione diventa subito sfocata e goffa."
+]
+},
+{
+"vai": 526
+}
+],
+"519": [
+{
+"se_chiave": [
+"Alchimia",
+"Addestrare Animali",
+"Arte",
+"Ingegneria",
+"Sapere",
+"Medicina",
+"Destrezza di Mano"
+],
+"passi": [
+{
+"t": [
+"Passo dopo passo completate tutti i preparativi: procurate scorte e medicine, costruite alcuni attrezzi specializzati, accudite gli animali da soma, preparate la logistica e corrompete i funzionari per i permessi giusti. Presto la spedizione è pronta: dovete guidare gli uomini di un nobile di nome Vimeron, di Halfcairn, alla città di forgia dwergen fuori da Evershade specializzata nella brillanza. Là dovete ritirare un’arma segreta e potente e portarla a Halfcairn. Vimeron vi avverte prima della partenza che potreste trovare un’opposizione inattesa. Ha saputo da poco che la potente Gilda degli Scavi della Distesa del Relitto Solare ha una spia tra i fabbri e potrebbe conoscere l’oggetto…"
+]
+},
+{
+"segna": "Z"
+},
+{
+"vai": 534
+}
+]
+},
+{
+"t": [
+"Provate a immaginare di fare preparativi così completi per una spedizione simile, ma sembrate avere pochissima esperienza in materia. La visione diventa subito goffa e surreale."
+]
+},
+{
+"vai": 526
+}
+],
+"520": [
+{
+"t": [
+"Caleb, ancora malfermo e vomitante, dice che ha rivissuto cose che avrebbe voluto non vedere mai. Ma sembra valerne la pena, perché ora sa quasi tutto. Ansimando, racconta ciò che ha ricordato:",
+"Il vostro gruppo trasportava qualcosa di incredibilmente prezioso e pericoloso. Drughan Elmonero era stato assoldato per prenderlo per conto della gilda, ma in segreto lo voleva per sé. Poiché gli uomini di Elmonero hanno catturato l’oggetto senza consegnarlo alla gilda, stanno portando avanti il suo piano.",
+"Caleb ricorda vagamente l’ingresso nascosto del rifugio di Drughan, da qualche parte nel profondo del Filone, dove di giorno arriva qualche raggio di sole.",
+"Non resta che andare là e cercare."
+]
+},
+{
+"vai": 500
+}
+],
+"521": [
+{
+"t": [
+"Vi tuffate in uno strano sogno lucido. Frammenti sfocati del vostro passato vi vorticano attorno: se vi concentrate su uno, siete lì, e tutto è vivido e vivo. In questo sogno potete fare scelte e muovere il corpo.",
+"Presto capite che certe azioni vi tirano più a fondo nella visione, mentre altre provocano dolore e vi strappano via. Quali strane regole la governano?",
+"Il primo a emergere è un ricordo della prima infanzia. Vi vedete assorbiti da qualcosa di affascinante. Ma tutto attorno resta confuso e sfocato. Provate a immaginare di…"
+]
+},
+{
+"scelta": [
+{
+"e": "Lottare e fare a botte con altri ragazzini",
+"passi": [
+{
+"vai": 512
+}
+]
+},
+{
+"e": "Attraversare in silenzio la natura selvaggia, con gli occhi sulle tracce a terra",
+"passi": [
+{
+"vai": 518
+}
+]
+},
+{
+"e": "Deliziare gli amici con i vostri astuti giochi di monete in una taverna malfamata",
+"passi": [
+{
+"vai": 524
+}
+]
+},
+{
+"e": "Studiare uno strano libro in uno studio illuminato dalle candele",
+"passi": [
+{
+"vai": 528
+}
+]
+}
+]
+}
+],
+"522": [
+{
+"se_chiave": [
+"Arcano",
+"Atletica",
+"Orientamento",
+"Tempra",
+"Furtività",
+"Sopravvivenza",
+"Vigilanza"
+],
+"passi": [
+{
+"t": [
+"Non è facile trovare un buon percorso per carri e animali da soma da Evershade alle Fadelands. Dopo anni di erosione le distese bianche stanno ora al di sotto delle terre protette da Luada, dietro una linea di creste bruciate dal sole e di pendii resi di vetro scivoloso dal Sole Infranto. Eppure ci riuscite. Ma è solo il primo passo del vostro compito. Ora dovete guidare una spedizione da Halfcairn, nelle Terre di Confine, alla città di forgia dwergen fuori da Evershade specializzata nella brillanza. Là dovete ritirare un’arma segreta e potente e portarla a Halfcairn. Come se non bastasse, l’uomo che vi ha assoldato, un barone predone di nome Vimeron, avverte che potreste incontrare un’opposizione inattesa. Ha saputo da poco che la potente Gilda degli Scavi della Distesa del Relitto Solare ha una spia tra i fabbri e potrebbe conoscere l’oggetto…"
+]
+},
+{
+"se_segno": [
+"Z"
+],
+"passi": [
+{
+"effetto": "fato",
+"q": 1
+}
+]
+},
+{
+"se_segno": [
+"Z"
+],
+"passi": [
+{
+"vai": 534
+}
+]
+},
+{
+"segna": "Z"
+},
+{
+"vai": 534
+}
+]
+},
+{
+"t": [
+"Provate a immaginare di sfidare da soli il bordo di Evershade, esplorando il terreno, ma non è davvero qualcosa per voi. La visione diventa subito goffa e surreale."
+]
+},
+{
+"vai": 526
+}
+],
+"524": [
+{
+"se_chiave": [
+"Sotterfugio",
+"Magia di Supporto",
+"Furto"
+],
+"non": 1,
+"passi": [
+{
+"t": [
+"Non avete esperienza in trucchi da furfante. Mentre provate ad aggiungere dettagli, la visione diventa subito sfocata e goffa."
+]
+},
+{
+"vai": 526
+}
+]
+},
+{
+"t": [
+"Di inganni ne sapete molto. La visione è vivida, reale. Ci giocate per un po’, poi decidete che è ora di andare avanti. Ci sono molti altri ricordi semisbiaditi nella vostra testa.",
+"Scegliete qualcosa di più vicino al momento presente."
+]
+},
+{
+"vai": 506
+}
+],
+"525": [
+{
+"t": [
+"Caleb si sveglia dalla trance e vomita subito. Ci mette molto a riprendersi. Quando ci riesce, ammette di aver recuperato solo pochi ricordi, soprattutto cose che avrebbe preferito lasciare dimenticate.",
+"Sa solo che il vostro gruppo trasportava qualcosa di incredibilmente prezioso e pericoloso. Drughan era stato assoldato per catturarlo per conto della gilda.",
+"Caleb ricorda vagamente un rifugio nel profondo del Filone, dove avevano in programma di nascondere l’oggetto una volta preso. Purtroppo ha pochissime informazioni per aiutarvi a individuarlo con precisione."
+]
+},
+{
+"vai": 500
+}
+],
+"526": [
+{
+"t": [
+"Cadete in un doloroso limbo. Mettete un segnalino sul vostro ritratto. Contate tutti i segnalini sul ritratto:",
+"1 – Vai al 506. 2 – Il viaggio comincia a farsi sentire: 2 Terrore. 3 – Nel mondo reale il vostro corpo si contorce e spinge contro i legacci, facendovi male: 1 Ferita. 4 – Avete convulsioni. Il dolore diventa così forte che entra nelle visioni: vi svegliate! 1 Ferita, poi al 499."
+]
+},
+{
+"limbo": 1,
+"vai": 506,
+"svegli": 499
+}
+],
+"528": [
+{
+"se_chiave": [
+"Magia da Battaglia",
+"Erudizione",
+"Magia di Supporto"
+],
+"passi": [
+{
+"t": [
+"Avete passato molto tempo a studiare in biblioteche ammuffite. La visione è vivida, reale. Ci giocate per un po’, poi decidete che è ora di andare avanti. Ci sono molti altri ricordi semisbiaditi nella vostra testa.",
+"Scegliete qualcosa di più vicino al momento presente."
+]
+},
+{
+"vai": 506
+}
+]
+},
+{
+"t": [
+"Libri? Non li avete quasi mai toccati. Mentre provate ad aggiungere dettagli, la visione diventa subito sfocata e goffa."
+]
+},
+{
+"vai": 526
+}
+],
+"529": [
+{
+"se_chiave": [
+"Addestrare Animali",
+"Arte",
+"Fascino",
+"Diplomazia",
+"Comando",
+"Orientamento",
+"Intrattenitore"
+],
+"passi": [
+{
+"t": [
+"Minacciati dall’attacco imminente, spingete senza sosta la testa della colonna, usando tutto ciò che avete per motivare uomini e animali e tenere i carri in movimento. Purtroppo non basta. All’improvviso un corno d’allarme risuona in lontananza. Gli uomini di Drughan attaccano!"
+]
+},
+{
+"vai": 540
+}
+]
+},
+{
+"t": [
+"Vi immaginate di spingere persone e animali in ogni modo, cercando di sfuggire agli uomini di Drughan. Ma sapete poco di come far fare un passo in più a viaggiatori stanchi o di cambiare ruote rotte. La visione diventa subito goffa e surreale."
+]
+},
+{
+"vai": 526
+}
+],
+"534": [
+{
+"t": [
+"Emerge un altro ricordo! Ora state bevendo birra amara con un caposquadra dwergen, con i fuochi della forgia che vi scaldano la schiena, guardando la distesa bianca oltre il profondo canyon che ha dato riparo alla sua città.",
+"«Abbiamo preso il topo di cui ci avete parlato», dice il dwerg. «Un giovane sciocco, appena un centinaio d’anni. Usava gufi messaggeri per riferire sui nostri progressi a un certo Drughan Elmonero. Questo Drughan sembra assolutamente certo che catturerà il vostro carico. Secondo i messaggi ha già un’intera officina pronta, in attesa del pezzo che abbiamo fatto per voi. Il suo rifugio si trova da qualche parte in fondo al Filone, ma con accesso alla luce diretta del sole.»",
+"«Che ne sarà del ragazzo?» Provate a cambiare discorso. «Alimenterà i fuochi, pezzo per pezzo. Le sue urla risuoneranno nei tubi per molte ore, mentre la sua anima si dissolve nella grande forgia. Ma non vi riguarda. Dovrebbe riguardarvi il fatto che gli uomini di Elmonero verranno a prendervi. E a prendere questo.»",
+"Il caposquadra indica la cassa ornata che viene caricata su uno dei vostri carri. Poi continua:",
+"«Naturalmente sapevamo che qualcuno poteva interessarsi a un oggetto di questo valore. Per questo abbiamo incorporato… alcune protezioni. Attivare l’oggetto per la prima volta richiederà passaggi aggiuntivi che abbiamo inviato con un piccione viaggiatore al vostro committente. Posso mostrarvi anch’io la procedura, ma non posso darvene copia scritta, nel caso foste catturati.»",
+"Annuite, guardando la pianura bianca apparentemente infinita davanti a voi. Drughan o no, là fuori sarete un ago in un pagliaio. Gli uomini di Drughan dovrebbero volare come uccelli per trovarvi. Il ricordo si dissolve."
+]
+},
+{
+"segna": "U"
+},
+{
+"vai": 536
+}
+],
+"536": [
+{
+"t": [
+"Il debole filo dei ricordi vi porta all’inizio di una feroce battaglia nel mezzo delle Fadelands. Nel momento in cui i briganti vestiti di nero attaccano la vostra carovana, voi state…"
+]
+},
+{
+"scelta": [
+{
+"e": "Interrogando un esploratore ferito del nemico – L’avete sorpreso a gironzolare nel vostro accampamento ieri sera. Da allora avete provato di tutto, dai sieri della verità alle sonde magiche al buon vecchio interrogatorio, per scoprire forze e piani del nemico.",
+"passi": [
+{
+"vai": 502
+}
+]
+},
+{
+"e": "Incalzando la testa della spedizione – Da quando ieri sera è stato catturato un esploratore nemico, avete deciso di raddoppiare il passo. Ora cercate di tenere il ritmo, motivando uomini e animali, riparando in fretta i guasti e trovando le strade più brevi.",
+"passi": [
+{
+"vai": 529
+}
+]
+},
+{
+"e": "Cercando di preparare una postazione di tiro nascosta per uccidere il loro Faderay addestrato – Quella maledetta bestia con il cavaliere continua a darvi la caccia, probabilmente segnalando la vostra posizione ai nemici. Il piano è lasciare la spedizione per un po’, scalare una delle guglie bianche scivolose e mortali e costruire in cima una postazione celata, poi aspettare non visti finché non arriva a tiro.",
+"passi": [
+{
+"vai": 538
+}
+]
+},
+{
+"e": "Cercando di svegliarvi – Queste visioni vi hanno provato. È ora di tornare al mondo reale!",
+"passi": [
+{
+"vai": 499
+}
+]
+}
+]
+}
+],
+"538": [
+{
+"se_chiave": [
+"Atletica",
+"Inganno",
+"Ingegneria",
+"Tempra",
+"Furtività",
+"Sopravvivenza",
+"Vigilanza"
+],
+"passi": [
+{
+"t": [
+"Scalate con abilità la roccia quasi verticale e scivolosa, con attrezzi e materiali al seguito. Sulla stretta sommità costruite un riparo perfettamente nascosto e aspettate l’imboscata. Purtroppo arrivate troppo tardi. Un corno d’allarme risuona in basso. Gli uomini di Drughan stanno già attaccando il vostro gruppo!"
+]
+},
+{
+"vai": 540
+}
+]
+},
+{
+"t": [
+"Provate a immaginarvi mentre scalate la roccia quasi verticale e scivolosa con attrezzi e materiali, e costruite un riparo nascosto sulla stretta cima della colonna di pietra. Purtroppo è ben oltre le vostre capacità. La visione diventa subito goffa e surreale."
+]
+},
+{
+"vai": 526
+}
+],
+"502": [
+{
+"se_chiave": [
+"Alchimia",
+"Arcano",
+"Intimidazione",
+"Indagine",
+"Sapere",
+"Medicina",
+"Destrezza di Mano"
+],
+"passi": [
+{
+"t": [
+"L’esploratore di Drughan vi ride in faccia, nonostante tutto ciò che provate. Esasperati, gli chiedete perché mostri tanta lealtà a un bandito sanguinario. Ride e vi racconta alcune storie su Drughan che vi fanno accapponare la pelle. Proprio mentre sta per finire, un corno d’allarme risuona in lontananza. Gli uomini di Drughan attaccano!"
+]
+},
+{
+"vai": 540
+}
+]
+},
+{
+"t": [
+"Provate a immaginare vari trucchi fisici e magici per estorcergli le informazioni, ma non avete mai interrogato una persona così. La visione diventa subito goffa e surreale."
+]
+},
+{
+"vai": 526
+}
+],
+"540": [
+{
+"t": [
+"Un nuovo ricordo scorre, pieno di urla e spade che lampeggiano. Lo afferrate e all’improvviso siete trasportati nel mezzo di una battaglia perduta.",
+"Siete sulla superficie bianca delle Fadelands, poco prima dell’alba. Gli uomini con il simbolo di un elmo nero dipinto sugli scudi attaccano da tre direzioni, e dall’alto, perché uno di loro passa sopra di voi su un Faderay addestrato. I vostri alleati cadono uno a uno. E anche se riuscite a sparare con una balestra montata sul carro e ad abbattere il Faderay, non potete cambiare le sorti.",
+"Presto giacete ferito sulla superficie stranamente liscia e bianca della distesa. Sentite i nemici forzare il lucchetto del carro che scortavate. Un uomo imponente con un elmo nero guarda dentro: «Bene. Prendetelo e andate», ordina ai guerrieri. «Portatelo al Filone, all’officina. Attenti quando lo calate nella voragine. E fate in modo che la gilda non sappia nulla. Non fermatevi e state attenti: il sole sarà presto alto. Noi ripuliamo qui e vi raggiungiamo.»",
+"Mentre state per perdere i sensi, un guerriero con un mantello intessuto di brillanza, uno dei protettori del carro, balza fuori da dietro la cassa e attacca l’uomo con l’elmo nero. Colpisce l’avversario sorpreso, gettandolo da cavallo. L’elmo, con il sottogola rotto, rotola verso una crepa nel terreno. Fissate il volto scoperto del nemico. Il volto di Caleb. La visione cambia."
+]
+},
+{
+"segna": "V"
+},
+{
+"vai": 499
+}
+]
+}
