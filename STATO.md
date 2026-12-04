@@ -164,5 +164,6 @@ La campagna prosegue dalla fine dell'Atto 1 (voce 85: «Continuate» o «Fermate
 
 ## Carte in italiano
 - `tools/carte_it.py` + `tools/carte_specs.py`: cancellano il testo inglese dalle carte originali, mantengono le icone e compongono il testo italiano (Cinzel Bold / Cardo). Originali inglesi in `tools/libro/carte_en/`.
-- Fatte: tutte le carte di combattimento, luoghi, nemici, ambiente e le ItW_* estratte (A, C, E). `carte_it2.py` usa bande di testo rilevate o `bas` manuali. Restano: carte ItW non ancora estratte e il tavolo 3D (Divinum Blast e cartiglio Objective).
+- Fatte: tutte le carte di combattimento, luoghi, nemici, ambiente e le ItW_* estratte (A, C, E). `carte_it2.py` usa bande di testo rilevate o `bas` manuali. Restano: carte ItW non ancora estratte.
+- Mappe del tavolo (`scheda1`–`scheda15`) tradotte con `tools/mappe_it.py` + `tools/mappe_specs.py` (maschere, testi, sprite delle icone; originali in `tools/libro/mappe_en/`). Uso: `python3 tools/mappe_it.py scheda5`, poi reimport. Non tradotte: le linguette ruotate «Azione Offensiva/di Supporto» sulle carte incorporate (schede 6, 7, 13, 15).
 - Uso: `PYTHONPATH=tools python3 tools/carte_it.py B00 B01 …` poi `godot --headless --path . --import`.

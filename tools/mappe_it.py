@@ -74,7 +74,7 @@ def fai(spec):
                     for i, pz in enumerate(tk.split("*")):
                         if not pz: continue
                         f_ = fnt("CardoItalic" if i % 2 else font, sz)
-                        dd.text((xx + 1, yy + 1), pz, font=f_, fill=(10, 8, 12), anchor="ls")
+                        if l.get("ombra", True): dd.text((xx + 1, yy + 1), pz, font=f_, fill=(10, 8, 12), anchor="ls")
                         dd.text((xx, yy), pz, font=f_, fill=l.get("col", CR), anchor="ls"); xx += dd.textlength(pz, font=f_)
             continue
         t = l["t"]; sz = R(l.get("s", 14))
