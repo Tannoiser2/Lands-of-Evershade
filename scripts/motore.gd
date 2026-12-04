@@ -581,6 +581,10 @@ func _soglia(m) -> int:
 func _mod(g: Dictionary, bonus: Array) -> int:
 	var n := 0
 	for b in bonus:
+		if b.has("segno"):
+			if s["segni"].has(b["segno"]):
+				n += int(b["q"])
+			continue
 		for c in b["chiavi"]:
 			if g["chiavi"].has(c):
 				n += int(b["q"])
@@ -665,6 +669,7 @@ func tira(spec: Dictionary) -> Dictionary:
 		g["fato"] = min(10, g["fato"] + 1)
 	nota("%s tira: %d successi (difficoltà %d)." % [g["nome"], succ, diff])
 	aggiornato.emit()
+	s["usato_div"] = div > 0
 	return {"succ": succ, "div": div}
 
 func _lancia(n: int) -> Array:
@@ -793,7 +798,7 @@ func _muovi_nemico():
 
 ## ---------- Atto 2: Foglio 3, Tempo, Missioni, Accampamento, Segreti ----------
 
-const PASSI2 := ["tempo_imposta", "tempo", "tempo_via", "se_giorni", "se_senza_tempo", "missione", "missione_via", "se_missione", "se_due",
+const PASSI2 := ["setup109", "allerta", "se_div_min", "se_dado_div", "terrore_se_zero", "terrore_per_oggetto", "limbo", "limbo_azzera", "sunbleached_via", "tempo_imposta", "tempo", "tempo_via", "se_giorni", "se_senza_tempo", "missione", "missione_via", "se_missione", "se_due",
 	"segnalini_via", "brill", "oggetto_casuale", "perde", "ottieni_carta", "se_ha", "se_piu", "se_luogo", "divinum", "pericolo_dado", "se_pericolo",
 	"campo", "campo_carte", "scontro_scavatori", "gruppo_ripristina", "se_senza_gruppo", "pericolo_zero", "segreto", "segreti", "se_offerte_meno", "offerta", "tiro_div", "tiro_ciascuno", "ferite_divise", "perdi_pf", "cura_ferita",
 	"ora_imposta", "ora", "se_ora", "pista", "brill_succ", "negozio", "vendi", "paga", "dai_oggetto", "se_segnalini_meno", "effetto_senza", "p_se_ha", "perdi_pf_att", "togli_segno", "tmp", "tmp_succ", "perdi_oggetto", "oggetto_unico", "scarta_scelto", "rapido", "dado_mob", "ferita_tiratore", "cunicolo", "cunicolo_vai", "togli_segni", "terrore_senza", "foglio9", "se_oggetto", "se_senza_oggetto", "brill_perdi", "cunicolo_azzera", "manuale_p", "viaggio11", "se_uno", "vola11", "ter12", "servitori_via", "se_sostegno", "se_dado", "gruppo_adiacente", "servitori_raccogli", "se_servitori_qui", "se_servitori_tot", "candele", "servitori_verso", "servitori_muovi", "servitori_ridistribuisci", "servitori_pone", "servitori_in", "segnalini_via_qui", "segnalini_due_se_zero", "se_senza_pericolo", "se_brill_max", "pericoli_sposta", "pericoli", "pericolo_via_qui", "se_pericolo_foglio", "setup14", "sopr_pool", "sopr_pool_chiedi", "sopr_perdi", "vuoto_qui", "se_vuoto_qui", "bordo_apri", "gruppo_oltre", "collisione14", "crolla14", "se_sopr_tot", "div_piu", "fine_avventura", "impresa", "se_impresa"]
@@ -1018,7 +1023,10 @@ func _passo2(p: Dictionary):
 				if g["chiavi"].has(c):
 					esente = true
 			if not esente:
-				effetto(g, spec["tipo"], int(spec["q"]))
+				var qq: int = int(spec["q"])
+				if spec.has("grande") and g["chiavi"].has("Grande"):
+					qq = int(spec["grande"])
+				await effetto(g, spec["tipo"], qq)
 	elif p.has("paga"):
 		_paga(_costo(p["paga"]))
 	elif p.has("dai_oggetto"):
@@ -1295,6 +1303,17 @@ func _passo2(p: Dictionary):
 	elif p.has("divinum") and str(p["divinum"]) == "tutti":
 		for g2 in vivi():
 			_migliora_divinum(g2)
+	elif p.has("divinum") and str(p["divinum"]) == "basso":
+		var minimo := 99
+		for g3 in vivi():
+			minimo = mini(minimo, int(g3["div"]))
+		var bassi: Array = vivi().filter(func(x): return int(x["div"]) == minimo)
+		var gb: Dictionary = bassi[0]
+		if bassi.size() > 1:
+			var ib := await chiedi({"tipo": "scelta", "titolo": "Il Divinum", "testo": "Chi ha il dado Divinum più basso e riceve il Divinum?",
+				"opzioni": bassi.map(func(x): return {"e": "%s (dado Divinum: %s)" % [x["nome"], nome_divinum(x["div"])]})})
+			gb = bassi[ib]
+		_migliora_divinum(gb)
 	elif p.has("divinum"):
 		var g: Dictionary = vivi()[0]
 		if str(p["divinum"]) == "scelto" and n_pg() > 1:
@@ -1359,7 +1378,9 @@ func _passo2(p: Dictionary):
 	elif p.has("scontro_scavatori"):
 		return {"vai": await _scontro_scavatori(p.has("rumore") or s["segni"].has("O"))}
 	elif p.has("tiro_ciascuno"):
-		await _tiro_ciascuno(p["tiro_ciascuno"])
+		var rtc = await _tiro_ciascuno(p["tiro_ciascuno"])
+		if rtc != null:
+			return {"vai": rtc}
 	elif p.has("ferite_divise"):
 		var pf_: Variant = p["ferite_divise"]
 		var tot: int = n_pg() * (int(pf_["molt"]) if pf_ is Dictionary else 1) + (int(pf_["piu"]) if pf_ is Dictionary else 0)
@@ -1380,7 +1401,10 @@ func _passo2(p: Dictionary):
 		aggiornato.emit()
 	elif p.has("perdi_pf_att"):
 		for g in vivi():
-			var q2: int = max(0, int(p["perdi_pf_att"]) + (n_pg() if p.has("piu_pg") else 0) - int(g["att"].get(p["meno"], 0)))
+			var rid := 0
+			for mk in (p["meno"] if p["meno"] is Array else [p["meno"]]):
+				rid = max(rid, int(g["att"].get(mk, 0)))
+			var q2: int = max(0, int(p["perdi_pf_att"]) + (n_pg() if p.has("piu_pg") else 0) + ((n_pg() + 1) / 2 if p.has("piu_meta") else 0) - rid)
 			g["pf"] = max(1, g["pf"] - q2)
 			nota("%s perde %d PF." % [g["nome"], q2])
 		aggiornato.emit()
@@ -1406,6 +1430,41 @@ func _passo2(p: Dictionary):
 	elif p.has("se_oggetto"):
 		if _possiede(p["se_oggetto"]):
 			return {"vai": p["vai"]}
+	elif p.has("se_div_min"):
+		if vivi().all(func(x): return int(x["div"]) >= int(p["se_div_min"])):
+			return {"vai": p["vai"]}
+	elif p.has("se_dado_div"):
+		if bool(s.get("usato_div", false)):
+			return {"vai": p["vai"]}
+	elif p.has("terrore_se_zero"):
+		for g in vivi():
+			if int(g["terrore"]) == 0:
+				await terrore(g)
+	elif p.has("terrore_per_oggetto"):
+		var spec_t: Dictionary = p["terrore_per_oggetto"]
+		for g in vivi():
+			if _possiede(spec_t["oggetto"]):
+				break
+			var ia := await chiedi({"tipo": "scelta", "titolo": spec_t["oggetto"], "testo": "%s può ottenere %d Terrore per avere: %s." % [g["nome"], int(spec_t["q"]), spec_t["oggetto"]],
+				"opzioni": [{"e": "Ottenete %d Terrore e prendete l'Oggetto" % int(spec_t["q"])}, {"e": "Rinunciate"}], "attivo": g["nome"]})
+			if ia == 0:
+				for _k in int(spec_t["q"]):
+					await terrore(g)
+				g["zaino"].append(spec_t["oggetto"])
+				nota("%s prende: %s." % [g["nome"], spec_t["oggetto"]])
+				break
+	elif p.has("setup109"):
+		var c9: Dictionary = p["setup109"] if p["setup109"] is Dictionary else {}
+		s["scheda"] = 109
+		s["gruppo"] = c9.get("gruppo", "Pozzo")
+		s["allerta"] = int(c9.get("allerta", 0))
+		s["segnalini"] = []
+		nota("Foglio 9: il Filone. Il Gruppo è in: %s." % s["gruppo"])
+		aggiornato.emit()
+	elif p.has("allerta"):
+		var r9 = _allerta(int(p["allerta"]))
+		if r9 != null:
+			return {"vai": r9}
 	elif p.has("limbo"):
 		# Limbo doloroso (voce 526): un segnalino in più sul ritratto
 		s["limbo"] = int(s.get("limbo", 0)) + 1
@@ -1559,6 +1618,8 @@ func _azione_foglio(n: int):
 		return await _azione_foglio102()
 	if n == 104 or n == 106:
 		return await _azione_foglio104(n)
+	if n == 109:
+		return await _azione_foglio109()
 	if n == 5:
 		return await _azione_foglio5()
 	if n == 8:
@@ -2119,19 +2180,29 @@ func _tiro_div(t: Dictionary):
 	return {"vai": t["ko"]}
 
 ## Ogni Personaggio tira per conto suo: chi fallisce subisce danni ridotti da un suo Attributo.
-func _tiro_ciascuno(t: Dictionary) -> void:
+func _tiro_ciascuno(t: Dictionary):
+	var falliti := 0
 	for g in vivi():
 		var descr := "%s tira su %s, difficoltà %d: servono %d successi, altrimenti %s." % [g["nome"], " o ".join(t["att"]), t["diff"], t["soglia"],
-			"subisce una Ferita" if t.has("ferita") else ("%d danni meno la sua %s" % [t["danni"], t["meno"]] if t.has("meno") else "perde %d PF" % int(t["danni"]))]
+			("diventa Sunbleached" if t.has("sunbleached") else ("subisce %d Ferita/e" % int(t["ferita"]) if t.has("ferita") else ("%d danni meno la sua %s" % [t["danni"], t["meno"]] if t.has("meno") else "perde %d PF" % int(t["danni"]))))]
 		var r: Dictionary = await tira({"chi": g, "att": t["att"], "diff": t["diff"], "bonus": t["bonus"], "soglia": int(t["soglia"]), "titolo": descr})
 		if r["succ"] < int(t["soglia"]):
-			if t.has("ferita"):
-				await effetto(g, "ferita", 1)
+			falliti += 1
+			if t.has("allerta"):
+				continue
+			if t.has("sunbleached"):
+				await effetto(g, "sunbleached", 1)
+			elif t.has("ferita"):
+				for _k in int(t["ferita"]):
+					await effetto(g, "ferita", 1)
 			else:
 				var d: int = max(0, int(t["danni"]) - (int(g["att"][t["meno"]]) if t.has("meno") else 0))
 				g["pf"] = max(1, g["pf"] - d)
 				nota("%s subisce %d danni (%d PF)." % [g["nome"], d, g["pf"]])
 	aggiornato.emit()
+	if t.has("allerta") and falliti > 0:
+		return _allerta(int(t["allerta"]) * falliti)
+	return null
 
 ## ---------- Segreti Personali ----------
 
@@ -2557,6 +2628,37 @@ func _scontro_astratto(c: Dictionary) -> int:
 	return int(c["vittoria"]) if tot >= 2 * n_pg() else int(c["sconfitta"])
 
 ## Foglio 4, la Distesa del Relitto Solare: Viaggia, Esplora, Aspetta; la traccia del Sole ha 7 caselle.
+## Foglio 9, Filone (miniera): si Esplora lo spazio in cui si trova il Gruppo oppure ci si Riposa (Campo + Allerta +2).
+func _azione_foglio109():
+	while true:
+		var qui: String = s["gruppo"]
+		var l: Dictionary = Dati.LUOGHI109.get(qui, {})
+		var ops := [{"e": "Riposare: fate l'Accampamento e l'Allerta avanza di 2"}]
+		var cod := ["riposa"]
+		if int(l.get("v", 0)) > 0:
+			ops.push_front({"e": "Esplora: leggete la voce %d" % int(l["v"])})
+			cod.push_front("esplora")
+		var i := await chiedi({"tipo": "scelta", "titolo": "Il Filone", "testo": "Siete in: %s. Allerta: %d di 9." % [qui, int(s.get("allerta", 0))], "opzioni": ops})
+		if cod[i] == "esplora":
+			nota("Azione: Esplora %s." % qui)
+			return int(l["v"])
+		nota("Azione: Riposare.")
+		await _campo()
+		var r = _allerta(2)
+		if r != null:
+			return r
+	return null
+
+## Fa avanzare la traccia Allerta; alla casella 9 si va alla voce 542.
+func _allerta(q: int):
+	s["allerta"] = mini(9, int(s.get("allerta", 0)) + q)
+	nota("Allerta: casella %d di 9." % int(s["allerta"]))
+	aggiornato.emit()
+	if int(s["allerta"]) >= 9:
+		s["allerta"] = 9
+		return 542
+	return null
+
 func _azione_foglio104(sc := 104):
 	while true:
 		if int(s.get("sole104", 0)) >= 6:

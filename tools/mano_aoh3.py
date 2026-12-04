@@ -30,6 +30,17 @@ def seKn(chiavi,*passi): return {'se_chiave':CK(*chiavi),'non':1,'passi':list(pa
 def F6(): return {'foglio':106}
 def FC(): return {'foglio_corrente':1}
 def PISTA(t): return {'pista':t}
+def TC(att,diff,chiavi,soglia,**k):
+    d={'att':att,'diff':diff,'bonus':[{'q':1,'chiavi':CK(*chiavi)}],'soglia':soglia}; d.update(k); return {'tiro_ciascuno':d}
+def SH9(): return {'foglio':109}
+def PG(n): return {'gruppo':n}
+def AL(n): return {'allerta':n}
+def MK(n='qui'): return {'segnalino':n,'se_zero':1}
+def SM(n,v): return {'se_segnalino':n,'vai':v}
+def DANNO(base,meno,**k):
+    d={'perdi_pf_att':base,'meno':meno,'piu_meta':1}; d.update(k); return d
+def FERITA(): return {'effetto':'ferita','q':1}
+POZZO='Pozzo';BALC='Balcone';SCAL='Scalinata';DIM='Stanza Dimezzata';AFF='Affresco';STAT='Base della Statua';CROLLO='Crollo';DIV='Stanza Divisa';INCR='Incrocio';SEMI='Stanza Semicircolare'
 V={}
 # ---------- Atto 3: la trance di Caleb (498-540) ----------
 V['498']=[T('Dopo aver visto ciò che avete passato, nessuno ha voglia di bere la pozione. Eppure è evidente che avete imparato poco. Guardate la fiala che ne contiene ancora e vi chiedete se valga la pena rischiare di nuovo.'),{'scelta':[
@@ -141,5 +152,140 @@ V['540']=[T('Un nuovo ricordo scorre, pieno di urla e spade che lampeggiano. Lo 
  'Siete sulla superficie bianca delle Fadelands, poco prima dell’alba. Gli uomini con il simbolo di un elmo nero dipinto sugli scudi attaccano da tre direzioni, e dall’alto, perché uno di loro passa sopra di voi su un Faderay addestrato. I vostri alleati cadono uno a uno. E anche se riuscite a sparare con una balestra montata sul carro e ad abbattere il Faderay, non potete cambiare le sorti.',
  'Presto giacete ferito sulla superficie stranamente liscia e bianca della distesa. Sentite i nemici forzare il lucchetto del carro che scortavate. Un uomo imponente con un elmo nero guarda dentro: «Bene. Prendetelo e andate», ordina ai guerrieri. «Portatelo al Filone, all’officina. Attenti quando lo calate nella voragine. E fate in modo che la gilda non sappia nulla. Non fermatevi e state attenti: il sole sarà presto alto. Noi ripuliamo qui e vi raggiungiamo.»',
  'Mentre state per perdere i sensi, un guerriero con un mantello intessuto di brillanza, uno dei protettori del carro, balza fuori da dietro la cassa e attacca l’uomo con l’elmo nero. Colpisce l’avversario sorpreso, gettandolo da cavallo. L’elmo, con il sottogola rotto, rotola verso una crepa nel terreno. Fissate il volto scoperto del nemico. Il volto di Caleb. La visione cambia.'),segna('V'),vai(499)]
+# ---------- Atto 4: il Filone (Foglio 9) ----------
+V['501']=[T('Raggiungete la fine di un pozzo scavato dai minatori. L’officina dovrebbe essere vicina. Però questi corridoi, abbandonati da tempo, sono incrinati in più punti. La vostra esperienza di minatori vi dice che i sostegni trascurati potrebbero essere instabili, e di recente ci sono state scosse in zona.',
+ 'Mettete il Foglio 9 nello slot sinistro del Tracciato della Storia. Mettete un segnalino nella casella 0 della traccia Allerta. Mettete il modello del Gruppo nello spazio Pozzo.',
+ 'All’improvviso, nel silenzio dei corridoi, sentite passi che si avvicinano e grida umane. Sono abbastanza forti da darvi il tempo di reagire.'),{'setup109':1},{'scelta':[
+ op('Restate e aspettate',vai(541)),op('Nascondetevi dietro le macerie – Richiede di non avere «Grande»',vai(545),senza_chiavi=CK('Large'))]}]
+V['541']=[se(['T'],vai(548)),se(['F'],vai(552)),T('Vedete alcuni minatori correre fuori dalle profondità del corridoio. Si bloccano alla vostra vista.','I minatori si disperdono nel panico.'),{'scelta':[
+ op('Inseguiteli – AGI, difficoltà 9, +1 dado: «Atletica»',tiro(['AGI'],9,['Athletics'],[ok(2,vai(552)),ko(T('Non riuscite a raggiungerli. Conoscono la zona troppo bene.'),vai(571))])),
+ op('Lasciateli andare – Non dovete perdere altro tempo.',vai(571))]}]
+V['542']=[{'se_senza_tempo':1,'vai':565},T('Per un attimo avete pensato di esservelo immaginato, ma dopo un po’ ne siete certi: da qualche parte nelle profondità del Filone c’è un rombo. Le pareti risuonano di tremori e vibrano leggermente. Poi tutto si calma.',
+ 'Qualunque cosa sia stata, non può essere un buon segno. Dovete sbrigarvi. Togliete il segnalino Tempo dal Tracciato della Storia.'),{'tempo_via':1},SH9()]
+V['543']=[T('Prima che possiate reagire, un’esplosione improvvisa nasce dal nulla e vi investe, scagliandovi all’indietro attraverso la tenda ammuffita. Il corridoio davanti a voi crolla, sbarrando la strada.',
+ 'Ogni Personaggio subisce danni pari a metà di C più 4, ridotti dalla sua FOR. L’Allerta avanza di 2. Segnate Q nel Tracciato della Storia.'),DANNO(4,'FOR'),AL(2),segna('Q'),SH9()]
+V['545']=[T('Vedete alcuni minatori correre fuori dalle profondità del corridoio. Non vi notano e corrono nella direzione da cui siete venuti.'),{'scelta':[
+ op('Fermateli – Potrebbe valere la pena scoprire perché fuggono.',
+  se(['F'],vai(552)),{'tiro':{'att':['CAR'],'diff':8,'bonus':[{'q':1,'chiavi':CK('Athletics')},{'q':2,'segno':'T'}],'esiti':[ok(2,vai(552)),ko(T('Non riuscite a fermarli. Non volevano parlare, e ora sono già lontani.'),vai(571))]}}),
+ op('Lasciateli andare – Non dovete perdere altro tempo.',vai(571))]}]
+V['547']=[T('Chiunque sia cresciuto sottoterra sa cosa significa questo odore particolare: nei tunnel ristagnano vapori infiammabili. La loro concentrazione è piuttosto bassa, a giudicare dal fatto che non siete ancora svenuti, ma crescerà man mano che scendete.',
+ 'Potreste provare a far esplodere il gas con una fiamma ben piazzata… se non vi dispiace che un’esplosione annunci il vostro arrivo a chiunque sia nei dintorni.'),{'scelta':[
+ op('Accendete il gas – INT, difficoltà 10, +1 dado: «Alchimia», «Fuoco»',tiro(['INT'],10,['Alchemy','Fire'],[ok(2,vai(553)),ko(vai(543))])),
+ op('Correte lungo il corridoio',TC(['AGI'],10,['Athletics','Resilience'],1,ferita=1),PG(BALC),SH9()),
+ op('Tornate indietro',vai(550))]}]
+V['548']=[T('I minatori vi riconoscono come membri della gilda e si disperdono per la paura. Sembra che l’idea di essere presi dalla gilda li terrorizzi più di qualunque cosa li facesse fuggire.'),{'scelta':[
+ op('Inseguiteli – AGI, difficoltà 9, +1 dado: «Atletica»',tiro(['AGI'],9,['Athletics'],[ok(3,vai(552)),ko(T('Non riuscite a raggiungerli. Conoscono la zona troppo bene.'),AL(1),vai(571))])),
+ op('Lasciateli andare – Non dovete perdere altro tempo.',vai(571))]}]
+V['550']=[T('Arrivate in fondo a un ampio pozzo rinforzato con travi e rivestito di pietra: è fin dove sono arrivati i lavori di scavo della zona, e dove dovrebbe trovarsi il rifugio degli uomini di Elmonero. Il pozzo si dirama in tre stretti tunnel. Quello centrale buca un muro e prosegue lungo il corridoio dell’antica struttura originale. Quello di sinistra è sepolto dalle macerie e quello di destra è invaso da strani funghi.'),
+ seK(['Affliction'],{'manuale_p':18}),{'scelta':[
+ op('Percorrete il corridoio dritto davanti a voi',vai(555)),
+ op('Percorrete il corridoio di destra – Richiede il passaggio libero (Q non segnato)',vai(561),senza_segno='Q'),
+ op('Esplorate il corridoio di sinistra',vai(567)),
+ op('Andate via',SH9())]}]
+V['551']=[T('Il corridoio prosegue dritto per un po’, e sul pavimento si vedono chiari segni di qualcosa di pesante trascinato di recente. Cominciate a sospettare cosa sia quando inciampate in un pezzo dell’insolito rivestimento della cassa che ricordate. Purtroppo il tunnel è parzialmente crollato e le tracce si interrompono tra le macerie. Provate a raggiungere l’altro lato, ma i vostri passi smuovono altre pietre. Il tunnel crolla del tutto alle vostre spalle, rendendo impossibile tornare indietro.',
+ 'L’Allerta avanza di 1. Mettete il modello del Gruppo nello spazio Crollo. Mettete un segnalino nello spazio Crollo.'),AL(1),PG(CROLLO),MK(),SH9()]
+V['552']=[T('Riuscite a fermare i minatori e a scambiare qualche parola. Rivelano che un amico li ha convinti a intrufolarsi per derubare un rifugio di mercenari, che pare si trovi in fondo al pozzo. Avevano sentito dire che i mercenari erano senza capo e hanno pensato che sarebbero stati un bersaglio facile. Ma mentre calavano una grande statua lungo una scogliera, il terreno ha tremato e uno di loro è caduto per una buona ventina di metri. Non sanno altro e, temendo un crollo, sono scappati.'),
+ se(['S'],T('Caleb sussurra che questo «amico» potrebbe essere stato un membro della banda che li attirava nel rifugio con cattive intenzioni.')),{'scelta':[
+ op('Lasciateli andare',vai(571)),
+ op('Non lasciate testimoni – Nessuno deve sapere che siete qui. Ogni Personaggio subisce danni pari a metà di C più 2, ridotti dalla sua FOR o AGI. Segnate E.',{'perdi_pf_att':2,'meno':['FOR','AGI'],'piu_meta':1},segna('E'),vai(571))]}]
+V['553']=[T('Riuscite a far esplodere i fumi soffocanti da una distanza di sicurezza e guardate una palla di fuoco ruggente avanzare lungo il corridoio. Quando si dissipa, sapete che il fuoco ha consumato i vapori. La via è sicura.','L’Allerta avanza di 2. Mettete un segnalino in questo spazio. Mettete il modello del Gruppo nello spazio Balcone.'),AL(2),MK(),PG(BALC),SH9()]
+V['555']=[T('Il corridoio prosegue dritto, scendendo leggermente, e finisce in un portale di pietra che si apre su una magnifica, ampia scalinata che scende in profondità tra le rovine. In cima alle scale notate altri portali che vi arrivano da entrambi i lati e lungo la scalinata.','L’Allerta avanza di 1. Mettete il modello del Gruppo nello spazio Scalinata.'),AL(1),PG(SCAL),SH9()]
+V['556']=[T('Il corridoio in cui siete entrati diventa subito un labirinto di strette fessure e cavità angusta, che attraversa le macerie di un soffitto di marmo crollato. Farsi strada tra i frammenti della cupola spezzata richiede tempo ed è snervante.'),{'scelta':[
+ op('Continuate a strisciare – a) Ogni Personaggio senza «Piccolo» o «Sotterraneo» ottiene 1 Terrore; chi ha «Grande» ne ottiene 2. b) L’Allerta avanza di 1. c) Mettete il Gruppo nella Stanza Dimezzata. d) Prendete un’Azione dal Foglio 9.',
+  {'effetto_senza':{'chiavi':CK('Small','Subterranean'),'tipo':'terrore','q':1,'grande':2}},AL(1),PG(DIM),SH9()),
+ op('Tornate indietro',vai(570))]}]
+V['557']=[T('Riuscite a far esplodere i fumi soffocanti da una distanza di sicurezza e guardate una palla di fuoco ruggente avanzare lungo il corridoio. Quando si dissipa, sapete che il fuoco ha consumato i vapori. La via è sicura.','L’Allerta avanza di 2. Mettete un segnalino nello spazio Pozzo. Mettete il modello del Gruppo nello spazio Pozzo.'),AL(2),MK(POZZO),PG(POZZO),SH9()]
+V['559']=[T('Le statue che sorvegliano l’ingresso a metà della tromba delle scale rappresentano Crefd, dio degli artigiani e dei mercanti. Le parti superiori delle figure sono relativamente intatte, ornate di rame e gemme. Guardando da vicino capite che il metallo è sorprendentemente scadente. Perché un palazzo divino dovrebbe essere decorato con un’arte tanto rozza? Ci pensate mentre staccate alcune pietre preziose ancora incastonate.',
+ 'Ottenete 3 brill. L’Allerta avanza di 1. Mettete un segnalino in questo spazio.'),{'brill':3},AL(1),MK(),vai(570)]
+V['560']=[T('Emergete su un balcone che si affaccia su una camera con una gigantesca statua spezzata a metà. Una figura nell’ombra si trova alla base della statua: forse una persona? Meglio restare vigili, soprattutto se pensate di trovare una via per scendere: la caduta sul pavimento di marmo sarebbe lunga e potenzialmente fatale.'),{'scelta':[
+ op('Scendete lungo la statua',vai(566)),
+ op('Frugate il balcone – Richiede nessun segnalino in questo spazio. INT, difficoltà 8, +1 dado: «Inganno», «Investigare», «Furtività»',
+  tiro(['INT'],8,['Deception','Investigation','Stealth'],[ok(2,vai(569)),ko(MK(),AL(1),SH9())]),senza_segnalino='qui'),
+ op('Tornate indietro attraverso il corridoio – Richiede il passaggio libero (Q non segnato)',vai(573),senza_segno='Q'),
+ op('Andate via',SH9())]}]
+V['561']=[SM('qui',10561),T('Vi fate strada attraverso il groviglio di funghi e seguite il tunnel verso il basso. Scendendo il respiro si accorcia; l’aria si fa rarefatta e il suo odore diventa gradualmente acre e pungente.'),
+ seK(['Subterranean'],vai(547)),seK(['Fire'],vai(543)),{'scelta':[
+ op('Affrettatevi',TC(['AGI'],10,['Athletics'],1,ferita=1),PG(BALC),SH9()),op('Tornate indietro',vai(550))]}]
+V['10561']=[PG(BALC),SH9()]
+V['563']=[T('Anche se le scale sono evidentemente rovinate dal tempo, alcuni gradini hanno subito di recente danni molto più grandi e diretti, come se qualcosa di terribilmente pesante fosse stato trasportato, o piuttosto trascinato, su o giù. Le piastrelle sono ridotte in polvere e anche la pietra sottostante è schiacciata, compromettendo l’intera struttura. Le scale reggono a malapena il vostro peso e potrebbero crollare in qualsiasi momento.'),vai(570)]
+V['564']=[T('Prima che possiate reagire, un’eruzione improvvisa vi investe, scagliandovi in avanti. Il corridoio alle vostre spalle crolla, ma riuscite a passare.',
+ 'a) Ogni Personaggio subisce danni pari a metà di C più 4, ridotti dalla sua FOR. b) L’Allerta avanza di 2. c) Segnate Q. d) Mettete il Gruppo nello spazio Pozzo.'),DANNO(4,'FOR'),AL(2),segna('Q'),PG(POZZO),SH9()]
+V['565']=[T('Cadete in un’imboscata tesa da un grosso gruppo di mercenari con il simbolo di un elmo nero. Dopo una breve scaramuccia vi sopraffanno e vi trascinano nelle profondità del loro rifugio, nelle zone più remote del Filone, dove vi gettano in una cella buia.',
+ 'Ogni Personaggio perde tutti i suoi brill. Ogni Personaggio ottiene 2 Terrore.'),{'effetto':'brill','q':-99},ter(2),se(['R'],vai(678)),vai(676)]
+V['566']=[T('Potreste scendere lungo la statua spezzata… se riuscite a saltare abbastanza lontano da raggiungerla e ad aggrapparvi alla pietra levigata. Una scivolata, in qualsiasi momento, potrebbe costare cara.'),{'scelta':[
+ op('Saltate giù – Ogni Personaggio tira FOR o AGI, difficoltà 11, +1 dado: «Atletica», «Orientamento». Servono 2 successi, altrimenti 2 Ferite. Poi il Gruppo va alla Base della Statua.',TC(['FOR','AGI'],11,['Athletics','Pathfinding'],2,ferita=2),PG(STAT),SH9()),
+ op('Fluttuate dolcemente – Richiede «Arcano»',PG(STAT),SH9(),chiavi=CK('Arcana')),
+ op('Tornate indietro',vai(560))]}]
+V['567']=[T('Dopo tutte le vostre recenti avventure riconoscereste quelle tracce ovunque: gli scavatori hanno curiosato nel sito. I minatori probabilmente hanno fatto crollare questo pozzo di proposito per tagliare fuori le bestie.'),vai(550)]
+V['569']=[T('Il balcone è stato frugato a fondo e spogliato di tutto ciò che valeva. Notate però che la struttura di una delle pareti adiacenti è leggermente diversa: qui c’era una porta, ma qualcuno l’ha murata. Non avete i mezzi per abbattere questa barriera ora, quindi potete solo chiedervi cosa ci sia nascosto dietro.','Mettete un segnalino in questo spazio.'),MK(),vai(560)]
+V['570']=[T('Scendete lentamente le scale, badando ai passi sulle piastrelle sconnesse. Superate una coppia di portali di pietra dopo l’altra, che qui arrivano da vari livelli dell’antica rovina; la maggior parte, però, è crollata o murata.',
+ 'A metà scalinata appare un varco diverso dagli altri. È eccezionalmente largo e riccamente ornato, con statue di pietra ai lati. Un altro ingresso altrettanto imponente si trova in fondo alla tromba delle scale, ma senza guardiani di pietra.'),vai(10570)]
+V['10570']=[{'scelta':[
+ op('Esaminate le piastrelle sulle scale – INT, difficoltà 8, +1 dado: «Arte», «Investigare»',tiro(['INT'],8,['Artistry','Investigation'],[ok(2,vai(563)),ko(AL(1),vai(10570))])),
+ op('Esaminate le statue – Richiede nessun segnalino in questo spazio. INT, difficoltà 8, +1 dado: «Alchimia», «Arte»',tiro(['INT'],8,['Alchemy','Artistry'],[ok(2,vai(559)),ko(MK(),vai(10570))]),senza_segnalino='qui'),
+ op('Percorrete il corridoio con le statue',vai(556)),
+ op('Percorrete il corridoio in fondo alle scale – Richiede nessun segnalino nello spazio Crollo',vai(551),senza_segnalino=CROLLO),
+ op('Andate via',SH9())]}]
+V['571']=[T('Siete sul bordo del pozzo. Avete fatto molta strada per arrivare qui e ora si tratta solo di trovare il rifugio. Non può essere così difficile, no?'),
+ se(['U'],T('Sapete che il rifugio si trova dove arriva la luce del giorno. Tenete d’occhio crepe o pozzi che lascino entrare luce nel Filone.')),
+ se(['V'],T('Sapete che l’ingresso al rifugio è in una voragine nel pavimento. Deve essere abbastanza grande da far passare persone, rifornimenti e bottino.')),SH9()]
+V['573']=[SM(POZZO,10573),seK(['Subterranean'],vai(576)),seK(['Fire'],vai(543)),T('Nel tunnel ristagnano ancora fumi soffocanti. Se sperate di passare, la vostra unica possibilità è correre prima che l’aria nei polmoni finisca.'),{'scelta':[
+ op('Correte lungo il corridoio',TC(['AGI'],10,['Athletics','Resilience'],1,ferita=1),PG(POZZO),SH9()),op('Tornate indietro',vai(560))]}]
+V['10573']=[PG(POZZO),SH9()]
+V['574']=[T('Scacciate lo stupore inutile e vi concentrate su ciò che davvero avete davanti: un riquadro quadrato della parete che ospita l’affresco è diverso dal resto della struttura. Un tempo qui c’era un passaggio, ora murato e dipinto per fondersi alla perfezione con il resto dell’opera stupefacente. Quanto può distrarre l’arte…',
+ 'Non avete però alcun mezzo per sfondare il muro ora: servirebbe una settimana di lavoro, senza contare i danni all’affresco. Segnate I nel Tracciato della Storia.'),segna('I'),
+ se(['T'],T('La gilda sarebbe grata per l’informazione sul passaggio nascosto: meglio consegnarla finché è fresca, prima che qualcun altro se ne accorga.')),vai(590)]
+V['576']=[T('Chiunque sia cresciuto sottoterra sa cosa significa questo odore particolare: nei tunnel ristagnano vapori infiammabili. La loro concentrazione è piuttosto bassa, a giudicare dal fatto che non siete ancora svenuti, ma crescerà man mano che scendete.',
+ 'Potreste provare a far esplodere il gas con una fiamma ben piazzata… se non vi dispiace che un’esplosione annunci il vostro arrivo a chiunque sia nei dintorni.'),{'scelta':[
+ op('Accendete il gas – INT, difficoltà 10, +1 dado: «Alchimia», «Fuoco»',tiro(['INT'],10,['Alchemy','Fire'],[ok(2,vai(557)),ko(vai(564))])),
+ op('Correte lungo il corridoio',TC(['AGI'],10,['Athletics','Resilience'],1,ferita=1),PG(POZZO),SH9()),
+ op('Tornate indietro',vai(560))]}]
+V['577']=[T('Attraversate un ampio corridoio rivestito di lastre levigate, con lo sguardo che scivola sulle pareti decorate da affreschi minori. Il corridoio termina in un incrocio.','Mettete il modello del Gruppo nello spazio Incrocio.'),PG(INCR),SH9()]
+V['580']=[se(['U'],se(['V'],vai(582))),T('Questa camera era di dimensioni modeste finché una delle scosse non l’ha spaccata in due, creando una fenditura enorme. Gli scavatori hanno già scavato i loro tunnel nel terreno appena esposto: probabilmente frequentano questo nuovo territorio, quindi meglio restare vigili. Dalla stanza dimezzata parte un altro corridoio, insolitamente stretto. Potreste anche scendere sul fondo della fenditura, ma è una discesa quasi verticale.'),{'scelta':[
+ op('Percorrete il corridoio',vai(588)),op('Esaminate le tane',vai(592)),op('Scendete nella fenditura',vai(596))]}]
+V['581']=[T('È il Regno Superiore, capite: forse l’unica raffigurazione sopravvissuta della dimora divina in tutto il suo splendore. Percorrete con lo sguardo l’anello dorato, stupefatti, cogliendo sagome di palazzi favolosi e di gazebo ornati. Ogni curva vi riempie il cuore di meraviglia… ma anche di un dolore così immenso che dovete distogliere gli occhi da questo resto di un miracolo perduto per sempre.'),
+ {'se_segnalino':'qui','vai':590},{'effetto':'terrore','q':1},{'effetto':'fato','q':1},MK(),vai(590)]
+V['582']=[T('Le crepe naturali e le fessure del terreno sono evidenti, ma non scorgete un solo raggio di sole in questa stanza. Non è il posto che cercate: dovete trovarne uno che corrisponda a tutti gli indizi.'),{'scelta':[
+ op('Percorrete il corridoio',vai(588)),op('Esaminate le tane',vai(592)),op('Scendete nella fenditura',vai(596))]}]
+V['584']=[T('Si svolge davanti ai vostri occhi un raro spettacolo: i fili dorati di Divinum danzano nell’aria e strisciano lungo le pareti rivestite di brillanza, penetrando in qualche modo nella loro struttura solida e svanendo all’interno. Quando l’ultimo serpente tremolante scompare, una delle piastrelle si stacca dalla parete e cade a terra. La brillanza del suo rivestimento sembra diversa ora: è opaca, apparentemente meno assorbente, o forse esaurita. Eppure sembra ancora molto preziosa. Raccogliete la piastrella staccata, ma i tentativi di strappare le altre non portano a nulla. Non c’è più nulla da scoprire in questa stanza.','Ottenete 4 brill.'),{'brill':4},vai(587)]
+V['586']=[T('Attraversate l’enorme portale su un’ampia scalinata e scendete con cautela, perché molti degli antichi gradini sono rotti e coperti dai detriti di un soffitto crollato. In fondo alle scale il corridoio si divide.','Mettete il modello del Gruppo nello spazio Incrocio.'),PG(INCR),SH9()]
+V['587']=[T('Il corridoio è lungo e stretto, ma ciò che vi fa camminare con cautela è che è rivestito di piastrelle di pura brillanza, incise con strane iscrizioni il cui significato vi sfugge. Il passaggio finisce tra le macerie da un lato e si apre dall’altro in una camera che ospita la gigantesca statua di pietra.'),
+ {'se_luogo':STAT,'passi':[PG(CROLLO),SH9()]},{'se_luogo':CROLLO,'passi':[PG(STAT),SH9()]},SH9()]
+V['588']=[T('Il corridoio in cui siete entrati diventa subito un labirinto di strette fessure e cavità angusta, che attraversa le macerie di una cupola di marmo crollata. Farsi strada tra i frammenti è lungo e snervante.'),{'scelta':[
+ op('Strisciate più avanti – a) Ogni Personaggio senza «Piccolo» o «Sotterraneo» ottiene 1 Terrore; chi ha «Grande» ne ottiene 2. b) L’Allerta avanza di 1. c) Mettete il Gruppo nella Scalinata. d) Prendete un’Azione dal Foglio 9.',
+  {'effetto_senza':{'chiavi':CK('Small','Subterranean'),'tipo':'terrore','q':1,'grande':2}},AL(1),PG(SCAL),SH9()),
+ op('Tornate indietro',vai(580))]}]
+V['589']=[SM('qui',587),T('Il corridoio è lungo e stretto, ma ciò che vi fa camminare con cautela è che è rivestito di piastrelle di pura brillanza, incise con strane iscrizioni il cui significato vi sfugge. Le piastrelle non cedono ai vostri tentativi di strapparle. Proseguendo inciampate in una massiccia lastra incassata nella parete. È fissata in scanalature, probabilmente fatte per farla scorrere di lato.'),{'scelta':[
+ op('Proseguite lungo il corridoio – La via è sbarrata dalle macerie, ma sembrano abbastanza sciolte da lasciarvi passare. Mettete il Gruppo nello spazio Crollo.',PG(CROLLO),SH9()),
+ op('Spostate la lastra e guardate cosa c’è dietro – L’Allerta avanza di 1 (di 2 se non avete «Grande»). Mettete un segnalino in questo spazio.',
+  AL(1),{'se_chiave':CK('Large'),'non':1,'passi':[AL(1)]},MK(),vai(607))]}]
+V['590']=[T('Entrate in una sala semicircolare magnificamente alta e capite subito il motivo di questa forma: la parete opposta ospita un affresco monumentale, la cui sola grandezza vi colpisce con soggezione. Raffigura un’enorme sfera circondata da un anello dorato dalla forma irregolare.'),{'scelta':[
+ op('Esaminate l’affresco – Richiede «Sapere» o «Erudizione»',vai(581),chiavi=CK('Lore','Scholarship')),
+ op('Esaminate l’affresco – Richiede «Arte» o «Sotterfugio»',vai(574),chiavi=CK('Artistry','Subterfuge')),
+ op('Tornate indietro attraverso il corridoio',vai(577)),op('Andate via',SH9())]}]
+V['592']=[T('Le tane sono scavate di fresco, senza dubbio: puzzano di scavatori, un odore intenso e muschiato che innesca i vostri istinti più primitivi, avvertendovi di un pericolo in arrivo. Dubitate che Elmonero condivida il suo rifugio con le bestie, quindi tornate indietro. Questo di certo non è il posto che cercate.'),
+ seK(['Pathfinding','Subterranean'],T('Una delle tane sembra portare direttamente verso il pozzo da cui siete entrati in questa parte del Filone; non avete voglia di tornare indietro ora, ma questa conoscenza potrebbe rivelarsi utile prima o poi.')),
+ se(['P'],T('Gli scavatori che scavano i loro tunnel così vicino ai pozzi sono una seria minaccia per i minatori. Dovreste avvisare la gilda. Segnate J nel Tracciato della Storia.'),segna('J')),SH9()]
+V['593']=[T('Attaccare il Sacco di Pelle con lo stesso potere a cui questa intera camera sembra eccezionalmente sensibile non è stata una buona idea. Risvegliare il vostro Divinum pare aver superato una soglia critica di concentrazione: prima ancora che colpiate, l’elemento divino comincia a bollire nelle vostre vene, causando un dolore che non pensavate esistesse.',
+ 'Lo stesso accade alil Sacco di Pelle, ma il suo corpo fragile non regge altro sforzo. Cade senza vita a terra e presto il suo Divinum comincia a filtrare fuori, in cerca di un nuovo ospite.',
+ 'a) Il Personaggio che ha tirato per uccidere il Sacco di Pelle ottiene 1 Ferita.'),FERITA(),
+ se(['S'],T('Con vostra grande sorpresa, i fili dorati si protendono verso Caleb, infondendogli potere. Il Divinum ha scelto e non ha senso discutere.'),vai(587)),
+ {'se_div_min':8,'vai':584},{'divinum':1},vai(587)]
+V['595']=[T('Vi costringete ad avvicinarvi al cadavere sfracellato per esaminarlo. La natura delle ferite è orribile ma chiara: quest’uomo si è schiantato al suolo con una forza immensa, probabilmente cadendo dal balcone o dalla statua che cercava di scalare. L’armatura dwergen enormemente pesante che indossava ha contribuito all’impatto.',
+ 'Non potete capire altro da questa poltiglia sanguinolenta. Ogni Personaggio senza Terrore ottiene 1 Terrore. Ogni Personaggio può ottenere 2 Terrore per ottenere l’oggetto Cotta di Scaglie Dwergen.'),{'terrore_se_zero':1},{'terrore_per_oggetto':{'oggetto':'Cotta di Scaglie Dwergen','q':2}},vai(600)]
+V['596']=[T('Esaminate la fenditura e concludete che scendere lungo una delle pareti sarebbe una scalata sorprendentemente facile… se non fosse per due fattori. Primo, le rocce mostrano segni freschi di artigli di scavatori, che sapete essere strumenti e armi efficienti. Ancora più allarmanti sono le macchie bianche, leggermente concave, che punteggiano il luogo: la luce mortale del sole potrebbe penetrare più a fondo del colpo di una bestia.'),{'scelta':[
+ op('Scendete – AGI, difficoltà 7, +1 dado: «Brillanza», «Orientamento». Se fallite, ogni Personaggio diventa Sunbleached (chi lo è già ottiene 1 Ferita).',
+  tiro(['AGI'],7,['Brilliance','Pathfinding'],[ok('C',vai(633)),ko({'effetto':'sunbleached','q':1},vai(633))])),
+ op('Tornate indietro',SH9())]}]
+V['597']=[{'se_dado_div':1,'vai':593},T('Il corpo senza vita delil Sacco di Pelle cade a terra. Presto il Divinum che conteneva comincia a filtrare fuori, illuminando le piastrelle di brillanza mentre i suoi fili dorati, simili a serpenti, si alzano nell’aria danzando quasi vivi. Non avete mai visto nulla di simile. Il Divinum cerca il suo nuovo ospite…'),
+ se(['S'],T('Con vostra grande sorpresa, i fili dorati si protendono verso Caleb, infondendogli potere. Il Divinum ha scelto e non ha senso discutere.'),vai(587)),{'se_div_min':8,'vai':584},{'divinum':1},vai(587)]
+V['598']=[T('Di questo gigante di pietra capite soltanto che raffigura una figura umanoide: ogni dettaglio che potesse suggerirne l’identità è stato cancellato dal tempo. La statua si è spezzata all’altezza delle costole e ora la metà superiore è appoggiata a una parete che ospita un balcone sopra di voi. Ma questo offre ben poco sostegno a una struttura così enorme. Qualunque tentativo di scalare la statua, in salita o in discesa, potrebbe rompere il suo fragile equilibrio, facendola cadere e probabilmente facendo crollare l’intera camera di base.'),vai(600)]
+V['599']=[T('Avete già visto simili segni di artigli: gli scavatori hanno percorso questo passaggio; i loro tentativi di scavare nelle pareti possono aver causato le onnipresenti crepe.',
+ 'Seguite il corridoio ed emergete su un’ampia tromba di scale arrotondata, un tempo magnifica ma ora consumata dal tempo. Alcuni gradini sono incrinati e le piastrelle sono sconnesse, quindi dovete camminare con attenzione. Per fortuna notate un portale poco più in alto, a pochi gradini.'),{'scelta':[
+ op('Avanzate con cautela – Ogni Personaggio tira AGI, difficoltà 8, +1 dado: «Furtività», «Sopravvivenza». Con un successo prosegue; altrimenti l’Allerta avanza di 1. Poi il Gruppo va nella Stanza Divisa e prende un’Azione dal Foglio 9.',
+  {'tiro_ciascuno':{'att':['AGI'],'diff':8,'bonus':[{'q':1,'chiavi':CK('Stealth','Survival')}],'soglia':1,'allerta':1}},PG(DIV),SH9()),
+ op('Tornate indietro',SH9())]}]
+
+# __ATTO4__
 json.dump(V,open(f'{base}/data/aoh3.json','w'),ensure_ascii=False,indent=0)
 print(len(V),'voci')
