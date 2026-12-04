@@ -794,7 +794,7 @@ func _muovi_nemico():
 const PASSI2 := ["tempo_imposta", "tempo", "tempo_via", "se_giorni", "se_senza_tempo", "missione", "missione_via", "se_missione", "se_due",
 	"segnalini_via", "brill", "oggetto_casuale", "perde", "ottieni_carta", "se_ha", "se_piu", "se_luogo", "divinum", "pericolo_dado", "se_pericolo",
 	"campo", "campo_carte", "scontro_scavatori", "gruppo_ripristina", "se_senza_gruppo", "pericolo_zero", "segreto", "segreti", "se_offerte_meno", "offerta", "tiro_div", "tiro_ciascuno", "ferite_divise", "perdi_pf", "cura_ferita",
-	"ora_imposta", "ora", "se_ora", "pista", "brill_succ", "negozio", "vendi", "paga", "dai_oggetto", "se_segnalini_meno", "effetto_senza", "p_se_ha", "perdi_pf_att", "togli_segno", "tmp", "tmp_succ", "perdi_oggetto", "oggetto_unico", "scarta_scelto", "rapido", "dado_mob", "ferita_tiratore", "cunicolo", "cunicolo_vai", "togli_segni", "terrore_senza", "foglio9", "se_oggetto", "cunicolo_azzera", "manuale_p", "viaggio11", "se_uno", "vola11", "ter12", "servitori_via", "se_sostegno", "se_dado", "gruppo_adiacente", "servitori_raccogli", "se_servitori_qui", "se_servitori_tot", "candele", "servitori_verso", "servitori_muovi", "servitori_ridistribuisci", "servitori_pone", "servitori_in", "segnalini_via_qui", "segnalini_due_se_zero", "se_senza_pericolo", "se_brill_max", "pericoli_sposta", "pericoli", "pericolo_via_qui", "se_pericolo_foglio", "setup14", "sopr_pool", "sopr_pool_chiedi", "sopr_perdi", "vuoto_qui", "se_vuoto_qui", "bordo_apri", "gruppo_oltre", "collisione14", "crolla14", "se_sopr_tot", "div_piu", "fine_avventura", "impresa", "se_impresa"]
+	"ora_imposta", "ora", "se_ora", "pista", "brill_succ", "negozio", "vendi", "paga", "dai_oggetto", "se_segnalini_meno", "effetto_senza", "p_se_ha", "perdi_pf_att", "togli_segno", "tmp", "tmp_succ", "perdi_oggetto", "oggetto_unico", "scarta_scelto", "rapido", "dado_mob", "ferita_tiratore", "cunicolo", "cunicolo_vai", "togli_segni", "terrore_senza", "foglio9", "se_oggetto", "se_senza_oggetto", "cunicolo_azzera", "manuale_p", "viaggio11", "se_uno", "vola11", "ter12", "servitori_via", "se_sostegno", "se_dado", "gruppo_adiacente", "servitori_raccogli", "se_servitori_qui", "se_servitori_tot", "candele", "servitori_verso", "servitori_muovi", "servitori_ridistribuisci", "servitori_pone", "servitori_in", "segnalini_via_qui", "segnalini_due_se_zero", "se_senza_pericolo", "se_brill_max", "pericoli_sposta", "pericoli", "pericolo_via_qui", "se_pericolo_foglio", "setup14", "sopr_pool", "sopr_pool_chiedi", "sopr_perdi", "vuoto_qui", "se_vuoto_qui", "bordo_apri", "gruppo_oltre", "collisione14", "crolla14", "se_sopr_tot", "div_piu", "fine_avventura", "impresa", "se_impresa"]
 
 func _passo2_conosce(p: Dictionary) -> bool:
 	for k in PASSI2:
@@ -1390,6 +1390,9 @@ func _passo2(p: Dictionary):
 			await _dai_oggetto(p["oggetto_unico"])
 	elif p.has("se_oggetto"):
 		if _possiede(p["se_oggetto"]):
+			return {"vai": p["vai"]}
+	elif p.has("se_senza_oggetto"):
+		if not _possiede(p["se_senza_oggetto"]):
 			return {"vai": p["vai"]}
 	elif p.has("scarta_scelto"):
 		var cand := []

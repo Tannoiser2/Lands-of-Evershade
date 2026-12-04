@@ -205,3 +205,7 @@ Immagini originali dei Fogli 1-3 in `tools/libro/fogli_aoh/` (1_9, 2_10, 3_11; g
 - Copione `tools/mano_aoh2.py` -> `data/aoh2.json` (testi italiani scritti a mano): ~140 voci. Scontri dell'Atto 2 (Taskmaster/Foglio 5, Faderay/Foglio 7, taverna e cantina/Foglio 8) per ora ASTRATTI (`scontro_astratto`, tre round di tiri), poi da fare tattici.
 - Non implementati: rimandi al Manuale del Giocatore (P1, P3, P14, P22...: storie legate a origini/parole chiave), Vittorie/Obiettivi alternativi, Vantaggi e Benedizioni, Atto 3 in poi (voci 325+, 505+ non presenti: il gioco si ferma con un messaggio).
 - Ipotesi mie: la sconfitta del Faderay (293) torna alla 291; 359 = un Oggetto piccolo a 4 brill (senza il D6); i nomi dei luoghi (Ala Destra/Sinistra, Posatoio, Sottofilone, Formicaio...) sono miei.
+
+### Atto 2 – lotto F/G/H (notte, Becco Assetato, Nivril/Caleb, dwerg)
+- Codificate: 390–396, 386, 383/385, 366/368/371, 400/403/405/407/409, 410/411, 420, 428/430, 433/293 (scontro astratto), 440–447, 272/285/287/292/294/299, 333/341/348–357/377–379, 344/364.
+- Nuovo passo `se_senza_oggetto`. Da fare: 382/384, 355, 435/442/445/446, 448, 401, 444 (900 poker), Atti 3–6.
