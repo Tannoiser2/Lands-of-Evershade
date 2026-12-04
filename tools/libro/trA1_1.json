@@ -1,0 +1,397 @@
+{
+"10": [
+"La morsa rovente del sole si stringe attorno alla vostra mente!"
+],
+"11": [
+"Le ombre si accorciano…"
+],
+"12": [
+"Tra i resti del carro trovate una lunga corda. Decidete di tenerla: la zona è piena di buche e crepacci, e potrebbe tornare utile."
+],
+"14": [
+"Suggerite a Fayling un modo ingegnoso per sostituire uno degli ingredienti con qualcosa dagli scaffali stracolmi del suo laboratorio.",
+"All’inizio lui appare perplesso. Poi si illumina.",
+"«Sì. SÌ! Potrebbe funzionare.»",
+"Mentre afferra l’ingrediente, vi avverte che l’elisir svanisce in fretta: va bevuto subito dopo la preparazione.",
+"«Siete pronti a fare sul serio?» chiede.",
+"Un attimo di esitazione. L’effetto della pozione sulla memoria – la vostra o quella di Caleb – è incerto. Capite che, se in città c’è ancora qualcosa che volete sbrigare, è meglio occuparsene prima.",
+"Un guardiano di carovana giace supino. Il sole gli ha inciso sulla pelle un intrico di vesciche e chiazze bianche. I suoi occhi, un tempo acuti, vi guardano vitrei, nel delirio.",
+"La sua voce è un rantolo, un sussurro appena più forte del vento: «La missione… il carico… deve arrivare…»",
+"Ogni parola è una fatica, eppure il guardiano si aggrappa all’ultima cosa che gli è rimasta in mente: il suo dovere. Non avendo la forza di portarlo, lo appoggiate al masso più vicino e gli date un po’ d’acqua. Ogni Personaggio guadagna 1 {fato}."
+],
+"16": [
+"Provate a fargli delle domande, ma ben presto capite che è ormai oltre ogni aiuto. Quel guscio non è più una persona, ma un monito gelido di ciò che vi aspetta se restate qui troppo a lungo. Quando il suo respiro si spegne, lo frugate e trovate nella tasca un piccolo taccuino: il registro di una carovana, che mostra la strada verso la vostra destinazione!",
+"Un indizio concreto come questo non svanirà facilmente come i vostri pensieri sparsi. Lo conservate per studiarlo più tardi."
+],
+"17": [
+"Qui non c’è altro da trovare."
+],
+"20": [
+"Vi imbattete nei resti saccheggiati di una carovana: carri ridotti in schegge e il loro contenuto sparpagliato. Un lampo di ricordo si accende nella vostra mente. Avete viaggiato su uno di quei carri!",
+"Camminate in mezzo alle macerie, scavalcando legno spezzato e oggetti abbandonati. Deboli ricordi del viaggio tornano a poco a poco."
+],
+"21": [
+"Tra i detriti trovate un pezzo strappato di una guarnizione di forziere, riccamente ornato e coperto di incisioni di avvertimento. I ricordi si agitano: quattro guardie in costosi mantelli, intessuti di fili di pura brillanza, proteggevano un grande forziere come questo.",
+"Ora ricordate che gli aggressori che travolsero la carovana cercavano soltanto quel forziere, e continuarono a gettare a terra tutto l’altro prezioso carico finché non lo trovarono. Prendete la guarnizione di metallo per ricordarvi del misterioso, prezioso carico. Un indizio concreto come questo non svanirà in fretta come i vostri pensieri sparsi."
+],
+"30": [
+"Le profonde tracce delle ruote conducono a un baratro dai bordi affilati. Vi sporgete con cautela e – appena gli occhi si abituano al buio – scorgete sul fondo i resti sfasciati di un carro. In questo punto la superficie bianca della landa è pericolosamente sottile e si stende sopra una caverna sotterranea. Deve aver ceduto sotto il peso del carro in fuga dalla battaglia.",
+"Quando gli occhi si abituano all’oscurità, cercate l’equipaggio o i passeggeri, ma, stranamente, accanto al relitto non giace nessun corpo. Mentre li cercate, notate un debole movimento nel buio, laggiù…"
+],
+"35": [
+"Mentre gli occhi si abituano alla penombra, vedete figure emergere da un buio ancora più profondo attorno al carro: scavatori! Allora le voci erano vere! La vita ha davvero trovato il modo di sopravvivere sotto la superficie delle Fadelands. Alla vista delle loro enormi fauci e delle spesse piastre corazzate, ogni pensiero di calarvi nel baratro svanisce.",
+"Gli scavatori ora si agitano attorno al carro distrutto. Uno di loro rovescia per errore un grande foglio di metallo rivestito di brillanza che copriva la fiancata. Il metallo cade con un rumore secco e risonante, e gli scavatori fuggono subito, chiaramente spaventati."
+],
+"40": [
+"Vi avvicinate piano a un cavallo da guerra pallido, che vaga solo sotto il sole come se fosse cieco. Solo quando il cavallo si volta verso di voi capite che non è sempre stato bianco: ha semplicemente cominciato a sbiadire da un lato, mentre l’altro è rimasto nero.",
+"La vista di questa povera creatura risveglia deboli ricordi di un recente combattimento. Apparteneva agli aggressori? Forse l’equipaggiamento ancora appeso alla sella, sul lato scuro dell’animale, offrirà qualche risposta."
+],
+"41": [
+"Riuscite ad avvicinarvi al cavallo. Dalla sella cadono brandelli mezzo sbiaditi di uno stendardo con il simbolo di un elmo nero. Li raccogliete, ricordando d’un tratto che era il simbolo degli aggressori.",
+"Un indizio concreto come questo non svanirà in fretta come i vostri pensieri sparsi."
+],
+"48": [
+"Gli scavatori si avvicinano, girandovi attorno e ringhiando, ma mantengono le distanze. Dopo alcuni istanti di tensione se ne vanno. Capite che non volevano avvicinarsi al carrello da miniera accanto a cui vi trovate: devono nutrire qualche rancore verso di essi. Muovete gli _Scavatori_."
+],
+"49": [
+"Gravemente feriti, siete costretti a ritirarvi dall’officina. Viste le botte che avete preso, i proprietari del locale sono certi che non tornerete più.",
+"Non vedete l’ora di dimostrare loro il contrario."
+],
+"50": [
+"Raggiungete il Faderay, la sua carcassa scintillante distesa sul terreno bianco davanti a voi. Accanto giace il corpo spezzato del suo cavaliere, impigliato in un’imbracatura di cuoio, con uno strano simbolo di elmo nero sul petto. Ora lo ricordate: volava in cerchio sopra il vostro gruppo e vi tirava addosso con la sua balestra.",
+"I raggi del sole stanno già consumando il corpo. Dovete trovare un riparo migliore!",
+"",
+"",
+""
+],
+"51": [
+"Spinti dalla dura necessità di sopravvivere, iniziate il macabro compito di riutilizzare i resti del Faderay. Lavorate con metodo, tagliando tendini e ossa. Con ciò che resta dell’imbracatura legate e puntellate delle costole giganti. Fate attenzione a non bucare la spessa pelle del dorso della creatura: è l’unica cosa che può salvarvi dal sole delle Fadelands. Alla fine, quando fate un passo indietro, davanti a voi sorge una tenda orribile ma funzionale: un rifugio scolpito nella carne e nelle ossa. All’interno la puzza è di marcio, ma niente è peggio di morire sotto il sole. Ogni Personaggio senza «Medicina», «Rurale» o «Sopravvivenza» guadagna 1 {ter}. Andate al 55."
+],
+"52": [
+"Mentre il sole picchia senza pietà, vi infilate nelle fauci spalancate del Faderay caduto. Anche dopo aver puntellato le mascelle con le armi, dentro c’è poco spazio. E come se non bastasse, l’intera circonferenza della bocca è irta di file di denti seghettati, abbastanza affilati da tranciare la pelle metallica di scavatori e altri Faderay. Sentite una fitta dolorosa ogni volta che vi avvicinate troppo alle pareti del rifugio. Per quanto spaventose, queste fauci sono pur sempre meglio delle fauci della morte che vi attendono fuori."
+],
+"53": [
+"Mentre il sole implacabile picchia, vi spingete sotto l’enorme carcassa. Il peso della bestia è soffocante e vi schiaccia contro il suolo duro e liscio. L’aria sotto il suo corpo muschiato è densa, e ogni respiro è una fatica. Provate a scavarvi una piccola buca, ma con i movimenti impediti riuscite a malapena a graffiare il suolo bianco.",
+"Eppure capite bene che il caldo opprimente e la luce là fuori sarebbero peggiori."
+],
+"54": [
+"Mentre aspettate che il sole tramonti oltre l’orizzonte, avete tutto il tempo di ricomporre i ricordi che siete riusciti a conservare. Alcuni dettagli restano sfuggenti, ma nella vostra mente prende forma un quadro chiaro della situazione."
+],
+"55": [
+"Al sicuro nel vostro nuovo rifugio, potete dedicarvi ad altro."
+],
+"56": [
+"Mentre aspettate che il sole tramonti oltre l’orizzonte, avete tutto il tempo di ricomporre i ricordi che siete riusciti a conservare. Purtroppo restano molte lacune, e la vostra comprensione della situazione è assai incompleta."
+],
+"57": [
+"Presto nel corridoio arriva un rappresentante della gilda, scortato da mercenari pesantemente armati e corazzati. D’istinto la vostra mano corre all’arma non appena li scorgete.",
+"Ognuno porta sullo scudo il simbolo di un elmo nero! Dunque è stata la gilda ad assoldare quelli che vi hanno quasi uccisi! I mercenari non vi badano: i loro occhi sono fissi su Caleb, come se avessero visto un fantasma. All’improvviso uno di loro si inginocchia davanti al ragazzo e grida:",
+"«Mio signore! Siete tornato! Siamo ai vostri ordini.»"
+],
+"58": [
+"Mentre aspettate che il sole tramonti oltre l’orizzonte, avete tutto il tempo di ricomporre i ricordi che siete riusciti a conservare. Molte cose restano poco chiare, ma ora avete un quadro discreto della vostra situazione."
+],
+"59": [
+"Gli scavatori si sono avvicinati in modo pericoloso.",
+"",
+"Vi preparate a un attacco, ma non arriva. Non sapete perché, ma gli scavatori si limitano a osservarvi, avanzando con cautela di tanto in tanto.",
+""
+],
+"60": [
+"Ripassate un’ultima volta tutti i ricordi rimasti, mettendo ogni cosa al suo posto."
+],
+"61": [
+"Ora ricordate che l’attacco fu condotto da una banda organizzata di mercenari o briganti, tutti con il simbolo di un elmo nero. Avevano il supporto aereo di un gigantesco Faderay e cercavano una cosa soltanto: un grande forziere decorato. Non solo: sapevano con precisione quale carro custodisse il bottino. Peggio ancora, i loro ordini erano chiari: non lasciare testimoni vivi. A guidarli c’era un cupo cavaliere con un elmo nero."
+],
+"62": [
+"Avete qualche ricordo del vostro carico: un grande forziere rinforzato di ferro, con avvertimenti e protezioni incisi sulle guarnizioni di metallo. Ricordate vagamente di averlo caricato in una Città-Forgia dwergen, dove gli artigiani creano meraviglie con la brillanza estratta dai frammenti caduti del Regno Superiore.",
+"Il forziere era così importante da avere quattro guardie del corpo dedicate: Rimlander in mantelli resistenti al sole. Giurereste che dalle giunture della cassa trapelasse un pallido bagliore."
+],
+"63": [
+"Avete collegato i pezzi che riguardano la vostra missione. Dovevate trasportare un carico di eccezionale valore dalla Città-Forgia dwergen nelle Fadelands a un nobile degli anelli del grano chiamato Vimeron, di Halfcairn, proprio al confine di Evershade. Avevate dovuto firmare un giuramento, pena la morte, di non guardare dentro il forziere.",
+"Vimeron attende ancora il vostro ritorno, e il carico che scortavate, con la ricompensa promessa. Ma il carico ora è scomparso."
+],
+"64": [
+"Seguite il tunnel e presto notate un pallido bagliore in fondo al corridoio. Uscendo sulle Fadelands, siete accolti dalla luce soffusa delle stelle. Per un istante la vertigine vi sopraffà: la vita a Evershade ha fatto sembrare l’infinita profondità del cielo notturno ardua e terrificante.",
+"Quando la lucidità torna, capite di trovarvi davanti all’antico ingresso della miniera. L’orizzonte a est si sta già schiarendo. Non potete farvi sorprendere dall’alba allo scoperto nella landa. Perciò cominciate a costeggiare la montagna in cerca di riparo. Per fortuna sentite presto delle voci. Seguendole raggiungete uno stretto canyon dove è accampata una piccola carovana. Diversi membri discutono accanto a un vecchio pozzo, con una corda che penzola nelle sue profondità. Animali assetati li osservano. Dal contesto capite che aspettavano che qualcuno scendesse ad agganciare barili d’acqua e funghi di caverna, ma il volontario è stato divorato dagli scavatori. È lo stesso pozzo che avevate notato in un angolo della caverna poco fa.",
+"La discussione si accende, finché una ragazza dai capelli bianchi, con trecce intrecciate di fili di brillanza, interviene. Si chiama Nivril. Spiega che litigare non serve e che mandare giù un altro adesso, con gli scavatori infuriati, è inutile.",
+"Nonostante la giovane età, i vecchi nomadi la ascoltano, almeno per ora. Mentre si disperdono, Nivril rivolge lo sguardo su di voi, studiandovi da vicino. Menziona che prima hanno trovato qualcuno che sembrava far parte del vostro gruppo…"
+],
+"65": [
+"A parte qualche ricordo più nitido che siete riusciti a ricomporre, la vostra testa è piena di scorie mezzo sbiadite. Vaghe sensazioni e immagini tenui fluttuano nella mente, senza alcun contesto che aiuti a ordinarle in una storia coerente.",
+"Un forziere dalla forma bizzarra con strane guarnizioni. Un omino che scarabocchia un messaggio. Echi di una strana conversazione con il capo della vostra compagnia… Cercate di unirli, ma non ci riuscite. Forse quando saprete di più, avranno finalmente senso? Intanto arriva la sera. Il Broken Sun scivola infine oltre l’orizzonte. Ma appena sparisce, il terreno sotto di voi trema. Cominciate ad affondare nella sabbia, insieme alla carcassa del Faderay. Carapaci metallici scintillano alla luce delle stelle. Sono gli scavatori! Questi cacciatori e saprofagi delle Fadelands hanno scavato sotto la bestia caduta, trascinandola in uno dei loro tunnel sotterranei per divorarla.",
+"Prima che possiate reagire, vi ritrovate in un tunnel buio: un solo filo di una vasta rete che si estende sotto le Fadelands. Per fortuna le bestie che vi hanno trascinato qui non vi prestano attenzione, troppo impegnate a banchettare con la carne del Faderay. Mentre vi liberate dalla sabbia sciolta, capite che non c’è modo di tornare su. Non resta che seguire i tunnel degli scavatori.",
+"Lungo il cammino passate accanto ad altre voragini. In una trovate un carro distrutto: l’avete già visto. Se la vostra memoria sfilacciata non sbaglia, faceva parte della vostra carovana. Per terra, intorno, ci sono sangue e tracce fresche di scavatori. Le bestie hanno probabilmente trascinato fuori i passeggeri dal relitto e li hanno portati più in profondità nei loro tunnel… Vi chiedete se esista anche solo la minima possibilità che quei poveretti siano ancora vivi. Se lo sono, potrebbero aiutarvi. O, almeno, aiutarvi a recuperare il resto dei ricordi. Proseguite. Alla fine il tunnel si apre in un’enorme caverna, le cui pareti sono punteggiate da innumerevoli tunnel di scavatori. Scartate il Foglio *1* con tutti i segnalini, gettoni e modelli. Collocate il Foglio *2* nello spazio sinistro del Registro della Storia."
+],
+"66": [
+"La femmina di scavatore crolla e i suoi piccoli si disperdono, concedendovi un breve momento di pace."
+],
+"67": [
+"Contemplando il nido degli scavatori, silenzioso e senza vita, vi coglie una cupa verità. Siete l’unico sopravvissuto. Nessun altro della vostra carovana ce l’ha fatta.",
+"Non resta che trovare il modo di fuggire in sicurezza dalla caverna."
+],
+"68": [
+"Allo scavatore la cosa non è piaciuta. Si ritira, ma temete che non starà via a lungo."
+],
+"69": [
+"Gormir vi porge con cura il talismano. Sembra ricavato da un’antica moneta con il segno di un uccello.",
+"«Buona scelta! Questo ciondolo vi salverà la vita! Magari non vi accorgerete nemmeno di quando farà il suo dovere, proteggendovi da un’imboscata che altrimenti vi ucciderebbe, o da una trappola che scomparirà sotto i vostri piedi grazie al suo potere. E se non dovesse funzionare come promesso, riportatemelo DI PERSONA e sarete risarciti.»",
+"Sospirate. Questa cosa non vale niente… o forse sì?"
+],
+"70": [
+"Girando attorno allo stagno da ovest arrivate a una delle pareti della caverna. Ancora non c’è un percorso chiaro per raggiungere la sporgenza sopra di voi. Come facevano i minatori a salire e scendere nella caverna?",
+"Qui non c’è nessuno a rispondere, se non gli scavatori, e preferireste arrampicarvi piuttosto che usare i loro tunnel bui. Che sarà dunque: salire per le radici di una pianta sconosciuta o buona, vecchia arrampicata su roccia?"
+],
+"71": [
+"Notate un esemplare più anziano, che cerca di nascondersi dalla carica imminente.",
+"Gli scavatori vi sopraffanno con il loro numero e vi spingono in fretta verso una delle pareti. Mentre una grossa femmina carica ruggendo, i piccoli scavano sotto il terreno, e i loro movimenti rimbombano sotto i piedi.",
+"Non sarà facile."
+],
+"73": [
+"Gli scavatori sembrano ben nutriti e relativamente calmi, ma reagiscono con nervosismo al minimo rumore. Notate che evitano ogni luogo e attrezzo usato dai minatori che un tempo lavoravano nelle caverne. Forse è per questo che si tengono lontani dalla sporgenza centrale e dall’avamposto."
+],
+"74": [
+"Seguite il vecchio scavatore, infilandovi nei tunnel, circondati da ringhi minacciosi dai passaggi laterali. A quanto pare non tutti i suoi simili approvano la vostra presenza. Alla fine la creatura vi conduce fuori dallo stretto tunnel in un pozzo di miniera più ampio, con un ruscello che scorre sul fondo. Il pozzo sembra trovarsi dall’altra parte del tratto crollato dei corridoi.",
+"Qui il vecchio scavatore vi lascia e svanisce di nuovo nei tunnel. Poco dopo, alle vostre orecchie giungono rumori di lotta. La vostra guida ha probabilmente fatto una brutta fine per mano dei suoi stessi simili. Non avendo altra scelta, proseguite lungo il pozzo."
+],
+"75": [
+"«Meravigliose curiosità! Oggetti di potere! Qualcosa per ogni viaggiatore.»",
+"Uno shrewick dal muso stranamente glabro fa del suo meglio per rifilare la merce a ogni viaggiatore di passaggio. La maggior parte lo ignora del tutto. Quando nota voi, i suoi occhi brillano di più.",
+"«Benvenuti, benvenuti, amici. Siete nuovi di qui, vero? Beh, se chiedete in giro, qualsiasi veterano dell’Expanse vi dirà che non c’è posto migliore per prepararsi del piccolo negozio di Gormir! Guardate coi vostri occhi! Ho merce INDISPENSABILE per chiunque si avventuri oltre questo avamposto.»",
+"Solo un filo di perline luccicanti. Andate al 172.",
+"Una bottiglia di un liquido brunastro. Andate al 78.",
+"Un’antica, strana moneta a forma di uccello, troppo grande per una mano umana. È stata trasformata in una collana e adornata con piume colorate. Andate al 69."
+],
+"76": [
+"Il comportamento degli scavatori cambia in modo evidente: tra di loro compare un maschio dall’aspetto antico, che vi gira intorno lentamente, annuendo con il muso in una direzione, come per mostrarvi qualcosa. Presto capite che cerca di convincervi a seguirlo nei tunnel degli scavatori."
+],
+"77": [
+"Si scopre che le scoperte non nascono solo dalla curiosità, ma anche dalla goffaggine. Mentre scivolate e cadete nell’acqua impetuosa, vi ritrovate inaspettatamente a passarci attraverso. Dietro la cascata c’è uno spazio vuoto con un sentiero che lo attraversa: una scoperta che vale bene qualche livido!"
+],
+"78": [
+"Gormir vi porge con cura la bottiglia.",
+"«Vedo che siete veri viaggiatori e sapete quanto possano essere pericolosi gli scavatori che vagano per le Fadelands. Ebbene, non dovrete più preoccuparvi di loro, giusto? Le istruzioni sono qui, sul fondo della bottiglia.»",
+"Leggete la scritta minuscola. Il «repellente» va cosparso attorno a voi mentre vi trovate su roccia solida o su un grosso masso, e funziona finché non vi muovete. Non funziona su sabbia, ghiaia, terreno sciolto, limo…",
+"Sospirate. Questa cosa non vale niente."
+],
+"79": [
+"Respingete gli scavatori furiosi, ma la stanchezza vi pesa addosso. Peggio ancora, un torrente d’acqua ora si riversa nel corridoio dove siete atterrati dopo l’esplosione. Guadarlo è faticoso, ma l’acqua continua a defluire nel buio senza salire, lasciando intuire una possibile via di fuga. In ogni caso, ormai non si può tornare alla caverna."
+],
+"80": [
+"Questo lato del fondo della caverna è punteggiato di tane. Sembrano fangose e umide, come se fossero state allagate da poco. Dubitate che gli scavatori siano creature particolarmente acquatiche: qualunque cosa sia successa, potrebbe spiegare l’attuale inquietudine delle bestie. Anche il pendio luccica di umidità."
+],
+"81": [
+"Voi e Caleb vi unite a una cupa schiera di reclute scalcagnate in attesa di essere assunte. I funzionari della gilda vi scrutano, chiedendo della vostra esperienza. Poi rivelano il compito che deciderà la vostra prova. «Nella nostra miniera principale di Motherlode ci siamo imbattuti in un nuovo corridoio, mezzo crollato. Sembra condurre a una sorta di camera. I superstiziosi sciocchi che vi lavoravano si sono rifiutati di scavare oltre, sostenendo di aver sentito strani rumori e avvertito tremori sinistri. Andate lì e finite il loro lavoro. Allora potrete prendere il loro posto nella nostra organizzazione.»",
+"Vi dicono poi che tutti coloro che vogliono sostenere la prova devono radunarsi alla porta della città, nell’Approccio. Qualcuno verrà a prendervi in serata per condurvi nelle miniere. Segnate *E* nel Registro della Storia."
+],
+"82": [
+"La salita è davvero faticosa. Non siete nemmeno a metà quando vi fermate a prendere fiato e a pianificare il percorso verso l’alto. È allora che notate uno spazio vuoto dietro la cascata. C’è un sentiero nascosto che la attraversa."
+],
+"83": [
+"Se c’è una cosa che avete imparato finora, è che gli scavatori sono particolarmente sensibili al rumore. Potete sfruttarlo a vostro vantaggio: gli attrezzi da miniera sparsi qui intorno vanno benissimo. Posizionate la carta _Fate Rumore_ (AoH R01) accanto al Foglio *3*."
+],
+"84": [
+"L’esplosione fa crollare la tana degli scavatori.",
+"Fate crollare le tane degli scavatori, scatenando il caos mentre fuggono in preda al panico. Con la minaccia temporaneamente eliminata, avete un momento di calma per pianificare la prossima mossa."
+],
+"85": [
+"Vi accampate con il resto della carovana. Mentre cercate di dormire, vi colpisce un pensiero inquietante: avete almeno un’idea vaga di alcune scene e momenti che il Broken Sun ha cancellato dalla vostra mente. Ma c’è qualcosa che è sparito del tutto? C’è un pericoloso ignoto di cui non siete nemmeno consapevoli?",
+"Cercate di calmarvi. Siete ancora a tre giorni da Pelican Outpost, con un viaggio insidioso davanti… Meglio concentrarsi sul qui e ora."
+],
+"86": [
+"Caleb vi sta accanto, ansioso di aiutare Nivril in cambio di averlo salvato dal sole. Il vostro intervento ha successo! Nivril si lascia convincere dalle vostre argomentazioni e permette ai ribelli di andarsene liberi. Segnate *U* nel Registro della Storia."
+],
+"87": [
+"Gli scavatori si disperdono in disordine, concedendovi un momento di pace."
+],
+"88": [
+"La superficie di queste radici è asciutta e ruvida, con qualche bulbo che offre una buona presa a chi si arrampica."
+],
+"89": [
+"Inciampate in un pezzo di metallo arrugginito che si spezza con un forte schiocco. Gli scavatori reagiscono subito male al rumore: forse potete sfruttare quell’attrezzatura da miniera rotta a vostro vantaggio?"
+],
+"90": [
+"L’accampamento accanto allo stagno sembra allestito da molto tempo. Solo una tenda è ancora in piedi: le altre sono strappate e sparse per terra. Il focolare è cosparso di lische di pesce carbonizzate. I resti di una zattera rotta ondeggiano piano sulla riva dello stagno. Guardando le pareti di roccia scavate dai minatori, non scorgete alcun percorso evidente verso l’alto."
+],
+"91": [
+"Benché leggermente disturbate dalla cascata, le acque del lago restano limpide e vi offrono una buona vista del fondale. Notate una sagoma sott’acqua, che spicca tra le rocce, e ne segnate la posizione. Potrebbe valere la pena esaminarla da vicino, ma vi inquieta un po’ il bagliore innaturale che emana dall’acqua.",
+"vi ricorda la maledetta luce del Broken Sun. È possibile che le Fadelands abbiano in qualche modo contaminato queste acque?"
+],
+"92": [
+"La parete accanto al bordo della cascata è bagnata dagli spruzzi e coperta di licheni, che assorbono l’umidità come una spugna viscida e ripugnante. Arrampicarsi sarà una sfida.",
+"dritti nella cascata. Ottenete una Condizione «Ferita». Andate al 77."
+],
+"93": [
+"Dite a Nivril che Vimeron, un magnate del grano delle Rimlands, vi ha assoldati per scortare un carico importante dalle Fadelands al suo quartier generale a Halfcairn. Era una missione ben pagata e importante, e non avete intenzione di rinunciare solo perché siete caduti in un’imboscata. Lei annuisce comprensiva e risponde:",
+"«Capisco. Al vostro posto, nemmeno io tornerei con la coda tra le gambe e a mani vuote. Ma le Fadelands sono vaste e vuote. I banditi qui non stanno in agguato sperando che passi una carovana a caso. Chiunque vi abbia colpiti conosceva la vostra rotta. E il vostro carico. Se avete intenzione di dargli la caccia, venite con me e il mio gruppo a Pelican Outpost, nella Sunwreck Expanse. È l’unico mercato in questa parte della landa. Chiunque vi abbia attaccati probabilmente si rifornirà o venderà il bottino lì. E se avevano dei Faderay addestrati, sono quasi certa che vengano anche loro dall’avamposto. Allora, che ne dite? Volete restare con noi? Aggiungerò qualche moneta in più se ci aiuterete a proteggere la mia carovana lungo la strada!» Dopo un attimo di riflessione, accettate la sua proposta. Nivril vi stringe la mano e vi indica un posto dove potete accamparvi e riposare."
+],
+"94": [
+"Il carrello vola sopra il baratro come una cometa in fiamme, lasciandosi dietro una scia di fumo. Il cuore vi balza in petto quando raggiungete la sporgenza superiore, solo per sprofondare di nuovo mentre il carrello prosegue la sua folle corsa, schiantandosi infine contro la parete della caverna.",
+"Gli scavatori in tutta la caverna sono resi folli dai rumori prodotti dalla vostra audace impresa."
+],
+"95": [
+"Al calar del crepuscolo la piccola carovana parte verso Pelican Outpost. Alcuni animali e persone, esausti per il caldo, la sete e la fame, faticano a tenere il passo.",
+"Fate del vostro meglio per rinfrescare e confortare i viaggiatori più provati usando i vostri poteri elementali. In questa parte del mondo anche un briciolo di freddo e umidità è un piccolo miracolo. Nivril è colpita, e le vostre azioni sembrano aver evitato una brutta lite, almeno per ora."
+],
+"96": [
+"Il vostro intervento fallisce! Scoppia una rissa furiosa tra Nivril, i suoi fedeli e un gruppo di ammutinati. Siete presi nel mezzo. E lo è anche Caleb, che si frappone per difendere Nivril con il proprio corpo, disperato di ripagarla per avergli salvato la vita poco prima.",
+"Quando la polvere si posa, gli ammutinati se ne vanno, indebolendo la carovana."
+],
+"97": [
+"Vi avvicinate alla tenda e capite perché gli scavatori l’abbiano risparmiata. Le corde che tendono la tela tremolano: un istante reali, quello dopo eterei.",
+"I Vestigiali come questi possono essere molto pericolosi. Sarebbe saggio non toccarli; altrimenti la tenda potrebbe ancora servire allo scopo."
+],
+"98": [
+"Mancate la sporgenza rocciosa e precipitate da una grande altezza nello stagno sottostante."
+],
+"99": [
+"Vi trovate sul fondo di una caverna divisa in tre livelli, ognuno una vasta mensola scavata nella roccia. Gli scavatori si aggirano qua e là, ma ci sono anche tracce di abitanti più senzienti e delle loro attività. La caverna era usata come miniera in passato!",
+"Date prima un’occhiata al vostro «piano». A sinistra c’è un groviglio di spesse radici. La parete della caverna a destra è bagnata, con sottili rivoli d’acqua che scorrono sulla roccia. Proprio davanti a voi si apre una vera cascata, che forma sotto di sé un piccolo stagno. Vicino all’acqua ci sono i resti di un vecchio accampamento.",
+"Socchiudete gli occhi, guardando in alto, e notate degli edifici dietro la sommità della cascata, probabilmente un avamposto minerario. Un’altra costruzione si trova sopra la cascata, sul livello più alto della caverna. Alla sua destra si apre una vasta cavità. A sinistra notate una apertura innaturalmente rotonda nel soffitto e… quella potrebbe essere una corda che ne pende?",
+"Più avanti distinguete forme più familiari. Gocce d’acqua brillano sulle rotaie dei carrelli che solcano la zona. A ogni livello ci sono anche fori rotondi di varie dimensioni, vicini tra loro.",
+"Vale senza dubbio la pena di esplorare la caverna, in particolare l’avamposto minerario: se qualcuno scendeva fin qui, doveva avere anche il modo di risalire. La cavità in cima somiglia al nido degli scavatori. Se è così, i membri mancanti della vostra carovana potrebbero esservi stati trascinati dalle bestie. Muoversi per la caverna, però, non sarà facile, date le differenze di quota e gli scavatori in giro."
+],
+"100": [
+"La conversazione con Caleb è tutt’altro che fruttuosa, finché il suo sguardo non cade sull’elmo nero che avete portato con voi: balza in piedi come se avesse visto un fantasma. All’inizio si limita a indicare l’oggetto, incapace di dire una parola.",
+"«Questa… Questa cosa è malvagia», dice infine. «L’uomo che guidò l’attacco alla carovana… lo indossava.» Se l’elmo nero apparteneva davvero a qualche potente fuorilegge, non siete sicuri che sia prudente tenerlo."
+],
+"101": [
+"Caleb si unisce a voi, difendendo con ardore Nivril per gratitudine di essere stato salvato poco prima. Il vostro intervento è efficace. I ribelli si lasciano convincere dalle vostre argomentazioni e decidono di restare con la carovana. Nivril ve ne è molto grata!"
+],
+"102": [
+"Il pendio è stato squadrato dai minatori fino a diventare un monolite quasi verticale: scalarlo sarebbe pericoloso anche con la roccia asciutta."
+],
+"103": [
+"La caverna scompare nell’oscurità sottostante. La corda porta al bordo di un vecchio pozzo sotto una roccia inclinata. Intorno al pozzo è accampata una piccola carovana. Alcuni membri si lanciano contro di voi, furiosi, cercando di respingervi nel buco. Un’occhiata ne rivela il motivo: viaggiatori e animali esausti e assetati circondano il pozzo, in attesa di rifornimenti da sotto che non sono mai arrivati.",
+"Ma una ragazza dalla pelle chiazzata di bianco e con fili d’oro intrecciati nelle trecce interviene. Qui la chiamano Nivril e, nonostante la giovane età, sembrano ascoltarla.",
+"Convince la folla che linciarvi non servirà e che mandare giù qualcuno adesso, con gli scavatori agitati, è inutile. Mentre la folla si disperde, Nivril vi esamina da vicino, ascolta il vostro racconto dell’attacco e poi accenna di aver già trovato qualcuno che faceva parte del vostro gruppo."
+],
+"104": [
+"Al calar del crepuscolo la piccola carovana parte verso Pelican Outpost. Alcuni animali e persone, esausti per il caldo, la sete e la fame, faticano a tenere il passo.",
+"Presto scoppia una lite accesa: alcuni vogliono approfittare della notte per cercare altre fonti d’acqua. Nivril insiste che il pozzo era l’unica fonte vicina e che cercare è tempo perso, un tempo che potrebbe rivelarsi mortale. Un solo giorno di ritardo nel raggiungere l’avamposto potrebbe costare altre vite.",
+"La tensione cresce. Le mani corrono alle armi. Un ammutinamento sembra imminente!",
+"",
+""
+],
+"105": [
+"Questo mantello ricamato con fili di pura brillanza, che Caleb indossa… lo riconoscete! I quattro soldati che accompagnavano la vostra carovana e sorvegliavano giorno e notte lo strano forziere portavano mantelli come questo.",
+"La cosa vi dà un improvviso sollievo. Finalmente una prova tangibile che i vostri ricordi non sono solo fantasie di una mente vuota. Inoltre, sapere di non essere l’unico sopravvissuto all’attacco è rassicurante. Ogni Personaggio guadagna 1 Vantaggio *ATT*."
+],
+"106": [
+"La lite degenera in rissa. Caleb si schiera con voi, facendo scudo a Nivril contro gli ammutinati con il proprio corpo.",
+"Dopo uno scontro brutale, una parte della carovana si divide, decisa a cercare fortuna da sola."
+],
+"107": [
+"Chi costruì la zattera probabilmente voleva esplorare il fondo dello stagno, e vi praticò un’apertura rotonda che permette di guardare sotto lo scafo. Eppure, non sarebbe stato più semplice tuffarsi? Forse c’era un motivo per evitare l’acqua."
+],
+"108": [
+"Nivril annuisce nel modo in cui solo chi conosce la sete di vendetta sa fare. «Che il Fading si porti quel bruto dall’elmo nero e la sua banda… Come se non bastassero i guai in queste sabbie dimenticate!» Nivril scruta la sua carovana, come per valutarne le possibilità in battaglia. «Sarebbe di certo un aiuto per tutti se lo eliminaste… Se avete davvero intenzione di dargli la caccia, unitevi a me e al mio gruppo. Andiamo a Pelican Outpost, nella Sunwreck Expanse. È l’unico mercato in questa parte della landa. Quei mercenari probabilmente si rifornirebbero o venderebbero il bottino lì. Aggiungerò qualche moneta in più se ci aiutate a proteggere la mia carovana lungo la strada! Chissà quando potrebbero colpire ancora… Allora, che ne dite? Volete restare con noi?»",
+"Dopo un attimo di riflessione, accettate la sua proposta. Nivril vi stringe la mano e vi indica un posto dove potete accamparvi e riposare."
+],
+"109": [
+"Le bocche dei tunnel degli scavatori sono buie. Sbirciate con cautela in una, sperando che non ci siano residenti. Il tunnel è davvero allagato, con un pigro rivolo che scorre ancora sul fondo. Nel fango notate frammenti di gusci d’uovo squamosi e tracce di piccoli.",
+"dalla tana sopra? Se è così, e il nido principale è allagato, gli scavatori potrebbero non sopravvivere a lungo."
+],
+"110": [
+"C’è poco da vedere nella parte più orientale della mensola centrale: i binari arrivano da ovest e qui si diramano. Una linea risale il pendio verso la sporgenza superiore senza mai raggiungerla; l’altra è inghiottita da un pozzo crollato."
+],
+"111": [
+"La tana scende ripida fino alla sporgenza centrale della caverna. È un modo rapido e relativamente comodo per spostarsi. Tuttavia gli scavatori fiutano presto il vostro odore nel loro territorio. Non gradiscono affatto l’intrusione."
+],
+"112": [
+"Nivril vi conduce in un angolo appartato ai margini del campo. Qui riposa un giovane, con lo sguardo assente, ignaro del vostro arrivo. Eppure la vista di un mantello tremolante, intessuto di brillanza, che gli pende dalle spalle risveglia una serie di ricordi:",
+"Il lungo e pericoloso viaggio della vostra carovana attraverso le Fadelands.",
+"Uno strano forziere decorato che scortavate su un carro tra le sabbie.",
+"Un’imboscata di mercenari con il simbolo di un elmo nero. L’uomo con l’elmo nero in persona, e le sue parole:",
+"«Uccideteli tutti, non lasciate cose in sospeso. Lasciate i corpi al sole perché li divori.»",
+"Poi l’alba che spaventò i mercenari e toccò il vostro corpo con una luce ardente.",
+"Scuotete via il flusso di ricordi e vi presentate al ragazzo, sperando di ottenere qualche risposta che vi aiuti a colmare le lacune. Ma il Broken Sun ha colpito lui ancora più di voi. Tutto ciò che ricorda è il forziere decorato e la grande importanza del suo contenuto. Non sa cosa ci fosse dentro. Persino il suo nome è svanito dalla memoria.",
+"La carovana si è imbattuta in lui nelle sabbie aperte, di notte. Lo hanno portato con loro e lo hanno chiamato Caleb."
+],
+"113": [
+"Gli ammutinati attaccano Nivril. Caleb si getta in mezzo, facendole scudo con il proprio corpo, disperato di ripagarla per avergli salvato la vita poco prima.",
+"Dopo una discussione accesa, gli ammutinati se ne vanno, lasciando la carovana indebolita."
+],
+"114": [
+"All’ultimo istante venite sollevati fuori dalla portata degli scavatori. Le bestie infuriate svaniscono nelle ombre sottostanti mentre salite attraverso l’apertura luminosa, che si rivela essere un vecchio pozzo.",
+"Emergete dal pozzo in una fenditura nella roccia. Una modesta carovana si è accampata lì vicino. Diversi bambini e anziani si precipitano su barili e casse non appena il carico tocca la sabbia; si cacciano in bocca funghi con i volti smunti e raccolgono l’acqua direttamente dai barili con le mani. Gli animali da soma assetati cercano di farsi largo, impazienti di infilare le teste lanose nei contenitori. Quelle provviste erano questione di vita o di morte per loro!",
+"Chi ha placato la sete si raduna attorno a voi. Una giovane si fa avanti. Macchie bianche sulla pelle e capelli candidi intrecciati d’oro indicano che il sole l’ha toccata molte volte.",
+"«Salute, stranieri da sotto. Sono Nivril, capo di questa carovana. Quello che avete fatto oggi ha salvato molte vite…»",
+"Nivril si interrompe, osservandovi con attenzione.",
+"«Il vostro abito! L’ho già visto. Oggi, nelle sabbie, abbiamo trovato un uomo che forse conoscete.»"
+],
+"115": [
+"Dopo un breve risveglio, Caleb ricade nel suo torpore da insolazione. Prima che torniate al campo, Nivril vi prende da parte. «Cosa pensate di fare ora? Voi e… il ragazzo?» chiede. Capite che per la prima volta da quando vi siete svegliati nel deserto avete la libertà – e il peso – della scelta.",
+"",
+"",
+"",
+""
+],
+"116": [
+"Dopo aver esaminato da vicino la zattera rotta, concludete che non è distrutta. Solo le legature sono marcite in qualche punto. Una riparazione facile, se aveste un pezzo di corda per riannodare i segmenti allentati.",
+"Inoltre, come avevate pensato all’inizio, non manca nessuna tavola: la zattera è stata costruita di proposito con un’apertura al centro del ponte. Ma perché qualcuno avrebbe bisogno di un progetto così particolare in questo posto?"
+],
+"117": [
+"Vedete che Nivril è incantata. Cerca di contenere l’entusiasmo, pensando chiaramente che tutto questo sia troppo bello per essere vero.",
+"Siete piombati nella sua vita come un dono del cielo. Prima avete salvato miracolosamente la sua carovana con provviste fresche. Poi l’avete sostenuta durante il viaggio. Infine le avete fatto il dono più bello: la sua vita.",
+"La sua gratitudine è immensa, soprattutto verso Caleb. Quella stessa sera vedete Nivril e Caleb seduti ai margini del riparo a lungo, a parlare sotto il cielo stellato. Quando Caleb torna da voi, vi sorprende con la notizia che hanno grandi piani insieme. Cominceranno una nuova vita una volta arrivati a Pelican Outpost!"
+],
+"118": [
+"A pochi passi dall’ingresso la tana sale in pendenza. La prospettiva di arrampicarsi su queste pareti scivolose e sul pavimento fangoso è tutt’altro che allettante, né sembra sicura.",
+""
+],
+"119": [
+"Il vecchio ascensore della miniera è fuori uso per sempre: i meccanismi sono corrosi dalla ruggine e la piattaforma resta per sempre bloccata tra i livelli della caverna. Tuttavia potete usare la sua struttura, incastonata nella parete, per scendere all’avamposto sulla mensola centrale."
+],
+"120": [
+"Nivril annuisce nel modo in cui solo chi ha passato molto tempo nel Fade sa fare.",
+"«Nessuno dovrebbe restare in queste terre più del necessario. Non è più il nostro mondo.»",
+"Si ferma un attimo, fissando l’orizzonte innaturalmente piatto. «Ma ora tra voi e Evershade ci sono 200 miglia di deserto sterile. Vi serviranno provviste e una seria protezione dal sole per tornare a casa vivi.",
+"Perché non unirvi a me e al mio gruppo? Andiamo a Pelican Outpost, nella Sunwreck Expanse. È l’unico mercato in questa parte della landa. Lì potreste rifornirvi. Aggiungerò persino qualche moneta in più se ci aiutate a proteggere la mia carovana lungo la strada! Chissà quando i mercenari che vi hanno attaccato potrebbero colpire ancora… Allora, che ne dite? Volete restare con noi?»",
+"Dopo un attimo di riflessione, accettate la sua proposta.",
+"Nivril vi stringe la mano e vi indica un posto dove potete accamparvi e riposare."
+],
+"121": [
+"L’asse posteriore del carrello colpisce l’orlo stesso della sporgenza nell’atterraggio. Per un soffio… L’impatto vi lascia scossi e un po’ ammaccati, ma ce l’avete fatta: avete raggiunto la mensola superiore della caverna!",
+"Gli scavatori vicini sembrano leggermente infastiditi dal gran rumore della vostra impresa spericolata."
+],
+"122": [
+"Questo pozzo non era una costruzione temporanea, né un semplice buco scavato nella roccia. Era fatto per durare e un tempo poteva condurre a un altro avamposto minerario: una possibile via d’uscita… Tuttavia l’ingresso ora è sepolto sotto pesanti massi, e non potete dire quanto in profondità arrivi il crollo. Liberare l’ingresso richiederebbe molti giorni, se non settimane. Forse esiste un altro modo per accedere a questo percorso sotterraneo?"
+],
+"123": [
+"Le bocche dei tunnel degli scavatori sono buie. Mentre vi appoggiate al bordo fangoso per sbirciare in una, un pezzo di parete si stacca e cade sul fondo della caverna con un tonfo e uno spruzzo. Agli scavatori il rumore improvviso non piace."
+],
+"124": [
+"Gli scavatori hanno eletto a tana il lato più orientale della mensola superiore. Il terreno è disseminato dei resti delle prede delle bestie e punteggiato dalle loro tane, una delle quali molto più grande delle altre.",
+"L’intera zona è allagata. Un corso d’acqua sotterraneo ha coperto la cavità centrale, il nido degli scavatori, costringendoli a lasciare le loro aree di riproduzione."
+],
+"125": [
+"Nivril annuisce come chi ha passato troppo tempo a inseguire le sfuggenti ricchezze delle Fadelands.",
+"«Ho sentito molte storie di tesori trovati nell’Expanse, cose cadute nel nostro mondo tra i frammenti del Regno Superiore… Statue di pura brillanza. Macchine dal disegno intricato, sconosciute in questo mondo. Pozze di Divinum selvaggio e senza padrone! E tombe sigillate degli dèi stessi…»",
+"Si ferma un attimo, fissando il cielo notturno. «Chissà che tesoro trasportavate dalle Fadelands… Avete ragione a volerlo recuperare. Al vostro posto, comincerei da Pelican Outpost, nella Sunwreck Expanse, l’unico mercato in questa parte della landa. Chiunque vi abbia derubati probabilmente si rifornirà o venderà lì il bottino. E se avevano dei Faderay addestrati, sono certa che vengano dall’avamposto… Ed è lì che siamo diretti anche noi! Aggiungerò qualche moneta in più se ci aiutate a proteggere la mia carovana lungo la strada! Chissà quando potrebbero colpire ancora… Allora, che ne dite? Volete restare con noi?» Dopo un attimo di riflessione, accettate la sua proposta. Nivril vi stringe la mano e vi indica un posto dove potete accamparvi e riposare."
+],
+"126": [
+"Scalate con successo il ripido tunnel ed emergete dall’altra parte. La salita è stata lunga e faticosa, ma sudare ne è valsa la pena: avete raggiunto la mensola alta della caverna. Gli scavatori sembrano agitati. Alcuni si sono già radunati sotto, fiutando gli odori estranei."
+],
+"127": [
+"Una fila di carrelli da miniera riposa sul bordo della mensola, in attesa di un ascensore che non è mai arrivato – e mai arriverà, dato che il meccanismo di sollevamento si è bloccato dalla ruggine negli anni. Qui sono inutili, visto che a questo livello non sembra esserci alcuna ferrovia, ma vi vengono in mente mille modi di usarli più in basso. Dovete solo capire come farli scendere."
+],
+"128": [
+"I vostri sforzi sono a dir poco spettacolari. Nivril si asciuga con discrezione una lacrima dalla guancia lentigginosa, sopraffatta dall’emozione. Nessuno l’aveva mai trattata con tanta gentilezza. Anche Caleb è profondamente grato.",
+"Più tardi vedete i due parlare a lungo ai margini del campo, sotto il cielo stellato. Non sapete di cosa, ma Caleb torna da voi con uno strano luccichio negli occhi."
+],
+"129": [
+"È un modo rapido per scendere, e rinfrescante. L’acqua è gelida, quindi non vi trattenete a lungo nel lago. Quando riemergete sulla riva, capite che lo spruzzo che avete fatto ha raggiunto gli scavatori, spingendoli a strisciare più vicino."
+],
+"130": [
+"Gli scavatori hanno eletto a tana il lato più orientale della mensola superiore. Il terreno è disseminato dei resti delle prede delle bestie e punteggiato dalle loro tane, una delle quali molto più grande delle altre. Il problema è che l’intera zona è allagata, con l’acqua che sgorga ancora dalla cavità centrale.",
+""
+],
+"131": [
+"La prima notte di viaggio fila liscia. Il gruppo marcia con rinnovato vigore. I mormorii ribelli di alcuni membri della carovana sono stati messi a tacere, almeno per ora, dall’acqua e dalle provviste raccolte con il vostro aiuto.",
+"Per questo Nivril è decisa a coprire più strada possibile al riparo della notte. All’alba, stremata, rischia di inciampare in una fossa di scavatore. Caleb scatta, salvandola prima ancora che possiate reagire. Nivril lo ringrazia, e lui arrossisce, dicendo che è il suo modo di ripagarla per averlo trascinato da sola fuori dal sole aperto."
+],
+"132": [
+"Le tane sono di varie dimensioni e tutte sembrano scendere. Non si sa esattamente dove possano finire… c’è un solo modo per scoprirlo!"
+]
+}
