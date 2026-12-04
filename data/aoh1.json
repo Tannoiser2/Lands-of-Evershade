@@ -1,0 +1,969 @@
+{
+"1": [
+{
+"t": [
+"Vi svegliate di soprassalto, travolti da un bruciore che vi avvolge il corpo. State annegando in un abisso bianco. La luce accecante vi soffoca, come una coperta rovente.",
+"Spalancate gli occhi e il terrore vi afferra quando capite dove siete.",
+"Siete nelle Fadelands: la parte del mondo che il crudele Broken Sun ha spogliato e dipinto di bianco. Un pallido fantasma del mondo che esisteva prima della Frattura. Una distesa bianca vi circonda, con l'orizzonte interrotto solo da rocce fuse. E la forza che ha spianato questo luogo si è appena svegliata e sale sull'orizzonte: i suoi primi raggi vi toccano come un ferro rovente. Intorno a voi ci sono i segni di una battaglia che ricordate a malapena: impronte, macchie di sangue, un cadavere. Tutto comincia a brillare di bianco, sbiancato e disfatto dal sole. Presto ogni traccia dello scontro che si è svolto qui sarà sparita. E sparirete anche voi.",
+"Come siete finiti qui? Chi vi ha tesi un'imboscata? Perché vi hanno lasciati alla mercé di un sole che sorge su questa desolazione? Frammenti di ricordi vi turbinano nella mente, ma non è il momento di rimetterli insieme. Prima dovete fuggire da questo inferno rovente!"
+]
+},
+{
+"segna": "A"
+},
+{
+"segna": "B"
+},
+{
+"segna": "C"
+},
+{
+"vai": 2
+}
+],
+"2": [
+{
+"t": [
+"Alla fine, sotto un masso, trovate una scheggia d'ombra. La nausea vi scuote. La maggior parte dei vostri ricordi recenti si è dispersa, come se fosse fuggita dalla luce che vi ha avvolti per un istante. Restano solo alcuni frammenti, fugaci come l'ombra che si restringe e vi ripara.",
+"La distesa rovente delle Fadelands si apre davanti a voi. Le rocce fuse offrono un po' di riparo dal sole, ma le loro ombre si accorciano mentre il sole mortale sale nel cielo. Oltre di esse, la vostra unica speranza: la carcassa lucente e senza cavaliere di un Faderay, una creatura il cui dorso riflettente la protegge persino dal Broken Sun.",
+"Deve essere caduto nella stessa battaglia a cui avete preso parte. Sotto le sue ali potreste resistere fino al calare della notte!"
+]
+},
+{
+"setup101": 1
+},
+{
+"vai": 3
+}
+],
+"3": [
+{
+"t": [
+"Troppo deboli per alzarvi, strisciate verso l'ombra successiva, pesci morenti arenati su una spiaggia aliena. Quando il sole rovente vi sfiora per un attimo, altri ricordi evaporano e lasciano solo un vuoto bianco. Il panico vi artiglia: esposti al sole, perderete presto anche i ricordi più tenui degli ultimi giorni. Poi se ne andranno anche quelli più profondi, finché non diventerete gusci Sunbleached.",
+"Provate a concentrarvi e capite in fretta che ciò a cui pensate in questo preciso istante sembra al sicuro dallo svanire. Ma troppi ricordi mezzi cancellati vi turbinano nella testa per tenerli tutti a fuoco. Dovete scegliere quali parti di voi conservare e quali cedere al sole affamato."
+]
+},
+{
+"scelta": [
+{
+"e": "Rinunciate ai ricordi dell’attacco – Il debole ricordo di chi vi ha attaccati e di ciò che è successo dopo andrà perso.",
+"passi": [
+{
+"vai": 4
+}
+]
+},
+{
+"e": "Rinunciate ai ricordi della vostra carovana – Il debole ricordo del vostro gruppo di viaggio, di tutto e di tutti quelli che avevate con voi al momento dell’attacco andrà perso.",
+"passi": [
+{
+"vai": 6
+}
+]
+},
+{
+"e": "Rinunciate ai ricordi della meta e della missione – Il debole ricordo di dove eravate diretti prima dell’attacco e di cosa dovevate fare lì andrà perso.",
+"passi": [
+{
+"vai": 8
+}
+]
+},
+{
+"e": "Lasciate andare tutto. Pensate solo al qui e ora – Siete in pericolo di morte! Usare tutti i pensieri per trovare una soluzione vi porterà al riparo più in fretta. Ogni Personaggio guadagna 1 Fato.",
+"passi": [
+{
+"effetto": "fato",
+"q": 1
+},
+{
+"togli_segni": [
+"A",
+"B",
+"C"
+]
+},
+{
+"vai": 5
+}
+]
+}
+]
+}
+],
+"4": [
+{
+"t": [
+"Una parte dei vostri ricordi si scioglie alla luce del Broken Sun, ma forse potete trovare qualche indizio o promemoria per riportarla a galla."
+]
+},
+{
+"togli_segno": "A"
+},
+{
+"vai": 5
+}
+],
+"6": [
+{
+"t": [
+"Una parte dei vostri ricordi si scioglie alla luce del Broken Sun, ma forse potete trovare qualche indizio o promemoria per riportarla a galla."
+]
+},
+{
+"togli_segno": "B"
+},
+{
+"vai": 5
+}
+],
+"8": [
+{
+"t": [
+"Una parte dei vostri ricordi si scioglie alla luce del Broken Sun, ma forse potete trovare qualche indizio o promemoria per riportarla a galla."
+]
+},
+{
+"togli_segno": "C"
+},
+{
+"vai": 5
+}
+],
+"5": [
+{
+"t": [
+"Ogni iarda che strisciate sulla distesa bianca costa uno sforzo enorme. Eppure ogni istante sotto il sole avvicina il vostro cupo destino. Raggiungere il Faderay da soli sarebbe impossibile. Ma insieme potete sostenervi a vicenda, trascinando chi resta indietro o ricordando l'obiettivo a chi è confuso dal sole.",
+"Lungo il percorso verso il Faderay vedete i resti della recente battaglia che si è conclusa con il vostro risveglio nel sole del mattino. Esaminarli potrebbe offrire indizi preziosi su ciò che vi è accaduto. D'altra parte, queste deviazioni non saranno facili, nemmeno con l'impegno di tutti."
+]
+},
+{
+"setup101": 2
+},
+{
+"foglio": 101
+}
+],
+"10": [
+{
+"t": [
+"La morsa rovente del sole si stringe attorno alla vostra mente!"
+]
+},
+{
+"sole_zero": 1
+},
+{
+"scelta": [
+{
+"e": "Rinunciate ai ricordi dell’attacco",
+"passi": [
+{
+"togli_segno": "A"
+},
+{
+"vai": 11
+}
+],
+"rich": {
+"segno": "A"
+}
+},
+{
+"e": "Rinunciate ai ricordi del vostro carico",
+"passi": [
+{
+"togli_segno": "B"
+},
+{
+"vai": 11
+}
+],
+"rich": {
+"segno": "B"
+}
+},
+{
+"e": "Rinunciate ai ricordi della vostra destinazione",
+"passi": [
+{
+"togli_segno": "C"
+},
+{
+"vai": 11
+}
+],
+"rich": {
+"segno": "C"
+}
+},
+{
+"e": "Diventate Sunbleached – Ogni Personaggio ottiene la Condizione «Sunbleached»; chi ce l’ha già ottiene invece una Condizione «Ferita». Ogni Personaggio guadagna 1 Fato.",
+"passi": [
+{
+"effetto": "sunbleached",
+"q": 1
+},
+{
+"effetto": "fato",
+"q": 1
+},
+{
+"vai": 11
+}
+]
+}
+]
+}
+],
+"11": [
+{
+"t": [
+"Le ombre si accorciano…"
+]
+},
+{
+"ombre_riduci": 1
+},
+{
+"foglio": 101
+}
+],
+"12": [
+{
+"t": [
+"Tra i resti del carro trovate una lunga corda. Decidete di tenerla: la zona è piena di buche e crepacci, e potrebbe tornare utile."
+]
+},
+{
+"segna": "P"
+},
+{
+"foglio": 101
+}
+],
+"15": [
+{
+"se_segno": [
+"Z"
+],
+"passi": [
+{
+"vai": 17
+}
+]
+},
+{
+"t": [
+"Un guardiano di carovana giace supino. Il sole gli ha inciso sulla pelle un intrico di vesciche e chiazze bianche. I suoi occhi, un tempo acuti, vi guardano vitrei, nel delirio.",
+"La sua voce è un rantolo, un sussurro appena più forte del vento: «La missione… il carico… deve arrivare…»",
+"Ogni parola è una fatica, eppure il guardiano si aggrappa all’ultima cosa che gli è rimasta in mente: il suo dovere. Non avendo la forza di portarlo, lo appoggiate al masso più vicino e gli date un po’ d’acqua."
+]
+},
+{
+"effetto": "fato",
+"q": 1
+},
+{
+"scelta": [
+{
+"e": "Provate a interrogarlo",
+"passi": [
+{
+"tiro": {
+"att": [
+"INT"
+],
+"diff": 8,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Fascino",
+"Inganno",
+"Comando",
+"Rimlands"
+]
+}
+],
+"esiti": [
+{
+"min": "C+2",
+"passi": [
+{
+"vai": 16
+}
+]
+},
+{
+"min": "C",
+"passi": [
+{
+"sole": 1
+},
+{
+"vai": 16
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"sole": 1
+},
+{
+"foglio": 101
+}
+]
+}
+]
+}
+}
+]
+},
+{
+"e": "Lasciate perdere",
+"passi": [
+{
+"foglio": 101
+}
+]
+}
+]
+}
+],
+"16": [
+{
+"t": [
+"Provate a fargli delle domande, ma ben presto capite che è ormai oltre ogni aiuto. Quel guscio non è più una persona, ma un monito gelido di ciò che vi aspetta se restate qui troppo a lungo. Quando il suo respiro si spegne, lo frugate e trovate nella tasca un piccolo taccuino: il registro di una carovana, che mostra la strada verso la vostra destinazione!",
+"Un indizio concreto come questo non svanirà facilmente come i vostri pensieri sparsi. Lo conservate per studiarlo più tardi."
+]
+},
+{
+"segna": "Z"
+},
+{
+"foglio": 101
+}
+],
+"17": [
+{
+"t": [
+"Qui non c’è altro da trovare."
+]
+},
+{
+"foglio": 101
+}
+],
+"20": [
+{
+"se_segno": [
+"Y"
+],
+"passi": [
+{
+"vai": 17
+}
+]
+},
+{
+"t": [
+"Vi imbattete nei resti saccheggiati di una carovana: carri ridotti in schegge e il loro contenuto sparpagliato. Un lampo di ricordo si accende nella vostra mente. Avete viaggiato su uno di quei carri!",
+"Camminate in mezzo alle macerie, scavalcando legno spezzato e oggetti abbandonati. Deboli ricordi del viaggio tornano a poco a poco."
+]
+},
+{
+"scelta": [
+{
+"e": "Cercate con cura nella zona",
+"passi": [
+{
+"tiro": {
+"att": [
+"INT"
+],
+"diff": 9,
+"bonus": [
+{
+"q": 2,
+"chiavi": [
+"Cittadino"
+]
+},
+{
+"q": 1,
+"chiavi": [
+"Indagine",
+"Sapere",
+"Vigilanza"
+]
+}
+],
+"esiti": [
+{
+"min": "C",
+"passi": [
+{
+"vai": 21
+}
+]
+},
+{
+"min": 1,
+"passi": [
+{
+"sole": 1
+},
+{
+"vai": 12
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"sole": 1
+}
+]
+}
+]
+}
+}
+]
+},
+{
+"e": "Andate via",
+"passi": []
+}
+]
+},
+{
+"foglio": 101
+}
+],
+"21": [
+{
+"t": [
+"Tra i detriti trovate un pezzo strappato di una guarnizione di forziere, riccamente ornato e coperto di incisioni di avvertimento. I ricordi si agitano: quattro guardie in costosi mantelli, intessuti di fili di pura brillanza, proteggevano un grande forziere come questo.",
+"Ora ricordate che gli aggressori che travolsero la carovana cercavano soltanto quel forziere, e continuarono a gettare a terra tutto l’altro prezioso carico finché non lo trovarono. Prendete la guarnizione di metallo per ricordarvi del misterioso, prezioso carico. Un indizio concreto come questo non svanirà in fretta come i vostri pensieri sparsi."
+]
+},
+{
+"segna": "Y"
+},
+{
+"foglio": 101
+}
+],
+"30": [
+{
+"se_segno": [
+"O"
+],
+"passi": [
+{
+"vai": 17
+}
+]
+},
+{
+"t": [
+"Le profonde tracce delle ruote conducono a un baratro dai bordi affilati. Vi sporgete con cautela e – appena gli occhi si abituano al buio – scorgete sul fondo i resti sfasciati di un carro. In questo punto la superficie bianca della landa è pericolosamente sottile e si stende sopra una caverna sotterranea. Deve aver ceduto sotto il peso del carro in fuga dalla battaglia.",
+"Quando gli occhi si abituano all’oscurità, cercate l’equipaggio o i passeggeri, ma, stranamente, accanto al relitto non giace nessun corpo. Mentre li cercate, notate un debole movimento nel buio, laggiù…"
+]
+},
+{
+"scelta": [
+{
+"e": "Restate all’ombra e osservate il fondo del baratro (serve un’ombra in questo spazio)",
+"passi": [
+{
+"vai": 35
+}
+],
+"rich": {
+"segnalini_qui": [
+1,
+9
+]
+}
+},
+{
+"e": "Restate al sole e osservate il fondo del baratro – Aggiungete 1 segnalino alla traccia Esposizione al Sole.",
+"passi": [
+{
+"sole": 1
+},
+{
+"vai": 35
+}
+]
+},
+{
+"e": "Andate via",
+"passi": [
+{
+"foglio": 101
+}
+]
+}
+]
+}
+],
+"35": [
+{
+"t": [
+"Mentre gli occhi si abituano alla penombra, vedete figure emergere da un buio ancora più profondo attorno al carro: scavatori! Allora le voci erano vere! La vita ha davvero trovato il modo di sopravvivere sotto la superficie delle Fadelands. Alla vista delle loro enormi fauci e delle spesse piastre corazzate, ogni pensiero di calarvi nel baratro svanisce.",
+"Gli scavatori ora si agitano attorno al carro distrutto. Uno di loro rovescia per errore un grande foglio di metallo rivestito di brillanza che copriva la fiancata. Il metallo cade con un rumore secco e risonante, e gli scavatori fuggono subito, chiaramente spaventati."
+]
+},
+{
+"segna": "O"
+},
+{
+"foglio": 101
+}
+],
+"40": [
+{
+"se_segno": [
+"X"
+],
+"passi": [
+{
+"vai": 17
+}
+]
+},
+{
+"t": [
+"Vi avvicinate piano a un cavallo da guerra pallido, che vaga solo sotto il sole come se fosse cieco. Solo quando il cavallo si volta verso di voi capite che non è sempre stato bianco: ha semplicemente cominciato a sbiadire da un lato, mentre l’altro è rimasto nero.",
+"La vista di questa povera creatura risveglia deboli ricordi di un recente combattimento. Apparteneva agli aggressori? Forse l’equipaggiamento ancora appeso alla sella, sul lato scuro dell’animale, offrirà qualche risposta."
+]
+},
+{
+"scelta": [
+{
+"e": "Calmatevi e avvicinatevi al cavallo",
+"passi": [
+{
+"tiro": {
+"att": [
+"CAR"
+],
+"diff": 8,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Addestrare Animali",
+"Rurale",
+"Piccolo",
+"Furtività"
+]
+}
+],
+"esiti": [
+{
+"min": "C+2",
+"passi": [
+{
+"vai": 41
+}
+]
+},
+{
+"min": "C",
+"passi": [
+{
+"sole": 1
+},
+{
+"vai": 41
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"sole": 1
+},
+{
+"foglio": 101
+}
+]
+}
+]
+}
+}
+]
+},
+{
+"e": "Andate via",
+"passi": [
+{
+"foglio": 101
+}
+]
+}
+]
+}
+],
+"41": [
+{
+"t": [
+"Riuscite ad avvicinarvi al cavallo. Dalla sella cadono brandelli mezzo sbiaditi di uno stendardo con il simbolo di un elmo nero. Li raccogliete, ricordando d’un tratto che era il simbolo degli aggressori.",
+"Un indizio concreto come questo non svanirà in fretta come i vostri pensieri sparsi."
+]
+},
+{
+"segna": "X"
+},
+{
+"foglio": 101
+}
+],
+"50": [
+{
+"t": [
+"Raggiungete il Faderay, la sua carcassa scintillante distesa sul terreno bianco davanti a voi. Accanto giace il corpo spezzato del suo cavaliere, impigliato in un’imbracatura di cuoio, con uno strano simbolo di elmo nero sul petto. Ora lo ricordate: volava in cerchio sopra il vostro gruppo e vi tirava addosso con la sua balestra.",
+"I raggi del sole stanno già consumando il corpo. Dovete trovare un riparo migliore!"
+]
+},
+{
+"scelta": [
+{
+"e": "Squarciate il Faderay e infilatevi nella sua pelle – Questo macabro lavoro traumatizzerà chi non è abituato al sangue.",
+"passi": [
+{
+"vai": 51
+}
+]
+},
+{
+"e": "Infilatevi nelle fauci del Faderay – Lo spazio stretto e le file di denti affilati rendono la sosta scomoda.",
+"passi": [
+{
+"vai": 52
+}
+]
+},
+{
+"e": "Strisciate sotto la carcassa del Faderay – La creatura è pesantissima e rischia di schiacciare i più delicati.",
+"passi": [
+{
+"vai": 53
+}
+]
+}
+]
+}
+],
+"51": [
+{
+"t": [
+"Spinti dalla dura necessità di sopravvivere, iniziate il macabro compito di riutilizzare i resti del Faderay. Lavorate con metodo, tagliando tendini e ossa. Con ciò che resta dell’imbracatura legate e puntellate delle costole giganti. Fate attenzione a non bucare la spessa pelle del dorso della creatura: è l’unica cosa che può salvarvi dal sole delle Fadelands. Alla fine, quando fate un passo indietro, davanti a voi sorge una tenda orribile ma funzionale: un rifugio scolpito nella carne e nelle ossa. All’interno la puzza è di marcio, ma niente è peggio di morire sotto il sole."
+]
+},
+{
+"effetto_senza": {
+"tipo": "terrore",
+"q": 1,
+"chiavi": [
+"Medicina",
+"Rurale",
+"Sopravvivenza"
+]
+}
+},
+{
+"vai": 55
+}
+],
+"52": [
+{
+"t": [
+"Mentre il sole picchia senza pietà, vi infilate nelle fauci spalancate del Faderay caduto. Anche dopo aver puntellato le mascelle con le armi, dentro c’è poco spazio. E come se non bastasse, l’intera circonferenza della bocca è irta di file di denti seghettati, abbastanza affilati da tranciare la pelle metallica di scavatori e altri Faderay. Sentite una fitta dolorosa ogni volta che vi avvicinate troppo alle pareti del rifugio. Per quanto spaventose, queste fauci sono pur sempre meglio delle fauci della morte che vi attendono fuori."
+]
+},
+{
+"effetto_senza": {
+"tipo": "terrore",
+"q": 1,
+"chiavi": [
+"Piccolo"
+]
+}
+},
+{
+"vai": 55
+}
+],
+"53": [
+{
+"t": [
+"Mentre il sole implacabile picchia, vi spingete sotto l’enorme carcassa. Il peso della bestia è soffocante e vi schiaccia contro il suolo duro e liscio. L’aria sotto il suo corpo muschiato è densa, e ogni respiro è una fatica. Provate a scavarvi una piccola buca, ma con i movimenti impediti riuscite a malapena a graffiare il suolo bianco.",
+"Eppure capite bene che il caldo opprimente e la luce là fuori sarebbero peggiori."
+]
+},
+{
+"effetto_senza": {
+"tipo": "terrore",
+"q": 1,
+"chiavi": [
+"Grande"
+]
+}
+},
+{
+"vai": 55
+}
+],
+"55": [
+{
+"t": [
+"Al sicuro nel vostro nuovo rifugio, potete dedicarvi ad altro."
+]
+},
+{
+"se_segni_min": [
+4,
+[
+{
+"vai": 54
+}
+]
+]
+},
+{
+"se_segni_min": [
+2,
+[
+{
+"vai": 58
+}
+]
+]
+},
+{
+"vai": 56
+}
+],
+"54": [
+{
+"t": [
+"Mentre aspettate che il sole tramonti oltre l’orizzonte, avete tutto il tempo di ricomporre i ricordi che siete riusciti a conservare. Alcuni dettagli restano sfuggenti, ma nella vostra mente prende forma un quadro chiaro della situazione."
+]
+},
+{
+"effetto": "esp",
+"q": 2
+},
+{
+"vai": 60
+}
+],
+"58": [
+{
+"t": [
+"Mentre aspettate che il sole tramonti oltre l’orizzonte, avete tutto il tempo di ricomporre i ricordi che siete riusciti a conservare. Molte cose restano poco chiare, ma ora avete un quadro discreto della vostra situazione."
+]
+},
+{
+"effetto": "esp",
+"q": 1
+},
+{
+"vai": 60
+}
+],
+"56": [
+{
+"t": [
+"Mentre aspettate che il sole tramonti oltre l’orizzonte, avete tutto il tempo di ricomporre i ricordi che siete riusciti a conservare. Purtroppo restano molte lacune, e la vostra comprensione della situazione è assai incompleta."
+]
+},
+{
+"effetto": "esp",
+"q": 1
+},
+{
+"vai": 60
+}
+],
+"60": [
+{
+"se_segno": [
+"A",
+"X"
+],
+"passi": [
+{
+"vai": 61
+}
+]
+},
+{
+"se_segno": [
+"B",
+"Y"
+],
+"passi": [
+{
+"vai": 62
+}
+]
+},
+{
+"se_segno": [
+"C",
+"Z"
+],
+"passi": [
+{
+"vai": 63
+}
+]
+},
+{
+"vai": 65
+}
+],
+"61": [
+{
+"t": [
+"Ora ricordate che l’attacco fu condotto da una banda organizzata di mercenari o briganti, tutti con il simbolo di un elmo nero. Avevano il supporto aereo di un gigantesco Faderay e cercavano una cosa soltanto: un grande forziere decorato. Non solo: sapevano con precisione quale carro custodisse il bottino. Peggio ancora, i loro ordini erano chiari: non lasciare testimoni vivi. A guidarli c’era un cupo cavaliere con un elmo nero."
+]
+},
+{
+"se_segno": [
+"X"
+],
+"passi": [
+{
+"segna": "X"
+}
+],
+"non": 1
+},
+{
+"se_segno": [
+"B",
+"Y"
+],
+"passi": [
+{
+"vai": 62
+}
+]
+},
+{
+"se_segno": [
+"C",
+"Z"
+],
+"passi": [
+{
+"vai": 63
+}
+]
+},
+{
+"vai": 65
+}
+],
+"62": [
+{
+"t": [
+"Avete qualche ricordo del vostro carico: un grande forziere rinforzato di ferro, con avvertimenti e protezioni incisi sulle guarnizioni di metallo. Ricordate vagamente di averlo caricato in una Città-Forgia dwergen, dove gli artigiani creano meraviglie con la brillanza estratta dai frammenti caduti del Regno Superiore.",
+"Il forziere era così importante da avere quattro guardie del corpo dedicate: Rimlander in mantelli resistenti al sole. Giurereste che dalle giunture della cassa trapelasse un pallido bagliore."
+]
+},
+{
+"se_segno": [
+"Y"
+],
+"passi": [
+{
+"segna": "Y"
+}
+],
+"non": 1
+},
+{
+"se_segno": [
+"C",
+"Z"
+],
+"passi": [
+{
+"vai": 63
+}
+]
+},
+{
+"vai": 65
+}
+],
+"63": [
+{
+"t": [
+"Avete collegato i pezzi che riguardano la vostra missione. Dovevate trasportare un carico di eccezionale valore dalla Città-Forgia dwergen nelle Fadelands a un nobile degli anelli del grano chiamato Vimeron, di Halfcairn, proprio al confine di Evershade. Avevate dovuto firmare un giuramento, pena la morte, di non guardare dentro il forziere.",
+"Vimeron attende ancora il vostro ritorno, e il carico che scortavate, con la ricompensa promessa. Ma il carico ora è scomparso."
+]
+},
+{
+"se_segno": [
+"Z"
+],
+"passi": [
+{
+"segna": "Z"
+}
+],
+"non": 1
+},
+{
+"vai": 65
+}
+],
+"65": [
+{
+"t": [
+"A parte qualche ricordo più nitido che siete riusciti a ricomporre, la vostra testa è piena di scorie mezzo sbiadite. Vaghe sensazioni e immagini tenui fluttuano nella mente, senza alcun contesto che aiuti a ordinarle in una storia coerente.",
+"Un forziere dalla forma bizzarra con strane guarnizioni. Un omino che scarabocchia un messaggio. Echi di una strana conversazione con il capo della vostra compagnia… Cercate di unirli, ma non ci riuscite. Forse quando saprete di più, avranno finalmente senso? Intanto arriva la sera. Il Broken Sun scivola infine oltre l’orizzonte. Ma appena sparisce, il terreno sotto di voi trema. Cominciate ad affondare nella sabbia, insieme alla carcassa del Faderay. Carapaci metallici scintillano alla luce delle stelle. Sono gli scavatori! Questi cacciatori e saprofagi delle Fadelands hanno scavato sotto la bestia caduta, trascinandola in uno dei loro tunnel sotterranei per divorarla.",
+"Prima che possiate reagire, vi ritrovate in un tunnel buio: un solo filo di una vasta rete che si estende sotto le Fadelands. Per fortuna le bestie che vi hanno trascinato qui non vi prestano attenzione, troppo impegnate a banchettare con la carne del Faderay. Mentre vi liberate dalla sabbia sciolta, capite che non c’è modo di tornare su. Non resta che seguire i tunnel degli scavatori.",
+"Lungo il cammino passate accanto ad altre voragini. In una trovate un carro distrutto: l’avete già visto. Se la vostra memoria sfilacciata non sbaglia, faceva parte della vostra carovana. Per terra, intorno, ci sono sangue e tracce fresche di scavatori. Le bestie hanno probabilmente trascinato fuori i passeggeri dal relitto e li hanno portati più in profondità nei loro tunnel… Vi chiedete se esista anche solo la minima possibilità che quei poveretti siano ancora vivi. Se lo sono, potrebbero aiutarvi. O, almeno, aiutarvi a recuperare il resto dei ricordi. Proseguite. Alla fine il tunnel si apre in un’enorme caverna, le cui pareti sono punteggiate da innumerevoli tunnel di scavatori."
+]
+},
+{
+"se_segno": [
+"O"
+],
+"passi": [
+{
+"effetto": "terrore",
+"q": 1
+}
+],
+"non": 1
+},
+{
+"vai": 99
+}
+],
+"99": [
+{
+"t": [
+"La caverna degli scavatori (Foglio 2) non è ancora disponibile in questa versione: la campagna si ferma qui."
+]
+},
+{
+"fine": 1
+}
+]
+}

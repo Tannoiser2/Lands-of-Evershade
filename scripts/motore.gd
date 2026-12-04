@@ -21,7 +21,8 @@ var prove := false     # nelle prove automatiche niente salvataggi
 var buchi: Array = []  # voci finite senza un seguito (per le prove)
 var pausa := false     # il Gruppo si è fermato alla fine di un Atto
 
-func nuova(indici: Array, seme := 0) -> void:
+func nuova(indici: Array, seme := 0, avv := "itw") -> void:
+	Dati.usa(avv)
 	if seme != 0:
 		rng.seed = seme
 	else:
@@ -33,7 +34,7 @@ func nuova(indici: Array, seme := 0) -> void:
 			"arma": "mischia" if b["att"]["FOR"] >= b["att"]["AGI"] else "distanza", "morto": false, "zaino": []})
 		pg.append(b)
 	s = {"voce": 1, "segni": [], "pg": pg, "scheda": 0, "gruppo": "", "pericolo": "", "segnalini": [], "atto": 1, "ora": -1, "finito": false,
-		"giorni": -1, "missioni": [], "offerte": 0, "carte_campo": [], "succ": 0,
+		"giorni": -1, "missioni": [], "offerte": 0, "carte_campo": [], "succ": 0, "avv": avv, "sole": 0, "riposo": 0,
 		"nome": ", ".join(pg.map(func(p): return p["nome"])), "aggiornata": 0}
 	diario = []
 	scontro = null
@@ -45,6 +46,7 @@ func nuova(indici: Array, seme := 0) -> void:
 
 func carica(dati: Dictionary, cod: String) -> void:
 	s = dati
+	Dati.usa(str(s.get("avv", "itw")))
 	s["voce"] = int(s["voce"])
 	s["scheda"] = int(s.get("scheda", 0))
 	for k in ["giorni", "offerte", "succ", "atto", "ora"]:
@@ -172,6 +174,9 @@ func gioca() -> void:
 	if s.get("fine_avventura", false):
 		await chiedi({"tipo": "fine", "titolo": "Into the Whitewell: avventura completata", "testo": "COMPLIMENTI! Avete completato l'Avventura Into the Whitewell.\n\nOgni Personaggio ha ottenuto 2 Esperienza, ha scartato Terrore, Favori e Condizioni, ha recuperato tutti i PF e ha lasciato gli Oggetti di Whitewell. Chi ha un Avanzamento può applicarlo.%s Quando siete pronti, continuate con un'Avventura Avanzata.\n\nGrazie per aver giocato!" % ("\n\nImprese ottenute: " + ", ".join(s["imprese"]) + "." if not s.get("imprese", []).is_empty() else ""), "opzioni": [{"e": "Torna al menu"}]})
 		return
+	if str(s.get("avv", "itw")) == "aoh":
+		await chiedi({"tipo": "fine", "titolo": "Ashes of Heavens", "testo": "Siete arrivati alla fine della parte di Ashes of Heavens oggi disponibile. La campagna è salvata con il codice %s e riprenderà da qui quando arriveranno le prossime voci." % codice, "opzioni": [{"e": "Torna al menu"}]})
+		return
 	var fatto: int = int(s["atto"]) - 1
 	if int(s["atto"]) == 3 and int(s["voce"]) != 90:
 		await chiedi({"tipo": "fine", "titolo": "Atto 3 in corso", "testo": "Il resto dell'Atto 3 non è ancora disponibile. La campagna è salvata con il codice %s e riprenderà da qui." % codice, "opzioni": [{"e": "Torna al menu"}]})
@@ -201,7 +206,7 @@ func _voce(n: int):
 			nota("Questa parte dell'Atto 3 non è ancora disponibile: si torna alle Azioni del Foglio 5.")
 			return -5
 		nota("Voce %d non presente in questo Atto." % n)
-		if int(s.get("scheda", 0)) in [11, 12]:
+		if int(s.get("scheda", 0)) in [11, 12, 101]:
 			return -int(s["scheda"])
 		return null
 	nota("Voce %d" % n)
@@ -212,7 +217,7 @@ func _voce(n: int):
 		return -int(r["foglio"])
 	if r is Dictionary and r.has("fine"):
 		return null
-	if int(s.get("scheda", 0)) in [3, 5, 11, 12, 14]:
+	if int(s.get("scheda", 0)) in [3, 5, 11, 12, 14, 101]:
 		# una voce senza seguito sul Foglio 3: si torna alle Azioni del Foglio
 		buchi.append(n)
 		return -int(s["scheda"])
@@ -235,6 +240,13 @@ func _passo(p: Dictionary):
 		return p
 	elif p.has("fine_atto"):
 		return await _fine_atto(int(p["fine_atto"]), int(p.get("vai", 0)))
+	elif p.has("fine") and p.size() == 1:
+		return p
+	elif p.has("se_segni_min"):
+		if s["segni"].size() >= int(p["se_segni_min"][0]):
+			return await _passi(p["se_segni_min"][1])
+	elif p.has("sole") or p.has("sole_zero") or p.has("ombre_riduci") or p.has("setup101") or p.has("memoria_tutti"):
+		return await _passo_aoh(p)
 	elif _passo2_conosce(p):
 		return await _passo2(p)
 	elif p.has("ancora"):
@@ -522,7 +534,10 @@ func _tiro_storia(t: Dictionary):
 		if t.has("extra_se_segno") and s["segni"].has(t["extra_se_segno"][0]):
 			extra_d = int(t["extra_se_segno"][1])
 		s["ultimo_tiratore"] = g["nome"]
-		var res: Dictionary = await tira({"chi": g, "att": t["att"], "diff": t["diff"], "bonus": t["bonus"], "aiuti": true, "extra": extra_d,
+		var diff_t: int = int(t["diff"])
+		if t.has("diff_se_segno") and s["segni"].has(t["diff_se_segno"][0]):
+			diff_t = int(t["diff_se_segno"][1])
+		var res: Dictionary = await tira({"chi": g, "att": t["att"], "diff": diff_t, "bonus": t["bonus"], "aiuti": true, "extra": extra_d,
 			"soglia": soglie[0] if not soglie.is_empty() else 1, "titolo": descr})
 		if t.has("piu_offerte"):
 			res["succ"] += int(s["offerte"])
@@ -546,6 +561,8 @@ func _tiro_storia(t: Dictionary):
 	return null
 
 func _soglia(m) -> int:
+	if str(m).begins_with("C+"):
+		return n_pg() + int(str(m).substr(2))
 	if str(m).begins_with("C"):
 		return n_pg() * (int(str(m).substr(1)) if str(m).length() > 1 else 1)
 	return int(m)
@@ -667,6 +684,13 @@ func effetto(g: Dictionary, tipo: String, q: int) -> void:
 			nota("%s guadagna %d brill." % [g["nome"], q])
 		"fato":
 			g["fato"] = min(10, g["fato"] + q)
+		"sunbleached":
+			if g.get("sunbleached", false):
+				g["ferite"] += q
+				nota("%s ottiene una Condizione Ferita." % g["nome"])
+			else:
+				g["sunbleached"] = true
+				nota("%s diventa Sunbleached." % g["nome"])
 		"esp":
 			g["esp"] += q
 			nota("%s ottiene %d Esperienza." % [g["nome"], q])
@@ -1469,6 +1493,8 @@ func _pericolo_dado() -> void:
 
 ## Azioni del Foglio 3: Esplora, Riposa, Viaggia. Restituisce la voce a cui andare.
 func _azione_foglio(n: int):
+	if n == 101:
+		return await _azione_foglio101()
 	if n == 5:
 		return await _azione_foglio5()
 	if n == 8:
@@ -2223,3 +2249,134 @@ func _avanza(g: Dictionary) -> void:
 	await chiedi({"tipo": "leggi", "titolo": "Avanzamento di %s" % g["nome"], "testo": "%s mette la tessera Avanzamento nello spazio %d dell'albero %s e ottiene: %s." % [g["nome"], k + 1, g["prof"], ", ".join(guadagni)],
 		"opzioni": [{"e": "Continua"}]})
 	aggiornato.emit()
+
+
+## ---------- Ashes of Heavens ----------
+
+## Passi propri di AoH: traccia Esposizione al Sole (0-4), ombre che si accorciano, avvio del Foglio 1.
+func _passo_aoh(p: Dictionary) -> Variant:
+	if p.has("setup101"):
+		s["scheda"] = 101
+		if int(p["setup101"]) == 1:
+			s["segnalini"] = []
+			for k in Dati.LUOGHI101:
+				if int(Dati.LUOGHI101[k]["ombra"]) > 0:
+					s["segnalini"].append(k)
+			s["sole"] = 0
+			s["riposo"] = 0
+			nota("Il Foglio 1 è sul tavolo: i segnalini d'ombra coprono le rocce.")
+		else:
+			s["gruppo"] = Dati.PARTENZA101
+			s["missioni"] = [Dati.META101]
+			nota("Il Gruppo è nel punto di partenza; il Faderay è la meta.")
+		aggiornato.emit()
+	elif p.has("sole_zero"):
+		s["sole"] = 0
+		nota("La traccia Esposizione al Sole si svuota.")
+		aggiornato.emit()
+	elif p.has("sole"):
+		s["sole"] = int(s.get("sole", 0)) + int(p["sole"])
+		nota("Esposizione al Sole: %d/4." % min(4, int(s["sole"])))
+		aggiornato.emit()
+		if int(s["sole"]) >= 4:
+			s["sole"] = 4
+			return {"vai": 10}
+	elif p.has("ombre_riduci"):
+		_ombre_riduci()
+	elif p.has("memoria_tutti"):
+		# tutti i ricordi A-F tornano segnati (voce 4-8: si ricominciano a smarrire)
+		for x in ["A", "B", "C", "D", "E", "F"]:
+			if not s["segni"].has(x):
+				s["segni"].append(x)
+		aggiornato.emit()
+	return null
+
+## «Le ombre si accorciano»: via i segnalini dagli spazi col numero più alto (mai quelli ∞).
+func _ombre_riduci() -> void:
+	var massimo := 0
+	for k in s["segnalini"]:
+		var o: int = int(Dati.LUOGHI101.get(k, {}).get("ombra", 0))
+		if o < 9:
+			massimo = max(massimo, o)
+	if massimo == 0:
+		return
+	var resto := []
+	for k in s["segnalini"]:
+		if int(Dati.LUOGHI101.get(k, {}).get("ombra", 0)) != massimo:
+			resto.append(k)
+	s["segnalini"] = resto
+	nota("Le ombre si accorciano: via i segnalini dagli spazi con il numero %d." % massimo)
+	aggiornato.emit()
+
+## Foglio 1 «Abbandonati nelle Fadelands»: Riposare all'ombra, Cercare, Strisciare oltre.
+func _azione_foglio101():
+	while true:
+		var qui: String = s["gruppo"]
+		var l: Dictionary = Dati.LUOGHI101.get(qui, {})
+		var ombra_qui: bool = s["segnalini"].has(qui)
+		var ops := []
+		var cod := []
+		if int(s.get("riposo", 0)) < 2:
+			ops.append({"e": "Riposa all'ombra: %s" % ("c'è un segnalino qui: azzerate l'Esposizione" if ombra_qui else "qui non c'è ombra")})
+			cod.append("riposa")
+		if int(l.get("v", 0)) > 0:
+			ops.append({"e": "Cerca: leggete la voce %d%s" % [int(l["v"]), "" if ombra_qui else " (+1 Esposizione al Sole)"]})
+			cod.append("cerca")
+		ops.append({"e": "Striscia oltre: ogni Personaggio tira, il Gruppo avanza di 1 o 2 spazi"})
+		cod.append("striscia")
+		var i := await chiedi({"tipo": "scelta", "titolo": "Fadelands", "testo": "Siete in: %s. Esposizione al Sole: %d/4. Caselle di Riposo usate: %d/2." % [qui, int(s["sole"]), int(s.get("riposo", 0))], "opzioni": ops})
+		var a: String = cod[i]
+		if a == "riposa":
+			nota("Azione: Riposare all'ombra.")
+			if ombra_qui:
+				s["sole"] = 0
+			s["riposo"] = int(s.get("riposo", 0)) + 1
+			aggiornato.emit()
+			return 11
+		if a == "cerca":
+			nota("Azione: Cercare in %s." % qui)
+			if not ombra_qui:
+				var r = _passo_aoh({"sole": 1})
+				if r != null:
+					return r["vai"]
+			return int(l["v"])
+		# Strisciare oltre
+		nota("Azione: Strisciare oltre.")
+		var tot := 0
+		var d: int = 7 if s["segni"].has("Z") else 10
+		for g in vivi():
+			var res: Dictionary = await tira({"chi": g, "att": ["FOR", "AGI"], "diff": d, "bonus": [], "soglia": 0, "titolo": "Strisciare oltre: ogni successo del Gruppo conta."})
+			tot += int(res["succ"])
+			if _gruppo_ha_chiavi_di(g):
+				tot += 1
+		nota("Successi del Gruppo: %d." % tot)
+		var passi := 2 if tot >= 2 else (1 if tot == 1 else 0)
+		if passi == 0:
+			for g in vivi():
+				effetto(g, "fato", 1)
+			nota("Nessun successo: ogni Personaggio guadagna 1 Fato.")
+		for k in passi:
+			var vic: Array = Dati.vicini(s["gruppo"], 101)
+			var ops2 := []
+			for v in vic:
+				ops2.append({"e": "%s%s" % [v, " (ombra)" if s["segnalini"].has(v) else ""], "luogo": v})
+			var j := await chiedi({"tipo": "casella", "titolo": "Avanzate (%d di %d)" % [k + 1, passi], "testo": "Toccate lo spazio dove spostare il Gruppo.", "opzioni": ops2})
+			s["gruppo"] = vic[j]
+			nota("Il Gruppo avanza in %s." % vic[j])
+			aggiornato.emit()
+		if not s["segnalini"].has(s["gruppo"]):
+			var r2 = _passo_aoh({"sole": 2})
+			if r2 != null:
+				_ombre_riduci()
+				return r2["vai"]
+		_ombre_riduci()
+		if int(s["sole"]) >= 4:
+			s["sole"] = 4
+			return 10
+	return null
+
+func _gruppo_ha_chiavi_di(g: Dictionary) -> bool:
+	for c in ["Splendore", "Fadelands", "Orientamento", "Tempra", "Sopravvivenza"]:
+		if g["chiavi"].has(c):
+			return true
+	return false

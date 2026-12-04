@@ -2,6 +2,13 @@
 extends Node
 
 var copione := {}
+var copione_itw := {}
+var copione_aoh := {}
+## Ashes of Heavens, Foglio 1 (codice 101): spazi, ombre e collegamenti da data/aoh_foglio1.json.
+var LUOGHI101 := {}
+var ADIACENZE101 := []
+var PARTENZA101 := ""
+var META101 := ""
 
 const COLORI := [Color("3f8fd6"), Color("c9503c"), Color("4fa862"), Color("c9a53c"), Color("9a62c9")]
 
@@ -410,13 +417,35 @@ func _ready() -> void:
 			var j = JSON.parse_string(f.get_as_text())
 			if j is Dictionary:
 				copione.merge(j)
+	copione_itw = copione.duplicate()
+	var fa := FileAccess.open("res://data/aoh1.json", FileAccess.READ)
+	if fa:
+		var ja = JSON.parse_string(fa.get_as_text())
+		if ja is Dictionary:
+			copione_aoh = ja
+	var ff := FileAccess.open("res://data/aoh_foglio1.json", FileAccess.READ)
+	if ff:
+		var jf = JSON.parse_string(ff.get_as_text())
+		if jf is Dictionary:
+			for k in jf["luoghi"]:
+				var l: Dictionary = jf["luoghi"][k]
+				LUOGHI101[k] = {"p": Vector2(float(l["x"]), float(l["y"])), "v": int(l["voce"]), "ombra": int(l["ombra"]), "s": ""}
+			ADIACENZE101 = jf["adiacenze"]
+			PARTENZA101 = jf["partenza"]
+			META101 = jf["meta"]
 	var fs := FileAccess.open("res://data/segreti.json", FileAccess.READ)
 	if fs:
 		var js = JSON.parse_string(fs.get_as_text())
 		if js is Array:
 			SEGRETI = js
 
+## Sceglie il copione dell'avventura in corso: «itw» (Into the Whitewell) o «aoh» (Ashes of Heavens).
+func usa(avv: String) -> void:
+	copione = copione_aoh if avv == "aoh" else copione_itw
+
 func luoghi(scheda: int) -> Dictionary:
+	if scheda == 101:
+		return LUOGHI101
 	if scheda == 14:
 		return LUOGHI14
 	if scheda == 12:
@@ -434,7 +463,7 @@ func griglia(scheda: int) -> Dictionary:
 
 func vicini(luogo: String, scheda := 1) -> Array:
 	var out := []
-	for a in (ADIACENZE14 if scheda == 14 else ADIACENZE12 if scheda == 12 else ADIACENZE11 if scheda == 11 else ADIACENZE8 if scheda == 8 else (ADIACENZE5 if scheda == 5 else (ADIACENZE3 if scheda == 3 else ADIACENZE))):
+	for a in (ADIACENZE101 if scheda == 101 else ADIACENZE14 if scheda == 14 else ADIACENZE12 if scheda == 12 else ADIACENZE11 if scheda == 11 else ADIACENZE8 if scheda == 8 else (ADIACENZE5 if scheda == 5 else (ADIACENZE3 if scheda == 3 else ADIACENZE))):
 		if a[0] == luogo:
 			out.append(a[1])
 		elif a[1] == luogo:

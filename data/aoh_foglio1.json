@@ -1,0 +1,386 @@
+{
+ "luoghi": {
+  "Partenza": {
+   "x": 0.1611328125,
+   "y": 0.685404339250493,
+   "ombra": 0,
+   "voce": 0
+  },
+  "Pianura Sud-Ovest": {
+   "x": 0.3173828125,
+   "y": 0.6558185404339251,
+   "ombra": 0,
+   "voce": 0
+  },
+  "Rocce Franate": {
+   "x": 0.4296875,
+   "y": 0.591715976331361,
+   "ombra": 0,
+   "voce": 0
+  },
+  "Pietraia": {
+   "x": 0.53857421875,
+   "y": 0.636094674556213,
+   "ombra": 0,
+   "voce": 15
+  },
+  "Landa Sud": {
+   "x": 0.6494140625,
+   "y": 0.616370808678501,
+   "ombra": 0,
+   "voce": 0
+  },
+  "Cuneo Occidentale": {
+   "x": 0.16943359375,
+   "y": 0.4916173570019724,
+   "ombra": 2,
+   "voce": 0
+  },
+  "Carro Distrutto": {
+   "x": 0.2431640625,
+   "y": 0.5019723865877712,
+   "ombra": 0,
+   "voce": 20
+  },
+  "Ombra del Carro": {
+   "x": 0.28076171875,
+   "y": 0.5039447731755424,
+   "ombra": 3,
+   "voce": 0
+  },
+  "Roccia del Carro": {
+   "x": 0.3369140625,
+   "y": 0.4339250493096647,
+   "ombra": 2,
+   "voce": 0
+  },
+  "Costone Basso": {
+   "x": 0.478515625,
+   "y": 0.5290927021696252,
+   "ombra": 2,
+   "voce": 0
+  },
+  "Ombra Bassa": {
+   "x": 0.61962890625,
+   "y": 0.5419132149901381,
+   "ombra": 3,
+   "voce": 0
+  },
+  "Ombra del Costone": {
+   "x": 0.49609375,
+   "y": 0.4467455621301775,
+   "ombra": 3,
+   "voce": 0
+  },
+  "Roccia Centrale": {
+   "x": 0.50341796875,
+   "y": 0.3772189349112426,
+   "ombra": 2,
+   "voce": 0
+  },
+  "Roccia Rossa": {
+   "x": 0.50341796875,
+   "y": 0.29980276134122286,
+   "ombra": 1,
+   "voce": 0
+  },
+  "Baratro": {
+   "x": 0.61865234375,
+   "y": 0.3160749506903353,
+   "ombra": 0,
+   "voce": 30
+  },
+  "Pendio Est": {
+   "x": 0.61865234375,
+   "y": 0.4640039447731755,
+   "ombra": 4,
+   "voce": 0
+  },
+  "Pendio Alto": {
+   "x": 0.68212890625,
+   "y": 0.39497041420118345,
+   "ombra": 4,
+   "voce": 0
+  },
+  "Guglia Est": {
+   "x": 0.76904296875,
+   "y": 0.257396449704142,
+   "ombra": 2,
+   "voce": 0
+  },
+  "Guglia Nord": {
+   "x": 0.66259765625,
+   "y": 0.2480276134122288,
+   "ombra": 1,
+   "voce": 0
+  },
+  "Cavallo Pallido": {
+   "x": 0.5419921875,
+   "y": 0.18244575936883628,
+   "ombra": 0,
+   "voce": 40
+  },
+  "Roccione Nord": {
+   "x": 0.693359375,
+   "y": 0.18244575936883628,
+   "ombra": 9,
+   "voce": 0
+  },
+  "Piana Est": {
+   "x": 0.791015625,
+   "y": 0.33530571992110453,
+   "ombra": 0,
+   "voce": 0
+  },
+  "Rupe Est": {
+   "x": 0.80126953125,
+   "y": 0.40828402366863903,
+   "ombra": 9,
+   "voce": 0
+  },
+  "Rupe Sud-Est": {
+   "x": 0.76611328125,
+   "y": 0.4797830374753452,
+   "ombra": 9,
+   "voce": 0
+  },
+  "Faderay": {
+   "x": 0.88134765625,
+   "y": 0.20364891518737674,
+   "ombra": 0,
+   "voce": 50
+  }
+ },
+ "adiacenze": [
+  [
+   "Partenza",
+   "Pianura Sud-Ovest"
+  ],
+  [
+   "Pianura Sud-Ovest",
+   "Rocce Franate"
+  ],
+  [
+   "Pianura Sud-Ovest",
+   "Ombra del Carro"
+  ],
+  [
+   "Rocce Franate",
+   "Pietraia"
+  ],
+  [
+   "Rocce Franate",
+   "Costone Basso"
+  ],
+  [
+   "Rocce Franate",
+   "Ombra del Costone"
+  ],
+  [
+   "Pietraia",
+   "Landa Sud"
+  ],
+  [
+   "Pietraia",
+   "Costone Basso"
+  ],
+  [
+   "Pietraia",
+   "Ombra Bassa"
+  ],
+  [
+   "Landa Sud",
+   "Ombra Bassa"
+  ],
+  [
+   "Landa Sud",
+   "Pendio Est"
+  ],
+  [
+   "Cuneo Occidentale",
+   "Carro Distrutto"
+  ],
+  [
+   "Cuneo Occidentale",
+   "Ombra del Carro"
+  ],
+  [
+   "Carro Distrutto",
+   "Ombra del Carro"
+  ],
+  [
+   "Carro Distrutto",
+   "Roccia del Carro"
+  ],
+  [
+   "Ombra del Carro",
+   "Roccia del Carro"
+  ],
+  [
+   "Roccia del Carro",
+   "Ombra del Costone"
+  ],
+  [
+   "Costone Basso",
+   "Ombra Bassa"
+  ],
+  [
+   "Costone Basso",
+   "Ombra del Costone"
+  ],
+  [
+   "Costone Basso",
+   "Roccia Centrale"
+  ],
+  [
+   "Costone Basso",
+   "Pendio Est"
+  ],
+  [
+   "Ombra Bassa",
+   "Ombra del Costone"
+  ],
+  [
+   "Ombra Bassa",
+   "Pendio Est"
+  ],
+  [
+   "Ombra Bassa",
+   "Pendio Alto"
+  ],
+  [
+   "Ombra Bassa",
+   "Rupe Sud-Est"
+  ],
+  [
+   "Ombra del Costone",
+   "Roccia Centrale"
+  ],
+  [
+   "Ombra del Costone",
+   "Roccia Rossa"
+  ],
+  [
+   "Ombra del Costone",
+   "Pendio Est"
+  ],
+  [
+   "Roccia Centrale",
+   "Roccia Rossa"
+  ],
+  [
+   "Roccia Centrale",
+   "Baratro"
+  ],
+  [
+   "Roccia Centrale",
+   "Pendio Est"
+  ],
+  [
+   "Roccia Rossa",
+   "Baratro"
+  ],
+  [
+   "Roccia Rossa",
+   "Cavallo Pallido"
+  ],
+  [
+   "Baratro",
+   "Pendio Est"
+  ],
+  [
+   "Baratro",
+   "Pendio Alto"
+  ],
+  [
+   "Baratro",
+   "Guglia Nord"
+  ],
+  [
+   "Baratro",
+   "Cavallo Pallido"
+  ],
+  [
+   "Baratro",
+   "Roccione Nord"
+  ],
+  [
+   "Pendio Est",
+   "Pendio Alto"
+  ],
+  [
+   "Pendio Est",
+   "Rupe Sud-Est"
+  ],
+  [
+   "Pendio Alto",
+   "Guglia Nord"
+  ],
+  [
+   "Pendio Alto",
+   "Piana Est"
+  ],
+  [
+   "Pendio Alto",
+   "Rupe Est"
+  ],
+  [
+   "Pendio Alto",
+   "Rupe Sud-Est"
+  ],
+  [
+   "Guglia Est",
+   "Guglia Nord"
+  ],
+  [
+   "Guglia Est",
+   "Roccione Nord"
+  ],
+  [
+   "Guglia Est",
+   "Piana Est"
+  ],
+  [
+   "Guglia Est",
+   "Rupe Est"
+  ],
+  [
+   "Guglia Est",
+   "Faderay"
+  ],
+  [
+   "Guglia Nord",
+   "Cavallo Pallido"
+  ],
+  [
+   "Guglia Nord",
+   "Roccione Nord"
+  ],
+  [
+   "Guglia Nord",
+   "Piana Est"
+  ],
+  [
+   "Cavallo Pallido",
+   "Roccione Nord"
+  ],
+  [
+   "Piana Est",
+   "Rupe Est"
+  ],
+  [
+   "Piana Est",
+   "Rupe Sud-Est"
+  ],
+  [
+   "Piana Est",
+   "Faderay"
+  ],
+  [
+   "Rupe Est",
+   "Rupe Sud-Est"
+  ]
+ ],
+ "partenza": "Partenza",
+ "meta": "Faderay"
+}

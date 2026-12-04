@@ -488,7 +488,7 @@ func _menu() -> void:
 	var t := _ombra(_etichetta("Lands of Evershade", 76, ORO_CHIARO, f_titoli), Color(0, 0, 0, 0.9), 4)
 	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	c.add_child(t)
-	var st := _ombra(_etichetta("Into the Whitewell  ·  Capitolo I, Atti 1 e 2", 30, Color("d8dcec"), f_corsivo))
+	var st := _ombra(_etichetta("Into the Whitewell  ·  Ashes of Heavens", 30, Color("d8dcec"), f_corsivo))
 	st.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	c.add_child(st)
 	c.add_child(_divisore())
@@ -500,12 +500,20 @@ func _menu() -> void:
 	c.add_child(riga)
 	for i in Dati.PERSONAGGI.size():
 		riga.add_child(_carta_pg(i))
-	var nuova := _bottone("Inizia l'avventura", 30, true)
+	var riga_av := HBoxContainer.new()
+	riga_av.add_theme_constant_override("separation", 14)
+	riga_av.alignment = BoxContainer.ALIGNMENT_CENTER
+	c.add_child(riga_av)
+	var nuova := _bottone("Into the Whitewell", 28, true)
 	nuova.alignment = HORIZONTAL_ALIGNMENT_CENTER
-	nuova.custom_minimum_size = Vector2(480, 64)
-	nuova.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	nuova.pressed.connect(_nuova)
-	c.add_child(nuova)
+	nuova.custom_minimum_size = Vector2(430, 64)
+	nuova.pressed.connect(_nuova.bind("itw"))
+	riga_av.add_child(nuova)
+	var nuova_aoh := _bottone("Ashes of Heavens (Atto 1)", 28, true)
+	nuova_aoh.alignment = HORIZONTAL_ALIGNMENT_CENTER
+	nuova_aoh.custom_minimum_size = Vector2(500, 64)
+	nuova_aoh.pressed.connect(_nuova.bind("aoh"))
+	riga_av.add_child(nuova_aoh)
 	messaggio = _ombra(_etichetta("", 22, Color("ff9c86")))
 	messaggio.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	messaggio.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -549,12 +557,12 @@ func _menu() -> void:
 	carica.pressed.connect(func(): _riprendi(campo_codice.text.strip_edges().to_upper()))
 	rc.add_child(carica)
 
-func _nuova() -> void:
+func _nuova(avv := "itw") -> void:
 	if scelti.size() < 2:
 		messaggio.text = "Servono almeno 2 Personaggi."
 		return
 	scelti.sort()
-	Motore.nuova(scelti)
+	Motore.nuova(scelti, 0, avv)
 	_parti()
 
 func _riprendi(cod: String) -> void:
@@ -898,6 +906,8 @@ func _stato() -> void:
 		if int(s.get("ora", -1)) >= 0:
 			barra.add_child(_chip("Ora: %s" % Dati.ORE[clampi(int(s["ora"]), 0, 6)]))
 		barra.add_child(_chip("Brill: %d" % Motore.brill_totali(), DIVINUM))
+	elif int(s.get("scheda", 0)) == 101:
+		barra.add_child(_chip("Esposizione al Sole: %d/4" % int(s.get("sole", 0)), Color("e8b060")))
 	elif int(s.get("scheda", 0)) == 3:
 		barra.add_child(_chip("Tempo: Fine" if int(s.get("giorni", -1)) == 0 else ("Giorni: %d" % int(s["giorni"]) if int(s.get("giorni", -1)) > 0 else "Senza Tempo")))
 		barra.add_child(_chip("Brill: %d" % Motore.brill_totali(), DIVINUM))
