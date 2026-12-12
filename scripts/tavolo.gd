@@ -23,6 +23,7 @@ var font_titoli: Font
 var ultimo_colpo := 0
 # gesti
 var tocchi := {}
+var dita := ToccoMappa.new()   # gesti con le dita
 var trascinato := 0.0
 var d_prec := 0.0
 var a_prec := 0.0
@@ -418,34 +419,20 @@ func _tocco(pos: Vector2) -> void:
 			return
 
 ## Gesti: mouse (trascina = sposta, tasto destro = ruota, rotella = zoom) e tocco
-## (un dito = sposta, due dita = pizzica per lo zoom e ruota).
+## (un dito = sposta, due dita = pizzica per lo zoom, ruota come le dita e, salendo o scendendo insieme,
+## inclina la vista; dopo un gesto a due dita il dito rimasto non sposta finché non si alzano tutte).
 func gesto(ev: InputEvent, scala: float) -> void:
-	if ev is InputEventScreenTouch:
-		if ev.pressed:
-			tocchi[ev.index] = ev.position
-			if tocchi.size() == 1:
-				trascinato = 0.0
-			d_prec = 0.0
-		else:
-			tocchi.erase(ev.index)
-			if tocchi.is_empty() and trascinato < 14.0:
-				_tocco(ev.position * scala)
-			d_prec = 0.0
-	elif ev is InputEventScreenDrag:
-		tocchi[ev.index] = ev.position
-		trascinato += ev.relative.length()
-		if tocchi.size() == 1:
-			_sposta(ev.relative)
-		elif tocchi.size() >= 2:
-			var k := tocchi.keys()
-			var v: Vector2 = tocchi[k[1]] - tocchi[k[0]]
-			if d_prec > 0.0:
-				distanza *= d_prec / max(1.0, v.length())
-				imbardata -= angle_difference(a_prec, v.angle())
-			d_prec = v.length()
-			a_prec = v.angle()
-			_camera()
-	elif ev is InputEventMouse and ev.device == InputEvent.DEVICE_ID_EMULATION:
+	var g := dita.evento(ev)
+	if not g.is_empty():
+		if g["clic"]:
+			_tocco(g["centro"] * scala)
+		if g["dita"] >= 2 or g["sposta"] != Vector2.ZERO:
+			distanza /= g["zoom"]
+			imbardata += g["ruota"]                   # la mappa gira come le dita
+			inclinazione += g["inclina"] * 0.004      # due dita che salgono: vista più radente
+			_sposta(g["sposta"])
+		return
+	if ev is InputEventMouse and ev.device == InputEvent.DEVICE_ID_EMULATION:
 		return
 	elif ev is InputEventMouseButton:
 		if ev.button_index == MOUSE_BUTTON_WHEEL_UP:
