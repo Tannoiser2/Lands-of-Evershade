@@ -121,5 +121,6 @@ V['99']=[T('Purtroppo siete arrivati troppo tardi. La stagione delle tempeste è
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'mano_sol2.py')).read())
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'mano_sol3.py')).read())
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'mano_sol4.py')).read())
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'mano_sol5.py')).read())
 json.dump(V,open(f'{base}/data/sol1.json','w'),ensure_ascii=False,indent=0)
 print(len(V),'voci')

@@ -75,6 +75,8 @@ var divorato = null         # Personaggio nello spazio Divorato!
 var div_traccia := 0
 var officina := false        # SoL Foglio 6 (Sala di Manutenzione)
 var corrotto := false        # SoL Foglio 7 (Dio Corrotto)
+var blorc := false           # SoL Foglio 9 (Blorc delle Cascate Ardenti Gemelle)
+var voci9: Array = []        # caselle con una voce già risolta
 var adatta := true           # versione adattata al Gruppo (altrimenti «come stampato»)
 var scala_danni := 0.4       # nella versione adattata i colpi fanno questa parte dei danni stampati
 var marc_forgia := 0         # segnalini sulla carta del Macchinatore: ognuno vale Armatura
@@ -129,7 +131,7 @@ func dentro(c: Vector2i) -> bool:
 
 ## Bordo speciale Entresol (Foglio 8): invalicabile fra le colonne 4 e 5, righe 1-5.
 func _bordo(a: Vector2i, b: Vector2i) -> bool:
-	if nido or agguato or officina or corrotto:
+	if nido or agguato or officina or corrotto or blorc:
 		for e in bordi:
 			if (e[0] == a and e[1] == b) or (e[0] == b and e[1] == a):
 				return true
@@ -238,6 +240,10 @@ func _finito():
 		if in_piedi().is_empty():
 			return false
 		return true if _di("forgia").is_empty() else null
+	if generico and blorc:
+		if in_piedi().is_empty():
+			return false
+		return true if _di("capoblorc").is_empty() else null
 	if generico and corrotto:
 		if in_piedi().is_empty():
 			return false
@@ -392,6 +398,10 @@ func _attiva_pg(u: Dictionary) -> void:
 			if i == 0:
 				g["fato"] -= 1
 				scure.erase(c)
+	if blorc and Dati.FOGLIO209["sole"].has(u["cella"]):
+		await _scotta(u)
+		if u.get("ko", false):
+			return
 	var azioni := 2
 	var divinum_usato := false
 	while azioni > 0 and not u.get("ko", false) and _finito() == null:
@@ -459,6 +469,10 @@ func _attiva_pg(u: Dictionary) -> void:
 			_azioni_miniera(u, ops, cosa)
 		if officina:
 			_azioni_officina(u, ops, cosa)
+		if blorc and Dati.FOGLIO209["voci"].has(u["cella"]):
+			var v9: int = Dati.FOGLIO209["voci"][u["cella"]]
+			ops.append({"e": {483: "Suonare il corno d'ottone (FOR o CAR, difficoltà 9, +1 dado con Intrattenitore o Atletica: con 2 successi crollano due massi)", 488: "Esaminare la pozza rossa fra le rocce", 493: "Frugare lo zaino strappato"}[v9], "attiva": not voci9.has(u["cella"])})
+			cosa.append("voce9")
 		if corrotto:
 			var im: int = Dati.FOGLIO207["macchine"].find(u["cella"])
 			if im >= 0:
@@ -515,6 +529,8 @@ func _attiva_pg(u: Dictionary) -> void:
 			if agguato and _radice_in(u["cella"]) != null:
 				unita.erase(_radice_in(u["cella"]))
 				m.nota("%s calpesta la Radice: viene scartata." % g["nome"])
+		elif a == "voce9":
+			await _voce9(u)
 		elif a == "macchina":
 			await _indaga_macchina(u)
 		elif a.begins_with("off:"):
@@ -625,7 +641,7 @@ func _sposta(u: Dictionary, a: Vector2i) -> void:
 		_controlla_minatori()
 	if corrotto and Dati.FOGLIO207["trappole"].has(a):
 		su_trappola.append(u)
-	if (burrowers or nido or miniera or agguato or officina or corrotto) and u["tipo"] == "pg":
+	if (burrowers or nido or miniera or agguato or officina or corrotto or blorc) and u["tipo"] == "pg":
 		if danger.has(a):
 			var g3: Dictionary = u["pg"]
 			g3["pf"] = max(0, g3["pf"] - int(danger[a]))
@@ -694,6 +710,8 @@ func _nome(u: Dictionary) -> String:
 			return "Figmento Ritornato"
 		if u.get("id", "") == "radici":
 			return "Radice"
+		if u.get("id", "") == "blorc":
+			return "Blorc %s" % u["lettera"]
 		if u.get("id", "") == "servo6":
 			return "Servitore %s" % u["lettera"]
 		if u.get("id", "") == "vestig" or u.get("id", "") == "vestig2":
@@ -800,6 +818,8 @@ func _armatura(n: Dictionary) -> int:
 		return max(0, arm_lure - tagli)
 	if n["id"] == "forgia":
 		return arm_forgia * marc_forgia
+	if n["id"] == "capoblorc":
+		return 0 if adatta else _meta()
 	if n["id"] == "servo6":
 		return 1 if adatta else 5
 	if n["id"] == "seme":
@@ -820,6 +840,13 @@ func _ferisci_nemico(u: Dictionary, n: Dictionary, danni: int, divinum := false,
 		if distanza and not ignora:
 			danni += 2
 			m.nota("La Femmina è debole ai colpi a distanza: l'Armatura cala di 2.")
+	if n.get("id", "") == "capoblorc":
+		if divinum:
+			danni += 2
+			m.nota("Il Capo dei Blorc è debole agli Incantesimi: 2 danni in più.")
+		elif not distanza and not adatta:
+			danni = max(0, danni - 2)
+			m.nota("Il Capo dei Blorc resiste alla Mischia: 2 danni in meno.")
 	if corrotto:
 		danni = _debolezze_corrotto(u, n, danni, divinum, distanza)
 	if divinum and n.get("id", "") == "valerius":
@@ -871,6 +898,8 @@ func _ferisci_nemico(u: Dictionary, n: Dictionary, danni: int, divinum := false,
 		n["pf"] = int(n["pf"]) - danni
 		if corrotto:
 			_colpito_corrotto(n, danni)
+		elif blorc and n["id"] == "blorc":
+			_colpito_blorc(n)
 		elif n["pf"] <= 0 and n["id"] == "valerius" and trono and not fase2:
 			m.nota("Valerius è sconfitto... ma non è finita.")
 			n["pf"] = 0
@@ -1110,6 +1139,9 @@ func _prepara_generico() -> void:
 	if int(cfg["foglio"]) == 206:
 		await _prepara_officina()
 		return
+	if int(cfg["foglio"]) == 209:
+		await _prepara_blorc()
+		return
 	if int(cfg["foglio"]) == 207:
 		await _prepara_corrotto()
 		return
@@ -1242,6 +1274,9 @@ func _attiva_generico(carta: String) -> void:
 		return
 	if officina:
 		await _attiva_officina(carta)
+		return
+	if blorc:
+		await _attiva_blorc(carta)
 		return
 	if corrotto:
 		await _attiva_corrotto(carta)
@@ -1603,7 +1638,7 @@ func _muovi_nemico_gen(x: Dictionary, verso: Vector2i, passi: int, via: bool) ->
 	if not via and dist(x["cella"], verso) <= 1:
 		return
 	var campo := cammino(verso)
-	var attraversa: bool = x.get("id", "") == "valerius" or x.get("id", "") == "valerius2" or x.get("id", "") == "rogue"
+	var attraversa: bool = x.get("id", "") == "capoblorc" or x.get("id", "") == "valerius" or x.get("id", "") == "valerius2" or x.get("id", "") == "rogue"
 	var mosse := raggiungibili(x["cella"], passi, func(k): return k["tipo"] == "pg" and not attraversa)
 	if x.get("id", "") == "femmina":
 		for c0 in Dati.FOGLIO103["fonti"]:
@@ -3567,3 +3602,240 @@ func _fase_seme() -> void:
 	await _mossa_demone(d)
 	nuovo_round = true
 	m.nota("Comincia un nuovo Round.")
+
+
+## ---------- Song of Luada, Foglio 9 «Blorc delle Cascate Ardenti Gemelle» ----------
+
+func _prepara_blorc() -> void:
+	blorc = true
+	var c: int = m.n_pg()
+	var f: Dictionary = Dati.FOGLIO209
+	nx = 8
+	ny = 7
+	vuoti = []
+	bordi = []
+	chiuse = f["rocce"].duplicate()
+	danger = {}
+	for k in f["rosse"]:
+		danger[k] = 2
+	await _chiedi_versione("I Blorc delle Cascate Ardenti", "Capo dei Blorc con %d PF e Armatura %d" % [16 * c, _meta()])
+	var pf: int = 16 * c
+	if adatta:
+		pf = 5 * c + 2 + 4 * maxi(0, c - 3)
+		scala_danni = 0.4
+	unita.append({"tipo": "nemico", "id": "capoblorc", "cella": f["cerchi"][5], "pf": pf, "pfmax": pf})
+	mazzi["capoblorc"] = []
+	for k in c:
+		_nasce_blorc(f["cerchi"][k])
+	elite_ids = ["capoblorc"]
+	linea = ["blorc", "capoblorc", "influsso"]
+	if c >= 4 and not adatta:
+		linea.append("sprone")
+	var centro: Vector2i = f["triangoli"][1 if m.s["segni"].has("J") else 0]
+	celle_gruppo = []
+	for x in nx:
+		for y in ny:
+			var k := Vector2i(x, y)
+			if dentro(k) and dist(k, centro) <= 2 and a_cella(k) == null and not danger.has(k):
+				celle_gruppo.append(k)
+	await _schiera("Scegliete una casella entro 2 dal triangolo.")
+	m.nota("Inizia il Combattimento: Capo dei Blorc (%d PF) e %d Blorc. Obiettivo: sconfiggete il Capo. Un Blorc colpito va a terra, e solo al secondo colpo è sconfitto." % [pf, c])
+
+func _nasce_blorc(c: Vector2i) -> void:
+	unita.append({"tipo": "nemico", "id": "blorc", "cella": c, "pf": 1, "pfmax": 1, "lettera": _lettera_libera("blorc")})
+
+func _colpito_blorc(n: Dictionary) -> void:
+	if int(n["pf"]) > 0:
+		return
+	if n.get("rovescio", false):
+		unita.erase(n)
+		m.nota("%s è sconfitto." % _nome(n))
+	else:
+		n["rovescio"] = true
+		n["pf"] = 1
+		m.nota("%s vacilla: il prossimo colpo lo sconfigge." % _nome(n))
+
+## Luce del Sole: chi comincia l'Attivazione in un angolo illuminato.
+func _scotta(u: Dictionary) -> void:
+	var g: Dictionary = u["pg"]
+	m.nota("%s è nella Luce del Sole." % g["nome"])
+	if g["pf"] * 2 <= g["pfmax"]:
+		await m.effetto(g, "sunbleached", 1)
+	else:
+		_perde(u, 4)
+
+func _attiva_blorc(carta: String) -> void:
+	match carta:
+		"blorc":
+			await _carta_blorc()
+		"capoblorc":
+			await _carta_capo()
+		"sprone":
+			m.nota("Sprone: il Capo dei Blorc si attiva di nuovo.")
+			await _carta_capo()
+		"influsso":
+			if not _di("blorc").is_empty():
+				m.nota("Influsso del Seme del Vuoto: i Blorc si attivano di nuovo.")
+				await _carta_blorc()
+			else:
+				var d: int = m.rng.randi_range(0, 5)
+				for k in 6:
+					var c: Vector2i = Dati.FOGLIO209["cerchi"][(d + k) % 6]
+					if a_cella(c) == null and dentro(c):
+						_nasce_blorc(c)
+						m.nota("Influsso del Seme del Vuoto: spunta un nuovo Blorc.")
+						break
+	m.aggiornato.emit()
+
+func _carta_blorc() -> void:
+	for x in _di("blorc"):
+		if in_piedi().is_empty():
+			return
+		var t: Dictionary = _ordina(x["cella"], "vicino", in_piedi())[0]
+		_muovi_nemico_gen(x, t["cella"], 4, false)
+		for v in in_piedi().filter(func(u): return dist(u["cella"], x["cella"]) <= 1):
+			await _colpisci(x, v, _danno6(2 + _meta()), 9, "Artigli Induriti")
+		var vicini: Array = _ordina(x["cella"], "luna", in_piedi().filter(func(u): return dist(u["cella"], x["cella"]) <= 1))
+		if not vicini.is_empty():
+			var u: Dictionary = vicini[0]
+			var qui: Vector2i = x["cella"]
+			var la: Vector2i = u["cella"]
+			var via := _via_da(la, qui)
+			x["cella"] = la
+			u["cella"] = qui
+			m.nota("%s scavalca %s e lo scaraventa via." % [_nome(x), u["pg"]["nome"]])
+			_spingi(u, via, 3)
+
+func _carta_capo() -> void:
+	var a := _di("capoblorc")
+	if a.is_empty() or in_piedi().is_empty():
+		return
+	var x: Dictionary = a[0]
+	if mazzi["capoblorc"].is_empty():
+		mazzi["capoblorc"] = ["A31", "A32", "A33"]
+	var carta: String = mazzi["capoblorc"].pop_at(m.rng.randi() % mazzi["capoblorc"].size())
+	m.nota("Il Capo dei Blorc rivela la carta di Attivazione %s." % carta)
+	_spingi_intorno(x, 1)
+	if carta == "A32":
+		# la casella con più Personaggi accanto
+		var meta: Vector2i = x["cella"]
+		var quanti := -1
+		for cx in nx:
+			for cy in ny:
+				var k := Vector2i(cx, cy)
+				if dentro(k) and (a_cella(k) == null or k == x["cella"]):
+					var n: int = in_piedi().filter(func(u): return dist(u["cella"], k) <= 1).size()
+					if n > quanti or (n == quanti and dist(k, x["cella"]) < dist(meta, x["cella"])):
+						quanti = n
+						meta = k
+		_vai_capo(x, meta, 9)
+		for t in in_piedi().filter(func(u): return dist(u["cella"], x["cella"]) <= 2):
+			await _colpisci(x, t, _danno6(5 + _meta()), 9, "Schianto")
+			if not t.get("ko", false):
+				await _terrore(t["pg"])
+		_spingi_intorno(x, 2)
+		return
+	var es: Array = Dati.FOGLIO209["esagoni"].duplicate()
+	es.sort_custom(func(p, q): return dist(p, x["cella"]) < dist(q, x["cella"]))
+	_vai_capo(x, es[0], 9)
+	if Dati.FOGLIO209["sole"].has(x["cella"]):
+		var cura: int = m.n_pg() * (1 if adatta else 2)
+		x["pf"] = min(int(x["pfmax"]), int(x["pf"]) + cura)
+		m.nota("Alla luce del sole la pelle del Capo si rimargina: recupera %d PF (%d)." % [cura, x["pf"]])
+	if carta == "A31":
+		for t in _ordina(x["cella"], "vicino", in_piedi().filter(func(u): return dist(u["cella"], x["cella"]) <= 4)):
+			if dist(t["cella"], x["cella"]) > 1:
+				_tira_verso(t, x["cella"], 2)
+		for t in _ordina(x["cella"], "sole", in_piedi().filter(func(u): return dist(u["cella"], x["cella"]) <= 4)).slice(0, 2):
+			await _colpisci(x, t, _danno6(3 + _meta()), 9, "Lancio Svogliato")
+			if not t.get("ko", false):
+				_spingi(t, _via_da(x["cella"], t["cella"]), 1)
+	else:
+		_muovi_nemico_gen(x, _ordina(x["cella"], "vicino", in_piedi())[0]["cella"], 7, false)
+		for t in in_piedi().filter(func(u): return dist(u["cella"], x["cella"]) <= 3):
+			await _colpisci(x, t, _danno6(3 + _meta()), 9, "Ruggito")
+
+func _spingi_intorno(x: Dictionary, n: int) -> void:
+	for t in in_piedi().filter(func(u): return dist(u["cella"], x["cella"]) <= 1):
+		_spingi(t, _via_da(x["cella"], t["cella"]), n)
+
+## Il Capo passa anche attraverso le caselle occupate e si ferma sulla casella libera più vicina alla meta.
+func _vai_capo(x: Dictionary, meta: Vector2i, passi: int) -> void:
+	var mosse := raggiungibili(x["cella"], passi, func(_k): return false)
+	var campo := cammino(meta)
+	var best: Vector2i = x["cella"]
+	for c in mosse:
+		if int(campo.get(c, 99)) < int(campo.get(best, 99)):
+			best = c
+	if best != x["cella"]:
+		_sposta(x, best)
+
+func _spezza_foglio(c: Vector2i) -> bool:
+	var libere := 0
+	var da := Vector2i.ZERO
+	chiuse.append(c)
+	for x in nx:
+		for y in ny:
+			if dentro(Vector2i(x, y)):
+				libere += 1
+				da = Vector2i(x, y)
+	var rotto: bool = cammino(da).size() < libere
+	chiuse.erase(c)
+	return rotto
+
+func _voce9(u: Dictionary) -> void:
+	var g: Dictionary = u["pg"]
+	var v: int = Dati.FOGLIO209["voci"][u["cella"]]
+	m.nota("Voce %d" % v)
+	if v == 488:
+		voci9.append(u["cella"])
+		await m._leggi(["Quando inciampate in una pozza rossa fra le rocce, all’inizio non capite che cosa sia. Poi notate la suola di uno stivale strappato, frammenti di maglia che luccicano nel cremisi e un simbolo piegato degli Scudi della Luna. Qualunque cosa abbia segnato il destino di quel poveretto ha risparmiato la sua arma, ancora intatta fra le pietre."])
+		await _terrore(g)
+		await _terrore(g)
+		await m._passi([{"oggetto_unico": "Antica Ascia Lunga"}])
+		return
+	if v == 493:
+		voci9.append(u["cella"])
+		await m._leggi(["Trovate uno zaino strappato, con il contenuto sparso tutt’intorno. Sorridete riconoscendo il luccichio familiare dei brill."])
+		await m._passi([{"brill": 3}])
+		return
+	await m._leggi(["Un corno d’ottone intatto riposa fra le rovine di un’antica torre di guardia. Quando ci soffiate dentro ruggisce come un tuono, e l’eco corre fra le rocce. Alcune cominciano a sgretolarsi e a cadere!"])
+	var r: Dictionary = await _tira({"chi": g, "att": ["FOR", "CAR"], "diff": 9, "bonus": [{"q": 1, "chiavi": ["Intrattenitore", "Atletica"]}], "soglia": 2, "titolo": "Suonare il corno: FOR o CAR, difficoltà 9, servono 2 successi.", "supporti": _supporti(u, false)})
+	if r["succ"] < 2:
+		voci9.append(u["cella"])
+		m.nota("Il corno si incrina: non suonerà più.")
+		return
+	var q: int = 4 if adatta else 8
+	var usate9 := []
+	for k in 2:
+		var celle := []
+		for x in nx:
+			for y in ny:
+				var c := Vector2i(x, y)
+				if usate9.has(c) or not dentro(c) or not DIR.any(func(d): return chiuse.has(c + d)):
+					continue
+				if a_cella(c) != null or not _spezza_foglio(c):
+					celle.append(c)
+		if celle.is_empty() or _finito() != null:
+			return
+		var i: int = await m.chiedi({"tipo": "casella", "titolo": "Masso %d di 2" % (k + 1), "testo": "Toccate una casella accanto a una roccia. Se è vuota il masso la blocca; se c'è qualcuno, perde %d PF." % q,
+			"opzioni": celle.map(func(c): return {"e": "Colonna %d, riga %d" % [c.x + 1, c.y + 1], "cella": c}), "attivo": g["nome"]})
+		var c2: Vector2i = celle[i]
+		usate9.append(c2)
+		var trovati: Array = unita.filter(func(k): return k["cella"] == c2 and not k.get("ko", false) and not k.get("fuori", false))
+		var chi: Dictionary = trovati[0] if not trovati.is_empty() else {}
+		if chi.is_empty():
+			chiuse.append(c2)
+			danger.erase(c2)
+			m.nota("Un masso blocca la colonna %d, riga %d." % [c2.x + 1, c2.y + 1])
+		elif chi["tipo"] == "pg":
+			_perde(chi, q)
+		else:
+			chi["pf"] = int(chi["pf"]) - q
+			m.nota("Un masso colpisce %s: %d PF in meno." % [_nome(chi), q])
+			if chi["id"] == "blorc":
+				_colpito_blorc(chi)
+			elif chi["pf"] <= 0:
+				unita.erase(chi)
+				m.nota("%s è sconfitto." % _nome(chi))
+		m.aggiornato.emit()

@@ -5578,7 +5578,7 @@
 }
 },
 {
-"foglio": 203
+"foglio_sol": 1
 }
 ],
 "154": [
@@ -9717,12 +9717,2359 @@
 },
 {
 "t": [
-"COMPLIMENTI! Avete completato l’Atto 3 del Capitolo II di Song of Luada.",
-"L’Atto 4 non è ancora disponibile in questa versione."
+"COMPLIMENTI! Avete completato l’Atto 3 del Capitolo II di Song of Luada."
+]
+},
+{
+"vai": 400
+}
+],
+"400": [
+{
+"t": [
+"Finalmente davanti a voi appare l’uscita. Mentre portate il Gran Maestro ferito oltre la soglia, lui si risveglia di colpo.",
+"«No! Non posso… Non fatelo!», geme, tirandovi di nuovo nel corridoio. «Non posso più guardarla… Il Canto… La Signora! Non ha mai voluto che proteggessimo il Seme da… Luada vuole che glielo portiamo. Non regge più il suo destino! Vuole morire… E noi…»",
+"All’inizio non capite, o forse non volete capire. All’improvviso il Gran Maestro si strappa la fasciatura. «Non posso più guardarla», ansima, il volto contratto dal dolore. «Per me il mondo è finito oggi. Lasciatemi qui, giovani amici, ma promettetemi una cosa: non date alla dea ciò che vuole. Non condannate Evershade per lei.»",
+"Vi stringe la mano così forte da farvela intorpidire e aspetta una risposta. La dea ha il diritto di decidere da sola che il suo sacrificio è finito? E voi avete il diritto di decidere della vita o della morte di milioni di altri? Siete così persi in questi pensieri che non vi accorgete che la sua stretta si allenta…",
+"Rispettate la volontà del vecchio Scudo della Luna, almeno in parte, e lo seppellite nel sotterraneo, lontano dai cieli che lo hanno tradito negli ultimi istanti. Skeev, la custode shrewick, è ancora al vostro fianco.",
+"«Allora…», comincia esitante. «Che cosa farete? Sentite… Non dovete piegarvi alla volontà di Luada per liberarvi del Canto. So quanto vi fa soffrire. Noi custodi conosciamo altri modi. In cambio del Seme faremo di tutto per aiutarvi. Perché non vorrete davvero fare ciò di cui delirava quel vecchio, vero?»",
+"Guardate attentamente la shrewick. È il momento di decidere."
+]
+},
+{
+"scelta": [
+{
+"e": "Salvate Luada e la vita di tutti in Evershade – Per quanto crudele sia il suo destino, per la Signora della Luna non può esserci tregua. Rifiuterete il suo richiamo e nasconderete la Scheggia dove nessuno potrà usarla.",
+"passi": [
+{
+"vai": 405
+}
+]
+},
+{
+"e": "Ponete fine a Luada e alla vita di tutti in Evershade – Evershade è sempre stata una menzogna, un rifugio condannato. La fine verrà comunque: esaudirete il desiderio di una dea morente.",
+"passi": [
+{
+"vai": 410
+}
+]
+},
+{
+"e": "Vendete la Scheggia al miglior offerente – È l’oggetto più prezioso di Evershade. Con quella ricchezza potreste vivere al sicuro nei sepolcri più profondi e lussuosi.",
+"passi": [
+{
+"vai": 415
+}
+]
+}
+]
+}
+],
+"405": [
+{
+"t": [
+"Date la vostra risposta a Skeev, che si illumina con uno squittio di gioia.",
+"«Perfetto. È proprio ciò che volevo fare anch’io. Avete sentito parlare di Veilkeep?»",
+"Annuite. È la biblioteca fortificata e segreta dei custodi. Pochi sanno come arrivarci, e ancora meno l’hanno vista dall’interno: lì sono conservati i resti della Rottura del Sole e antichi artefatti troppo pericolosi per restare nelle mani dei potenti.",
+"«È l’unico posto in tutta Evershade dove il Seme del Vuoto sarà davvero al sicuro. I nostri bibliotecari hanno secoli di esperienza con gli oggetti più pericolosi. Lo nasconderemo perfino allo sguardo di Luada.»",
+"Annuite di nuovo. Non avete mai sentito di un furto riuscito a Veilkeep. Un nascondiglio noto solo a voi fermerebbe i ladri comuni, ma non gli occhi di Luada, che ha già scorto la Scheggia nelle profondità del complesso da cui siete appena fuggiti…"
+]
+},
+{
+"segna": "F"
+},
+{
+"vai": 412
+}
+],
+"410": [
+{
+"t": [
+"Dopo tutto ciò che avete visto nei vostri viaggi, la decisione può essere una sola. Questo mondo non deve continuare. Le generazioni future non devono nascere nella paura e nella sofferenza, e quella di Luada deve cessare. Guardate Skeev e pensate a come muovervi. I custodi raccolgono artefatti di epoche antiche; la loro biblioteca, Veilkeep, contiene conoscenze e oggetti che la gente comune non ha mai nemmeno sognato.",
+"E a voi servono entrambi: dovete imparare a usare il Seme e trovare il modo di farlo arrivare a Luada, cosa che nessun congegno o incantesimo conosciuto può fare. Skeev e la Scheggia sono il vostro lasciapassare per quella fortezza nascosta.",
+"Alla fine dite a Skeev che volete affidare il Seme alla sua organizzazione. La shrewick si illumina di gioia e squittisce: «Magnifico! Allora andiamo, prima che arrivi qualcun altro attirato dal Canto!»"
+]
+},
+{
+"segna": "G"
+},
+{
+"vai": 412
+}
+],
+"415": [
+{
+"t": [
+"Guardate Skeev e pensate a come giocarvela al meglio. I custodi non vi pagherebbero molto per il Seme, ammesso che paghino. Sono idealisti, in fondo.",
+"Ma la loro biblioteca fortificata, Veilkeep, è un luogo segreto e inaccessibile, oltre perfino lo sguardo di Luada. Portare la Scheggia vi ha dipinto un bersaglio enorme sulla schiena: ogni potenza di Evershade vi dà la caccia. Forse è l’unico posto dove aspettare che passi la tempesta. E per vendere la Scheggia dovrete prima liberarvi del Canto che vi risuona in testa: i custodi potrebbero avere qualcosa di utile.",
+"Alla fine dite a Skeev che pensate di affidare la Scheggia alla sua organizzazione. La shrewick si illumina e squittisce: «Perfetto. Allora muoviamoci, prima che il Canto attiri qui qualcun altro!»"
+]
+},
+{
+"segna": "H"
+},
+{
+"vai": 412
+}
+],
+"412": [
+{
+"t": [
+"Con Skeev al fianco partite per Veilkeep. Secondo la custode si trova a ovest, in una regione montuosa chiamata Altopiano Infranto. Arrivarci non sarà facile: la strada è sbarrata dalle Cascate Ardenti Gemelle, due immensi fasci di luce che attraversano le crepe del Disco di Luada, così larghi che non si possono superare in una sola notte.",
+"Ci sono due strade: una costeggia di nascosto il mare prosciugato, l’altra passa per la città di Shimmerpass, che prospera perché offre l’unico passaggio sicuro fra terre bruciate fino all’oblio.",
+"Se Skeev ha ragione, vi aspettano parecchie settimane di viaggio. Nel frattempo le fazioni di Evershade a caccia della Scheggia raggiungeranno il complesso sotterraneo e si metteranno sulle vostre tracce. Dovete affrettarvi, o almeno coprire bene i vostri passi."
+]
+},
+{
+"imprese_piu": [
+"Gratitudine di Caleb",
+"Gratitudine di Ilsi",
+"Vendetta di Blackhelm"
+]
+},
+{
+"carta_campo_sol": "SoL C01"
+},
+{
+"setup_sol8": 1
+},
+{
+"foglio": 208
+}
+],
+"470": [
+{
+"t": [
+"È passato un mese intero di viaggio. I gruppi che inseguono voi e la Scheggia non restano con le mani in mano: più a lungo rimanete allo scoperto, più la concorrenza si avvicina."
+]
+},
+{
+"mese_caccia": {
+"uno": [
+{
+"t": [
+"Un cacciatore di taglie solitario vi tende un agguato e cerca di prendersi la Scheggia."
+]
+},
+{
+"danni_c_sol": 3,
+"per": "meta",
+"meno": [
+"AGI"
+]
+}
+],
+"due": [
+{
+"t": [
+"Incontrate un gruppo di avventurieri che cerca la Scheggia. Capiscono che l’avete voi, e attaccano!"
+]
+},
+{
+"danni_c_sol": 3,
+"per": "C",
+"meno": [
+"FOR",
+"AGI",
+"INT",
+"CAR"
+]
+}
+],
+"tre": [
+{
+"t": [
+"Cadete in un attacco organizzato di una delle grandi fazioni, e ne uscite vivi per un soffio."
+]
+},
+{
+"effetto": "ferita",
+"q": 1
+}
+]
+}
+},
+{
+"foglio": 208
+}
+],
+"449": [
+{
+"se_segno": [
+"I"
+],
+"passi": [
+{
+"vai": 460
+}
+]
+},
+{
+"t": [
+"Camminare lungo il bordo di una cascata ardente è come stare in bilico fra l’esistenza e l’oblio. Cercate di non fissare troppo il biancore accanto a voi… All’improvviso, un mucchio di fango a lato del sentiero si muove!",
+"Un umanoide massiccio balza fuori dalla melma e vi butta a terra. Afferra la Scheggia e scappa. Vi rialzate e lo inseguite. La creatura, pesante e coperta di lembi di pelle flaccida, non è fatta per correre: presto si stanca e rallenta. Riuscite a bloccarla proprio sul bordo della cascata. Stringe la Scheggia e vi guarda con aria d’accusa.",
+"«Lasciate stare Blorc!», grida. «Noi freddo. Vuole caldo! Più caldo, più solletico, più sole! Lasciate stare, ci serve!»",
+"Purtroppo avete altri progetti per il Seme. Non potete lasciarlo a questo strano «Blorc»."
+]
+},
+{
+"se_segno": [
+"J"
+],
+"passi": [
+{
+"t": [
+"Dev’essere la creatura che ha raso al suolo i villaggi vicini, e le tracce che avete trovato dicono che non era sola. Vi guardate intorno e notate altri mucchi di fango, più piccoli: il Blorc vi ha portati dritti in un’imboscata! Colpite subito, prima che gli altri riescano ad alzarsi."
+]
+},
+{
+"effetto": "fato",
+"q": 1
+}
+]
+},
+{
+"se_segno": [
+"J"
+],
+"passi": [
+{
+"t": [
+"Sentite dei grugniti lì vicino. Prima che riusciate a reagire, i Blorc sbucano da ogni parte e vi attaccano ruggendo!"
+]
+},
+{
+"effetto": "terrore",
+"q": 1
+}
+],
+"non": 1
+},
+{
+"t": [
+"Il Blorc che avete inseguito è molto più grande e forte degli altri: probabilmente è il loro capo. Se riuscite a sconfiggerlo, forse gli altri si arrenderanno."
+]
+},
+{
+"combatti": {
+"foglio": 209,
+"bianchi": 1,
+"neri": 3,
+"vittoria": 456,
+"sconfitta": 466
+}
+}
+],
+"456": [
+{
+"fine_scontro": 1
+},
+{
+"scheda": 208
+},
+{
+"t": [
+"La resistenza del Capo dei Blorc non ha pari: la sua pelle spessa si rimargina quasi alla stessa velocità con cui lo ferite. Questa rigenerazione però lo sfinisce, e voi continuate a tagliare, trafiggere e schiacciare…",
+"Infine il Blorc cade in ginocchio e lascia il Seme. Lo afferrate subito, senza perdere di vista il bestione. È smunto e sanguina da innumerevoli ferite, ma è ancora vivo, e in un giorno o due potrebbe tornare in forze.",
+"«Prendete!», ansima il Capo. «Non cambia niente, camminatori d’ombra! Presto vostra roccia cade. Blorc felici. Blorc comandano!»"
+]
+},
+{
+"scelta": [
+{
+"e": "Date il colpo di grazia – Dubitate che possa tornare dopo essere stato decapitato.",
+"passi": [
+{
+"vai": 458
+}
+]
+},
+{
+"e": "Risparmiate il Blorc – Quando si sarà rigenerato sarete già lontani.",
+"passi": [
+{
+"vai": 467
+}
+]
+}
+]
+}
+],
+"458": [
+{
+"t": [
+"Non potete lasciare che questa creatura si rigeneri e vaghi libera per queste terre. Alzate l’arma; il Capo dei Blorc ringhia e si agita a terra, ancora troppo debole per rialzarsi. Con un colpo netto gli staccate la testa e la scagliate nella luce, il più lontano possibile, per essere sicuri che non torni in vita."
+]
+},
+{
+"effetto": "favori",
+"q": 1
+},
+{
+"vai": 459
+}
+],
+"467": [
+{
+"t": [
+"Guardate il Capo dei Blorc negli occhi, ammutoliti da quella profezia sfrontata. Sapete bene che potrebbe avere ragione. Ma quel giorno non è ancora arrivato: il Seme è nelle vostre mani.",
+"Non potete biasimare del tutto questa creatura perché desidera il sole. Se il Disco di Luada un giorno dovesse crollare, non sarebbe meglio che il mondo restasse a bestie così rozze, invece di svanire nell’oblio? È un giudizio che va oltre la vostra comprensione. Lasciate il Blorc ferito sul bordo della cascata e ve ne andate."
+]
+},
+{
+"effetto": "favori",
+"q": 1
+},
+{
+"vai": 459
+}
+],
+"459": [
+{
+"segna": "I"
+},
+{
+"oggetto_da": [
+"U",
+"Piccolo"
+]
+},
+{
+"effetto": "esp",
+"q": 2
+},
+{
+"foglio": 208
+}
+],
+"460": [
+{
+"t": [
+"Camminate di nuovo lungo il bordo di una cascata ardente, in bilico fra l’esistenza e l’oblio. All’improvviso un gruppo di Blorc emerge dalla luce accecante, con i lembi della propria pelle addosso come fossero zaini.",
+"Si fermano e vi osservano. Devono avervi riconosciuti, perché cominciano a ringhiare e a tirarvi sassi. Ma evitano lo scontro diretto e presto si ritirano nella luce."
+]
+},
+{
+"danni_c_sol": 3,
+"per": "meta",
+"meno": [
+"AGI"
+]
+},
+{
+"foglio": 208
+}
+],
+"466": [
+{
+"fine_scontro": 1
+},
+{
+"scheda": 208
+},
+{
+"t": [
+"Non siete all’altezza della forza del Capo dei Blorc. Stesi sulle rocce, pesti e doloranti, potete solo guardare il bestione che si avvia verso la luce con la Scheggia stretta fra le mani enormi…",
+"All’improvviso il Blorc si ferma e sussulta. Poi ancora, e ancora, finché cade in ginocchio, trafitto da una freccia dopo l’altra. Solo allora sentite gli zoccoli che si avvicinano. Uno dei cavalieri va dritto dal Blorc e gli strappa il Seme dalle mani. Gli altri vi aiutano a rialzarvi. «Venite con noi», dichiara il capo di questa misteriosa compagnia. Non avete più la forza di opporvi mentre vi legano."
+]
+},
+{
+"segna": "I"
+},
+{
+"pf_pieni_sol": 1
+},
+{
+"effetto": "esp",
+"q": 1
+},
+{
+"gruppo_spazio8": "823"
+},
+{
+"vai": 424
+}
+],
+"461": [
+{
+"t": [
+"Il misterioso guardiano del complesso e della Scheggia è caduto per mano vostra. Avete l’artefatto, ma i sotterranei traboccano ancora di tesori. Raccoglierli richiederà tempo, ma può rendere bene.",
+"Il Canto di Luada però non tace, e presto altri gruppi raggiungeranno il complesso. Sarebbe prudente farne crollare almeno una parte: è un’impresa di ingegneria che richiede attrezzi ed esplosivi da riempire una piccola carovana, oltre a giorni di lavoro. Ma ai vostri concorrenti ne serviranno ancora di più per scavare, solo per scoprire che il Seme non c’è più…"
+]
+},
+{
+"scelta": [
+{
+"e": "Demolite il complesso sotterraneo – Il Tempo avanza di 1.",
+"passi": [
+{
+"tiro": {
+"att": [
+"FOR",
+"CAR"
+],
+"diff": 9,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Addestrare Animali",
+"Diplomazia",
+"Ingegneria"
+]
+}
+],
+"esiti": [
+{
+"min": "C",
+"passi": [
+{
+"segnalino": "qui"
+},
+{
+"caccia_sol": -2
+},
+{
+"segna": "U"
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"t": [
+"Non basta: il complesso regge."
+]
+}
+]
+}
+]
+}
+},
+{
+"settimane": 1
+}
+],
+"rich": {
+"senza_segnalino": "qui"
+}
+},
+{
+"e": "Cercate ricchezze nel sotterraneo – Ogni Personaggio tira AGI o INT, difficoltà 10: ottenete brill pari a metà dei successi totali. Il Tempo avanza di 1.",
+"passi": [
+{
+"scava_brill": 1
+},
+{
+"settimane": 1
+}
+],
+"rich": {
+"senza_segnalino": "qui",
+"senza_scavo": 1
+}
+},
+{
+"e": "Andate via",
+"passi": []
+}
+]
+},
+{
+"foglio": 208
+}
+],
+"485": [
+{
+"se_segno": [
+"V"
+],
+"passi": [
+{
+"vai": 477
+}
+]
+},
+{
+"t": [
+"Il fondale prosciugato si è trasformato da tempo in un altopiano pieno di vegetazione, da cui spuntano alberi spezzati e scafi sfondati di antiche navi. Non sapete chi combatté questa battaglia navale né chi la vinse, ma quei relitti potrebbero ancora contenere tesori. Salendo a bordo del più grande notate un luccichio fra i rampicanti: un antico glifo di potere protegge ancora l’accesso a una stiva chiusa."
+]
+},
+{
+"scelta": [
+{
+"e": "Disattivate il glifo – I glifi reagiscono spesso alla sostanza giusta o all’elemento corretto.",
+"passi": [],
+"rich": {
+"chiavi": [
+"Alchimia",
+"Ghiaccio"
+]
+}
+},
+{
+"e": "Fate detonare il glifo",
+"passi": [
+{
+"tiro": {
+"att": [
+"INT"
+],
+"diff": 10,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Arcano",
+"Ingegneria"
+]
+}
+],
+"esiti": [
+{
+"min": 3,
+"passi": []
+},
+{
+"ko": 1,
+"passi": [
+{
+"ferita_tiratore": 1
+}
+]
+}
+]
+}
+}
+]
+}
+]
+},
+{
+"vai": 486
+}
+],
+"486": [
+{
+"t": [
+"Per fortuna il glifo ha sigillato così bene la stiva che l’acqua di mare non è mai entrata. È piena di pile di lingotti di una lega misteriosa, così pesanti che riuscite appena a spostarli. Trovate però antichi documenti che ne descrivono la lavorazione, e qualche ninnolo di minor valore."
+]
+},
+{
+"segna": "V"
+},
+{
+"brill": 2
+},
+{
+"segnalino": "qui"
+},
+{
+"settimane": 1
+},
+{
+"foglio": 208
+}
+],
+"477": [
+{
+"t": [
+"Il fondale prosciugato è da tempo una pianura sconnessa, da cui spuntano qua e là alberi spezzati e scafi di antiche navi. Forse un tempo c’era qualcosa di prezioso, ma ormai gli sciacalli hanno preso tutto. Date un’ultima occhiata al «cimitero» e ve ne andate."
+]
+},
+{
+"fato_zero": 1
+},
+{
+"foglio": 208
+}
+],
+"411": [
+{
+"se_qui_min": 1,
+"passi": [
+{
+"t": [
+"Qui non c’è altro da vedere."
+]
+},
+{
+"foglio": 208
+}
+]
+},
+{
+"t": [
+"Davanti a voi si stende un vasto deserto bianco, che il Sole Spezzato consuma giorno dopo giorno. In lontananza però distinguete una forma più scura fra le dune: un albero solitario. Luccica in modo strano e sembra sfidare i raggi letali. Potreste avvicinarvi dopo il tramonto, ma solo se siete certi di tornare prima dell’alba."
+]
+},
+{
+"scelta": [
+{
+"e": "Raggiungete l’albero",
+"passi": [
+{
+"tiro": {
+"att": [
+"AGI"
+],
+"diff": 9,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Splendore",
+"Orientamento"
+]
+}
+],
+"esiti": [
+{
+"min": "C",
+"passi": [
+{
+"vai": 414
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"t": [
+"L’alba vi sorprende allo scoperto."
+]
+},
+{
+"effetto": "sunbleached",
+"q": 1
+},
+{
+"vai": 414
+}
+]
+}
+]
+}
+}
+]
+},
+{
+"e": "Rinunciate",
+"passi": [
+{
+"foglio": 208
+}
+]
+}
+]
+}
+],
+"414": [
+{
+"t": [
+"Avvicinandovi all’albero gigante, solo nella distesa bianca, notate che le foglie brillano di qualcosa di dorato. Brillanza! Ecco perché l’albero ha resistito al sole. Da dove veniva un metallo così raro?",
+"Presto notate della terra smossa sotto l’albero e scavate. Trovate un forziere stretto fra le radici: un tempo era rivestito di brillanza, che è filtrata nella pianta con l’acqua del terreno. Lo rompete e recuperate un artefatto sepolto lì dentro."
+]
+},
+{
+"segnalino": "qui"
+},
+{
+"oggetto_casuale": 1
+},
+{
+"foglio": 208
+}
+],
+"431": [
+{
+"se_segno": [
+"J"
+],
+"passi": [
+{
+"t": [
+"Qui non c’è altro da vedere."
+]
+},
+{
+"foglio": 208
+}
+]
+},
+{
+"t": [
+"Arrivate a un misero insediamento sul bordo delle terre bruciate dal Sole Spezzato. Tutto fa pensare a una razzia recente. Le capanne sono carbonizzate e il terreno è coperto di frecce e lance spezzate, ma sembrano tutte opera dello stesso artigiano, come se i razziatori non avessero usato armi…",
+"Notate alcune fosse profonde piene di pali di legno spezzati, con i bordi scavati come se qualcosa ne fosse uscito a forza dopo la caduta. Ovunque ci sono macchie di uno strano sangue nero, di certo non umano. I sopravvissuti sono fuggiti da un pezzo.",
+"In mezzo al silenzio e al fumo avete la vaga sensazione che in questa parte di Evershade si annidi un pericolo del tutto nuovo."
+]
+},
+{
+"scelta": [
+{
+"e": "Mettete insieme gli indizi",
+"passi": [
+{
+"vai": 439
+}
+],
+"rich": {
+"segnalini_qui": [
+2,
+99
+]
+}
+},
+{
+"e": "Studiate le tracce sul terreno",
+"passi": [
+{
+"tiro": {
+"att": [
+"AGI"
+],
+"diff": 10,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Arcano",
+"Indagine",
+"Natura"
+]
+}
+],
+"esiti": [
+{
+"min": "C+1",
+"passi": [
+{
+"t": [
+"Fate qualche osservazione interessante…"
+]
+},
+{
+"segnalino": "qui",
+"forza": 1
+},
+{
+"ancora": "scelta"
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"terrore_ultimo": 1
+},
+{
+"settimane": 1
+},
+{
+"ancora": "scelta"
+}
+]
+}
+]
+}
+}
+]
+},
+{
+"e": "Studiate i campioni di sangue nero",
+"passi": [
+{
+"tiro": {
+"att": [
+"INT"
+],
+"diff": 10,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Alchimia",
+"Medicina",
+"Erudizione"
+]
+}
+],
+"esiti": [
+{
+"min": "C+1",
+"passi": [
+{
+"t": [
+"Fate qualche osservazione interessante…"
+]
+},
+{
+"segnalino": "qui",
+"forza": 1
+},
+{
+"ancora": "scelta"
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"pf_tiratore": 2
+},
+{
+"settimane": 1
+},
+{
+"ancora": "scelta"
+}
+]
+}
+]
+}
+}
+]
+},
+{
+"e": "Chiedete nei villaggi vicini",
+"passi": [
+{
+"tiro": {
+"att": [
+"CAR"
+],
+"diff": 10,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Fascino",
+"Diplomazia",
+"Intrattenitore"
+]
+}
+],
+"esiti": [
+{
+"min": "C+1",
+"passi": [
+{
+"t": [
+"Fate qualche osservazione interessante…"
+]
+},
+{
+"segnalino": "qui",
+"forza": 1
+},
+{
+"ancora": "scelta"
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"pf_tiratore": 1
+},
+{
+"terrore_ultimo": 1
+},
+{
+"settimane": 1
+},
+{
+"ancora": "scelta"
+}
+]
+}
+]
+}
+}
+]
+},
+{
+"e": "Andate via",
+"passi": [
+{
+"foglio": 208
+}
+]
+}
+]
+}
+],
+"439": [
+{
+"t": [
+"Da tutti gli indizi comincia a prendere forma un’immagine: una creatura sconosciuta, dalla postura curva e dalle capacità inquietanti. Pare che si rigeneri a una velocità incredibile, quasi quanto la luce del Sole Spezzato ne brucia la pelle. Ha la vista debole e pensa solo a sopravvivere, ma è abbastanza attenta da aver capito che gli abitanti di Evershade non possono camminare liberi nella luce. Perciò, quando si sente minacciata, è lì che si rifugia."
+]
+},
+{
+"effetto": "esp",
+"q": 1
+},
+{
+"segna": "J"
+},
+{
+"foglio": 208
+}
+],
+"442": [
+{
+"se_segno": [
+"Q"
+],
+"passi": [
+{
+"t": [
+"Qui non c’è altro da vedere."
+]
+},
+{
+"foglio": 208
+}
+]
+},
+{
+"t": [
+"Vi imbattete nei resti di un accampamento, con le tende calpestate e sporche di sangue. Vicino ci sono le tracce di una creatura sconosciuta, di certo più grande e pesante di un umano."
+]
+},
+{
+"se_segno": [
+"A"
+],
+"passi": [
+{
+"t": [
+"Indagando scoprite che qui si era accampato un gruppo di Scudi della Luna. Fra i loro averi trovate un cristallo che contiene un messaggio cifrato."
+]
+}
+]
+},
+{
+"se_segno": [
+"B"
+],
+"passi": [
+{
+"t": [
+"Indagando scoprite che qui si era accampato un gruppo di Livellatori. Fra i loro averi trovate una lettera in codice. Per fortuna è un codice che conoscete già."
+]
+}
+]
+},
+{
+"se_segno": [
+"C"
+],
+"passi": [
+{
+"t": [
+"Indagando scoprite che chi si era accampato qui aveva il Marciume Fioco ed era controllato dalla Mente Sovrana. In una tenda trovate appunti caotici, come se l’autore avesse cercato disperatamente di trascrivere tutte le voci nella sua testa."
+]
+}
+]
+},
+{
+"se_segno": [
+"D"
+],
+"passi": [
+{
+"t": [
+"Indagando scoprite che qui si era accampato un gruppo di sgherri con le insegne di Kestrel. Fra i loro averi trovate un tubicino con un messaggio portato da un piccione viaggiatore."
+]
+}
+]
+},
+{
+"se_segno": [
+"E"
+],
+"passi": [
+{
+"t": [
+"Indagando scoprite che qui si era accampata una piccola unità di un esercito regolare, inviata probabilmente da una grande città delle Terre di Confine o delle Terre di Mezzo. Nella tenda del comandante trovate una pergamena strappata, carica di sigilli, con una serie di ordini."
+]
+}
+]
+},
+{
+"vai": 448
+}
+],
+"448": [
+{
+"t": [
+"Il messaggio parla di… voi. Contiene una descrizione precisa del vostro aspetto e vi bolla come traditori, che hanno usato la causa della fazione per arrivare alla Scheggia del Seme del Vuoto, solo per rubarla.",
+"A quanto pare il vostro vecchio committente è molto scontento e vi ha mandato dietro i suoi uomini. Per fortuna qualcos’altro ha trovato prima loro."
+]
+},
+{
+"segna": "Q"
+},
+{
+"effetto": "esp",
+"q": 1
+},
+{
+"foglio": 208
+}
+],
+"454": [
+{
+"t": [
+"Lungo la pista che collega Shimmerpass alle miniere di sale del fondale prosciugato trovate una modesta locanda. Sognate un po’ di riposo e un pasto caldo, ma farvi vedere in un luogo così frequentato aiuterà chi vi cerca a seguire le vostre tracce."
+]
+},
+{
+"se_senza_segnalino_qui": 1,
+"vai": 450
+},
+{
+"scelta": [
+{
+"e": "Entrate nella locanda – Aggiungete un segnalino alla Caccia all’Uomo.",
+"passi": [
+{
+"caccia_sol": 1
+},
+{
+"vai": 457
+}
+]
+},
+{
+"e": "Preparate un travestimento convincente ed entrate",
+"passi": [
+{
+"tiro": {
+"att": [
+"AGI"
+],
+"diff": 10,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Arte",
+"Inganno",
+"Intrattenitore"
+]
+}
+],
+"esiti": [
+{
+"min": "C+1",
+"passi": [
+{
+"vai": 457
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"t": [
+"Il vostro travestimento, disastroso ed esilarante, resterà a lungo nella memoria della locanda e di tutti i viaggiatori…"
+]
+},
+{
+"caccia_sol": 2
+},
+{
+"vai": 457
+}
+]
+}
+]
+}
+}
+]
+},
+{
+"e": "Andate via",
+"passi": [
+{
+"foglio": 208
+}
+]
+}
+]
+}
+],
+"450": [
+{
+"t": [
+"State per entrare quando sentite un gemito di dolore dal campo dietro la locanda. A un albero solitario tre sgherri hanno appeso un poveretto per le gambe e gli bruciano i fianchi con un ferro rovente.",
+"Non sono affari vostri, eppure… Qualunque cosa vogliate fare, dovete farla adesso."
+]
+},
+{
+"segnalino": "qui"
+},
+{
+"scelta": [
+{
+"e": "Avvicinatevi",
+"passi": [
+{
+"vai": 451
+}
+]
+},
+{
+"e": "Lasciateli stare",
+"passi": [
+{
+"vai": 454
+}
+]
+}
+]
+}
+],
+"451": [
+{
+"t": [
+"Vi avvicinate all’albero senza farvi notare. L’uomo torturato porta l’uniforme dell’ufficio reale di Shimmerpass. I suoi aguzzini vogliono informazioni sulla Scheggia: devono essere uno dei tanti gruppi assoldati dalle fazioni.",
+"«Che cosa sai del Seme? Dov’è? Parla!»",
+"«Non so niente di semi!», grida l’uomo appeso. «Non sono un contadino, per l’amor di Lua… Aaargh!»",
+"Bruciato di nuovo, urla. «Sono qui per conto di Lord Zephiryn di Shimmerpass! Non posso rivelare i dettagli!»",
+"«Oh, lo farai», dice lo sgherro, prendendo dal fuoco un altro ferro. «Sappiamo che la Scheggia è nascosta da queste parti, le parole del Canto sono chiare. Parla, finché hai ancora la lingua…»",
+"Uno dei suoi compagni vi nota e dà l’allarme."
+]
+},
+{
+"scelta": [
+{
+"e": "Intimiditeli perché lascino stare l’uomo – Sembrano disperati: se non state attenti finirà nel sangue.",
+"passi": [
+{
+"tiro": {
+"att": [
+"CAR"
+],
+"diff": 10,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Intimidazione",
+"Grande",
+"Intrattenitore"
+]
+}
+],
+"esiti": [
+{
+"min": "C",
+"passi": [
+{
+"vai": 453
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"t": [
+"Ne nasce uno scontro brutale, da cui uscite vincitori ma feriti."
+]
+},
+{
+"effetto": "ferita",
+"q": 1
+}
+]
+}
+]
+}
+}
+]
+},
+{
+"e": "Mandateli lontano da qui con false indicazioni – Anche loro seguono il Canto: con un’interpretazione sbagliata dei versi potrebbero lasciare la zona.",
+"passi": [
+{
+"tiro": {
+"att": [
+"CAR"
+],
+"diff": 10,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Fascino",
+"Sapere",
+"Clero"
+]
+}
+],
+"esiti": [
+{
+"min": "C",
+"passi": [
+{
+"vai": 452
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"t": [
+"Capiscono che li state imbrogliando. Ne nasce uno scontro che vincete a stento."
+]
+},
+{
+"effetto": "ferita",
+"q": 1
+}
+]
+}
+]
+}
+}
+]
+},
+{
+"e": "Andate via",
+"passi": []
+}
+]
+},
+{
+"foglio": 208
+}
+],
+"452": [
+{
+"t": [
+"I vostri concorrenti non sembrano molto svegli, e ne approfittate. Tenete le armi nel fodero e vi presentate come inviati dell’Ordine del Cuore della Signora della Luna, venuti ad aiutare chi cerca l’artefatto. Ma solo chi ha intenzioni nobili. Sono per caso loro?",
+"Gli sgherri annuiscono subito. Spiegate allora che nella traduzione del Canto c’è un errore terribile, scoperto da poco nel convento: Luada non parla della sua più antica ferita ardente, ma del suo più antico immondezzaio ardente. Sostenete la teoria con tutti i paroloni e la grammatica del Regno Superiore che vi ha insegnato il defunto Gran Maestro… e funziona.",
+"Poco dopo gli sgherri lasciano la vittima appesa e partono verso sud, verso le grandi città dell’Anello del Grano, decisi a trovare la più vecchia delle discariche dove la gente brucia i rifiuti."
+]
+},
+{
+"vai": 453
+}
+],
+"453": [
+{
+"t": [
+"Sistemati gli sgherri, aiutate l’uomo a scendere dall’albero. È grato, ma anche furioso. «È una follia!», esclama. «Cacciatori di tesori, cacciatori di taglie, avventurieri: nelle ultime settimane arrivano qui a frotte. E non parlano che di quel maledetto Seme… Perfino il nostro buon Lord Zephiryn si è lasciato trascinare in questa caccia assurda…»",
+"«Ma io non c’entro niente!», aggiunge in fretta. «Sono l’Investigatore Reale, e mi occupo di una faccenda ben più urgente. Gli insediamenti sul bordo della cascata ardente continuano a sparire. E non perché svaniscono! Non è il Sole Spezzato a divorarli.»",
+"«Stavo andando a indagare su una sparizione recente quando quei bruti mi hanno preso. Adesso basta… Torno a Shimmerpass; non mi pagano abbastanza per rischiare così la testa!» Raccoglie le sue cose, poi si volta, colpito da un’idea. «Ma voi! Avete dimostrato di sapervela cavare. Se andate a nord-ovest, oltre la gemella settentrionale, potreste dare un’occhiata al villaggio che c’è lì? Vi ricompenserò bene per ogni informazione.»",
+"«Accettate questo in segno di gratitudine.» Vi porge l’ultima delle sue cose. «L’ho preso in armeria per difendermi, ma non mi è servito a molto, vero?» Poi se ne va zoppicando, con una mano sul fianco bruciato."
+]
+},
+{
+"effetto": "esp",
+"q": 1
+},
+{
+"oggetto_da": [
+"U",
+"Mano"
+]
+},
+{
+"vai": 454
+}
+],
+"455": [
+{
+"t": [
+"Ascoltate le storie che si raccontano ai tavoli affollati…",
+"Le piste sono più battute del solito. Sono arrivati gruppi sospetti, e non sembrano di passaggio. Chiedono tutti del cosiddetto Canto di Luada, recitano versi senza senso e descrivono certe persone che somigliano a… voi. Vi calate il cappuccio sul viso, ma continuate ad ascoltare.",
+"La gente del posto parla di una forza misteriosa che di recente ha raso al suolo un villaggio a nord-ovest. Altri sussurrano di navi fantasma che infestano il mare prosciugato, vicino a un antico porto molto a sud."
+]
+},
+{
+"vai": 457
+}
+],
+"457": [
+{
+"t": [
+"La locanda è piena di viaggiatori di tutto il continente, che si scambiano racconti e voci davanti a ciotole fumanti e boccali sbeccati. C’è anche una carovana di mercanti, con tanto di scorta armata e guaritrice."
+]
+},
+{
+"scelta": [
+{
+"e": "Assumete la guaritrice – Pagate 3 brill: un Personaggio scarta una Ferita o un Trauma.",
+"passi": [
+{
+"cura_scelta_sol": 1
+},
+{
+"ancora": "scelta"
+}
+],
+"rich": {
+"paga": 3
+}
+},
+{
+"e": "Rilassatevi – Pagate 1 brill: ogni Personaggio recupera tutti i PF e perde 1 Terrore.",
+"passi": [
+{
+"pf_pieni_sol": 1
+},
+{
+"terrore_meno_sol": 1
+},
+{
+"ancora": "scelta"
+}
+],
+"rich": {
+"paga": 1
+}
+},
+{
+"e": "Raccogliete voci",
+"passi": [
+{
+"vai": 455
+}
+]
+},
+{
+"e": "Andate via",
+"passi": [
+{
+"foglio": 208
+}
+]
+}
+]
+}
+],
+"404": [
+{
+"t": [
+"Nel cuore della foresta, circondato da boschi fitti, c’è un villaggio isolato. Capite perché appena lo vedete: tutti qui hanno il Marciume Fioco, che copre perfino muri e tetti. Vi stringete nel mantello e vi avvicinate.",
+"Gli abitanti non somigliano ad altri infetti che avete incontrato: sono fin troppo cordiali e sempre sorridenti, come se volessero dimostrare che la vita sotto la Mente Sovrana è una benedizione.",
+"Un fungo colossale, simile a un albero, torreggia sul villaggio. Da ciò che sapete, la Mente Sovrana usa questi funghi per coordinare i suoi servitori nella zona, che ora probabilmente cercano la Scheggia senza sosta.",
+"Ogni momento passato qui aumenta il rischio di ammalarsi. Ma infiltrandovi potreste distruggere il fungo centrale. O almeno procurarvi provviste indispensabili…"
+]
+},
+{
+"scelta": [
+{
+"e": "Infiltratevi nel villaggio – Dovete prendere precauzioni accurate per non contrarre la malattia. Il Tempo avanza di 1.",
+"passi": [
+{
+"settimane": 1
+},
+{
+"vai": 402
+}
+]
+},
+{
+"e": "Andate via",
+"passi": [
+{
+"foglio": 208
+}
+]
+}
+]
+}
+],
+"402": [
+{
+"marciume_tiro": {
+"att": [
+"INT"
+],
+"diff": 9,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Alchimia",
+"Medicina",
+"Tempra"
+]
+}
+],
+"min": "C"
+}
+},
+{
+"vai": 472
+}
+],
+"472": [
+{
+"t": [
+"Attenti a non toccare niente, entrate nel villaggio infestato. Che cosa fate?"
+]
+},
+{
+"scelta": [
+{
+"e": "Comprate corde e ramponi – Pagate 1 brill e segnate L.",
+"passi": [
+{
+"segna": "L"
+},
+{
+"ancora": "scelta"
+}
+],
+"rich": {
+"paga": 1,
+"senza_segno": [
+"L"
+]
+}
+},
+{
+"e": "Sabotate il fungo gigante – Il gambo è spesso ma tenero. Con tutta la vostra forza forse riuscirete ad abbatterlo prima che gli abitanti vi sommergano.",
+"passi": [
+{
+"vai": 479
+}
+]
+},
+{
+"e": "Comprate armi – Pescate 4 Oggetti da mano a caso: potete comprarne uno per 3 brill.",
+"passi": [
+{
+"pesca_compra": "Mano"
+},
+{
+"ancora": "scelta"
+}
+]
+},
+{
+"e": "Comprate ninnoli – Pescate 4 piccoli Oggetti a caso: potete comprarne uno per 3 brill.",
+"passi": [
+{
+"pesca_compra": "Piccolo"
+},
+{
+"ancora": "scelta"
+}
+]
+},
+{
+"e": "Vendete i vostri Oggetti – 1 brill ciascuno.",
+"passi": [
+{
+"vendi": 1
+},
+{
+"ancora": "scelta"
+}
+]
+},
+{
+"e": "Lasciate il villaggio",
+"passi": [
+{
+"foglio": 208
+}
+]
+}
+]
+}
+],
+"426": [
+{
+"se_qui_min": 1,
+"passi": [
+{
+"t": [
+"Qui non c’è altro da vedere."
+]
+},
+{
+"foglio": 208
+}
+]
+},
+{
+"t": [
+"In cima a un’alta scogliera, affacciata sull’altopiano desolato che un tempo era il mare, trovate una villa mezza svanita. Il Sole Spezzato ne ha divorato metà, e il resto cade lentamente in rovina.",
+"I suoi antichi abitanti però non se ne sono mai andati. In un salotto crollato si riuniscono tre figure simili a ombre, se le ombre fossero fatte di luce tremolante… Sono Figmenti: echi di persone che hanno visto svanire quasi tutto il loro mondo. Discutono con foga di dove sia il tesoro di famiglia, che uno di loro nascose prima della rottura del sole. La lite degenera, e uno dei Figmenti cade a terra ferito a morte, sanguinando pura luce. Poi la scena ricomincia.",
+"Capite che ripetono questa scena da secoli. Forse, seguendo i loro indizi oscuri, potreste ritrovare il tesoro."
+]
+},
+{
+"scelta": [
+{
+"e": "Studiate gli indizi",
+"passi": [
+{
+"tiro": {
+"att": [
+"INT"
+],
+"diff": 10,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Indagine",
+"Sapere"
+]
+}
+],
+"esiti": [
+{
+"min": "C",
+"passi": [
+{
+"vai": 435
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"t": [
+"Non ne ricavate nulla, se non i brividi."
+]
+},
+{
+"terrore_ultimo": 2,
+"meno_chiave": "Fadelands"
+}
+]
+}
+]
+}
+}
+]
+},
+{
+"e": "Andate via",
+"passi": []
+}
+]
+},
+{
+"foglio": 208
+}
+],
+"435": [
+{
+"t": [
+"Alla fine gli indizi dei Figmenti cominciano ad avere senso. Girate intorno alla villa in cerca dei punti di cui parlano e arrivate ai giardini, ormai quasi svaniti, poco più di un deserto bianco. Il tesoro era nascosto sotto una fontana, che si è fusa al sole come i forzieri e le urne. Restano fantasmi sbiancati di abiti e oggetti squisiti, che si sbriciolano al tocco. Ma c’è una cosa che la luce non ha potuto prendersi: i brill, monete di brillanza che resistono al sole."
+]
+},
+{
+"segnalino": "qui"
+},
+{
+"brill": 8
+},
+{
+"foglio": 208
+}
+],
+"446": [
+{
+"se_qui_min": 1,
+"passi": [
+{
+"t": [
+"Qui non c’è altro da fare."
+]
+},
+{
+"foglio": 208
+}
+]
+},
+{
+"t": [
+"Vagando lungo la costa prosciugata arrivate in cima a una collina ripida, sopra le rovine di un’antica città portuale. Il suo nome lo ricordano ormai solo pochi studiosi, ma sei secoli fa era fra i maggiori centri di commercio di Evershade. Con la Rottura del Sole il Mare delle Aurore rimase in parte fuori dall’ombra del Disco e le sue acque svanirono in pochi mesi. Circondata dal fango, la città andò in rovina.",
+"Ora sbattete le palpebre davanti al porto abbandonato. È un gioco di luce? Quelle ormeggiate sono davvero navi? Le vele bianche svettano sopra i resti dei vecchi magazzini… E un altro vascello si avvicina lentamente. Com’è possibile?"
+]
+},
+{
+"scelta": [
+{
+"e": "Entrate in città e indagate – Fra voi e il porto ci sono molti pericoli.",
+"passi": [
+{
+"tiro": {
+"att": [
+"FOR"
+],
+"diff": 9,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Atletica",
+"Orientamento",
+"Furtività"
+]
+}
+],
+"esiti": [
+{
+"min": "C+1",
+"passi": [
+{
+"vai": 447
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"t": [
+"Le rovine vi crollano intorno."
+]
+},
+{
+"perdi_pf_att": 5,
+"meno": [
+"FOR"
+]
+},
+{
+"ancora": "scelta"
+}
+]
+}
+]
+}
+}
+]
+},
+{
+"e": "Andate via",
+"passi": [
+{
+"foglio": 208
+}
+]
+}
+]
+}
+],
+"447": [
+{
+"t": [
+"Quando arrivate di nascosto nel cuore dell’antico porto, il mistero si chiarisce: le rovine sono tornate a essere uno scalo, ma per vascelli di altro tipo. Enormi carri a vela attraversano il fondale incrostato, carichi di soldati e provviste, con le insegne di Firstlight, la più grande città delle Terre di Confine.",
+"Il porto brulica di gente di tutta Evershade, assunta per lavorare nei moli ricostruiti. Capite che, confondendovi nella folla per qualche giorno, potreste incendiare i nuovi magazzini e sabotare l’intera operazione. Un incidente simile renderebbe difficile inviare altre spedizioni."
+]
+},
+{
+"scelta": [
+{
+"e": "Infiltratevi e sabotate l’operazione – Ci vorrà qualche giorno. Il Tempo avanza di 1.",
+"passi": [
+{
+"settimane": 1
+},
+{
+"vai": 444
+}
+]
+},
+{
+"e": "Andate via",
+"passi": []
+}
+]
+},
+{
+"foglio": 208
+}
+],
+"444": [
+{
+"tiro_maggioranza": {
+"att": [
+"CAR"
+],
+"diff": 9,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Inganno",
+"Terre di Confine",
+"Rurale"
+]
+}
+],
+"min": "C"
+},
+"si": 471,
+"no": 469
+}
+],
+"469": [
+{
+"t": [
+"Un piccolo dettaglio nel vostro comportamento vi tradisce. Gli uomini delle Terre di Confine non vi danno modo di spiegare e vi bollano subito, e a ragione, come spie. Riuscite a stento a lasciare vivi la città portuale."
+]
+},
+{
+"effetto": "ferita",
+"q": 1
+},
+{
+"segnalino": "qui"
+},
+{
+"settimane": 1
+},
+{
+"foglio": 208
+}
+],
+"471": [
+{
+"t": [
+"Vi fate assumere come normali scaricatori e poco a poco vi guadagnate la fiducia delle guardie. Dopo qualche giorno arriva l’occasione perfetta: rimasti soli per un momento nel magazzino principale, che contiene provviste per settimane, gli date fuoco e fuggite. Le risorse di Firstlight vanno in fumo. Questo cambierà di certo i loro piani…"
+]
+},
+{
+"perdi_impresa_se": "Salvatore delle Terre di Confine"
+},
+{
+"segna": "M"
+},
+{
+"segnalino": "qui"
+},
+{
+"foglio": 208
+}
+],
+"423": [
+{
+"se_segno": [
+"K"
+],
+"passi": [
+{
+"t": [
+"La città è chiusa ai visitatori. Dovete tornare indietro."
+]
+},
+{
+"adiacente_sol": 1
+},
+{
+"settimane": 1
+},
+{
+"foglio": 208
+}
+]
+},
+{
+"t": [
+"Raggiungete Shimmerpass. Nota per la sua posizione strategica fra due altissimi fasci di luce, la città prospera da due secoli: controlla l’unico passaggio e pretende un pedaggio salato. Con il tempo si è allargata quasi fino alle pianure bianche e bruciate a nord e a sud.",
+"Mentre vi avvicinate al dazio, le guardie afferrano le armi. Suona un allarme, e un altro gruppo vi taglia la ritirata. Solo Skeev riesce a infilarsi in un vicolo buio.",
+"Prima che ve ne rendiate conto siete legati. Il comandante srotola una pergamena e confronta il disegno con i vostri volti: è un avviso di taglia, e il ritratto è tutt’altro che lusinghiero.",
+"«Lord Zephiryn vi ha mandato dietro centinaia di uomini», dice con un ghigno. «Sono tornati tutti a mani vuote. E voi mi venite incontro da soli? È uno scherzo, o la dea mi ama?»",
+"Vi portano nel cuore della città, verso un grandioso palazzo bianco con le cupole dorate che riflettono la luce delle Cascate Ardenti Gemelle."
+]
+},
+{
+"se_impresa": "Gratitudine di Caleb",
+"passi": [
+{
+"vai": 429
+}
+]
+},
+{
+"vai": 427
+}
+],
+"424": [
+{
+"t": [
+"I cavalieri vi portano a Shimmerpass, la più grande città di questa parte di Evershade. Stretta fra due altissimi fasci di luce, prospera da due secoli perché controlla l’unico passaggio e pretende un pedaggio salato.",
+"Al dazio vi circondano le guardie. Solo Skeev riesce a liberarsi e, approfittando della confusione, sparisce in un vicolo buio. Il comandante srotola un avviso di taglia con il vostro ritratto, tutt’altro che lusinghiero.",
+"«Lord Zephiryn vi manda dietro centinaia di uomini», dice con un ghigno. «Tornano tutti a mani vuote. E voi finite nelle mani di una normale pattuglia? È uno scherzo, o la dea mi ama?»",
+"Vi portano nel cuore della città, verso un grandioso palazzo bianco con le cupole dorate che riflettono la luce delle Cascate Ardenti Gemelle."
+]
+},
+{
+"se_impresa": "Gratitudine di Caleb",
+"passi": [
+{
+"vai": 429
+}
+]
+},
+{
+"vai": 427
+}
+],
+"427": [
+{
+"t": [
+"Mentre camminate sotto scorta per le strade affollate, osservate gli innumerevoli modi in cui gli abitanti spillano denaro ai viaggiatori: dazi in più per attraversare una proprietà privata, acqua sporca venduta al prezzo di una cena sontuosa, o la voce che le porte resteranno chiuse per tutto il giorno, così che gli stranieri paghino un alloggio carissimo…",
+"Infine siete davanti a Zephiryn VI Orrenth, re di Shimmerpass. Mentre osserva con attenzione la Scheggia e voi, sentite il Divinum che emana da quest’uomo.",
+"«Sapevate», dice tornando al trono, «che questa splendida città svanirà in meno di una vita? Lo dicono i miei Discologi, e lo vedo con i miei occhi guardando a nord e a sud… Un buon sovrano garantisce la sopravvivenza del suo regno: devo trovare una nuova terra per la mia gente.»",
+"«Comprarla, naturalmente, è fuori questione. Non immaginate che cosa chiedono quegli strozzini per una manciata di terra… Dovevo trovare un altro modo. Qualcosa che incoraggiasse gli altri sovrani a fare… donazioni spontanee. Un’arma, se preferite. Così ho speso una fortuna per sapere tutto della Scheggia, con informatori in ogni grande fazione. Ho saputo di voi e della vostra missione, e…»"
+]
+},
+{
+"se_impresa": "Gratitudine di Ilsi",
+"passi": [
+{
+"vai": 406
+}
+]
+},
+{
+"vai": 419
+}
+],
+"406": [
+{
+"t": [
+"Zephiryn parla e parla della sua operazione, a suo dire astutissima. Quando gli si secca la gola tende la coppa vuota a una bambina che aspetta in un angolo con una brocca di vino. Mentre la riempie, lei vi guarda e fa l’occhiolino. È Ilsi! Ma che ci fa qui?",
+"«Allora, in quale delle gemelle ardenti preferite svanire?», chiede Zephiryn, e ordina alle guardie di prendervi la Scheggia.",
+"Prima che possiate agitarvi nelle catene, una vecchia ossuta con una veste ricamata di lune, probabilmente una dei Discologi, sussurra qualcosa al re. «Giusto… Non dovete rispondere adesso», sorride Zephiryn. «Prima potreste aiutarci a capire se stare a lungo accanto alla Scheggia è pericoloso per le persone.»",
+"Mentre vi portano in cella, ancora con la Scheggia, più avanti scoppia un trambusto: alcuni servitori raccolgono dell’argenteria sparsa e non si spostano. Altri compaiono alle vostre spalle. Quando sfoderano le armi e assalgono le guardie capite che non sono servitori: sono Livellatori! Ilsi vi taglia i legami. «Zephiryn era un bersaglio da molto tempo. Ci siamo infiltrati nel castello, ma dovevamo aspettare il momento giusto… Il vostro arrivo ha solo affrettato le cose. Il passaggio per Shimmerpass deve essere un diritto, non un privilegio che si compra.»",
+"Uno strano fischio echeggia nelle sale, e Ilsi si interrompe. «È l’altro gruppo. Dovevano catturare Zephiryn; qualcosa dev’essere andato storto… Devo andare. E voi fareste meglio a correre, amici miei!» Vi salutate, e lei e i suoi spariscono. Ora dovete trovare l’uscita."
+]
+},
+{
+"vai": 408
+}
+],
+"419": [
+{
+"t": [
+"«Allora, in quale delle gemelle ardenti preferite svanire?», chiede Zephiryn, e ordina alle guardie di portare via la Scheggia.",
+"Prima che possiate agitarvi nelle catene, una vecchia ossuta con una veste ricamata di lune, probabilmente una dei Discologi, sussurra qualcosa al re. «Giusto… Non dovete rispondere adesso», sorride Zephiryn. «Prima potreste aiutarci a capire se stare a lungo accanto alla Scheggia è pericoloso per le persone.»",
+"Mentre vi portano via scorgete un volto familiare nella folla della sala del trono. Vi fermate un istante per guardare meglio, ma una guardia vi spinge avanti. Un’altra porta con cautela la Scheggia dietro di voi."
+]
+},
+{
+"se_impresa": "Vendetta di Blackhelm",
+"passi": [
+{
+"vai": 407
+}
+]
+},
+{
+"vai": 416
+}
+],
+"407": [
+{
+"t": [
+"Le guardie vi portano nella tesoreria del palazzo e vi chiudono in una gabbia che puzza di animale morto. Lì accanto una dei Discologi monta un treppiede e fissa in cima la Scheggia.",
+"La porta si spalanca con uno schianto. Credete che gli occhi vi ingannino, ma sulla soglia c’è proprio Drughan Blackhelm.",
+"«Siete voi!», esclama avvicinandosi alla gabbia. «L’avevo capito già nella sala di Zephiryn. Che bella giornata: vecchi amici che si ritrovano, ricordano il passato e regolano qualche conto…»",
+"«Oggi prenderò due piccioni con una fava! I dazi di quello sciocco di Zephiryn hanno bloccato le rotte verso le Fadelands, e voi sapete quanto detesto chi intralcia i miei affari, vero?»",
+"Siete in catene e potete solo guardare mentre apre la gabbia e tira fuori una scatoletta di metallo. Il cuore vi manca un colpo: è una Scatola di Luce! Dentro, fra gli specchi, riposa la luce del Sole Spezzato.",
+"«Avete cercato di farmi dimenticare chi ero davvero, di fare di me un servo senza volontà… Ora farò lo stesso con voi!» Blackhelm solleva il coperchio, e un bagliore rovente vi avvolge…",
+"Un’ombra attraversa la scena, e la Scheggia del Seme del Vuoto colpisce in piena testa il vostro nemico. Accanto al treppiede vuoto c’è Skeev.",
+"Blackhelm comincia a ululare come una bestia ferita: la Scheggia gli preme contro il cranio, come se avesse volontà e fame proprie, e ne prosciuga avidamente il Divinum finché lui crolla. Skeev corre lì, con spessi guanti di cuoio, gli stacca il Seme dalla testa e lo ributta nel suo contenitore.",
+"«Grazie a Omu ha funzionato!», ansima. «Stimavo le probabilità di questo esito a circa… una su tre? Insomma, poteva anche non succedere niente. O il Seme, una volta cominciato a prosciugare, poteva non fermarsi più finché non avesse svuotato tutta Evershade.» Rabbrividite al solo pensiero. Ma non è il momento di riflettere: dovete fuggire!"
+]
+},
+{
+"vai": 408
+}
+],
+"416": [
+{
+"t": [
+"Le guardie vi portano nella tesoreria del palazzo e vi chiudono in una gabbia che puzza di animale morto. Lì accanto una dei Discologi monta un treppiede e vi fissa la Scheggia, poi ordina alle guardie di controllarvi ogni ora e di annotare ogni cambiamento. Vi scagliate contro le sbarre, ma è inutile: sono di brillanza. Vi accasciate, gli occhi fissi sulla Scheggia. Non vi resta che aspettare."
+]
+},
+{
+"se_impresa": "Terrore di Valerius",
+"passi": [
+{
+"vai": 418
+}
+]
+},
+{
+"vai": 428
+}
+],
+"418": [
+{
+"t": [
+"Nel cuore della notte sentite dei rumori dietro la porta, che poi si apre in silenzio. Credete che gli occhi vi ingannino, ma sulla soglia c’è proprio Valerius Oldenbah.",
+"«Che piacevole spettacolo», dice con un largo sorriso. «C’è una certa giustizia a questo mondo, non trovate? Se non fosse stato per voi governerei ancora Whitewell dall’ombra. Sapete quanta fatica e quanto sangue è costato riportare l’ordine in città? Ma voi non sapete niente di come si governa. Siete solo eroi.»",
+"«Sapevo che questo giorno sarebbe arrivato», continua avvicinandosi alla gabbia. «Volevo prepararmi meglio, ma il vostro arrivo con il Seme mi ha forzato la mano. Zephiryn è dovuto morire prima del previsto; forse scoppierà una guerra, ma lasciamo stare i dettagli! Il Divinum di quello sciocco scorre già in me, e presto si unirà il vostro.»",
+"Apre la gabbia. È così vicino che vedete quanto si sono ispessite le scaglie dorate sul suo volto, e quanto le sue membra sono innaturalmente lunghe. Un pugnale luccica nel buio. Disarmati, incatenati e stretti nella gabbia non potete difendervi. Valerius attacca, ridendo con sadismo."
+]
+},
+{
+"perdi_pf_att": 10,
+"meno": [
+"FOR"
+]
+},
+{
+"vai": 417
+}
+],
+"417": [
+{
+"t": [
+"Il primo scambio di colpi, o meglio il vostro tentativo disperato di schivarli, fa ridere Valerius ancora più forte, finché la risata si trasforma in un grido di dolore.",
+"Un’ombra attraversa la scena, e la Scheggia del Seme del Vuoto colpisce in piena testa il vostro nemico. Accanto al treppiede vuoto c’è Skeev.",
+"Valerius comincia a ululare come una bestia ferita: la Scheggia gli preme contro il cranio, come se avesse volontà e fame proprie, e ne prosciuga avidamente il Divinum, finché di lui resta solo un vecchio fragile e avvizzito. Skeev corre lì, con spessi guanti di cuoio, gli stacca il Seme dalla testa e lo ributta nel suo contenitore.",
+"«Grazie a Omu ha funzionato!», ansima. «Stimavo le probabilità di questo esito a circa… una su tre? Insomma, poteva anche non succedere niente. O il Seme, una volta cominciato a prosciugare, poteva non fermarsi più finché non avesse svuotato tutta Evershade.» Rabbrividite al solo pensiero. Ma non è il momento di riflettere: dovete fuggire!"
+]
+},
+{
+"vai": 408
+}
+],
+"428": [
+{
+"t": [
+"Nel cuore della notte un allarme echeggia nel palazzo. Presto si unisce un altro corno, poi un altro ancora… Dietro la porta le guardie abbandonano il posto e corrono via.",
+"Poi cala il silenzio. Dopo quella che sembra un’eternità la serratura scatta, e sulla soglia appare una piccola figura tremante. È Skeev!",
+"La shrewick si avvicina con una chiave appesa a una catena d’argento spezzata. Mentre apre la gabbia, ancora tremante, notate che ha il pelo, le zampe e il muso macchiati di sangue fresco.",
+"«N-non fate domande», mormora evitando il vostro sguardo. «Dobbiamo fuggire.»"
+]
+},
+{
+"vai": 408
+}
+],
+"429": [
+{
+"t": [
+"Mentre vi scortano per le strade affollate, quasi tutti si voltano dall’altra parte. Una figura incappucciata però vi osserva con attenzione, come sorpresa di vedervi. Esita un attimo, poi si toglie il cappuccio e sfodera la spada.",
+"È Caleb! Sembra ricordare ancora meglio il suo passato, soprattutto i giorni in cui era Drughan Blackhelm, capo di una famigerata banda. Disarma due guardie e stordisce la terza con il pomo della spada. Voi atterrate la quarta. Poi Caleb vi trascina in un labirinto di vicoli e taglia i vostri legami.",
+"«Ero a Shimmerpass solo per le provviste che servono a me e a Nivril nella nuova casa… ed eccovi qui, in cerca di guai! La città brulica di guardie, dobbiamo andarcene.» Quando gli chiedete perché Zephiryn vi cerchi, alza le spalle. «I Discologi dicono che fra una generazione la luce divorerà la città. Si dice che Zephiryn cerchi un’arma antica per ritagliarsi un nuovo pezzo di terra. Non sapevo che quell’arma l’aveste voi.» «Ma avrei dovuto immaginarlo, no?», aggiunge con un sorriso furbo. Vi augura buona fortuna e riprende la sua strada."
+]
+},
+{
+"caccia_sol": 2
+},
+{
+"vai": 408
+}
+],
+"408": [
+{
+"se_segno": [
+"J"
+],
+"passi": [
+{
+"vai": 430
+}
+]
+},
+{
+"t": [
+"Correte verso le porte della città mentre l’aria si riempie del suono straziante degli allarmi. La notizia sconvolgente si è diffusa in un lampo: il re è stato assassinato! Uscite dalla città appena in tempo, qualche istante prima che le porte si chiudano. Passerà parecchio prima che riaprano ai viaggiatori."
+]
+},
+{
+"gruppo_spazio8": "823"
+},
+{
+"adiacente_sol": 1
+},
+{
+"caccia_sol": 2
+},
+{
+"segna": "K"
+},
+{
+"foglio": 208
+}
+],
+"430": [
+{
+"t": [
+"Sgattaiolate fuori dal palazzo e vi torna in mente la promessa dell’Investigatore Reale. Le strade sono ancora affollate; chiedete di lui e presto trovate la sua casa. Svegliato dalla vostra visita, ascolta il racconto sui Blorc. L’allarme del palazzo squarcia la notte proprio mentre ritirate la ricompensa.",
+"Lo sguardo dell’investigatore si fa subito sospettoso, ma voi siete più svelti: lo spingete da parte e scappate. La notizia sconvolgente si è diffusa in un lampo: il re è stato assassinato! Uscite dalla città appena in tempo, qualche istante prima che le porte si chiudano. Passerà parecchio prima che riaprano ai viaggiatori."
+]
+},
+{
+"brill": 5
+},
+{
+"gruppo_spazio8": "823"
+},
+{
+"adiacente_sol": 1
+},
+{
+"segna": "K"
+},
+{
+"foglio": 208
+}
+],
+"401": [
+{
+"t": [
+"Finalmente! Raggiungete la zona che Skeev ha descritto come la terra di Veilkeep. La foresta si dirada e davanti a voi si apre una vasta pianura, solcata da quelli che a prima vista sembrano fiumi di… latte? Ci vuole un momento per capire che sono innumerevoli canyon, colmi di nebbia fitta. «Siamo quasi a casa!», squittisce Skeev felice. «Chissà se Blythe e Zaul sono già tornati? Mi sono sentita un po’ in colpa a lasciarli in quella nebbia…»"
+]
+},
+{
+"se_segno": [
+"K",
+"L"
+],
+"passi": [
+{
+"vai": 409
+}
+]
+},
+{
+"vai": 475
+}
+],
+"475": [
+{
+"t": [
+"Sul bordo dell’altopiano Skeev comincia a girare in tondo, ansiosa. Infine si ferma accanto a un mucchio di pietre che fino a poco tempo fa nascondeva una scorta segreta di attrezzatura da arrampicata. Il baule è vuoto, e il delicato lucchetto a cifre giace rotto fra i sassi.",
+"«Non si entra a Veilkeep passeggiando», spiega con un sospiro. «Per scendere servono corde e cunei. Quasi nessuno se li porta sempre dietro, così ne teniamo una scorta qui. Ma, come vedete, qualcuno l’ha presa! Dev’essere stato uno dei gruppi che cercano il Seme… Il Capo Archivista mi farà una bella lavata di capo!»",
+"«Comunque ci serve l’attrezzatura. Possiamo andare nella famigerata Shimmerpass, oppure nel villaggio infestato dal Marciume Fioco, a sud. Non so quale mi piaccia di meno…»"
+]
+},
+{
+"foglio": 208
+}
+],
+"409": [
+{
+"t": [
+"Skeev tira fuori rotoli di corda robusta e serie di cunei. Attraversate uno dopo l’altro i baratri colmi di nebbia. Come se vi leggesse nel pensiero, la shrewick spiega che scavare anche la strada più stretta metterebbe a rischio il segreto della loro casa.",
+"Dopo una marcia faticosa Skeev vi permette finalmente di riposare. Veilkeep è ancora lontana, ma annuncia con aria misteriosa che ora siete sotto la sorveglianza dei custodi."
+]
+},
+{
+"se_chiave": [
+"Custode"
+],
+"passi": [
+{
+"t": [
+"Voi sapete bene che cosa intende: i periscopi. I canyon meno profondi nascondono punti di osservazione, ognuno con uno specchio mimetizzato che sorveglia una parte dell’altopiano. È un pensiero confortante, dopo tanto tempo da soli."
+]
+},
+{
+"effetto": "esp",
+"q": 2
+}
+]
+},
+{
+"campo": 1
+},
+{
+"vai": 575
+}
+],
+"575": [
+{
+"t": [
+"Il viaggio continua finché arrivate a quella che sembra la fine dell’altopiano: un mare di nebbia e nuvole. Ma ancora una volta gli occhi vi ingannano: è il canyon più ampio che abbiate mai visto, e l’altro lato è appena una linea sottile all’orizzonte.",
+"Guardate giù e un brivido vi corre lungo la schiena: la parete scende quasi a picco nell’abisso bianco. Non vedete modo di scendere né di attraversare, ma Skeev dice che siete proprio dove dovete essere. Si avvicina al bordo, si ferma accanto a un sasso che sporge appena, fa una dozzina di passi perfettamente uguali lungo l’orlo. Poi si gira verso la nebbia e fa un passo avanti.",
+"Gridate e vi lanciate verso di lei, ma per miracolo non cade. È ferma, con una gamba immersa nella nebbia, e sorride divertita. «Non guardatemi così, venite! Ma attenti a dove mettete i piedi: per un po’ è piuttosto stretto…»",
+"C’è davvero una rozza scala scavata nella parete. Seguite Skeev, che accende una piccola luce sulla punta del cappuccio per non farsi perdere, giù per i gradini e sopra ponti sospesi nella nebbia. Il sentiero si snoda fra falsi vicoli ciechi. Ora capite perché i custodi hanno scelto questo posto.",
+"Non sapete quanto tempo passate là dentro. Infine dal biancore emerge una grande vetta, ed eccolo: un castello triangolare circondato da mura robuste, con grandi finestre e lucernari ai piani alti. I custodi, spiega Skeev, usano il tenue bagliore delle nebbie per illuminare le loro immense biblioteche.",
+"Siete arrivati a Veilkeep!"
+]
+},
+{
+"se_chiave": [
+"Custode"
+],
+"passi": [
+{
+"vai": 578
+}
+]
+},
+{
+"vai": 580
+}
+],
+"578": [
+{
+"t": [
+"Per voi questo viaggio è stato quasi un pellegrinaggio. Nella vostra carriera di custodi avete mandato qui numerosi artefatti potenti, ma non eravate mai stati a Veilkeep. Siete curiosi, e anche un po’ nervosi.",
+"La confraternita vi accoglie come fratelli e vi fa entrare senza domande. I custodi intuiscono il motivo della visita e vi portano dal Capo Archivista. Quando gli mostrate la Scheggia non nasconde lo stupore. «Una meraviglia», sussurra. «Una meraviglia ripugnante… Ciò che abbiamo davanti detta insieme la storia e il futuro… Portatela subito nelle cripte inferiori!»",
+"Separarvi dalla Scheggia non vi preoccupa: conoscete bene il credo dei custodi e sapete che non ruberebbero mai. L’archivista la segue con lo sguardo mentre la portano via, poi torna a voi. «Ora vi accompagneranno nei vostri alloggi. Immagino che il viaggio sia stato…»",
+"Si interrompe e corre alla finestra. Alza gli occhi verso il Disco di Luada, e il suo volto si gela in pura costernazione."
+]
+},
+{
+"vai": 585
+}
+],
+"580": [
+{
+"t": [
+"Siete davanti al portone, e Skeev cerca di convincere le guardie a farvi entrare. Sono irremovibili: entrerete solo dopo aver mostrato la Scheggia. Forse i custodi non credono che abbiate davvero un simile artefatto.",
+"A malincuore tirate fuori il reliquiario e sollevate con cautela il coperchio. Il portone si apre quasi subito e un vecchio dalla corporatura minuta vi viene incontro. Skeev vi dà di gomito e sussurra che è il Capo Archivista in persona.",
+"«Una meraviglia», mormora l’uomo, gli occhi fissi sul Seme. «Una meraviglia ripugnante… Grazie di averla portata qui, grazie davvero. Sarà portata subito nelle cripte inferiori e protetta con i glifi!»"
+]
+},
+{
+"scelta": [
+{
+"e": "Consegnate la Scheggia – I custodi sono le persone giuste per tenerla al sicuro, almeno per ora.",
+"passi": [
+{
+"vai": 576
+}
+]
+},
+{
+"e": "Rifiutate di consegnarla – Non la lascerete a nessuno!",
+"passi": [
+{
+"vai": 582
+}
+]
+}
+]
+}
+],
+"576": [
+{
+"t": [
+"«Sono lieto che ci abbiate concesso così presto la vostra fiducia», annuisce il Capo Archivista. «Non ve l’avremmo presa con la forza, né vi avremmo impedito di portarla via. Da centinaia di anni i custodi di Veilkeep non tradiscono chi ha affidato loro un artefatto o un segreto.»",
+"«Tuttavia», continua con tono improvvisamente cauto, «non indugiamo. Ogni momento che il Seme passa fuori da una cella protetta dal brill è un pericolo per tutti noi. Oggetti così potenti sono facili da rintracciare.»",
+"Mentre gli porgete il reliquiario il Capo Archivista si immobilizza e alza la testa verso il Disco di Luada. Il suo volto rivela pura costernazione."
+]
+},
+{
+"segna": "X"
+},
+{
+"vai": 585
+}
+],
+"582": [
+{
+"t": [
+"Il Capo Archivista resta interdetto davanti alla vostra diffidenza. Skeev vi fissa a bocca aperta e indica con entrambe le zampette prima voi, poi la Scheggia, poi il sentiero, poi la fortezza, e infine di nuovo voi.",
+"«Non ve la prenderemmo con la forza, né vi impediremmo di portarla via», spiega l’archivista. «Ma ogni momento che il Seme passa fuori da una cella protetta dal brill è un pericolo per tutti noi. Oggetti così potenti sono facili da rintracciare. Ripensateci, vi prego.» Skeev annuisce con tanta foga che quasi perde l’equilibrio. Il vecchio non ha torto… E perché portare il Seme fin quassù, se non per le famose difese di Veilkeep?",
+"Dopo qualche lungo istante decidete di consegnare la Scheggia. In quel momento il Capo Archivista si immobilizza e alza la testa verso il Disco di Luada. Il suo volto rivela pura costernazione."
+]
+},
+{
+"vai": 585
+}
+],
+"585": [
+{
+"t": [
+"Un attimo dopo anche voi sentite il canto struggente che scende dai cieli. Non ve lo aspettavate a quest’ora. Il tono è cambiato: è pieno di urgenza e disperazione. E anche le parole… Vi premete le tempie e cercate di ricordare tutto ciò che il vecchio Gran Maestro vi ha insegnato sulla lingua del Regno Superiore.",
+"Non capite ogni parola, ma il senso è chiaro. Luada canta dei ladri che hanno osato prendere il Seme e usarlo contro la sua volontà. Canta che vogliono nasconderlo nelle segrete di Veilkeep. Poi canta dove si trova il castello, e lo descrive in ogni terribile dettaglio.",
+"«Questo… I-io non l’avevo previsto», balbetta Skeev, mentre il canto raggiunge centinaia di orecchie in tutto il continente: eroi, re, maghi, demoni, alti sacerdoti, streghe, patrizi, tiranni, salvatori, profeti…",
+"Evershade sa. All’improvviso vi resta pochissimo tempo per mettere in atto il vostro piano."
+]
+},
+{
+"togli_segni": [
+"I",
+"J",
+"K",
+"L"
+]
+},
+{
+"fine_foglio_sol": 1
+},
+{
+"effetto": "esp",
+"q": 2
+},
+{
+"t": [
+"COMPLIMENTI! Avete completato l’Atto 4 del Capitolo II di Song of Luada.",
+"L’Atto 5 non è ancora disponibile in questa versione."
 ]
 },
 {
 "fine": 1
+}
+],
+"840": [
+{
+"se_segno": [
+"Z"
+],
+"passi": [
+{
+"vai": 850
+}
+]
+},
+{
+"se_segno": [
+"Y"
+],
+"passi": [
+{
+"vai": 845
+}
+]
+},
+{
+"t": [
+"A tarda sera, mentre vi riposate accanto al fuoco, una piccola ombra pelosa appare al vostro fianco.",
+"Skeev si siede con un fagottino di foglie in mano. Ascolta le vostre chiacchiere, sorride e dice:",
+"«Un tempo viaggiavo con due custodi, Blythe e Zaul. Ma sapete? La vostra compagnia è molto meglio. Blythe mi teneva sempre al guinzaglio. “No, Skeev, è troppo pericoloso.” “Non è la nostra missione, Skeev.” “Sei impazzita? Quello non si mangia.” Con voi è tutto molto più semplice. Spero non vi dispiaccia se resto ancora un po’, quando tutto questo sarà finito. So rendermi utile, al campo. Guardate, vi ho preparato le tortine di lombrichi che faceva mia nonna nella nostra tana.»",
+"Apre le foglie: un paio di biscotti duri, di avena e vermi. «Assaggiatene uno, non ve ne pentirete.»"
+]
+},
+{
+"segna": "Y"
+},
+{
+"scelta": [
+{
+"e": "Prendete un biscotto – Senza Shrewick o Forestiero ottenete 1 Terrore. Ottenete 1 Favore.",
+"passi": [
+{
+"pg_campo": "biscotto"
+}
+]
+},
+{
+"e": "Rifiutate – Una dieta di lombrichi non fa per voi.",
+"passi": []
+}
+]
+}
+],
+"845": [
+{
+"t": [
+"Mentre vi preparate a dormire notate che Skeev vi fissa intensamente con i suoi occhietti neri. Le chiedete se qualcosa non va, e sussulta. Poi vi domanda se avete un momento. Vi spostate vicino al fuoco.",
+"«Mi chiedevo… L’ultima volta mi avete detto che volete lasciare il Seme nella cripta dei custodi. È che… non fraintendetemi, mi piacete e tutto. Ma la Scheggia è tanto, per un mortale. Non vi chiederò di nuovo dei vostri piani. So che è facile mentire a una creaturina pelosa e insignificante come me.»",
+"«Promettetemi solo di pensare a questo: qualunque cosa provi Luada, e per quanto malridotto sia questo mondo, abbiamo il dovere di proteggerlo. Pensate a tutte le creature che ogni giorno si sacrificano per le loro famiglie. Vi ho mai parlato di mia nonna? Un inverno, quando le provviste nella tana finirono, baciò ogni cucciolo e uscì nella tormenta. Morì di freddo perché noi potessimo vivere. E in Evershade ci sono migliaia di eroi come lei. Pensate a loro, qualunque cosa facciate, d’accordo?»",
+"Skeev vi posa una zampa sul braccio e torna al suo giaciglio, mentre voi restate ancora un po’ accanto al fuoco."
+]
+},
+{
+"segna": "Z"
+},
+{
+"scelta": [
+{
+"e": "Cambiate idea: salverete Luada",
+"passi": [
+{
+"togli_segni": [
+"G",
+"H"
+]
+},
+{
+"segna": "F"
+}
+],
+"rich": {
+"segno_o": [
+"G",
+"H"
+]
+}
+},
+{
+"e": "Cambiate idea: porrete fine a Luada",
+"passi": [
+{
+"togli_segni": [
+"F",
+"H"
+]
+},
+{
+"segna": "G"
+}
+],
+"rich": {
+"segno_o": [
+"F",
+"H"
+]
+}
+},
+{
+"e": "Cambiate idea: venderete la Scheggia al miglior offerente",
+"passi": [
+{
+"togli_segni": [
+"F",
+"G"
+]
+},
+{
+"segna": "H"
+}
+],
+"rich": {
+"segno_o": [
+"F",
+"G"
+]
+}
+},
+{
+"e": "Restate fedeli alla vostra scelta – Le parole di Skeev vi rendono ancora più sicuri. Ogni Personaggio ottiene 1 Favore.",
+"passi": [
+{
+"effetto": "favori",
+"q": 1
+}
+]
+}
+]
+}
+],
+"850": [
+{
+"t": [
+"Scherzate un po’ con Skeev, che vi offre una versione migliorata delle sue focaccine di lombrichi."
+]
+},
+{
+"pg_campo": "focaccina"
 }
 ]
 }

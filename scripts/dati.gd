@@ -27,12 +27,19 @@ const TERRENI203 := {
 	"171": ["boschi"], "172": ["piane"], "173": ["monti"], "174": ["boschi", "acque"], "175": ["monti"], "176": ["piane", "acque"],
 	"181": ["piane"], "182": ["piane"], "183": ["piane"], "184": ["acque", "boschi"], "185": ["acque", "piane"],
 }
+## SoL Foglio 8 «Viaggio verso Veilkeep»: stessi esagoni del Foglio 3, chiave 800 + 10 x colonna + riga.
+const TERRENI208 := {"801": ["monti"], "802": ["boschi", "acque"], "803": ["boschi", "piane"], "804": ["piane"], "805": ["monti"], "811": ["boschi", "acque"], "812": ["boschi", "acque"], "813": ["piane", "acque"], "814": ["boschi"], "815": ["boschi"], "816": ["monti"], "823": ["piane"], "826": ["monti"], "831": ["piane"], "833": ["boschi"], "834": ["piane", "acque"], "836": ["piane"], "841": ["piane", "acque"], "842": ["boschi"], "843": ["boschi", "acque", "piane"], "844": ["boschi"], "845": ["boschi"], "846": ["piane"], "851": ["piane", "acque"], "852": ["piane"], "853": ["boschi", "monti"], "854": ["piane", "acque"], "855": ["piane"], "856": ["monti"], "861": ["monti", "acque"], "862": ["monti", "acque"], "863": ["monti", "acque"], "864": ["monti"], "865": ["monti"]}
+const SOLE208 := ["821", "822", "832", "824", "825", "835"]   # spazi Luce del Sole, invalicabili
+const VOCI208 := {"801": 401, "811": 411, "831": 431, "861": 461, "842": 442, "823": 423, "804": 404, "854": 454, "865": 485, "826": 426, "846": 446}
+const NOMI208 := {"801": "Altopiano Infranto", "811": "Albero Intatto", "831": "Insediamento Raso al Suolo", "861": "Sotterraneo", "842": "Accampamento Abbandonato", "823": "Città di Shimmerpass", "804": "Villaggio Infestato", "854": "Locanda della Via del Sale", "865": "Relitto", "826": "Villa Mezza Svanita", "846": "Rovine della Città Portuale"}
+var LUOGHI208 := {}
 const NOMI_TERRENI := {"piane": "Pianure", "acque": "Vie d'Acqua", "boschi": "Boschi", "monti": "Colline e Montagne"}
 var LUOGHI203 := {}
 
 ## Spazio vicino in una delle sei direzioni (0 nord, 1 nord-est, 2 sud-est, 3 sud, 4 sud-ovest, 5 nord-ovest), "" se fuori dal Foglio.
 func esagono(da: String, dir: int) -> String:
-	var c := (int(da) - 120) / 10
+	var base := 800 if int(da) >= 800 else 120
+	var c := (int(da) - base) / 10
 	var r := int(da) % 10
 	var su := c % 2 == 1
 	match dir:
@@ -46,8 +53,22 @@ func esagono(da: String, dir: int) -> String:
 			c += 1 if dir == 2 else -1
 			if not su:
 				r += 1
-	var k := str(120 + 10 * c + r)
-	return k if c >= 0 and r >= 1 and TERRENI203.has(k) else ""
+	var k := str(base + 10 * c + r)
+	return k if c >= 0 and r >= 1 and terreni(da).has(k) else ""
+
+func terreni(spazio: String) -> Dictionary:
+	return TERRENI208 if int(spazio) >= 800 else TERRENI203
+
+## Il Foglio 8 ha due zone di Luce del Sole: gli spazi accanto espongono al Pericolo Ignoto.
+func accanto_al_sole(da: String) -> bool:
+	for d in 6:
+		var c := (int(da) - 800) / 10
+		var r := int(da) % 10
+		var su := c % 2 == 1
+		var v: Vector2i = [Vector2i(c, r - 1), Vector2i(c + 1, r - 1 if su else r), Vector2i(c + 1, r if su else r + 1), Vector2i(c, r + 1), Vector2i(c - 1, r if su else r + 1), Vector2i(c - 1, r - 1 if su else r)][d]
+		if SOLE208.has(str(800 + 10 * v.x + v.y)):
+			return true
+	return false
 
 func esagoni_vicini(da: String) -> Array:
 	return range(6).map(func(d): return esagono(da, d)).filter(func(x): return x != "")
@@ -337,6 +358,7 @@ const GRIGLIE := {
 	105: {"x0": 0.1501, "x1": 0.9746, "y0": 0.1281, "y1": 0.7736, "nx": 9, "ny": 7},
 	116: {"x0": 0.08353, "x1": 0.89927, "y0": 0.1281, "y1": 0.7736, "nx": 16, "ny": 7},
 	202: {"x0": 0.152, "x1": 0.797, "y0": 0.0573, "y1": 0.695, "nx": 7, "ny": 7},
+	209: {"x0": 0.1511, "x1": 0.8882, "y0": 0.0709, "y1": 0.7086, "nx": 8, "ny": 7},
 	206: {"x0": 0.2029, "x1": 0.852, "y0": 0.073, "y1": 0.7112, "nx": 7, "ny": 7},
 	207: {"x0": 0.146, "x1": 0.7914, "y0": 0.0756, "y1": 0.7138, "nx": 7, "ny": 7},
 	103: {"x0": 0.1527, "x1": 0.8877, "y0": 0.0915, "y1": 0.8258, "nx": 8, "ny": 8},
@@ -404,6 +426,17 @@ const FOGLIO206 := {
 	"centro": Vector2i(3, 3),
 	"partenza": Vector2i(3, 6),
 	"resti": Vector2i(4, 3),
+}
+## SoL Foglio 9, «Blorc delle Cascate Ardenti Gemelle» (colonna, riga): rocce chiuse, cerchi 1-6 = Blorc, esagoni = dove il Capo si rigenera,
+## caselle rosse = 2 danni, angoli tratteggiati = Luce del Sole.
+const FOGLIO209 := {
+	"rocce": [Vector2i(2, 1), Vector2i(5, 1), Vector2i(4, 2), Vector2i(1, 4), Vector2i(2, 5), Vector2i(7, 6)],
+	"cerchi": [Vector2i(3, 4), Vector2i(6, 2), Vector2i(7, 2), Vector2i(3, 6), Vector2i(3, 0), Vector2i(2, 4)],
+	"esagoni": [Vector2i(7, 0), Vector2i(0, 6)],
+	"triangoli": [Vector2i(6, 6), Vector2i(0, 1)],
+	"rosse": [Vector2i(1, 2), Vector2i(4, 3), Vector2i(3, 5)],
+	"sole": [Vector2i(6, 0), Vector2i(7, 0), Vector2i(6, 1), Vector2i(7, 1), Vector2i(0, 5), Vector2i(1, 5), Vector2i(0, 6), Vector2i(1, 6)],
+	"voci": {Vector2i(0, 0): 483, Vector2i(6, 3): 488, Vector2i(2, 6): 493},
 }
 ## SoL Foglio 7, «Dio Corrotto». Esagoni 1-3 = macchine (dove riappare il Demone), cerchi 1-6 = Vestigiali, triangoli = Gruppo,
 ## chiodi = trappole, V = fulmine con la voce 319, caselle rosse = 2 danni, rombo al centro = Seme del Vuoto.
@@ -500,6 +533,9 @@ const NEMICI := {
 	"demone": {"nome": "Demone del Divinum", "carta": "SoL_E09", "pf_c": 15, "arm": 0, "diff": 12, "elite": true},
 	"demone2": {"nome": "Demone Risorto", "carta": "SoL_E10", "pf_c": 5, "pf_extra": 10, "arm": 0, "diff": 10, "elite": true},
 	"seme": {"nome": "Seme del Vuoto", "carta": "SoL_E11", "pf_c": 0, "pf_extra": 99, "arm": 0, "diff": 12, "elite": true},
+	"blorc": {"nome": "Blorc", "carta": "SoL_E12", "pf_c": 0, "arm": 0, "diff": 9},
+	"capoblorc": {"nome": "Capo dei Blorc", "carta": "SoL_E13", "pf_c": 16, "arm": 0, "diff": 9, "elite": true},
+	"influsso": {"nome": "Influsso del Seme del Vuoto", "carta": "SoL_E14", "ambiente": true},
 	"tremblor": {"nome": "Scossa", "carta": "AoH_E09", "ambiente": true},
 	"minatori": {"nome": "Minatori", "carta": "AoH_E05", "ambiente": true},
 	"dive": {"nome": "Tuffo Rapido", "carta": "AoH_E04", "ambiente": true},
@@ -583,6 +619,7 @@ const ATTIVAZIONI := {
 
 ## Carte Accampamento. posti: "meta" = fino a metà dei Personaggi (per eccesso).
 const CAMPO := {
+	"SoL C01": {"nome": "Skeev, la Custode Curiosa", "img": "SoL_C01", "posti": 1, "en": "Skeev, The Inquisitive Custodian", "azioni": [{"e": "Parla", "tipo": "voce", "voce": 840, "d": "Leggi la voce 840."}]},
 	"C01": {"nome": "Infermeria Improvvisata", "posti": "meta", "azioni": [{"e": "Cura", "tipo": "infermeria",
 		"d": "INT, difficoltà 8, +1 dado con Medicina o Sopravvivenza. Con 1 successo un Personaggio a scelta scarta una Ferita; altrimenti la scarta ma ottiene 1 Terrore."}]},
 	"C07": {"nome": "Riparo Semplice", "posti": "meta", "azioni": [{"e": "Cura", "tipo": "riparo", "d": "Tira un D6 e aggiungi la tua FOR: con 6 o più scarti una Ferita."}]},
@@ -692,6 +729,9 @@ func _ready() -> void:
 		var jso = JSON.parse_string(fso.get_as_text())
 		if jso is Dictionary:
 			copione_sol = jso
+	for k in TERRENI208:
+		var c8 := (int(k) - 800) / 10
+		LUOGHI208[k] = {"p": Vector2([268.0, 425.0, 582.0, 742.0, 900.0, 1056.0, 1212.0][c8] / 1932.0, ((300.0 if c8 % 2 == 1 else 390.0) + 178.3 * (int(k) % 10 - 1)) / 1932.0), "v": int(VOCI208.get(k, 0)), "s": ""}
 	for k in TERRENI203:
 		var c3 := (int(k) - 120) / 10
 		var y3 := (270.0 if c3 % 2 == 1 else 349.0) + 157.0 * (int(k) % 10 - 1)
@@ -719,6 +759,8 @@ func luoghi(scheda: int) -> Dictionary:
 		return LUOGHI201
 	if scheda == 203:
 		return LUOGHI203
+	if scheda == 208:
+		return LUOGHI208
 	if scheda == 205:
 		return LUOGHI205
 	if scheda == 101:
@@ -751,7 +793,7 @@ func griglia(scheda: int) -> Dictionary:
 	return GRIGLIE.get(scheda, GRIGLIE[2])
 
 func vicini(luogo: String, scheda := 1) -> Array:
-	if scheda == 203:
+	if scheda == 203 or scheda == 208:
 		return esagoni_vicini(luogo)
 	var out := []
 	for a in (ADIACENZE205 if scheda == 205 else ADIACENZE201 if scheda == 201 else ADIACENZE106 if scheda == 106 else ADIACENZE104 if scheda == 104 else ADIACENZE102 if scheda == 102 else ADIACENZE101 if scheda == 101 else ADIACENZE14 if scheda == 14 else ADIACENZE12 if scheda == 12 else ADIACENZE11 if scheda == 11 else ADIACENZE8 if scheda == 8 else (ADIACENZE5 if scheda == 5 else (ADIACENZE3 if scheda == 3 else ADIACENZE))):

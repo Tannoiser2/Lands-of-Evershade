@@ -275,3 +275,10 @@ Immagini originali dei Fogli 1-3 in `tools/libro/fogli_aoh/` (1_9, 2_10, 3_11; g
 - Foglio 6 (scheda 206, modo `officina`): altari in ordine 355-361-357-352, pilastri, Statica Arcana che gira. Foglio 7 (scheda 207, modo `corrotto`): Vestigiali e Demone sotto il vetro, poi fase 2 con il Seme (_fase_seme). Gli eventi in coda si risolvono in _dopo_corrotto.
 - Versione «Adattata» (taratura in _prepara_officina, _prepara_corrotto, _fase_seme): il giocatore automatico vince circa 1 volta su 3; come stampato quasi mai.
 - Interpretazioni: voce 254 presa alla lettera (statue bloccate se il 2 è segnato o la Leva 3 non lo è); Vortice di Lame una volta per attivazione, non per ogni Servitore; un segnalino che ruota su un Personaggio fermo non fa danni; il danno degli spazi pericolosi vale solo nella casella d'arrivo; Riconoscere gli Schemi = 2 dadi in più invece di ritirare un dado fino a 2 volte; Accampamento della 265 separato da quello del Foglio (segno 3). Oggetti di 276, 353: rarità illeggibile, scelta da me. P24 omesso.
+
+### Song of Luada: Atto 4 (25/12)
+- tools/mano_sol5.py: scelta F/G/H (400-415), Foglio 8 «Viaggio verso Veilkeep» (scheda 208, esagoni 8xx in Dati.TERRENI208, VOCI208, NOMI208, SOLE208), Skeev all'Accampamento (840-850), arrivo a Veilkeep (575-585). 318 voci in tutto. L'Atto 5 comincia dalla 590 (Foglio 10).
+- s["caccia"], s["ignoto"], s["riposi_sol8"], s["scavato_sol"]. Voce 412: si chiedono tre Imprese in più.
+- Foglio 9 (scheda 209, modo `blorc`): taratura «Adattato» in _prepara_blorc; il giocatore automatico vince poco più di 1 volta su 2, come stampato mai (0 su 60).
+- Le campagne di Song of Luada finite a un Atto ora riprendono da quello dopo (Motore.DOPO_ATTO_SOL, da aggiornare a ogni Atto insieme a ULTIMA_SOL). Prima, chi ricaricava una partita finita saltava per errore alla voce 94.
+- Omessi: P18, P24, P31, P40, P42, P65. Danni da Schiacciamento dei Blorc non distinti. Rarità degli Oggetti non leggibile: scelta «U».

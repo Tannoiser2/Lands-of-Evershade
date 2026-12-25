@@ -44,6 +44,10 @@ func nuova(indici: Array, seme := 0, avv := "itw") -> void:
 	for k in 6:
 		codice += "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"[rng.randi() % 32]
 
+## Ultima voce di ogni Atto di Song of Luada e prima voce di quello dopo.
+const DOPO_ATTO_SOL := {89: 115, 145: 201, 317: 400, 585: 590}
+const ULTIMA_SOL := 585
+
 func carica(dati: Dictionary, cod: String) -> void:
 	s = dati
 	Dati.usa(str(s.get("avv", "itw")))
@@ -57,12 +61,19 @@ func carica(dati: Dictionary, cod: String) -> void:
 	s["in_campo"] = false
 	pausa = false
 	buchi = []
+	var avv: String = str(s.get("avv", "itw"))
+	# Song of Luada: una campagna ferma alla fine di un Atto riprende da quello dopo, se c'è
+	if avv == "sol" and s.get("finito", false) and not s.get("tutti_morti", false):
+		var dopo: int = int(DOPO_ATTO_SOL.get(int(s["voce"]), s["voce"]))
+		if Dati.copione.has(str(dopo)) and (dopo != int(s["voce"]) or not DOPO_ATTO_SOL.values().has(dopo)) and int(s["voce"]) != ULTIMA_SOL:
+			s["finito"] = false
+			s["voce"] = dopo
 	# una campagna ferma alla fine dell'Atto 1 riparte dall'Atto 2
-	if s.get("finito", false) and s["atto"] == 1 and Dati.copione.has("94"):
+	if avv == "itw" and s.get("finito", false) and s["atto"] == 1 and Dati.copione.has("94"):
 		s["finito"] = false
 		s["atto"] = 2
 		s["voce"] = 94
-	elif s.get("finito", false) and s["atto"] == 3 and Dati.copione.has(str(s["voce"])):
+	elif avv == "itw" and s.get("finito", false) and s["atto"] == 3 and Dati.copione.has(str(s["voce"])):
 		s["finito"] = false
 		s["scheda"] = 0
 		s["gruppo"] = ""
@@ -211,7 +222,7 @@ func _voce(n: int):
 			nota("Questa parte dell'Atto 3 non è ancora disponibile: si torna alle Azioni del Foglio 5.")
 			return -5
 		nota("Voce %d non presente in questo Atto." % n)
-		if int(s.get("scheda", 0)) in [11, 12, 201, 203, 101, 102, 104, 106, 109, 111, 113]:
+		if int(s.get("scheda", 0)) in [11, 12, 201, 203, 205, 208, 101, 102, 104, 106, 109, 111, 113]:
 			return -int(s["scheda"])
 		return null
 	nota("Voce %d" % n)
@@ -222,7 +233,7 @@ func _voce(n: int):
 		return -int(r["foglio"])
 	if r is Dictionary and r.has("fine"):
 		return null
-	if int(s.get("scheda", 0)) in [3, 5, 11, 12, 14, 201, 203, 101, 102, 104, 106, 109, 111, 113]:
+	if int(s.get("scheda", 0)) in [3, 5, 11, 12, 14, 201, 203, 205, 208, 101, 102, 104, 106, 109, 111, 113]:
 		# una voce senza seguito sul Foglio 3: si torna alle Azioni del Foglio
 		buchi.append(n)
 		return -int(s["scheda"])
@@ -421,13 +432,16 @@ func _scelta(opzioni: Array):
 				if not haimp:
 					attiva = false
 					perche = "richiede l'Impresa %s" % " o ".join(rq["imprese_una"])
-			if rq.has("terreno") and not Dati.TERRENI203.get(s["gruppo"], []).has(rq["terreno"]):
+			if rq.has("terreno") and not Dati.terreni(str(s["gruppo"])).get(s["gruppo"], []).has(rq["terreno"]):
 				attiva = false
 				perche = "richiede %s" % Dati.NOMI_TERRENI[rq["terreno"]]
 			if rq.has("spazio") and not rq["spazio"].any(func(x): return str(int(x)) == str(s["gruppo"])):
 				attiva = false
 				perche = "solo negli spazi %s" % ", ".join(rq["spazio"].map(func(x): return str(int(x))))
 			if rq.has("senza_segnalini_in") and rq["senza_segnalini_in"].any(func(x): return s["segnalini"].has(str(int(x)))):
+				attiva = false
+				perche = "già fatto"
+			if rq.has("senza_scavo") and s.get("scavato_sol", false):
 				attiva = false
 				perche = "già fatto"
 			if rq.has("riposo") and not s.get("riposo_sol", false):
@@ -877,6 +891,7 @@ const DNG_NOMI := ["Basso", "Moderato", "Alto", "Critico"]
 const PASSI_SOL := ["imprese_sol", "perdi_pf_chiavi", "setup_sol1", "tempo_sol", "giorni_sol_avanza", "gruppo_in_sol", "se_meteo", "dado_tab", "nota",
 	"preparazione_sol", "gruppo_scelta_sol", "aquilone_verso", "caduta_sol", "ponte_sol", "spore_sol", "cura_marciume", "scegli_operatore", "arco_elettrico", "tempo_tempesta", "giorni_via", "mercato_sol", "oggetto_da", "se_pg_min", "terrore_ultimo", "brill_perdi_pg", "scarta_ciascuno", "fine_foglio_sol",
 	"settimane", "segnalini_tranne_uno", "giorno_enigma", "se_giorni_enigma_max", "setup_sol3", "terrore_con", "se_spazio", "adiacente_sol", "riposo_libero", "senza_chiavi_sol", "compra_sol", "tiro_ognuno", "tiro_somma", "perdi_impresa", "ferita_minore", "danni_scelto", "ferita_scelta", "trauma_tutti", "perdi_pf_mob", "fungo_sol", "nebbia_sol", "se_qui_min", "se_qui_max", "obelisco_sol", "bonus_terreno", "fiume_sol", "spazio_sol", "marciume_via",
+	"imprese_piu", "carta_campo_sol", "setup_sol8", "mese_caccia", "caccia_sol", "danni_c_sol", "gruppo_spazio8", "pf_pieni_sol", "scava_brill", "terrore_meno_sol", "cura_scelta_sol", "marciume_tiro", "pesca_compra", "tiro_maggioranza", "perdi_impresa_se", "pg_campo", "foglio_sol",
 	"marca_sol", "smarca_sol", "varco_sol", "se_varco", "candele_avanza", "candele_metti", "tiro_pg", "tiro_minimo", "setup_sol4", "se_statue_bloccate", "tavola_dei", "oggetto_o", "gruppo_spazio", "pericolo_spazio", "se_senza_segnalino_qui", "se_U_senza_segnalino", "leve_sol", "se_pericolo_in_gioco", "pf_tiratore", "pace_sol", "se_statica_max", "se_statica_min", "se_seme", "via_da_sol4"]
 const PASSI2 := ["imprese_sol", "perdi_pf_chiavi", "nota", "setup_sol1", "tempo_sol", "se_meteo", "dado_tab", "gruppo_in_sol", "giorni_sol_avanza", "fato_zero", "reliquia111", "splendore111", "strisciare111", "setup111", "pers111", "perdi_pf_ultimo", "gruppo_ombra113", "gruppo_non_ombra113", "se_tre_condizioni", "se_segnalini_n", "danger_prog", "setup113", "tempo_passa", "gaze_pone", "gaze_via", "evil_azzera", "trasporto", "cargo_pone", "cargo_togli", "se_cargo", "se_gaze", "gruppo_adiacente113", "se_gaze_lontano", "quest_pone", "enigma12", "cura_div", "se_fugace_max", "carica_o_dng", "dng_set", "dng_prog", "dng_riduci", "dng_stress", "cariche", "dng_via", "setup109", "allerta", "se_div_min", "se_dado_div", "terrore_se_zero", "terrore_per_oggetto", "limbo", "limbo_azzera", "sunbleached_via", "tempo_imposta", "tempo", "tempo_via", "se_giorni", "se_senza_tempo", "missione", "missione_via", "se_missione", "se_due",
 	"segnalini_via", "brill", "oggetto_casuale", "perde", "ottieni_carta", "se_ha", "se_piu", "se_luogo", "divinum", "pericolo_dado", "se_pericolo",
@@ -1886,6 +1901,8 @@ func _azione_foglio(n: int):
 		return await _azione_foglio203()
 	if n == 205:
 		return await _azione_foglio205()
+	if n == 208:
+		return await _azione_foglio208()
 	if n == 101:
 		return await _azione_foglio101()
 	if n == 102:
@@ -2626,6 +2643,7 @@ func _azione_campo(g: Dictionary, a: Dictionary) -> void:
 			g["terrore"] = max(0, g["terrore"] - 1)
 			nota("%s guarda nelle fiamme e guarisce 1 Terrore." % g["nome"])
 		"voce":
+			s["campo_pg"] = g["nome"]
 			await _sotto_voce(int(a["voce"]))
 	aggiornato.emit()
 
@@ -3534,16 +3552,7 @@ func _passo_sol(p: Dictionary) -> Variant:
 		s["settimana"] = 1
 		s["riposo_sol"] = false
 		s["canto_sol"] = false
-		s["terreni_bonus"] = []
-		for t in CHIAVI_TERRENO_SOL:
-			var quante := 0
-			for g in vivi():
-				for c in CHIAVI_TERRENO_SOL[t]:
-					if g["chiavi"].has(c):
-						quante += 1
-			if quante >= int(ceil(n_pg() / 2.0)) + 1:
-				s["terreni_bonus"].append(t)
-				nota("Il Gruppo conosce bene questo terreno: %s." % Dati.NOMI_TERRENI[t])
+		_terreni_bonus_sol(CHIAVI_TERRENO_SOL)
 		aggiornato.emit()
 	elif p.has("terrore_con"):
 		for g in vivi():
@@ -3555,8 +3564,8 @@ func _passo_sol(p: Dictionary) -> Variant:
 	elif p.has("adiacente_sol"):
 		var ad: Array = Dati.esagoni_vicini(s["gruppo"])
 		if p["adiacente_sol"] is String:
-			ad = ad.filter(func(x): return Dati.TERRENI203[x].has(p["adiacente_sol"]))
-		await _vai_spazio("Spostate il Gruppo", "Toccate lo spazio adiacente dove mettere il Gruppo.", ad)
+			ad = ad.filter(func(x): return Dati.terreni(x)[x].has(p["adiacente_sol"]))
+		await _vai_spazio("Spostate il Gruppo", "Toccate sulla mappa lo spazio adiacente dove mettere il Gruppo.", ad)
 	elif p.has("spazio_sol"):
 		await _vai_spazio("Le gallerie degli shrewick", "Toccate lo spazio dove volete arrivare.", Dati.TERRENI203.keys().filter(func(x): return Dati.TERRENI203[x].has(p["spazio_sol"])))
 	elif p.has("fiume_sol"):
@@ -3668,6 +3677,139 @@ func _passo_sol(p: Dictionary) -> Variant:
 			return await _passi(p["passi"])
 	elif p.has("preparazione_sol"):
 		await _preparazione_sol()
+	elif p.has("foglio_sol"):
+		return {"foglio": int(s["scheda"])}
+	elif p.has("imprese_piu"):
+		var nuove: Array = p["imprese_piu"]
+		if not s.has("imprese"):
+			s["imprese"] = []
+		while true:
+			var opi: Array = nuove.map(func(x): return {"e": "%s%s" % [x, " (sì)" if s["imprese"].has(x) else ""]})
+			opi.append({"e": "Fatto: queste sono tutte quelle che avete"})
+			var ii := await chiedi({"tipo": "scelta", "titolo": "Altre Imprese", "testo": "In questo Atto contano altre Imprese delle avventure precedenti. Toccate quelle che avete ottenuto (toccatele di nuovo per toglierle), poi confermate.", "opzioni": opi})
+			if ii >= nuove.size():
+				break
+			if s["imprese"].has(nuove[ii]):
+				s["imprese"].erase(nuove[ii])
+			else:
+				s["imprese"].append(nuove[ii])
+	elif p.has("carta_campo_sol"):
+		if not s["carte_campo"].has(p["carta_campo_sol"]):
+			s["carte_campo"].append(p["carta_campo_sol"])
+			nota("Ottenete la carta Accampamento: %s." % Dati.CAMPO[p["carta_campo_sol"]]["nome"])
+	elif p.has("setup_sol8"):
+		s["scheda"] = 208
+		s["gruppo"] = "861"
+		s["segnalini"] = []
+		s["pericolo"] = ""
+		s["settimana"] = 1
+		s["canto_sol"] = false
+		s["riposi_sol8"] = 0
+		s["caccia"] = 2
+		s["ignoto"] = 0
+		s["scavato_sol"] = false
+		_terreni_bonus_sol({"piane": ["Addestrare Animali", "Comando", "Terre di Confine", "Rurale", "Vigilanza"], "acque": ["Arte", "Fascino", "Diplomazia", "Mercante", "Terre di Mezzo"], "boschi": ["Luce", "Orientamento", "Sopravvivenza", "Furtività", "Selvaggio"], "monti": ["Atletica", "Portata", "Tempra", "Sotterraneo", "Selvaggio"]})
+		aggiornato.emit()
+	elif p.has("caccia_sol"):
+		s["caccia"] = maxi(0, int(s.get("caccia", 0)) + int(p["caccia_sol"]))
+		nota("Caccia all'Uomo: %d segnalini." % s["caccia"])
+		aggiornato.emit()
+	elif p.has("mese_caccia"):
+		s["caccia"] = int(s.get("caccia", 0)) + 1
+		var dm := rng.randi_range(1, 6)
+		var tm8: int = dm + int(s["caccia"])
+		nota("Caccia all'Uomo: D6 %d più %d segnalini = %d." % [dm, s["caccia"], tm8])
+		aggiornato.emit()
+		if tm8 <= 5:
+			await _leggi(["Per ora nessuno vi ha trovati."])
+		else:
+			return await _passi(p["mese_caccia"]["uno" if tm8 <= 7 else ("due" if tm8 <= 9 else "tre")])
+	elif p.has("danni_c_sol"):
+		var qc: int = int(p["danni_c_sol"]) + (n_pg() if p["per"] == "C" else int(ceil(n_pg() / 2.0)))
+		return await _passi([{"perdi_pf_att": qc, "meno": p["meno"]}])
+	elif p.has("gruppo_spazio8"):
+		s["gruppo"] = p["gruppo_spazio8"]
+		aggiornato.emit()
+	elif p.has("pf_pieni_sol"):
+		for g in vivi():
+			g["pf"] = g["pfmax"]
+		nota("Ogni Personaggio recupera tutti i PF.")
+		aggiornato.emit()
+	elif p.has("terrore_meno_sol"):
+		for g in vivi():
+			g["terrore"] = maxi(0, int(g["terrore"]) - int(p["terrore_meno_sol"]))
+		aggiornato.emit()
+	elif p.has("scava_brill"):
+		var tot := 0
+		for g in vivi():
+			var rb: Dictionary = await tira({"chi": g, "att": ["AGI", "INT"], "diff": 10, "bonus": [], "soglia": 1, "titolo": "%s fruga il sotterraneo: AGI o INT, difficoltà 10. Successi finora: %d; il Gruppo ottiene brill pari alla metà." % [g["nome"], tot]})
+			tot += int(rb["succ"])
+		s["scavato_sol"] = true
+		nota("Successi: %d." % tot)
+		if tot >= 2:
+			return await _passi([{"brill": tot / 2}])
+	elif p.has("cura_scelta_sol"):
+		var mal: Array = vivi().filter(func(x): return x["ferite"] > 0 or x["traumi"] > 0)
+		if mal.is_empty():
+			nota("Nessuno ha Ferite o Traumi da curare.")
+		else:
+			var cg: Dictionary = await _scegli_pg("La guaritrice", "Chi viene curato?", mal)
+			var che := 0 if cg["ferite"] > 0 else 1
+			if cg["ferite"] > 0 and cg["traumi"] > 0:
+				che = await chiedi({"tipo": "scelta", "titolo": "La guaritrice", "testo": "Che cosa cura a %s?" % cg["nome"], "opzioni": [{"e": "Una Ferita"}, {"e": "Un Trauma"}]})
+			cg["ferite" if che == 0 else "traumi"] -= 1
+			nota("%s scarta %s." % [cg["nome"], "una Ferita" if che == 0 else "un Trauma"])
+			aggiornato.emit()
+	elif p.has("marciume_tiro"):
+		var mt: Dictionary = p["marciume_tiro"]
+		var soglia_m: int = _soglia(mt["min"])
+		for g in vivi():
+			var rm8: Dictionary = await tira({"chi": g, "att": mt["att"], "diff": mt["diff"], "bonus": mt["bonus"], "soglia": soglia_m, "titolo": "%s evita il contagio: INT, difficoltà %d. Servono %d successi, altrimenti prende il Marciume Fioco (o una Ferita, se lo ha già)." % [g["nome"], int(mt["diff"]), soglia_m]})
+			if int(rm8["succ"]) < soglia_m:
+				if g.get("marciume", false):
+					await effetto(g, "ferita", 1)
+				else:
+					g["marciume"] = true
+					nota("%s ottiene la Condizione Marciume Fioco." % g["nome"])
+		aggiornato.emit()
+	elif p.has("pesca_compra"):
+		var sacco8 := []
+		for ra in ["C", "U", "R"]:
+			sacco8.append_array(Dati.pool(ra, p["pesca_compra"]).filter(func(n): return not _possiede(n)))
+		var pescati := []
+		for k in 4:
+			if not sacco8.is_empty():
+				pescati.append(sacco8.pop_at(rng.randi() % sacco8.size()))
+		var op8: Array = pescati.map(func(n): return {"e": "Comprate: %s (3 brill)" % n, "attiva": brill_totali() >= 3})
+		op8.append({"e": "Non comprate nulla"})
+		var i8 := await chiedi({"tipo": "scelta", "titolo": "Merce del villaggio", "testo": "Potete comprarne uno solo. Avete %d brill." % brill_totali(), "opzioni": op8})
+		if i8 < pescati.size():
+			_paga(3)
+			await _dai_oggetto(pescati[i8])
+	elif p.has("tiro_maggioranza"):
+		var tg: Dictionary = p["tiro_maggioranza"]
+		var soglia_g: int = _soglia(tg["min"])
+		var si := 0
+		for g in vivi():
+			var rg: Dictionary = await tira({"chi": g, "att": tg["att"], "diff": tg["diff"], "bonus": tg["bonus"], "soglia": soglia_g, "titolo": "%s tira %s, difficoltà %d: servono %d successi. Deve riuscirci più di metà del Gruppo (finora %d su %d)." % [g["nome"], tg["att"][0], int(tg["diff"]), soglia_g, si, n_pg()]})
+			if int(rg["succ"]) >= soglia_g:
+				si += 1
+			if si * 2 > n_pg():
+				return {"vai": p["si"]}
+		return {"vai": p["no"]}
+	elif p.has("perdi_impresa_se"):
+		if s.get("imprese", []).has(p["perdi_impresa_se"]):
+			s["imprese"].erase(p["perdi_impresa_se"])
+			nota("Impresa scartata: %s." % p["perdi_impresa_se"])
+	elif p.has("pg_campo"):
+		for g in vivi():
+			if g["nome"] == str(s.get("campo_pg", "")):
+				if p["pg_campo"] == "focaccina":
+					g["terrore"] = maxi(0, int(g["terrore"]) - 1)
+				elif not g["chiavi"].has("Shrewick") and not g["chiavi"].has("Forestiero"):
+					await effetto(g, "terrore", 1)
+				await effetto(g, "favori", 1)
+		aggiornato.emit()
 	elif p.has("setup_sol4"):
 		s["scheda"] = 205
 		s["gruppo"] = "200"
@@ -3887,7 +4029,7 @@ func _passo_sol(p: Dictionary) -> Variant:
 	elif p.has("terrore_ultimo"):
 		for g in vivi():
 			if g["nome"] == str(s.get("ultimo_tiratore", "")):
-				await effetto(g, "terrore", int(p["terrore_ultimo"]))
+				await effetto(g, "terrore", int(p["terrore_ultimo"]) - (1 if g["chiavi"].has(p.get("meno_chiave", "-")) else 0))
 	elif p.has("brill_perdi_pg"):
 		return await _passi([{"brill_perdi": n_pg()}])
 	elif p.has("scarta_ciascuno"):
@@ -4038,6 +4180,9 @@ func _settimane(n: int) -> void:
 	aggiornato.emit()
 
 func _nome_spazio(k: String) -> String:
+	if int(k) >= 800:
+		var terr := ", ".join(Dati.TERRENI208[k].map(func(t): return "Strade e Vie d'Acqua" if t == "acque" else ("Colline e Fondale" if t == "monti" else Dati.NOMI_TERRENI[t])))
+		return "%s: %s" % [Dati.NOMI208.get(k, "Spazio senza nome"), terr]
 	return "%s: %s" % [k, ", ".join(Dati.TERRENI203[k].map(func(t): return Dati.NOMI_TERRENI[t]))]
 
 func _vai_spazio(titolo: String, testo: String, mete: Array) -> void:
@@ -4045,13 +4190,25 @@ func _vai_spazio(titolo: String, testo: String, mete: Array) -> void:
 		nota("Nessuno spazio raggiungibile: il Gruppo resta dov'è.")
 		return
 	mete.sort()
-	var i := await chiedi({"tipo": "casella", "titolo": titolo, "testo": testo, "opzioni": mete.map(func(v): return {"e": _nome_spazio(v), "luogo": v, "corto": v})})
+	var i := await chiedi({"tipo": "casella", "titolo": titolo, "testo": testo, "opzioni": mete.map(_opzione_spazio)})
 	s["gruppo"] = mete[i]
-	nota("Il Gruppo è nello spazio %s." % mete[i])
+	nota("Il Gruppo è qui: %s." % _nome_spazio(mete[i]))
 	aggiornato.emit()
 
+## Sul Foglio 8 gli spazi senza nome si scelgono solo toccando la mappa: non hanno numeri stampati.
+func _opzione_spazio(v: String) -> Dictionary:
+	if int(v) >= 800:
+		var o := {"e": _nome_spazio(v), "luogo": v}
+		if not Dati.NOMI208.has(v):
+			o["solo_mappa"] = true
+		return o
+	return {"e": _nome_spazio(v), "luogo": v, "corto": v}
+
 func _passi_terreno(t: String) -> int:
-	return (2 if t in ["piane", "acque"] else 1) * (2 if s.get("terreni_bonus", []).has(t) else 1)
+	var bonus: bool = s.get("terreni_bonus", []).has(t)
+	if int(s["scheda"]) == 208:
+		return {"piane": 2, "acque": 3, "boschi": 1, "monti": 1}[t] + ({"piane": 2, "acque": 3, "boschi": 2, "monti": 1}[t] if bonus else 0)
+	return (2 if t in ["piane", "acque"] else 1) * (2 if bonus else 1)
 
 ## Spazi raggiungibili attraversando solo spazi con quel terreno, fino a n spazi.
 func _lungo_terreno(t: String, n: int) -> Array:
@@ -4062,7 +4219,7 @@ func _lungo_terreno(t: String, n: int) -> Array:
 		if d[x] >= n:
 			continue
 		for v in Dati.esagoni_vicini(x):
-			if not d.has(v) and Dati.TERRENI203[v].has(t):
+			if not d.has(v) and Dati.terreni(v)[v].has(t):
 				d[v] = d[x] + 1
 				coda.append(v)
 	d.erase(s["gruppo"])
@@ -4092,6 +4249,63 @@ func _azione_foglio203():
 				for x in _lungo_terreno(t, _passi_terreno(t)):
 					mete[x] = true
 			await _vai_spazio("Viaggia", "Toccate la destinazione. Si attraversa un solo tipo di terreno per volta: Pianure %d spazi, Vie d'Acqua %d, Boschi %d, Colline e Montagne %d." % [_passi_terreno("piane"), _passi_terreno("acque"), _passi_terreno("boschi"), _passi_terreno("monti")], mete.keys())
+			_settimane(1)
+	return null
+
+func _terreni_bonus_sol(chiavi: Dictionary) -> void:
+	s["terreni_bonus"] = []
+	for t in chiavi:
+		var quante := 0
+		for g in vivi():
+			for c in chiavi[t]:
+				if g["chiavi"].has(c):
+					quante += 1
+		if quante >= int(ceil(n_pg() / 2.0)) + 1:
+			s["terreni_bonus"].append(t)
+			nota("Il Gruppo conosce bene questo terreno: %s." % Dati.NOMI_TERRENI[t])
+
+## ---------- Song of Luada, Foglio 8 «Viaggio verso Veilkeep» ----------
+
+func _azione_foglio208():
+	while true:
+		if s.get("finito", false) or pausa:
+			return null
+		if s.get("canto_sol", false):
+			s["canto_sol"] = false
+			nota("Il segnalino Tempo ha superato la quarta settimana.")
+			return 470
+		var qui: String = s["gruppo"]
+		var voce: int = int(Dati.VOCI208.get(qui, 0))
+		var sole: bool = Dati.accanto_al_sole(qui)
+		var riposi: int = int(s.get("riposi_sol8", 0))
+		var bonus: Array = s.get("terreni_bonus", [])
+		var es := "Esplorate: leggete la voce %d" % voce if voce > 0 else "Esplorate"
+		if sole:
+			es += " (accanto alla Luce del Sole: rischio di un Pericolo Ignoto)"
+		elif voce == 0:
+			es += "  (qui non c'è nulla da esplorare)"
+		var i := await chiedi({"tipo": "scelta", "titolo": "Viaggio verso Veilkeep", "testo": "Siete qui: %s. Settimana %d di 4.%s" % [_nome_spazio(qui), int(s["settimana"]), "" if bonus.is_empty() else " Il Gruppo va più lontano su: %s." % ", ".join(bonus.map(func(t): return Dati.NOMI_TERRENI[t]))],
+			"opzioni": [{"e": es, "attiva": sole or voce > 0}, {"e": "Riposate: Accampamento (usato %d volte su 2)" % riposi, "attiva": riposi < 2}, {"e": "Viaggiate: il Tempo avanza di 1"}]})
+		if i == 0:
+			if sole:
+				s["ignoto"] = int(s.get("ignoto", 0)) + 2
+				var d8 := rng.randi_range(1, 8)
+				nota("Pericolo Ignoto: D8 %d più %d segnalini = %d (con 9 o più accade qualcosa)." % [d8, s["ignoto"], d8 + int(s["ignoto"])])
+				aggiornato.emit()
+				if d8 + int(s["ignoto"]) >= 9:
+					return 449
+			if voce > 0:
+				return voce
+			await _leggi(["Esplorate la zona, ma non trovate nulla di interessante."])
+		elif i == 1:
+			s["riposi_sol8"] = riposi + 1
+			await _campo(false)
+		else:
+			var mete := {}
+			for t in Dati.NOMI_TERRENI:
+				for x in _lungo_terreno(t, _passi_terreno(t)):
+					mete[x] = true
+			await _vai_spazio("Viaggiate", "Toccate la destinazione sulla mappa; qui sotto trovate solo gli spazi con un nome. Si attraversa un solo tipo di terreno per volta: Pianure %d spazi, Strade e Vie d'Acqua %d, Boschi %d, Colline e Fondale Accidentato %d." % [_passi_terreno("piane"), _passi_terreno("acque"), _passi_terreno("boschi"), _passi_terreno("monti")], mete.keys())
 			_settimane(1)
 	return null
 

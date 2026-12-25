@@ -520,7 +520,7 @@ func _menu() -> void:
 	nuova_aoh.custom_minimum_size = Vector2(500, 64)
 	nuova_aoh.pressed.connect(_nuova.bind("aoh"))
 	riga_av.add_child(nuova_aoh)
-	var nuova_sol := _bottone("Song of Luada (Atti 1-3)", 28, true)
+	var nuova_sol := _bottone("Song of Luada (Atti 1-4)", 28, true)
 	nuova_sol.alignment = HORIZONTAL_ALIGNMENT_CENTER
 	nuova_sol.custom_minimum_size = Vector2(500, 64)
 	nuova_sol.pressed.connect(_nuova.bind("sol"))
@@ -638,7 +638,7 @@ func _mostra() -> void:
 	var con_carte: bool = r.get("mano", false)
 	# sulla casella si tocca il tavolo: niente elenco di coordinate
 	if tipo == "casella":
-		o = o.filter(func(x): return not x.has("cella"))
+		o = o.filter(func(x): return not x.has("cella") and not x.has("solo_mappa"))
 	var lat: VBoxContainer = null
 	if compatto:
 		lat = VBoxContainer.new()
@@ -949,6 +949,11 @@ func _stato() -> void:
 		barra.add_child(_chip("Settimana: %d/4" % int(s.get("settimana", 1)), Color("e8b060")))
 		barra.add_child(_chip("Riposo: %s" % ("usato" if s.get("riposo_sol", false) else "libero"), Color("6aa86a")))
 		barra.add_child(_chip("Brill: %d" % Motore.brill_totali(), DIVINUM))
+	elif int(s.get("scheda", 0)) == 208:
+		barra.add_child(_chip("Settimana: %d/4" % int(s.get("settimana", 1)), Color("e8b060")))
+		barra.add_child(_chip("Caccia all'Uomo: %d" % int(s.get("caccia", 0)), Color("c0604a")))
+		barra.add_child(_chip("Pericolo Ignoto: %d" % int(s.get("ignoto", 0)), Color("8a4ab0")))
+		barra.add_child(_chip("Brill: %d" % Motore.brill_totali(), DIVINUM))
 	elif int(s.get("scheda", 0)) == 205:
 		if int(s.get("candele_sol", 0)) > 0:
 			barra.add_child(_chip("Candele: %d/3" % int(s["candele_sol"]), Color("e8b060")))
@@ -1080,7 +1085,7 @@ func _nemici(sc) -> void:
 					d += " - sotto il vetro"
 			elif e == "statica":
 				d = "segnalini: %d" % sc.statica
-			elif e == "servo6" or e == "vestig" or e == "vestig2":
+			elif e == "servo6" or e == "vestig" or e == "vestig2" or e == "blorc":
 				d = "in campo: %d" % vivi_e.filter(func(u): return not u.get("sotto", false)).size()
 			elif e == "morsa":
 				d = "carica" if sc.morsa_carica else ""

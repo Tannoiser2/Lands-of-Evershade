@@ -29,8 +29,8 @@ func _ready() -> void:
 		Motore.s["segnalini"] = ["145", "166", "166"]
 		Motore.s["settimana"] = 3
 		Motore.s["terreni_bonus"] = ["piane", "acque", "boschi", "monti"]
-	if quale in ["quarta", "forgia", "dio", "0345", "00205"]:
-		Motore.s["voce"] = {"quarta": 201, "forgia": 351, "dio": 306, "0345": 345, "00205": -205}[quale]
+	if quale in ["quarta", "forgia", "dio", "0345", "00205", "blorc", "00208"]:
+		Motore.s["voce"] = {"quarta": 201, "forgia": 351, "dio": 306, "0345": 345, "00205": -205, "blorc": 449, "00208": -208}[quale]
 		Motore.s["scheda"] = 205
 		Motore.s["gruppo"] = "345" if quale == "0345" else "210"
 		Motore.s["segnalini"] = ["220", "225"]
@@ -39,6 +39,15 @@ func _ready() -> void:
 		Motore.s["pericolo"] = "230"
 		Motore.s["candele_sol"] = 2
 		Motore.s["mente_sol"] = 1
+		if quale in ["blorc", "00208"]:
+			Motore.s["scheda"] = 208
+			Motore.s["gruppo"] = "843"
+			Motore.s["segnalini"] = ["861", "854"]
+			Motore.s["segni"] = ["A", "F", "J", "Q"]
+			Motore.s["settimana"] = 2
+			Motore.s["caccia"] = 3
+			Motore.s["pericolo"] = ""
+			Motore.s["terreni_bonus"] = ["piane", "acque", "boschi", "monti"]
 		if quale == "dio":
 			max_scontro = 30
 	main._parti()
@@ -63,6 +72,6 @@ func _ready() -> void:
 		for i in o.size():
 			if o[i].get("attiva", true) and o[i]["e"] != "Annulla":
 				ok.append(i)
-		Motore.rispondi(ok[3] if quale == "mappa" and ok.size() == 4 else (ok[2] if quale in ["terza", "00203"] and o.size() == 3 and tit.begins_with("Seguendo") else ok[0]))
+		Motore.rispondi(ok[3] if quale == "mappa" and ok.size() == 4 else (ok[-1] if quale in ["terza", "00203", "00208"] and o.size() == 3 and (tit.begins_with("Seguendo") or tit.begins_with("Viaggio")) else ok[0]))
 	print("FOTO ", quale, " ", foto)
 	get_tree().quit()
