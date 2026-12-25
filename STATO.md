@@ -315,3 +315,6 @@ Immagini originali dei Fogli 1-3 in `tools/libro/fogli_aoh/` (1_9, 2_10, 3_11; g
 - `tools/aoh_specs.py` (usato da `tools/sol_it.py`): 12 Fogli (101-116), 15 carte E e il retro delle 16 carte di combattimento comuni. Opzioni nuove di sol_it: `angolo` (testo inclinato), `pieno` (titolo con ombra larga), `ruota` -1.
 - Parole chiave inglesi rimaste nelle carte di Into the Whitewell e dell'accampamento: ora in italiano (`carte_specs2.py`).
 - Foglio 5/16 verificato sul libro inglese (pdf5, voci 306 e 369): Servitori su A e C giusti; Sovrintendente sull'esagono 1 = (13, 3), prima era in (15, 2). Aggiunti i bordi invalicabili del Foglio 16; i Servitori li ignorano. RISOLTA la nota «da verificare» sopra.
+
+### Mappa di Evershade (25/12)
+- `tools/mappa_evershade.py <pdf4.pdf>`: dalla prima pagina del manuale, nomi in italiano ricomposti con il font del PDF. scheda298 = mappa con l'anello del Gran Maestro (voci 115, 116, 129), scheda299 = anche la linea Albatria - Baia del Corno (voce 885). Nessun segnalino; tavolo.gd la inquadra dall'alto e poi ripristina l'inclinazione.

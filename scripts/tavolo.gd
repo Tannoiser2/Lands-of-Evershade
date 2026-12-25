@@ -11,6 +11,7 @@ var cam: Camera3D
 var bersaglio := Vector3(0, 0, 0.4)
 var imbardata := 0.0
 var inclinazione := 0.98
+var inclina_prima := -1.0   # inclinazione da ripristinare dopo la mappa di Evershade
 var distanza := 12.5
 var scheda_mesh: MeshInstance3D
 var scheda_vista := -1
@@ -117,6 +118,16 @@ func _metti_scheda(n: int) -> void:
 	if n in [211, 215, 217]:   # mappa larga: si allontana quanto serve per farla stare tutta nella vista
 		var v := get_viewport().get_visible_rect().size
 		distanza = clampf(24.6 / maxf(0.5, v.x / maxf(1.0, v.y)), 16.0, 30.0)
+	if n in [298, 299]:   # la mappa di Evershade si legge dall'alto, grande quanto la vista
+		var v2 := get_viewport().get_visible_rect().size
+		bersaglio = Vector3.ZERO
+		distanza = clampf(13.4 / maxf(0.5, v2.x / maxf(1.0, v2.y)), 11.2, 22.0)
+		if inclina_prima < 0.0:
+			inclina_prima = inclinazione
+		inclinazione = 1.4
+	elif inclina_prima >= 0.0:
+		inclinazione = inclina_prima
+		inclina_prima = -1.0
 	imbardata = 0.0
 	_camera()
 

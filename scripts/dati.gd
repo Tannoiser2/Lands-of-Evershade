@@ -881,6 +881,8 @@ func luoghi(scheda: int) -> Dictionary:
 		return LUOGHI213
 	if scheda == 214:
 		return LUOGHI214
+	if scheda in [298, 299]:   # la mappa di Evershade: nessun segnalino
+		return {}
 	if scheda == 208:
 		return LUOGHI208
 	if scheda == 205:
