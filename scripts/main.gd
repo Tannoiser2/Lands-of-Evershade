@@ -520,7 +520,7 @@ func _menu() -> void:
 	nuova_aoh.custom_minimum_size = Vector2(500, 64)
 	nuova_aoh.pressed.connect(_nuova.bind("aoh"))
 	riga_av.add_child(nuova_aoh)
-	var nuova_sol := _bottone("Song of Luada (Atti 1-4)", 28, true)
+	var nuova_sol := _bottone("Song of Luada (Atti 1-5)", 28, true)
 	nuova_sol.alignment = HORIZONTAL_ALIGNMENT_CENTER
 	nuova_sol.custom_minimum_size = Vector2(500, 64)
 	nuova_sol.pressed.connect(_nuova.bind("sol"))
@@ -948,6 +948,12 @@ func _stato() -> void:
 	elif int(s.get("scheda", 0)) == 203:
 		barra.add_child(_chip("Settimana: %d/4" % int(s.get("settimana", 1)), Color("e8b060")))
 		barra.add_child(_chip("Riposo: %s" % ("usato" if s.get("riposo_sol", false) else "libero"), Color("6aa86a")))
+		barra.add_child(_chip("Brill: %d" % Motore.brill_totali(), DIVINUM))
+	elif int(s.get("scheda", 0)) == 210 and s.has("fiducia"):
+		barra.add_child(_chip("Tensione: %d" % int(s["tensione"]), Color("c0604a")))
+		if int(s.get("pronti", 0)) > 0:
+			barra.add_child(_chip("Preparativi: %d" % int(s["pronti"]), Color("d8b45a")))
+		barra.add_child(_chip("Fiducia: Mezzo %d, Confine %d, Scudi %d, Mente %d" % [int(s["fiducia"]["mezzo"]), int(s["fiducia"]["confine"]), int(s["fiducia"]["scudi"]), int(s["fiducia"]["mente"])], Color("6aa86a")))
 		barra.add_child(_chip("Brill: %d" % Motore.brill_totali(), DIVINUM))
 	elif int(s.get("scheda", 0)) == 208:
 		barra.add_child(_chip("Settimana: %d/4" % int(s.get("settimana", 1)), Color("e8b060")))

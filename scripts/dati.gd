@@ -103,6 +103,16 @@ const LUOGHI205 := {
 const NOMI205 := {"200": "Ingresso", "205": "Grotta degli appunti", "210": "Scala, in alto", "220": "Passaggio delle trappole", "225": "Officina", "230": "Scala, al centro", "240": "Scala crollata", "245": "Campo di trappole", "250": "Salotto privato", "255": "Grotta nord", "260": "Vestibolo", "265": "Gabbie", "270": "Labirinto", "280": "Affreschi", "290": "Cunicoli", "300": "Cappella", "306": "Sala sigillata", "310": "Archivio", "315": "Laboratorio", "320": "Sala da pranzo", "330": "Fondo della scala", "340": "Biblioteca", "345": "Stanza delle leve"}
 const ADIACENZE205 := [["200", "220"], ["200", "240"], ["220", "240"], ["220", "260"], ["220", "300"], ["260", "280"], ["260", "300"], ["280", "300"], ["280", "320"], ["300", "320"], ["320", "210"], ["210", "230"], ["230", "330"], ["340", "205"], ["205", "225"], ["205", "245"], ["245", "225"], ["245", "265"], ["265", "306"], ["250", "270"], ["270", "290"]]
 
+## SoL Foglio 10, «Negoziati» (scheda 210). I Campi non sono spazi del Gruppo: servono solo per i segnalini.
+const LUOGHI210 := {
+	"Mastio": {"p": Vector2(0.584, 0.217), "v": 640, "s": ""}, "Corte": {"p": Vector2(0.734, 0.274), "v": 650, "s": ""}, "Cripta": {"p": Vector2(0.664, 0.362), "v": 660, "s": ""},
+	"Giardino": {"p": Vector2(0.436, 0.422), "v": 670, "s": ""}, "Dintorni": {"p": Vector2(0.247, 0.443), "v": 680, "s": ""},
+	"Campo di Confine": {"p": Vector2(0.877, 0.43), "v": 0, "s": ""}, "Campo di Mezzo": {"p": Vector2(0.549, 0.565), "v": 0, "s": ""},
+	"Campo degli Scudi": {"p": Vector2(0.783, 0.565), "v": 0, "s": ""}, "Campo della Mente": {"p": Vector2(0.149, 0.68), "v": 0, "s": ""},
+}
+const SPAZI210 := ["Mastio", "Corte", "Cripta", "Giardino", "Dintorni"]
+const FAZIONI210 := {"mezzo": "Terre di Mezzo", "confine": "Terre di Confine", "scudi": "Scudi della Luna", "mente": "Mente Sovrana"}
+
 var LUOGHI201 := {}
 var ADIACENZE201 := []
 var copione_sol := {}
@@ -759,6 +769,8 @@ func luoghi(scheda: int) -> Dictionary:
 		return LUOGHI201
 	if scheda == 203:
 		return LUOGHI203
+	if scheda == 210:
+		return LUOGHI210
 	if scheda == 208:
 		return LUOGHI208
 	if scheda == 205:

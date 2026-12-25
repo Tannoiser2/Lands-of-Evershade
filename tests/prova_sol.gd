@@ -56,6 +56,9 @@ func _avvia() -> void:
 		if OS.get_environment("LOE_PREP") != "":
 			root.get_node("Dati").copione["900"] = [{"preparazione_sol": 1}, {"vai": int(OS.get_environment("LOE_START"))}]
 			M.s["voce"] = 900
+		if OS.get_environment("LOE_F10") != "":
+			root.get_node("Dati").copione["900"] = [{"setup_sol10": 1}, {"metti10": ["effetto", "Cripta"]}, {"metti10": ["missione", "Cripta"]}, {"metti10": ["terrore", "Campo di Mezzo"]}, {"metti10": ["segnalino", "Campo della Mente"]}, {"oggetto_unico": "Ceppi del Flusso Luminoso"}, {"gruppo_spazio8": "Cripta"}, {"vai": int(OS.get_environment("LOE_START"))}]
+			M.s["voce"] = 900
 		if OS.get_environment("LOE_LUOGO") != "":
 			M.s["varchi"] = []
 			M.s["scheda"] = (208 if int(OS.get_environment("LOE_LUOGO")) >= 800 else 205 if int(OS.get_environment("LOE_LUOGO")) >= 200 else 203) if OS.get_environment("LOE_LUOGO").is_valid_int() else 201
@@ -69,6 +72,12 @@ func _avvia() -> void:
 		if OS.get_environment("LOE_START") == "449": M.s["scheda"] = 208; M.s["gruppo"] = "833"; M.s["settimana"] = 1
 		fermo[0] = 0
 		await M.gioca()
+		if int(M.s["voce"]) != M.ULTIMA_SOL:
+			print("Partita %d ferma alla voce %s (morti tutti: %s, richieste %d): %s" % [seme, M.s["voce"], M.s.get("tutti_morti", false), fermo[0], str(M.diario.slice(-6))])
+			var posti := {}
+			for r in M.diario.slice(-3000):
+				if r.begins_with("Il Gruppo è qui") or r.begins_with("Voce "): posti[r] = posti.get(r, 0) + 1
+			print("  segni ", M.s["segni"], " gruppo ", M.s["gruppo"], " imprese ", M.s["imprese"], " ", posti)
 		var chi: int = M.s["pg"].size()
 		conta[chi] = conta.get(chi, [0, 0])
 		for v in [[42, 0], [49, 1], [353, 0], [359, 1], [314, 0], [321, 1], [456, 0], [466, 1]]:

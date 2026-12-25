@@ -50,6 +50,13 @@ func _ready() -> void:
 			Motore.s["terreni_bonus"] = ["piane", "acque", "boschi", "monti"]
 		if quale == "dio":
 			max_scontro = 30
+	if quale == "00210":
+		Dati.copione["900"] = [{"setup_sol10": 1}, {"fiducia10": "scudi", "n": 2}, {"fiducia10": "mente", "n": -1}, {"metti10": ["effetto", "Cripta"]}, {"metti10": ["missione", "Cripta"]}, {"metti10": ["terrore", "Campo di Mezzo"]}, {"metti10": ["segnalino", "Campo della Mente"]}, {"segnalino": "qui"}, {"foglio": 210}]
+		Motore.s["voce"] = 900
+		Motore.s["segni"] = ["A", "F", "J", "K", "U", "X", "1", "4"]
+	if quale == "0696":
+		Dati.copione["900"] = [{"setup_sol10": 1}, {"metti10": ["effetto", "Cripta"]}, {"metti10": ["effetto", "Giardino"]}, {"preparativi10": 1}, {"vai": 696}]
+		Motore.s["voce"] = 900
 	main._parti()
 	var n := 0
 	var foto := 0

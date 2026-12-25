@@ -282,3 +282,11 @@ Immagini originali dei Fogli 1-3 in `tools/libro/fogli_aoh/` (1_9, 2_10, 3_11; g
 - Foglio 9 (scheda 209, modo `blorc`): taratura «Adattato» in _prepara_blorc; il giocatore automatico vince poco più di 1 volta su 2, come stampato mai (0 su 60).
 - Le campagne di Song of Luada finite a un Atto ora riprendono da quello dopo (Motore.DOPO_ATTO_SOL, da aggiornare a ogni Atto insieme a ULTIMA_SOL). Prima, chi ricaricava una partita finita saltava per errore alla voce 94.
 - Omessi: P18, P24, P31, P40, P42, P65. Danni da Schiacciamento dei Blorc non distinti. Rarità degli Oggetti non leggibile: scelta «U».
+
+### Song of Luada: Atto 5 (25/12)
+- tools/mano_sol6.py: Foglio 10 «Negoziati» (scheda 210, voci 590-697, 730-760, 830-838). 463 voci in tutto. L'Atto 6 comincia dalla 730 (Fogli 11 e 12, assedio).
+- Motore: passi *10, condizioni in _c10, _evento690, _azione_foglio210. s["fiducia"] (0-4 per fazione), s["tensione"], s["ev10"], s["effetti10"], s["terrori10"], s["missioni"], s["segnalini"].
+- Preparativi (696): s["pronti"] segnalini Attivazione; i risultati restano in s["sacca6"] (barricate, scale, imboscate, difensori, scudo, passaggio, trappole) per l'Atto 6.
+- Interpretazioni: il segnalino Eventi gira Inizio, -, Evento, -, -, Evento, -, Evento; il bonus dello scudo guarda il segno 2 com'era prima di toglierlo; condizioni della 598 prese alla lettera. Omessi: P20, P40, P41, P44, P51, dono dell'Oggetto Vestigiale (691), parola chiave Veleno. Rarità degli Oggetti scelta da me.
+- Atto 4, regola della casa: con il segno I, dopo l'attacco dei Blorc i segnalini del Pericolo Ignoto tornano a zero. Alla lettera Shimmerpass restava irraggiungibile e, senza brill né Oggetti, la partita non finiva più (circa 1 partita casuale su 20).
+- Prove: 80 partite casuali su 80 dalla voce 400 alla 697; prova_sol.gd ora dice dove si ferma una partita non finita; LOE_F10=1 prepara il Foglio 10.

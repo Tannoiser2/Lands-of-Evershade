@@ -327,7 +327,7 @@ func aggiorna() -> void:
 		if sc.ultimo.has("t") and sc.ultimo["t"] != ultimo_colpo:
 			ultimo_colpo = sc.ultimo["t"]
 			_colpo(_mondo_cella(sc.ultimo["da"]), _mondo_cella(sc.ultimo["a"]), sc.ultimo.get("divinum", false))
-	elif n <= 1 or n == 3 or n == 5 or n == 8 or n == 11 or n == 12 or n == 14 or n == 101 or n == 102 or n == 103 or n == 104 or n == 106 or n == 109 or n == 111 or n == 113 or n == 201 or n == 203 or n == 205 or n == 208:
+	elif n <= 1 or n == 3 or n == 5 or n == 8 or n == 11 or n == 12 or n == 14 or n == 101 or n == 102 or n == 103 or n == 104 or n == 106 or n == 109 or n == 111 or n == 113 or n == 201 or n == 203 or n == 205 or n == 208 or n == 210:
 		var L: Dictionary = Dati.luoghi(n)
 		if L.has(s.get("gruppo", "")):
 			var p := _mondo(L[s["gruppo"]]["p"]) + Vector3(-0.3, 0, 0.42)
@@ -339,6 +339,15 @@ func aggiorna() -> void:
 			var lp: String = s["pericoli"][pi]
 			if L.has(lp):
 				voluti["pericolo%d" % pi] = {"pos": _mondo(L[lp]["p"]) + Vector3(0.32 + 0.3 * pi, 0, 0.42), "crea": _miniatura.bind("pericolo", 0.9, Color(0.46, 0.13, 0.12))}
+		if n == 210 and s.has("fiducia"):
+			for l in s.get("effetti10", []):
+				voluti["effetto10:" + l] = {"pos": _mondo(L[l]["p"]) + Vector3(0.75, 0, -0.35), "crea": _gettone.bind(Color(0.55, 0.3, 0.75), 0.24)}
+			for l in s.get("terrori10", []):
+				voluti["terrore10:" + l] = {"pos": _mondo(L[l]["p"]) + Vector3(0.45, 0, 0.2), "crea": _gettone.bind(Color(0.6, 0.08, 0.2), 0.24)}
+			var riga := 0
+			for fz in ["mezzo", "confine", "scudi", "mente"]:
+				voluti["fiducia:%s" % fz] = {"pos": _mondo(Vector2(([928, 1042, 1156, 1268, 1382][int(s["fiducia"][fz])]) / 1932.0, (1538 + 85 * riga) / 1932.0)), "crea": _segnalino}
+				riga += 1
 		if n == 205:
 			for v in s.get("varchi", []):
 				voluti["varco:%s-%s" % v] = {"pos": (_mondo(L[v[0]]["p"]) + _mondo(L[v[1]]["p"])) * 0.5, "crea": _gettone.bind(Color(0.35, 0.8, 0.95), 0.2)}

@@ -11919,12 +11919,11 @@
 },
 {
 "t": [
-"COMPLIMENTI! Avete completato l’Atto 4 del Capitolo II di Song of Luada.",
-"L’Atto 5 non è ancora disponibile in questa versione."
+"COMPLIMENTI! Avete completato l’Atto 4 del Capitolo II di Song of Luada."
 ]
 },
 {
-"fine": 1
+"vai": 590
 }
 ],
 "840": [
@@ -12070,6 +12069,6426 @@
 },
 {
 "pg_campo": "focaccina"
+}
+],
+"590": [
+{
+"t": [
+"Veilkeep è un luogo sicuro dove riposare e discutere con i custodi le prossime mosse. Per ora il Seme del Vuoto è custodito nelle catacombe sotto la grande fortezza. State parlando con i custodi quando un messaggero terrorizzato spalanca la porta e grida:",
+"«Uno strano esercito sta scendendo nella valle delle nebbie!»",
+"Un attimo dopo riconoscete gli stendardi. Ci sono truppe di Whitewell, delle Terre Marce, dell’Alleanza dell’Anello del Grano e perfino dell’Ordine degli Scudi della Luna. I rinforzi continuano ad arrivare. È evidente che non sono alleati: ognuno rappresenta uno stato potente che vuole mettere le mani sulla Scheggia, l’arma definitiva per quando Luada comincerà a cedere.",
+"I custodi sono atterriti. Veilkeep è fortificata, certo, ma per impedire alle cose di uscire, non per resistere a una minaccia esterna. Finora la distanza e la segretezza erano bastate a proteggerla. Ma grazie al Canto di Luada, ormai tutti sanno dov’è.",
+"I custodi decidono di invitare i capi degli eserciti a parlamentare, per convincerli che il Seme è più al sicuro nelle loro mani. A voi, che più di tutti lo avete portato, chiedono di partecipare ai negoziati."
+]
+},
+{
+"se_segno": [
+"F"
+],
+"passi": [
+{
+"t": [
+"Veilkeep è l’unico luogo al mondo in cui il Seme sarà fuori dalla portata di Luada, e forse solo i custodi sapranno resistere alla tentazione di usarlo. I capi degli eserciti devono capirlo."
+]
+}
+]
+},
+{
+"se_segno": [
+"G"
+],
+"passi": [
+{
+"t": [
+"Sapete bene che cosa accadrà se uno degli eserciti prenderà il Seme: nel migliore dei casi resterà in una cripta, come arma di ricatto; nel peggiore servirà in qualche guerra inutile, ed Evershade continuerà a soffrire. Dovete convincerli a togliere l’assedio, e prendervi il Seme quando meno se lo aspettano."
+]
+}
+]
+},
+{
+"se_segno": [
+"H"
+],
+"passi": [
+{
+"t": [
+"Il Seme è la vostra speranza di un futuro sicuro e tranquillo. Ma la fortezza è assediata da migliaia di soldati, e non potete né uscire con il vostro trofeo né difenderlo da quattro eserciti. Dovete convincerli a togliere l’assedio, e prendervi il Seme quando meno se lo aspettano."
+]
+}
+]
+},
+{
+"vai": 591
+}
+],
+"591": [
+{
+"t": [
+"È il momento dei colloqui. I custodi hanno aperto le porte a quattro persone. Il primo è un generale di Whitewell, canuto e segnato da cicatrici, alloggiato nel mastio. La seconda è una donna vestita di stracci, infetta dal Marciume Fioco, che si fa chiamare Araldo della Mente Sovrana e si è sistemata nel giardino. Un giovane e arrogante signore della guerra delle Terre di Confine ha piantato le tende nella corte. Il siniscalco degli Scudi della Luna, un cavaliere pio e riservato, ha anche lui una stanza nel mastio, ma lo si vede spesso nel piccolo cortile dove si apre la cripta.",
+"Purtroppo dovrete affrontare questi momenti da soli: Skeev vi ha lasciato una lettera, l’archivista l’ha mandata a perlustrare la zona. Sarebbe comunque sciocco perdere tempo. Date un’occhiata alla fortezza: dovete essere pronti a nascondervi, o a fuggire con il Seme, quando scoppieranno gli scontri.",
+"Il vostro scopo è portare la Fiducia di almeno una fazione al massimo."
+]
+},
+{
+"setup_sol10": 1
+},
+{
+"se_segno": [
+"A"
+],
+"passi": [
+{
+"t": [
+"Non avete rispettato l’accordo con gli Scudi della Luna."
+]
+},
+{
+"fiducia10": "scudi",
+"n": -1
+}
+]
+},
+{
+"se_segno": [
+"B"
+],
+"passi": [
+{
+"t": [
+"Non avete rispettato l’accordo con la Mente Sovrana."
+]
+},
+{
+"fiducia10": "mente",
+"n": -1
+}
+]
+},
+{
+"se_segno": [
+"E"
+],
+"passi": [
+{
+"t": [
+"Non avete rispettato l’accordo con le città delle Terre di Mezzo e delle Terre di Confine."
+]
+},
+{
+"fiducia10": "confine",
+"n": -1
+},
+{
+"fiducia10": "mezzo",
+"n": -1
+}
+]
+},
+{
+"foglio": 210
+}
+],
+"690": [
+{
+"t": [
+"La situazione è peggiorata. La tensione continua a crescere, ed è chiaro che un insulto di troppo basterà a far scorrere il sangue."
+]
+},
+{
+"evento690": 1
+}
+],
+"599": [
+{
+"t": [
+"I vostri sforzi diplomatici hanno dato frutto. Una delle fazioni che assediano Veilkeep sembra pronta a stringere un accordo con i custodi."
+]
+},
+{
+"scelta": [
+{
+"e": "Il siniscalco degli Scudi della Luna sarà il primo a trattare",
+"passi": [
+{
+"vai": 665
+}
+],
+"rich": {
+"c10": [
+[
+"fid",
+"scudi",
+4
+]
+],
+"perche": "la sua Fiducia non è al massimo"
+}
+},
+{
+"e": "L’Araldo della Mente Sovrana sarà la prima a trattare",
+"passi": [
+{
+"vai": 675
+}
+],
+"rich": {
+"c10": [
+[
+"fid",
+"mente",
+4
+]
+],
+"perche": "la sua Fiducia non è al massimo"
+}
+},
+{
+"e": "Il generale delle Terre di Mezzo sarà il primo a trattare",
+"passi": [
+{
+"vai": 685
+}
+],
+"rich": {
+"c10": [
+[
+"fid",
+"mezzo",
+4
+]
+],
+"perche": "la sua Fiducia non è al massimo"
+}
+},
+{
+"e": "Il signore della guerra delle Terre di Confine sarà il primo a trattare",
+"passi": [
+{
+"vai": 694
+}
+],
+"rich": {
+"c10": [
+[
+"fid",
+"confine",
+4
+]
+],
+"perche": "la sua Fiducia non è al massimo"
+}
+}
+]
+}
+],
+"732": [
+{
+"t": [
+"Vi colpisce l’arrivo inatteso di una persona che conoscete. La nobile Madre Superiora, con le vesti cerimoniali dei custodi, entra nella fortezza, accolta con rispetto dall’archivista. I vostri sguardi si incrociano per un istante, e capite che vi ha riconosciuti."
+]
+},
+{
+"scelta": [
+{
+"e": "Aspettate un’udienza – La Tensione aumenta di 1.",
+"passi": [
+{
+"tensione10": 1
+},
+{
+"vai": 738
+}
+]
+},
+{
+"e": "Tornate alle vostre faccende",
+"passi": [
+{
+"vai": 746
+}
+]
+}
+]
+}
+],
+"738": [
+{
+"t": [
+"La Madre Superiora vi accoglie con un cenno gentile e vi invita a sedere. «Sono lieta di vedervi», dice, «e anche molto turbata. Ero venuta a fare qualche ricerca in biblioteca, e non mi aspettavo un simile scompiglio. Vi prego, raccontatemi le vostre avventure.»",
+"Le narrate come avete trovato il Seme e del vostro legame con il Gran Maestro. Ma non vi sfugge che non vi segue davvero: annuisce a caso, con lo sguardo vitreo. I suoi pensieri sembrano altrove."
+]
+},
+{
+"marca_sol": "8"
+},
+{
+"eventi10": 1
+},
+{
+"foglio": 210
+}
+],
+"746": [
+{
+"t": [
+"Avete troppo da fare per chiedere un’udienza, ma qualcuno vi dice che la Madre Superiora alloggia nel mastio."
+]
+},
+{
+"eventi10": 1
+},
+{
+"foglio": 210
+}
+],
+"753": [
+{
+"se_segno": [
+"X"
+],
+"passi": [
+{
+"vai": 760
+}
+]
+},
+{
+"t": [
+"Andate dall’archivista per discutere dell’urgenza della situazione, ma è piuttosto restio a parlarvi.",
+"«Ascoltate», insistete. «Vi aspetta una battaglia sanguinosa. Dovete fare qualcosa per limitare i danni!»"
+]
+},
+{
+"scelta": [
+{
+"e": "Puntate sulle fortificazioni",
+"passi": [
+{
+"tiro": {
+"att": [
+"CAR"
+],
+"diff": 9,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Comando",
+"Arte della Guerra"
+]
+}
+],
+"esiti": [
+{
+"min": 2,
+"passi": [
+{
+"vai": 769
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"vai": 757
+}
+]
+}
+]
+}
+}
+]
+},
+{
+"e": "Puntate sui negoziati",
+"passi": [
+{
+"tiro": {
+"att": [
+"CAR"
+],
+"diff": 9,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Diplomazia",
+"Intimidazione"
+]
+}
+],
+"esiti": [
+{
+"min": 2,
+"passi": [
+{
+"vai": 774
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"vai": 757
+}
+]
+}
+]
+}
+}
+]
+},
+{
+"e": "Convincetelo che volete aiutare",
+"passi": [
+{
+"tiro": {
+"att": [
+"CAR"
+],
+"diff": 11,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Fascino",
+"Inganno"
+]
+}
+],
+"esiti": [
+{
+"min": 2,
+"passi": [
+{
+"segna": "X"
+},
+{
+"eventi10": 1
+},
+{
+"foglio": 210
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"vai": 757
+}
+]
+}
+],
+"diff_se_chiave": [
+"Custode",
+7
+]
+}
+}
+]
+}
+]
+}
+],
+"760": [
+{
+"t": [
+"Scambiate qualche parola con l’archivista. Ci sono ancora cose che potete fare prima che l’assedio si scateni. Su che cosa puntare?"
+]
+},
+{
+"scelta": [
+{
+"e": "Sulle fortificazioni",
+"passi": [
+{
+"vai": 769
+}
+]
+},
+{
+"e": "Sui negoziati con le fazioni",
+"passi": [
+{
+"vai": 774
+}
+]
+}
+]
+}
+],
+"769": [
+{
+"t": [
+"«Avete ragione», dice l’archivista. «Per quel che può servire, controllerò subito le fortificazioni. Forse possiamo fare qualcosa per migliorare la sicurezza. Grazie.»"
+]
+},
+{
+"metti10": [
+"effetto",
+"Mastio"
+]
+},
+{
+"se_non_evento10": 1,
+"passi": [
+{
+"a_evento10": 1
+}
+]
+},
+{
+"eventi10": 1
+},
+{
+"foglio": 210
+}
+],
+"774": [
+{
+"t": [
+"«Giusto», dice l’archivista dopo averci pensato. «È una buona idea. Dobbiamo concentrarci sui colloqui. Perché non analizziamo subito la situazione?»"
+]
+},
+{
+"fiducia_scelta10": []
+},
+{
+"se_non_evento10": 1,
+"passi": [
+{
+"a_evento10": 1
+}
+]
+},
+{
+"eventi10": 1
+},
+{
+"foglio": 210
+}
+],
+"757": [
+{
+"t": [
+"«No», dice l’archivista. «Non potrei essere più in disaccordo. Ci sono questioni più importanti. È evidente che non avete idea di come gestire la situazione.»",
+"La discussione diventa un litigio che dura un’ora e scava un solco fra voi. Lasciate la stanza amareggiati."
+]
+},
+{
+"tensione10": 1
+},
+{
+"eventi10": 1
+},
+{
+"foglio": 210
+}
+],
+"734": [
+{
+"t": [
+"L’archivista vi ha fatti chiamare. Mentre decidete se andare, notate una folla che si raduna nella corte, vicino al cancello del giardino."
+]
+},
+{
+"scelta": [
+{
+"e": "Restate nella corte",
+"passi": [
+{
+"vai": 742
+}
+]
+},
+{
+"e": "Andate dall’archivista",
+"passi": [
+{
+"vai": 753
+}
+]
+}
+]
+}
+],
+"742": [
+{
+"t": [
+"Una folla di profughi si è radunata davanti alla porta della fortezza, e altri ne arrivano. Il signore della guerra delle Terre di Confine e l’Araldo della Mente Sovrana parlano per portarli dalla propria parte. La voce calma dell’Araldo si scontra con le urla arroganti e piene di imprecazioni dell’altro, e sembra che la gente propenda per lui."
+]
+},
+{
+"scelta": [
+{
+"e": "Sostenete il signore della guerra",
+"passi": [
+{
+"vai": 754
+}
+]
+},
+{
+"e": "Sostenete l’Araldo della Mente Sovrana",
+"passi": [
+{
+"vai": 761
+}
+],
+"rich": {
+"chiavi": [
+"Fascino",
+"Diplomazia"
+]
+}
+},
+{
+"e": "Dividete la gente fra i due – Nessuno dei rappresentanti ne sarà contento.",
+"passi": [
+{
+"metti10": [
+"effetto",
+"Giardino"
+]
+},
+{
+"eventi10": 1
+},
+{
+"foglio": 210
+}
+],
+"rich": {
+"segno": "X"
+}
+},
+{
+"e": "Convincete i diplomatici che qui non c’è niente per loro, e che la gente sceglierà da sola",
+"passi": [
+{
+"vai": 767
+}
+]
+}
+]
+}
+],
+"754": [
+{
+"t": [
+"A sorpresa prendete le parti del signore della guerra. Lodate il valore e l’ingegno della sua gente e fate capire che unirsi alla Mente Sovrana non finirebbe bene. La gente ascolta, e sempre più teste annuiscono. Quando dalla folla si levano grida di trionfo sapete di aver vinto. Poco dopo la corte è vuota: tutti marciano verso il campo delle Terre di Confine."
+]
+},
+{
+"fiducia10": "confine",
+"n": 1
+},
+{
+"fiducia10": "mente",
+"n": -1
+},
+{
+"metti10": [
+"effetto",
+"Giardino"
+]
+},
+{
+"eventi10": 1
+},
+{
+"foglio": 210
+}
+],
+"761": [
+{
+"t": [
+"Prendete la parola e spiegate che in un mondo che crolla la Mente Sovrana è l’unica garanzia di stabilità: unirsi a lei, per quanto sembri innaturale, può rivelarsi la scelta migliore. I profughi accettano a malincuore. Poco dopo la corte si svuota: seguono l’Araldo fuori dalla fortezza."
+]
+},
+{
+"fiducia10": "mente",
+"n": 1
+},
+{
+"fiducia10": "confine",
+"n": -1
+},
+{
+"metti10": [
+"effetto",
+"Giardino"
+]
+},
+{
+"eventi10": 1
+},
+{
+"foglio": 210
+}
+],
+"767": [
+{
+"t": [
+"L’archivista ha saputo che avete risolto il conflitto, e ve ne è grato."
+]
+},
+{
+"se_segno": [
+"X"
+],
+"passi": [
+{
+"effetto": "brill",
+"q": 1
+}
+]
+},
+{
+"segna": "X"
+},
+{
+"eventi10": 1
+},
+{
+"foglio": 210
+}
+],
+"745": [
+{
+"t": [
+"Notate un gruppo di custodi che si comporta in modo strano. Sembra che ispezionino il muro, ma appena vi vedono si allontanano."
+]
+},
+{
+"scelta": [
+{
+"e": "Inseguiteli",
+"passi": [
+{
+"tiro": {
+"att": [
+"AGI"
+],
+"diff": 10,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Atletica",
+"Sapere"
+]
+}
+],
+"esiti": [
+{
+"min": 2,
+"passi": [
+{
+"vai": 763
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"t": [
+"Non riuscite a raggiungerli e vi perdete nei corridoi."
+]
+},
+{
+"vai": 830
+}
+]
+}
+]
+}
+}
+]
+},
+{
+"e": "Ordinate loro di fermarsi",
+"passi": [
+{
+"tiro": {
+"att": [
+"CAR"
+],
+"diff": 9,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Intimidazione",
+"Comando"
+]
+}
+],
+"esiti": [
+{
+"min": 2,
+"passi": [
+{
+"vai": 763
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"t": [
+"Quelli ignorano le vostre grida e corrono via."
+]
+},
+{
+"vai": 830
+}
+]
+}
+]
+}
+}
+]
+},
+{
+"e": "Ordinate ai servitori del mastio di fermarli",
+"passi": [
+{
+"vai": 763
+}
+],
+"rich": {
+"segno": "X"
+}
+},
+{
+"e": "Ignorateli",
+"passi": [
+{
+"vai": 772
+}
+]
+}
+]
+}
+],
+"763": [
+{
+"t": [
+"Vi avvicinate con discrezione e notate il passo da soldati, le spalle larghe, i volti segnati. Gli abiti da studiosi non vi ingannano: sono guerrieri travestiti, probabilmente Scudi della Luna, a giudicare dal taglio di capelli identico. Vi fate avanti, armi in pugno."
+]
+},
+{
+"scelta": [
+{
+"e": "Consegnateli all’archivista",
+"passi": [
+{
+"segna": "X"
+},
+{
+"eventi10": 1
+},
+{
+"foglio": 210
+}
+]
+},
+{
+"e": "Consegnateli a un’altra fazione",
+"passi": [
+{
+"fiducia_scelta10": [
+"scudi"
+]
+},
+{
+"eventi10": 1
+},
+{
+"foglio": 210
+}
+]
+},
+{
+"e": "Lasciateli andare",
+"passi": [
+{
+"vai": 772
+}
+]
+}
+]
+}
+],
+"772": [
+{
+"t": [
+"Poco dopo arriva un messaggero con un breve biglietto: «La posta in gioco è troppo alta, e sono lieto che abbiate scelto di non intervenire. Così vi siete guadagnati il favore dell’Ordine degli Scudi della Luna»."
+]
+},
+{
+"fiducia10": "scudi",
+"n": 2
+},
+{
+"eventi10": 1
+},
+{
+"foglio": 210
+}
+],
+"830": [
+{
+"t": [
+"Appena entrate nel cortile vedete la gente raccogliersi intorno a un pony stanco e alla sua cavallerizza, una shrewick di nome Skeev. La custode salta giù e si fa strada fra la folla per salutarvi. «Come state?», chiede.",
+"Ascolta il vostro racconto e annuisce. «Bene», dice. «Ma ora devo fare rapporto all’archivista. Volete che metta una buona parola per voi? O preferite che più tardi vi raggiunga?»"
+]
+},
+{
+"scelta": [
+{
+"e": "Chiedetele di intercedere presso l’archivista",
+"passi": [
+{
+"segna": "X"
+}
+]
+},
+{
+"e": "Lasciate che Skeev si unisca a voi",
+"passi": [
+{
+"carta_campo_sol": "SoL C01"
+}
+]
+}
+]
+},
+{
+"eventi10": 1
+},
+{
+"foglio": 210
+}
+],
+"756": [
+{
+"t": [
+"I servitori vi portano un uomo con le vesti dell’Ordine degli Scudi della Luna.",
+"«Devo dirvi che cosa si dice del Canto», rivela. «Ho girato per il campo e ho sentito parlare la gente. Alcuni credono che parli della sua morte! Che nel Canto ammetta di non farcela più e di voler morire. Ne ho parlato con il capo, che ha negato e mi ha cacciato, ma anch’io ho sentito qualche parola del Canto, e tutto torna, e…»",
+"Si interrompe vedendo avvicinarsi la Madre Superiora. «Me ne occupo io», dice lei."
+]
+},
+{
+"scelta": [
+{
+"e": "Lasciate che porti via il dubbioso",
+"passi": [
+{
+"vai": 765
+}
+]
+},
+{
+"e": "Ditegli la verità – Non sembra uno che la prenderebbe alla leggera.",
+"passi": [
+{
+"vai": 771
+}
+]
+},
+{
+"e": "Mentitegli",
+"passi": [
+{
+"vai": 749
+}
+]
+}
+]
+}
+],
+"749": [
+{
+"t": [
+"«Va bene», dice il cavaliere. «Mi sembra giusto. Questa spiegazione mi basta.»",
+"Siete sollevati, ma sapete bene che le bugie non durano a lungo."
+]
+},
+{
+"fiducia10": "scudi",
+"n": 1
+},
+{
+"vai": 765
+}
+],
+"765": [
+{
+"se_segno": [
+"8"
+],
+"passi": [
+{
+"vai": 834
+}
+]
+},
+{
+"t": [
+"Dopo l’incontro il malumore nel campo degli Scudi della Luna continua, e presto scoppiano delle risse. A quanto pare non c’è modo di fermare le voci."
+]
+},
+{
+"segna": "P"
+},
+{
+"eventi10": 1
+},
+{
+"foglio": 210
+}
+],
+"771": [
+{
+"t": [
+"Poco dopo venite a sapere che nel campo degli Scudi della Luna sta nascendo uno scisma, e che i comandanti hanno dovuto usare misure dure per soffocarlo. L’Ordine ora è indebolito. Per di più, alcuni pensano che la vostra presenza nella tenda dell’uomo che ha cominciato tutto non fosse un caso."
+]
+},
+{
+"se_segno": [
+"G"
+],
+"passi": [
+{
+"effetto": "fato",
+"q": 2
+}
+]
+},
+{
+"segna": "P"
+},
+{
+"fiducia10": "scudi",
+"n": -1
+},
+{
+"eventi10": 1
+},
+{
+"foglio": 210
+}
+],
+"834": [
+{
+"t": [
+"Il comportamento della Madre Superiora vi è sembrato strano. Così, quando la vedete uscire in fretta da una tenda del campo, decidete di guardare dentro. Trovate un veterano degli Scudi della Luna che trema, con le lacrime agli occhi. Dai suoi singhiozzi capite che ha discusso con lei del Canto, e che lei gli ha detto la verità più dura: la sua Signora della Luna vuole essere liberata dal suo compito, anche se questo significa la morte di tutti.",
+"Se non fate qualcosa, la notizia si spargerà per tutto il campo."
+]
+},
+{
+"scelta": [
+{
+"e": "Non fate niente",
+"passi": [
+{
+"vai": 771
+}
+]
+},
+{
+"e": "Sbarazzatevi dello Scudo della Luna sconvolto – Una notizia simile causerebbe un caos che nessuno vuole.",
+"passi": [
+{
+"se_segno": [
+"H"
+],
+"passi": [
+{
+"effetto": "fato",
+"q": 2
+}
+]
+}
+]
+}
+]
+},
+{
+"eventi10": 1
+},
+{
+"foglio": 210
+}
+],
+"737": [
+{
+"t": [
+"All’improvviso c’è trambusto nella corte. La gente balza in piedi e grida, e intravedete un uomo ansimante correre fra gli uomini agitati delle Terre di Confine, che lo accolgono con gioia: è uno di loro.",
+"«Quei maledetti delle Terre di Mezzo tenevano prigioniero uno dei nostri!», grida uno, indignato. «Ehi, voi! Il nostro capo vuole parlarvi!»"
+]
+},
+{
+"scelta": [
+{
+"e": "Accettate",
+"passi": [
+{
+"vai": 770
+}
+]
+},
+{
+"e": "Ignoratelo",
+"passi": [
+{
+"vai": 755
+}
+]
+}
+]
+}
+],
+"770": [
+{
+"t": [
+"«Mi sembrate svegli», dice il signore della guerra, visibilmente agitato. «Forse ho un compito per voi. Non mi fido di quelli delle Terre di Mezzo. Se tenevano prigioniero uno dei nostri, potrebbero averne altri. Perché non vi intrufolate là a controllare?»"
+]
+},
+{
+"scelta": [
+{
+"e": "Accettate l’incarico",
+"passi": [
+{
+"marca_sol": "9"
+},
+{
+"eventi10": 1
+},
+{
+"foglio": 210
+}
+]
+},
+{
+"e": "Rifiutate",
+"passi": [
+{
+"vai": 755
+}
+]
+}
+]
+}
+],
+"755": [
+{
+"t": [
+"Arriva un messaggero delle Terre di Mezzo. «Il generale desidera parlarvi dei recenti avvenimenti», dichiara. «Il più in fretta possibile, è ovvio. Detesta aspettare.»"
+]
+},
+{
+"scelta": [
+{
+"e": "Accettate di parlargli",
+"passi": [
+{
+"vai": 764
+}
+]
+},
+{
+"e": "Ignoratelo",
+"passi": [
+{
+"eventi10": 1
+},
+{
+"foglio": 210
+}
+]
+}
+]
+}
+],
+"764": [
+{
+"t": [
+"Il generale cammina avanti e indietro, nascondendo con cura le emozioni. «Ho saputo degli ultimi sviluppi», dice. «Devo ammettere che ho catturato alcuni uomini delle Terre di Confine e li ho trattenuti nel mio campo, ma non per divertimento. Spiavano il nostro esercito, e non lo tollero. Grazie per esserne rimasti fuori.»"
+]
+},
+{
+"fiducia10": "mezzo",
+"n": 1
+},
+{
+"marca_sol": "9"
+},
+{
+"eventi10": 1
+},
+{
+"foglio": 210
+}
+],
+"838": [
+{
+"t": [
+"Fra i campi delle Terre di Confine e delle Terre di Mezzo scoppia uno scontro, a quanto pare per dei prigionieri. Prima che possiate saperne di più la situazione precipita.",
+"Almeno le altre fazioni, davanti a quel caos, cominciano a vedere nei custodi la scelta più stabile."
+]
+},
+{
+"fiducia10": "mente",
+"n": 1
+},
+{
+"fiducia10": "scudi",
+"n": 1
+},
+{
+"eventi10": 1
+},
+{
+"foglio": 210
+}
+],
+"748": [
+{
+"t": [
+"I soldati delle Terre di Mezzo sono furiosi e agitati, qualcuno è nel panico. Qua e là accendono nuovi fuochi per tenersi lontani dalla Mente Sovrana, altrove scoppiano vere e proprie risse. È troppo tardi per calmare le acque. Dovete schierarvi."
+]
+},
+{
+"scelta": [
+{
+"e": "Sostenete la Mente Sovrana",
+"passi": [
+{
+"vai": 733
+}
+]
+},
+{
+"e": "Sostenete le Terre di Mezzo",
+"passi": [
+{
+"vai": 739
+}
+]
+},
+{
+"e": "Non fate niente",
+"passi": [
+{
+"vai": 762
+}
+]
+}
+]
+}
+],
+"733": [
+{
+"t": [
+"Avete deciso di sostenere la Mente Sovrana.",
+"Presto i grandi fuochi si affievoliscono: sempre meno persone se ne occupano. Alcuni sbadigliano e vanno a dormire, altri fissano le fiamme senza pensieri, altri ancora vagano senza meta. Credete di sapere perché."
+]
+},
+{
+"fiducia10": "mente",
+"n": 2
+},
+{
+"fiducia10": "mezzo",
+"n": -1
+},
+{
+"segna": "N"
+},
+{
+"eventi10": 1
+},
+{
+"foglio": 210
+}
+],
+"739": [
+{
+"t": [
+"Vi siete schierati con le Terre di Mezzo.",
+"I fuochi ardono alti e isolano il campo. Gli infetti non si avvicineranno alle fiamme, e nemmeno i rotgiant."
+]
+},
+{
+"fiducia10": "mezzo",
+"n": 2
+},
+{
+"fiducia10": "mente",
+"n": -1
+},
+{
+"segna": "O"
+},
+{
+"eventi10": 1
+},
+{
+"foglio": 210
+}
+],
+"762": [
+{
+"t": [
+"Le due fazioni non hanno pietà l’una dell’altra, e gli scontri continuano. Con un senso di colpa crescente vi rendete conto che entrambe si indeboliscono sempre di più."
+]
+},
+{
+"segna": "N"
+},
+{
+"segna": "O"
+},
+{
+"eventi10": 1
+},
+{
+"foglio": 210
+}
+],
+"835": [
+{
+"t": [
+"Scoppiano scontri fra i mercenari delle Terre di Mezzo e gli infetti. Entrambe le fazioni ne escono indebolite, e le altre ne approfittano per intensificare le trattative con i custodi."
+]
+},
+{
+"fiducia10": "confine",
+"n": 1
+},
+{
+"fiducia10": "scudi",
+"n": 1
+},
+{
+"eventi10": 1
+},
+{
+"foglio": 210
+}
+],
+"759": [
+{
+"t": [
+"La tensione tra le fazioni cresce in modo palpabile. Sentite che questi sono gli ultimi momenti di pace: da un momento all’altro si arriverà al culmine. La vera domanda è: che cosa accadrà?"
+]
+},
+{
+"climax10": 1
+},
+{
+"se_fid_max10": 1,
+"passi": [
+{
+"vai": 599
+}
+]
+},
+{
+"eventi10": 1
+},
+{
+"foglio": 210
+}
+],
+"640": [
+{
+"t": [
+"Il mastio era il luogo dei negoziati, della meditazione e del confronto, ma ora i custodi temono che servirà come ultimo baluardo durante l’assedio. Da qui si dominano i dintorni e si vedono bene gli eserciti raccolti sotto le mura. Vi alloggia anche il generale di Whitewell."
+]
+},
+{
+"scelta": [
+{
+"e": "Salite sulla torre",
+"passi": [
+{
+"vai": 629
+}
+],
+"rich": {
+"c10": [
+[
+"o",
+[
+"segno",
+"X"
+],
+[
+"chiave",
+"Inganno"
+]
+]
+],
+"perche": "richiede X o Inganno"
+}
+},
+{
+"e": "Visitate l’archivista",
+"passi": [
+{
+"vai": 636
+}
+]
+},
+{
+"e": "Parlate con il generale delle Terre di Mezzo",
+"passi": [
+{
+"vai": 620
+}
+]
+},
+{
+"e": "Andate via",
+"passi": [
+{
+"eventi10": 1
+},
+{
+"foglio": 210
+}
+]
+}
+]
+}
+],
+"629": [
+{
+"t": [
+"La torre offre una vista eccellente sul canyon e sui quattro campi: quello delle Terre di Confine, numeroso ma disordinato; quello degli Scudi della Luna, con le file di tende tracciate alla perfezione; quello di Whitewell, grandioso e pieno di stendardi; e quello della Mente Sovrana, senza tende, solo orde di gente che dorme sull’erba.",
+"Guardate più lontano e notate che il fondo del canyon è crepato in molti punti. Potrebbe aiutarvi nella difesa."
+]
+},
+{
+"metti10": [
+"effetto",
+"Dintorni"
+]
+},
+{
+"senza_chiavi_sol": [
+"Vigilanza",
+"Arte della Guerra"
+],
+"passi": [
+{
+"eventi10": 1
+}
+]
+},
+{
+"foglio": 210
+}
+],
+"636": [
+{
+"se_c10": [
+[
+"tens_max",
+2
+]
+],
+"passi": [
+{
+"t": [
+"L’archivista è troppo occupato a ricevere i rappresentanti delle fazioni."
+]
+},
+{
+"foglio": 210
+}
+]
+},
+{
+"t": [
+"«Entrate», dice l’archivista quando bussate. «È aperto.» Si alza per salutarvi e indica una sedia vuota. Sembra stanco, com’è naturale, ma ancora disposto a parlare. «Finalmente abbiamo un momento per conversare.»"
+]
+},
+{
+"scelta": [
+{
+"e": "Chiedetegli quali sono i suoi piani",
+"passi": [
+{
+"vai": 623
+}
+]
+},
+{
+"e": "Puntate sulle fortificazioni",
+"passi": [
+{
+"tiro": {
+"att": [
+"CAR"
+],
+"diff": 9,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Comando",
+"Arte della Guerra"
+]
+}
+],
+"esiti": [
+{
+"min": 3,
+"passi": [
+{
+"vai": 769
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"vai": 757
+}
+]
+}
+]
+}
+}
+]
+},
+{
+"e": "Puntate sui negoziati – Pagate 3 brill.",
+"passi": [
+{
+"tiro": {
+"att": [
+"CAR"
+],
+"diff": 9,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Diplomazia",
+"Intimidazione"
+]
+}
+],
+"esiti": [
+{
+"min": 3,
+"passi": [
+{
+"vai": 774
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"vai": 757
+}
+]
+}
+]
+}
+}
+],
+"rich": {
+"paga": 3
+}
+},
+{
+"e": "Convincetelo che volete aiutare",
+"passi": [
+{
+"tiro": {
+"att": [
+"CAR"
+],
+"diff": 11,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Fascino",
+"Inganno"
+]
+}
+],
+"esiti": [
+{
+"min": 3,
+"passi": [
+{
+"segna": "X"
+},
+{
+"eventi10": 1
+},
+{
+"foglio": 210
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"vai": 757
+}
+]
+}
+],
+"diff_se_chiave": [
+"Custode",
+7
+]
+}
+}
+],
+"rich": {
+"senza_segno": [
+"X"
+]
+}
+},
+{
+"e": "Andate via",
+"passi": [
+{
+"eventi10": 1
+},
+{
+"foglio": 210
+}
+]
+}
+]
+}
+],
+"623": [
+{
+"t": [
+"«Il mio piano è semplice, ma vitale per il nostro futuro», dice l’archivista. «Non possiamo combattere quattro nemici. Dobbiamo trovare almeno un alleato.»"
+]
+},
+{
+"scelta": [
+{
+"e": "Siete d’accordo – È vero: ciò che più ci serve è un alleato, almeno uno.",
+"passi": [
+{
+"vai": 617
+}
+]
+},
+{
+"e": "È una sciocchezza – Se ci alleiamo con un esercito, gli altri si rivolteranno subito contro di noi.",
+"passi": [
+{
+"vai": 605
+}
+]
+},
+{
+"e": "Non fate commenti",
+"passi": [
+{
+"vai": 636
+}
+]
+}
+]
+}
+],
+"617": [
+{
+"t": [
+"«Sono felice che siamo d’accordo», dice l’archivista. «Siete amici preziosi. Venite, beviamo qualcosa. Mi credete se vi dico che ho del vino di prima del Cataclisma?»"
+]
+},
+{
+"se_segno": [
+"X"
+],
+"passi": [
+{
+"segna": "X"
+},
+{
+"effetto": "fato",
+"q": 3
+}
+],
+"non": 1
+},
+{
+"eventi10": 1
+},
+{
+"foglio": 210
+}
+],
+"605": [
+{
+"t": [
+"Lo sguardo dell’archivista si fa gelido. «Che cosa ne sapete voi di guerre e assedi?», dice con disprezzo mal celato. «Ho un centinaio di anime di cui occuparmi. Andatevene, ho ancora da fare.»"
+]
+},
+{
+"tensione10": 1
+},
+{
+"togli_segno": "X"
+},
+{
+"foglio": 210
+}
+],
+"620": [
+{
+"primo10": 626
+},
+{
+"se_segno": [
+"K"
+],
+"passi": [
+{
+"vai": 613
+}
+],
+"non": 1
+},
+{
+"t": [
+"Il generale indossa la sua armatura migliore e vi guarda dall’alto in basso, con volto severo e occhi diffidenti. Sembra ansioso di parlare, ma ci vorrà un po’ per vincere il suo riserbo."
+]
+},
+{
+"scelta": [
+{
+"e": "Chiedete dei suoi obiettivi e dei rapporti con le altre fazioni",
+"passi": [
+{
+"vai": 632
+}
+]
+},
+{
+"e": "Offrite accesso alle risorse trovate lungo la via",
+"passi": [
+{
+"vai": 594
+}
+],
+"rich": {
+"c10": [
+[
+"segno",
+"V"
+]
+],
+"perche": "richiede V"
+}
+},
+{
+"e": "Rivelate dove è stato trovato il Seme del Vuoto",
+"passi": [
+{
+"vai": 556
+}
+],
+"rich": {
+"c10": [
+[
+"nosegno",
+"U"
+]
+],
+"perche": "già fatto"
+}
+},
+{
+"e": "Andate via",
+"passi": [
+{
+"eventi10": 1
+},
+{
+"foglio": 210
+}
+]
+}
+]
+}
+],
+"626": [
+{
+"t": [
+"È il vostro primo incontro con il generale, che vi colpisce per il tono molto formale. «Immagino che ci incontriamo per intenderci sul Seme del Vuoto.»"
+]
+},
+{
+"scelta": [
+{
+"e": "Rispondete come si conviene",
+"passi": [
+{
+"segna": "K"
+},
+{
+"vai": 634
+}
+],
+"rich": {
+"chiavi": [
+"Nobile"
+]
+}
+},
+{
+"e": "Provate a rispondere come si conviene",
+"passi": [
+{
+"tiro": {
+"att": [
+"CAR"
+],
+"diff": 10,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Diplomazia",
+"Sapere"
+]
+}
+],
+"esiti": [
+{
+"min": 3,
+"passi": [
+{
+"segna": "K"
+},
+{
+"vai": 634
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"vai": 613
+}
+]
+}
+]
+}
+}
+]
+},
+{
+"e": "Saltate i convenevoli",
+"passi": [
+{
+"vai": 639
+}
+]
+}
+]
+}
+],
+"613": [
+{
+"t": [
+"Il generale aggrotta la fronte. «Sembra che non conosciate il protocollo», dichiara con alterigia. «Lasciate che vi illumini: in questi casi è gradito un dono adeguato.»"
+]
+},
+{
+"scelta": [
+{
+"e": "Fate un dono – Scartate un Oggetto a scelta.",
+"passi": [
+{
+"dono10": 1
+},
+{
+"segna": "K"
+},
+{
+"vai": 634
+}
+],
+"rich": {
+"c10": [
+[
+"zaino"
+]
+],
+"perche": "non avete Oggetti"
+}
+},
+{
+"e": "Ignorate le convenzioni",
+"passi": [
+{
+"vai": 639
+}
+]
+},
+{
+"e": "Andate via",
+"passi": [
+{
+"foglio": 210
+}
+]
+}
+]
+}
+],
+"639": [
+{
+"t": [
+"Stringete le labbra e fissate il generale negli occhi. Il suo sguardo è schiacciante, ma non provate paura. Comincia un duello silenzioso fra volontà."
+]
+},
+{
+"tiro": {
+"att": [
+"INT"
+],
+"diff": 9,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Intimidazione",
+"Comando"
+]
+}
+],
+"esiti": [
+{
+"min": 2,
+"passi": [
+{
+"vai": 553
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"eventi10": 1
+},
+{
+"foglio": 210
+}
+]
+}
+]
+}
+}
+],
+"553": [
+{
+"t": [
+"Il vostro contegno impressiona il generale, che mette da parte il protocollo."
+]
+},
+{
+"segna": "K"
+},
+{
+"vai": 634
+}
+],
+"634": [
+{
+"se_segno": [
+"E"
+],
+"passi": [
+{
+"vai": 597
+}
+]
+},
+{
+"t": [
+"«So qual è stato il vostro ruolo», dice il generale. «So che avete trovato il Seme. Accettate le mie congratulazioni. Tuttavia…» Fa una pausa teatrale. «Se lo aveste portato a Whitewell, sareste stati sommersi di oro e di gratitudine. Avremmo saputo ricompensarvi per aver salvato migliaia di vite. Spero comunque che non tutto sia perduto, e che finiremo dalla stessa parte.»"
+]
+},
+{
+"vai": 620
+}
+],
+"597": [
+{
+"t": [
+"Il generale vi informa che la taglia sulle vostre teste è stata ritirata. «C’è stato uno spiacevole errore», spiega. «Si credeva che aveste ingannato il vostro committente. Spero però che possiamo ancora stringerci la mano. I signori delle Terre di Mezzo sono pronti a offrirvi un risarcimento.»"
+]
+},
+{
+"togli_segno": "E"
+},
+{
+"fiducia10": "mezzo",
+"n": 1
+},
+{
+"scelta": [
+{
+"e": "Accettate le scuse – Ottenete dei brill.",
+"passi": [
+{
+"brill_meta10": 3
+},
+{
+"vai": 620
+}
+]
+},
+{
+"e": "Rifiutate le scuse",
+"passi": [
+{
+"vai": 584
+}
+]
+}
+]
+}
+],
+"584": [
+{
+"t": [
+"Il generale annuisce alle vostre parole, ma si vede che non è contento."
+]
+},
+{
+"fiducia10": "mezzo",
+"n": -1
+},
+{
+"vai": 620
+}
+],
+"632": [
+{
+"t": [
+"«Sono onorato che abbiate scelto di parlare con me», dice cortese il generale, ma il suo atteggiamento dice altro: lo dà per scontato.",
+"«In effetti sono il solo ospite di cui vi possiate fidare. Quelli delle Terre di Confine sono selvaggi, e gli Scudi della Luna fanatici imprevedibili. La Mente Sovrana invece è molto ben organizzata, e questo mi preoccupa ancora di più. Se conoscete i piani degli uni o dell’altra, gradirei che me ne parlaste. Quanto ai custodi, rispetto davvero il loro lavoro: sono pronto a garantirne la sicurezza e a finanziare lo studio del Seme.»"
+]
+},
+{
+"metti10": [
+"missione",
+"Mastio"
+]
+},
+{
+"scelta": [
+{
+"e": "Rivelate i piani della Mente Sovrana",
+"passi": [
+{
+"vai": 593
+}
+],
+"rich": {
+"c10": [
+[
+"ha",
+"missione",
+"Dintorni"
+]
+],
+"perche": "non li conoscete"
+}
+},
+{
+"e": "Rivelate i piani degli Scudi della Luna",
+"passi": [
+{
+"vai": 604
+}
+],
+"rich": {
+"c10": [
+[
+"ha",
+"segnalino",
+"Campo degli Scudi"
+]
+],
+"perche": "non li conoscete"
+}
+},
+{
+"e": "Andate via",
+"passi": [
+{
+"vai": 620
+}
+]
+}
+]
+}
+],
+"593": [
+{
+"se_segno": [
+"4"
+],
+"passi": [
+{
+"t": [
+"Gliene avete già parlato."
+]
+},
+{
+"vai": 632
+}
+]
+},
+{
+"t": [
+"Annuite. «In effetti so qualcosa dei piani della Mente Sovrana. Con ogni probabilità vogliono usare le spore per indebolire le altre fazioni.»"
+]
+},
+{
+"marca_sol": "4"
+},
+{
+"fiducia10": "mezzo",
+"n": 1
+},
+{
+"eventi10": 1
+},
+{
+"foglio": 210
+}
+],
+"604": [
+{
+"se_segno": [
+"5"
+],
+"passi": [
+{
+"t": [
+"Gliene avete già parlato."
+]
+},
+{
+"vai": 632
+}
+]
+},
+{
+"t": [
+"Raccontate al generale del campo degli Scudi della Luna, di quanti sono e di quanto sono pronti a combattere. Non sono dati certi, ma il generale è soddisfatto. «Farò buon uso di ciò che mi avete detto.»"
+]
+},
+{
+"marca_sol": "5"
+},
+{
+"fiducia10": "mezzo",
+"n": 1
+},
+{
+"eventi10": 1
+},
+{
+"foglio": 210
+}
+],
+"594": [
+{
+"t": [
+"«Ho portato un esercito enorme», dice il generale, «e altre provviste fanno sempre comodo. Manderò subito degli uomini a vedere.»"
+]
+},
+{
+"togli_segno": "V"
+},
+{
+"fiducia10": "mezzo",
+"n": 1
+},
+{
+"eventi10": 1
+},
+{
+"foglio": 210
+}
+],
+"556": [
+{
+"t": [
+"«Ve ne sono grato. Ordinerò subito ai miei di dare un’occhiata», dice il generale."
+]
+},
+{
+"segna": "U"
+},
+{
+"fiducia10": "mezzo",
+"n": 1
+},
+{
+"eventi10": 1
+},
+{
+"foglio": 210
+}
+],
+"650": [
+{
+"se_c10": [
+[
+"ha",
+"effetto",
+"Giardino"
+]
+],
+"passi": [
+{
+"vai": 648
+}
+]
+},
+{
+"t": [
+"La corte è piena delle tende logore della gente del posto, che si è rifugiata nella fortezza prima dell’assedio. La più grande, ai margini, è anche la più bella: lo stendardo dice che appartiene ai rappresentanti delle Terre di Confine."
+]
+},
+{
+"scelta": [
+{
+"e": "Chiedete alla folla come vanno le cose",
+"passi": [
+{
+"vai": 643
+}
+]
+},
+{
+"e": "Parlate con il signore della guerra delle Terre di Confine",
+"passi": [
+{
+"vai": 600
+}
+]
+},
+{
+"e": "Salite sulle mura",
+"passi": [
+{
+"vai": 638
+}
+],
+"rich": {
+"c10": [
+[
+"o",
+[
+"segno",
+"X"
+],
+[
+"chiave",
+"Furtività"
+]
+]
+],
+"perche": "richiede X o Furtività"
+}
+},
+{
+"e": "Andate via",
+"passi": [
+{
+"eventi10": 1
+},
+{
+"foglio": 210
+}
+]
+}
+]
+}
+],
+"648": [
+{
+"t": [
+"Guardate la corte, ormai deserta. Restano solo rifiuti e qualche traccia dell’accampamento."
+]
+},
+{
+"scelta": [
+{
+"e": "Parlate con il signore della guerra delle Terre di Confine",
+"passi": [
+{
+"vai": 600
+}
+]
+},
+{
+"e": "Salite sulle mura",
+"passi": [
+{
+"vai": 638
+}
+],
+"rich": {
+"c10": [
+[
+"o",
+[
+"segno",
+"X"
+],
+[
+"chiave",
+"Furtività"
+]
+]
+],
+"perche": "richiede X o Furtività"
+}
+},
+{
+"e": "Andate via",
+"passi": [
+{
+"eventi10": 1
+},
+{
+"foglio": 210
+}
+]
+}
+]
+}
+],
+"643": [
+{
+"t": [
+"Chi occupa la corte è gente del posto, che ha visto arrivare gli eserciti ed è fuggita nella relativa sicurezza della fortezza. Sognano solo di potersene andare liberi."
+]
+},
+{
+"se_chiave": [
+"Arte della Guerra"
+],
+"passi": [
+{
+"t": [
+"Se scoppiasse l’assedio tutta questa gente sarebbe in grave pericolo. Per di più intralcerebbe la difesa e consumerebbe le magre scorte della fortezza."
+]
+}
+]
+},
+{
+"vai": 650
+}
+],
+"638": [
+{
+"t": [
+"È chiaro che le mura non vengono riparate da decenni: alcuni tratti stanno quasi per crollare. No, la fortezza non reggerebbe un lungo assedio. Dall’alto però si vedono degli avvallamenti nella corte. Forse vale la pena ricordarseli."
+]
+},
+{
+"metti10": [
+"effetto",
+"Corte"
+]
+},
+{
+"senza_chiavi_sol": [
+"Ingegneria",
+"Arte della Guerra"
+],
+"passi": [
+{
+"eventi10": 1
+}
+]
+},
+{
+"foglio": 210
+}
+],
+"600": [
+{
+"primo10": 595
+},
+{
+"se_c10": [
+[
+"ha",
+"segnalino",
+"Campo di Confine"
+]
+],
+"passi": [
+{
+"t": [
+"Il capo non è qui."
+]
+},
+{
+"foglio": 210
+}
+]
+},
+{
+"t": [
+"Il signore della guerra delle Terre di Confine incrocia le braccia e vi rivolge un sorriso storto. «Va bene, parliamo.»"
+]
+},
+{
+"scelta": [
+{
+"e": "Chiedete dei suoi obiettivi e dei rapporti con le altre fazioni",
+"passi": [
+{
+"vai": 583
+}
+],
+"rich": {
+"segno": "I"
+}
+},
+{
+"e": "Convincete il capo",
+"passi": [
+{
+"tiro": {
+"att": [
+"CAR"
+],
+"diff": 10,
+"bonus": [
+{
+"q": 3,
+"chiavi": [
+"Terre di Confine"
+]
+},
+{
+"q": 1,
+"chiavi": [
+"Inganno",
+"Diplomazia"
+]
+}
+],
+"esiti": [
+{
+"min": 4,
+"passi": [
+{
+"segna": "I"
+},
+{
+"ancora": "scelta"
+}
+]
+},
+{
+"min": 2,
+"passi": [
+{
+"segna": "I"
+},
+{
+"vai": 587
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"vai": 587
+}
+]
+}
+]
+}
+}
+],
+"rich": {
+"senza_segno": [
+"I"
+]
+}
+},
+{
+"e": "Offrite accesso alle risorse trovate lungo la via",
+"passi": [
+{
+"vai": 565
+}
+],
+"rich": {
+"c10": [
+[
+"segno",
+"V"
+]
+],
+"perche": "richiede V"
+}
+},
+{
+"e": "Rivelate dove è stato trovato il Seme del Vuoto",
+"passi": [
+{
+"vai": 592
+}
+],
+"rich": {
+"c10": [
+[
+"nosegno",
+"U"
+]
+],
+"perche": "già fatto"
+}
+},
+{
+"e": "Andate via",
+"passi": [
+{
+"eventi10": 1
+},
+{
+"foglio": 210
+}
+]
+}
+]
+}
+],
+"595": [
+{
+"se_c10": [
+[
+"segno",
+"E"
+],
+[
+"non",
+"segnalino",
+"Mastio"
+]
+],
+"passi": [
+{
+"vai": 608
+}
+]
+},
+{
+"se_segno": [
+"E"
+],
+"passi": [
+{
+"vai": 611
+}
+]
+},
+{
+"t": [
+"Stringete la mano al signore della guerra delle Terre di Confine, un giovane aitante dal sorriso smagliante e dall’aria un po’ arrogante. Nonostante l’età, dà l’impressione di essere una vecchia volpe.",
+"«Lieto di vedervi», dice. «Preferisco parlare con voi che con quei nobili impettiti delle Terre di Mezzo. Siete stati voi a trovare il Seme? Bene, molto bene! Mi aspettavo giganti che scagliano fulmini, ahahah! Sono colpito.»"
+]
+},
+{
+"se_c10": [
+[
+"fid0",
+"mezzo"
+]
+],
+"passi": [
+{
+"fiducia10": "confine",
+"n": 1
+}
+]
+},
+{
+"se_segno": [
+"I"
+],
+"passi": [
+{
+"vai": 624
+}
+]
+},
+{
+"vai": 616
+}
+],
+"608": [
+{
+"t": [
+"Il signore della guerra delle Terre di Confine, un giovane guerriero dall’aria arrogante, vi scruta con attenzione. «Ho sentito che eravate ricercati», dice. «Detesto quando i nobili si accordano con dei piantagrane di bassa lega e la chiamano alleanza. Mi fa ridere. Non preoccupatevi, non sono una minaccia per voi, ma siete stati furbi a venire prima da me.»"
+]
+},
+{
+"fiducia10": "confine",
+"n": 1
+},
+{
+"togli_segno": "E"
+},
+{
+"segna": "I"
+},
+{
+"vai": 624
+}
+],
+"611": [
+{
+"t": [
+"Il signore della guerra delle Terre di Confine, un giovane guerriero dall’aria arrogante, vi scruta con attenzione. «Ho sentito che eravate ricercati», dice. «Mi fa ridere quando i nobili delle grandi città fanno gesti vuoti per farvi sentire loro pari. Non preoccupatevi, quei superbi furfanti non sono una minaccia per voi.»"
+]
+},
+{
+"se_c10": [
+[
+"fid0",
+"mezzo"
+]
+],
+"passi": [
+{
+"fiducia10": "confine",
+"n": 1
+}
+]
+},
+{
+"togli_segno": "E"
+},
+{
+"se_segno": [
+"I"
+],
+"passi": [
+{
+"vai": 624
+}
+]
+},
+{
+"vai": 616
+}
+],
+"616": [
+{
+"t": [
+"Il signore della guerra aggrotta la fronte, pensieroso. «Sarò diretto», dice. «Vorrei potermi fidare e fare affari con voi, ma non sono ancora sicuro.»"
+]
+},
+{
+"vai": 600
+}
+],
+"624": [
+{
+"t": [
+"Il signore della guerra vi rivolge un sorriso affascinante. «Va bene», dice. «Mi fiderò, perché ci vedo un guadagno.»"
+]
+},
+{
+"vai": 600
+}
+],
+"587": [
+{
+"t": [
+"Il signore della guerra scoppia a ridere. «Ben detto!», dichiara. «Credo che potremo diventare amici. Andiamo al mio campo, e parleremo ancora.»"
+]
+},
+{
+"metti10": [
+"segnalino",
+"Campo di Confine"
+]
+},
+{
+"eventi10": 1
+},
+{
+"foglio": 210
+}
+],
+"583": [
+{
+"t": [
+"Il signore della guerra è giovane, e questo lo rende pericoloso e imprevedibile, sia come alleato sia come nemico. Quando parla socchiude gli occhi in modo inquietante, e la mano non lascia mai l’elsa.",
+"«Sembra che ci aspetti un bel massacro», ghigna battendo le mani. «Quei maledetti di Whitewell hanno portato un bell’esercito, e quegli strambi della Mente Sovrana? Come si combattono creature simili? Gli Scudi della Luna invece sanno solo parlare. Se serve, sono pronto ad affrontarli tutti.»",
+"Ora vi fissa con i suoi occhi azzurro ghiaccio. «Perché si dice che i custodi abbiano qualcosa di davvero bello chiuso nel mastio. Non è così? Mi chiedo se per caso ne sappiate qualcosa.»"
+]
+},
+{
+"metti10": [
+"missione",
+"Cripta"
+]
+},
+{
+"scelta": [
+{
+"e": "Mostrate la prova che siete stati nella cripta",
+"passi": [
+{
+"vai": 602
+}
+],
+"rich": {
+"oggetto": "Ceppi del Flusso Luminoso"
+}
+},
+{
+"e": "Dichiarate che la Mente Sovrana e le Terre di Mezzo non sono poi così forti",
+"passi": [
+{
+"vai": 606
+}
+],
+"rich": {
+"c10": [
+[
+"segno",
+"N"
+],
+[
+"segno",
+"O"
+]
+],
+"perche": "richiede N e O"
+}
+},
+{
+"e": "Parlate delle fortificazioni di Veilkeep",
+"passi": [
+{
+"vai": 614
+}
+],
+"rich": {
+"c10": [
+[
+"effetti_min",
+3
+]
+],
+"perche": "richiede 3 segnalini Effetto sul Foglio"
+}
+},
+{
+"e": "Andate via",
+"passi": [
+{
+"vai": 600
+}
+]
+}
+]
+}
+],
+"602": [
+{
+"se_segno": [
+"1"
+],
+"passi": [
+{
+"t": [
+"Gliene avete già parlato."
+]
+},
+{
+"vai": 583
+}
+]
+},
+{
+"t": [
+"«La cripta mi incuriosisce», ammette il signore della guerra socchiudendo gli occhi. «Che cosa non darei per darci un’occhiata!»",
+"Avete un oggetto sottratto alla cripta dei custodi, e glielo mostrate. «Guardate. La cripta è piena di cose simili, e di altre ancora. Prendetelo.»",
+"«Bello», dice lui. «La mia fantasia comincia a galoppare. No, tenetelo pure. Non mi serve.»"
+]
+},
+{
+"marca_sol": "1"
+},
+{
+"togli10": [
+"missione",
+"Cripta"
+]
+},
+{
+"fiducia10": "confine",
+"n": 1
+},
+{
+"eventi10": 1
+},
+{
+"foglio": 210
+}
+],
+"606": [
+{
+"t": [
+"«Non credo che dobbiate preoccuparvi della Mente Sovrana e di Whitewell», dite guardandolo negli occhi. «Sembrano numerosi, ma sapete che i numeri non sono tutto. Non sono affatto pronti alla battaglia.»",
+"«Interessante», dice lui socchiudendo gli occhi. «Manderò i miei esploratori a controllare. Se è vero, potrei cominciare a pensare a un accordo con i custodi.»"
+]
+},
+{
+"fiducia10": "confine",
+"n": 9
+},
+{
+"scelta": [
+{
+"e": "Siete d’accordo – Il Tempo avanza fino all’Evento.",
+"passi": [
+{
+"a_evento10": 1
+}
+]
+},
+{
+"e": "Aspettate",
+"passi": [
+{
+"foglio": 210
+}
+]
+}
+]
+}
+],
+"614": [
+{
+"se_segno": [
+"2"
+],
+"passi": [
+{
+"t": [
+"Gliene avete già parlato."
+]
+},
+{
+"vai": 583
+}
+]
+},
+{
+"t": [
+"«Dovete sapere che le fortificazioni di Veilkeep non sono adatte a un lungo assedio», informate il signore della guerra. «Buono a sapersi», annuisce."
+]
+},
+{
+"marca_sol": "2"
+},
+{
+"fiducia10": "confine",
+"n": 1
+},
+{
+"foglio": 210
+}
+],
+"565": [
+{
+"t": [
+"«Bene», dice l’uomo dandovi una pacca sulla spalla. «Avere più risorse non è mai una cattiva idea. I miei se ne occuperanno in un attimo.»"
+]
+},
+{
+"togli_segno": "V"
+},
+{
+"fiducia10": "confine",
+"n": 1
+},
+{
+"eventi10": 1
+},
+{
+"foglio": 210
+}
+],
+"592": [
+{
+"t": [
+"«Ottimo!» Il signore della guerra si frega le mani. «Fra un secondo i miei uomini saranno in viaggio.»"
+]
+},
+{
+"segna": "U"
+},
+{
+"fiducia10": "confine",
+"n": 1
+},
+{
+"eventi10": 1
+},
+{
+"foglio": 210
+}
+],
+"670": [
+{
+"t": [
+"Circondato da un muretto basso, il giardino fornisce frutta e verdura fresca agli abitanti di Veilkeep. Spicca un’enorme noria che estrae l’acqua dal sottosuolo. I seguaci della Mente Sovrana ne hanno fatto il loro campo."
+]
+},
+{
+"scelta": [
+{
+"e": "Parlate con l’Araldo della Mente Sovrana",
+"passi": [
+{
+"vai": 610
+}
+]
+},
+{
+"e": "Controllate i muri intorno al giardino",
+"passi": [
+{
+"vai": 677
+}
+]
+},
+{
+"e": "Andate a vedere la noria",
+"passi": [
+{
+"vai": 683
+}
+],
+"rich": {
+"c10": [
+[
+"o",
+[
+"segno",
+"X"
+],
+[
+"chiave",
+"Destrezza di Mano"
+]
+]
+],
+"perche": "richiede X o Destrezza di Mano"
+}
+},
+{
+"e": "Andate via",
+"passi": [
+{
+"eventi10": 1
+},
+{
+"foglio": 210
+}
+]
+}
+]
+}
+],
+"677": [
+{
+"t": [
+"I muri intorno ai giardini di Veilkeep sono troppo bassi per una difesa efficace, ma anche troppo alti per lasciare la fortezza senza farsi notare."
+]
+},
+{
+"vai": 670
+}
+],
+"683": [
+{
+"t": [
+"È una notevole opera di ingegneria, grazie alla quale Veilkeep ha acqua a volontà. La noria è sempre sorvegliata da un ingegnere, che ha l’ufficio accanto al meccanismo."
+]
+},
+{
+"scelta": [
+{
+"e": "Guardate i progetti",
+"passi": [
+{
+"tiro": {
+"att": [
+"INT"
+],
+"diff": 9,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Arte",
+"Indagine"
+]
+}
+],
+"esiti": [
+{
+"min": 3,
+"passi": [
+{
+"vai": 662
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"vai": 649
+}
+]
+}
+]
+}
+}
+],
+"rich": {
+"senza_segno": [
+"W"
+]
+}
+},
+{
+"e": "Esaminate il meccanismo",
+"passi": [
+{
+"tiro": {
+"att": [
+"AGI"
+],
+"diff": 9,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Ingegneria",
+"Indagine"
+]
+}
+],
+"esiti": [
+{
+"min": 2,
+"passi": [
+{
+"vai": 655
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"vai": 649
+}
+]
+}
+]
+}
+}
+]
+},
+{
+"e": "Andate via",
+"passi": [
+{
+"vai": 670
+}
+]
+}
+]
+}
+],
+"662": [
+{
+"t": [
+"Scoprite che la noria attinge da un torrente sotterraneo. Se le cose si mettessero male, potreste fuggire da Veilkeep per quella via."
+]
+},
+{
+"segna": "W"
+},
+{
+"eventi10": 1
+},
+{
+"foglio": 210
+}
+],
+"655": [
+{
+"t": [
+"Guardare la noria vi mette di buon umore. Forse non siamo del tutto perduti, se sappiamo costruire macchine così utili e complesse."
+]
+},
+{
+"fato_zero2": 1
+},
+{
+"eventi10": 1
+},
+{
+"foglio": 210
+}
+],
+"649": [
+{
+"t": [
+"I custodi si accorgono che non dovreste essere lì e insistono perché ve ne andiate. Ne viene informato anche l’archivista."
+]
+},
+{
+"se_segno": [
+"X"
+],
+"passi": [
+{
+"perdi_pf_att": 7,
+"meno": [
+"FOR"
+]
+}
+],
+"non": 1
+},
+{
+"togli_segno": "X"
+},
+{
+"eventi10": 1
+},
+{
+"foglio": 210
+}
+],
+"610": [
+{
+"primo10": 607
+},
+{
+"se_segno": [
+"J"
+],
+"passi": [
+{
+"vai": 577
+}
+]
+},
+{
+"t": [
+"L’Araldo della Mente Sovrana vi accoglie con un breve cenno, l’unico gesto umano che le vedete fare. I suoi occhi sono vuoti, ma in qualche modo sapete che non si fida e che non rivelerà nulla.",
+"«Non siamo abituati a parlare con i non benedetti», dice. «Saremmo molto più a nostro agio con chi è una cosa sola con la Mente Sovrana.»"
+]
+},
+{
+"scelta": [
+{
+"e": "Accettate l’infezione",
+"passi": [
+{
+"vai": 603
+}
+]
+},
+{
+"e": "Chiedete che cosa potete fare per rassicurare l’Araldo",
+"passi": [
+{
+"vai": 598
+}
+]
+},
+{
+"e": "Offrite accesso alle risorse trovate lungo la via",
+"passi": [
+{
+"vai": 566
+}
+],
+"rich": {
+"c10": [
+[
+"segno",
+"V"
+]
+],
+"perche": "richiede V"
+}
+},
+{
+"e": "Rivelate dove è stato trovato il Seme del Vuoto",
+"passi": [
+{
+"vai": 551
+}
+],
+"rich": {
+"c10": [
+[
+"nosegno",
+"U"
+]
+],
+"perche": "già fatto"
+}
+},
+{
+"e": "Andate via",
+"passi": [
+{
+"eventi10": 1
+},
+{
+"foglio": 210
+}
+]
+}
+]
+}
+],
+"607": [
+{
+"se_segno": [
+"C"
+],
+"passi": [
+{
+"vai": 588
+}
+]
+},
+{
+"se_infetti10": 1,
+"passi": [
+{
+"vai": 557
+}
+]
+},
+{
+"t": [
+"L’incontro con l’Araldo della Mente Sovrana mette a dura prova i nervi. È riservata e diffidente, ma ammette che anche la Mente Sovrana sente il Canto, e poiché tutti i seguaci sono collegati, il dolore è ancora più grande.",
+"«Finora la nostra ricerca della Scheggia non ha avuto successo, ma ora siamo ottimisti», aggiunge. «Apprezziamo il vostro contributo. E la nostra collaborazione ne guadagnerebbe molto, se ci permetteste di condividere con voi la benedizione della Mente Sovrana.» Nella loro lingua vuol dire: fatevi infettare."
+]
+},
+{
+"scelta": [
+{
+"e": "Accettate – L’Araldo apprezza la vostra apertura e vi tocca la mano.",
+"passi": [
+{
+"infetta10": 1
+},
+{
+"vai": 557
+}
+]
+},
+{
+"e": "Rifiutate",
+"passi": [
+{
+"vai": 612
+}
+]
+}
+]
+}
+],
+"588": [
+{
+"t": [
+"L’Araldo vi guarda con indifferenza. «Siamo lieti di ricevervi. La mancanza di contatti per qualche tempo ci ha dato da pensare, ma la Mente Sovrana è misericordiosa e non accusa nessuno di tradimento in modo avventato. La vostra presenza significa che volete continuare a collaborare. Questo ci rende felici.»"
+]
+},
+{
+"togli_segno": "C"
+},
+{
+"se_infetti10": 1,
+"passi": [
+{
+"vai": 557
+}
+]
+},
+{
+"t": [
+"«E perché la collaborazione sia più rapida e comoda, vi suggeriamo di accettare la benedizione della Mente Sovrana.» Sapete esattamente che cosa vuol dire: si offre di infettarvi."
+]
+},
+{
+"scelta": [
+{
+"e": "Accettate – L’Araldo tende la mano e la toccate.",
+"passi": [
+{
+"infetta10": 1
+},
+{
+"vai": 557
+}
+]
+},
+{
+"e": "Rifiutate",
+"passi": [
+{
+"vai": 612
+}
+]
+}
+]
+}
+],
+"557": [
+{
+"t": [
+"In modo inspiegabile, il Marciume Fioco nel vostro corpo vi fa leggere e comprendere le emozioni dell’Araldo. La conversazione diventa più facile."
+]
+},
+{
+"fiducia10": "mente",
+"n": 1
+},
+{
+"segna": "J"
+},
+{
+"vai": 612
+}
+],
+"612": [
+{
+"t": [
+"Non scoprite molto, a parte il bisogno ossessivo della Mente Sovrana di ottenere qualcosa dalla cripta di Veilkeep. Sentite di poter fare molto per aiutarla."
+]
+},
+{
+"vai": 610
+}
+],
+"603": [
+{
+"t": [
+"L’Araldo tende la mano, e sentite quasi fisicamente il contagio. Rabbrividite mentre il Marciume Fioco si insinua nel vostro corpo e si diffonde."
+]
+},
+{
+"segna": "J"
+},
+{
+"infetta10": 1
+},
+{
+"vai": 577
+}
+],
+"577": [
+{
+"t": [
+"La conversazione con l’Araldo della Mente Sovrana va sorprendentemente bene. Nell’aria si diffonde un profumo dolce, e la calma vi riempie il cuore."
+]
+},
+{
+"scelta": [
+{
+"e": "Chiedete degli obiettivi e dei rapporti con le altre fazioni",
+"passi": [
+{
+"vai": 618
+}
+]
+},
+{
+"e": "Offrite accesso alle risorse trovate lungo la via",
+"passi": [
+{
+"vai": 566
+}
+],
+"rich": {
+"c10": [
+[
+"segno",
+"V"
+]
+],
+"perche": "richiede V"
+}
+},
+{
+"e": "Rivelate dove è stato trovato il Seme del Vuoto",
+"passi": [
+{
+"vai": 551
+}
+],
+"rich": {
+"c10": [
+[
+"nosegno",
+"U"
+]
+],
+"perche": "già fatto"
+}
+},
+{
+"e": "Andate via",
+"passi": [
+{
+"eventi10": 1
+},
+{
+"foglio": 210
+}
+]
+}
+]
+}
+],
+"618": [
+{
+"t": [
+"Dell’Araldo potete dire solo che un tempo era una donna. Ora è soltanto un tramite che esprime la volontà di quell’essere.",
+"«Non abbiamo motivo di fidarci di Luada», dicono. «Perciò gli Scudi della Luna sono i nostri nemici più accaniti. Quelli delle Terre di Mezzo sono troppo divisi per agire in modo coerente: per noi sono solo risorse. Purtroppo sono restii e aggressivi. Le Terre di Confine potrebbero essere più aperte, ma è troppo presto per dirlo.»"
+]
+},
+{
+"scelta": [
+{
+"e": "Chiedete dell’ostilità delle Terre di Mezzo",
+"passi": [
+{
+"vai": 598
+}
+],
+"rich": {
+"senza_segno": [
+"3"
+]
+}
+},
+{
+"e": "Andate via",
+"passi": [
+{
+"vai": 577
+}
+]
+}
+]
+}
+],
+"598": [
+{
+"se_c10": [
+[
+"nosegno",
+"J"
+],
+[
+"terrori_min",
+1
+]
+],
+"passi": [
+{
+"vai": 625
+}
+]
+},
+{
+"se_c10": [
+[
+"terrori_min",
+2
+]
+],
+"passi": [
+{
+"vai": 631
+}
+]
+},
+{
+"t": [
+"L’Araldo fa una confessione inattesa. «Gli altri eserciti ci sono ostili, e manca un solo piccolo passo alla rottura dei colloqui. Sarebbe un peccato. Ma sappiamo come impedirlo. Alcuni di noi, i cosiddetti rotgiant, hanno coltivato funghi sedativi. Aggiunti al cibo renderebbero la gente più calma. Naturalmente potete usare piccole dosi di altre erbe o pozioni. A compito finito, tornate da noi.»"
+]
+},
+{
+"metti10": [
+"missione",
+"Dintorni"
+]
+},
+{
+"vai": 610
+}
+],
+"625": [
+{
+"t": [
+"L’Araldo parla: «Siamo soddisfatti dei vostri sforzi. I popoli di Evershade sono inquieti, e questo può portarli alla rovina. Senza dubbio dobbiamo calmare anche le altre fazioni.»"
+]
+},
+{
+"fiducia10": "mente",
+"n": 1
+},
+{
+"segna": "J"
+},
+{
+"eventi10": 1
+},
+{
+"foglio": 210
+}
+],
+"631": [
+{
+"t": [
+"«Lo sentiamo», afferma l’Araldo. «Sentiamo che il cambiamento sta avvenendo. Forse dite la verità.»"
+]
+},
+{
+"fid_terrori10": 1
+},
+{
+"marca_sol": "3"
+},
+{
+"eventi10": 1
+},
+{
+"foglio": 210
+}
+],
+"566": [
+{
+"t": [
+"Parlate delle risorse all’Araldo, ma non è interessata. «Alla Mente Sovrana servono solo creature viventi», dicono. «Non cerchiamo beni materiali.» Insistere non serve."
+]
+},
+{
+"eventi10": 1
+},
+{
+"foglio": 210
+}
+],
+"551": [
+{
+"t": [
+"L’Araldo riconosce la vostra generosità. «Potrebbe essere utile», dicono. «Manderemo subito alcuni di noi a ispezionarlo.»"
+]
+},
+{
+"segna": "U"
+},
+{
+"fiducia10": "mente",
+"n": 1
+},
+{
+"eventi10": 1
+},
+{
+"foglio": 210
+}
+],
+"660": [
+{
+"t": [
+"Siete al riparo delle alte mura di Veilkeep. È un luogo quieto e appartato, frequentato da chi cerca solitudine o vuole entrare nella cripta. Forse per questo il rappresentante degli Scudi della Luna lo ha scelto per i negoziati."
+]
+},
+{
+"scelta": [
+{
+"e": "Chiedete di vedere il Seme del Vuoto",
+"passi": [
+{
+"vai": 667
+}
+]
+},
+{
+"e": "Parlate con il comandante degli Scudi della Luna",
+"passi": [
+{
+"vai": 630
+}
+]
+},
+{
+"e": "Parlate con il Guardiano della Cripta",
+"passi": [
+{
+"vai": 691
+}
+]
+},
+{
+"e": "Osservate le misure di sicurezza",
+"passi": [
+{
+"vai": 671
+}
+],
+"rich": {
+"senza_segno": [
+"2"
+]
+}
+},
+{
+"e": "Andate via",
+"passi": [
+{
+"eventi10": 1
+},
+{
+"foglio": 210
+}
+]
+}
+]
+}
+],
+"667": [
+{
+"se_segno": [
+"X"
+],
+"passi": [
+{
+"t": [
+"L’archivista ha severamente vietato l’ingresso alla cripta."
+]
+},
+{
+"vai": 660
+}
+],
+"non": 1
+},
+{
+"t": [
+"Per entrare nella cripta bisogna superare un robusto cancello e scendere una scala a chiocciola. In fondo c’è una porta ferrata, poi altre scale e altre porte, così tante che a un certo punto smettete di contarle. Le guardie vi conducono avanti con pazienza."
+]
+},
+{
+"vai": 681
+}
+],
+"681": [
+{
+"ritrova10": 1
+},
+{
+"t": [
+"Sotto stretta sorveglianza scendete nella cripta: un labirinto di corridoi e stanze pattugliati dalle guardie. Il Seme del Vuoto è lì, e sembra ben protetto, ma gli altri corridoi sono piuttosto trascurati."
+]
+},
+{
+"scelta": [
+{
+"e": "Osservate le difese della cripta",
+"passi": [
+{
+"tiro": {
+"att": [
+"INT"
+],
+"diff": 10,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Arte",
+"Sotterraneo"
+]
+}
+],
+"esiti": [
+{
+"min": 4,
+"passi": [
+{
+"vai": 669
+}
+]
+},
+{
+"min": 2,
+"passi": [
+{
+"vai": 657
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"vai": 692
+}
+]
+}
+]
+}
+}
+]
+},
+{
+"e": "Provate a rubacchiare qualcosa",
+"passi": [
+{
+"tiro": {
+"att": [
+"AGI"
+],
+"diff": 10,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Oscurità",
+"Destrezza di Mano",
+"Furtività"
+]
+},
+{
+"q": -1,
+"chiavi": [
+"Luce"
+]
+}
+],
+"esiti": [
+{
+"min": 5,
+"passi": [
+{
+"vai": 645
+}
+]
+},
+{
+"min": 3,
+"passi": [
+{
+"oggetto_da": [
+"U",
+"Piccolo"
+]
+},
+{
+"ancora": "scelta"
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"vai": 692
+}
+]
+}
+]
+}
+}
+]
+},
+{
+"e": "Provate a prendere qualcosa di speciale",
+"passi": [
+{
+"tiro": {
+"att": [
+"AGI"
+],
+"diff": 10,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Oscurità",
+"Destrezza di Mano",
+"Furtività"
+]
+},
+{
+"q": -1,
+"chiavi": [
+"Luce"
+]
+}
+],
+"esiti": [
+{
+"min": 2,
+"passi": [
+{
+"vai": 645
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"vai": 692
+}
+]
+}
+]
+}
+}
+],
+"rich": {
+"c10": [
+[
+"ha",
+"missione",
+"Cripta"
+]
+],
+"perche": "nessuno ve lo ha ancora chiesto"
+}
+},
+{
+"e": "Andate via",
+"passi": [
+{
+"vai": 633
+}
+]
+}
+]
+}
+],
+"669": [
+{
+"t": [
+"Ricordate la pianta del luogo abbastanza bene da sgattaiolare via senza farvi notare. Con sorpresa scoprite un torrente sotterraneo collegato ai corridoi. Probabilmente è una pessima idea, ma potreste usarlo per fuggire. Non avreste però dovuto perdere tanto tempo a rifletterci: le guardie vi circondano e non potete che arrendervi. Vi scortano nel mastio."
+]
+},
+{
+"segna": "W"
+},
+{
+"metti10": [
+"effetto",
+"Cripta"
+]
+},
+{
+"eventi10": 1
+},
+{
+"foglio": 210
+}
+],
+"657": [
+{
+"t": [
+"Girate per il labirinto sotterraneo cercando di capire come sono collegati i corridoi. Un giorno potrebbe tornarvi utile."
+]
+},
+{
+"metti10": [
+"effetto",
+"Cripta"
+]
+},
+{
+"vai": 681
+}
+],
+"692": [
+{
+"t": [
+"Le guardie qui sembrano tese. Nonostante le vostre proteste, vi accompagnano fuori."
+]
+},
+{
+"togli_segno": "X"
+},
+{
+"eventi10": 1
+},
+{
+"foglio": 210
+}
+],
+"645": [
+{
+"t": [
+"In una delle stanze trovate dei ceppi finemente lavorati. Di solito sono oggetti cupi, ma questi vi incantano con una strana luce dorata. Li afferrate e li nascondete appena in tempo: un attimo dopo una guardia vi chiede di uscire. Per fortuna non nota il bottino."
+]
+},
+{
+"oggetto_unico": "Ceppi del Flusso Luminoso"
+},
+{
+"togli_segno": "X"
+},
+{
+"eventi10": 1
+},
+{
+"foglio": 210
+}
+],
+"633": [
+{
+"se_c10": [
+[
+"nosegno",
+"7"
+],
+[
+"non",
+"segnalino",
+"Cripta"
+]
+],
+"passi": [
+{
+"vai": 622
+}
+]
+},
+{
+"t": [
+"Sapete tutto quello che c’è da sapere, e lasciate la cripta."
+]
+},
+{
+"eventi10": 1
+},
+{
+"foglio": 210
+}
+],
+"622": [
+{
+"se_segno": [
+"A"
+],
+"passi": [
+{
+"vai": 609
+}
+]
+},
+{
+"t": [
+"Appena usciti dalla cripta vi si avvicina il capo degli Scudi della Luna. Nonostante la giovane età vi sembra una persona seria, che dà valore alla disciplina. Il suo sguardo penetrante vi dice che non è il caso di scherzare.",
+"«Non credo che ci siamo mai incontrati», dice. «Sono il siniscalco dell’Ordine, e qui rappresento gli interessi del capitolo. Mi pare che abbiate appena visitato la cripta. Vi sarei grato se mi diceste che cosa avete visto.»"
+]
+},
+{
+"segnalino": "qui"
+},
+{
+"segna": "P"
+},
+{
+"scelta": [
+{
+"e": "Diteglielo",
+"passi": [
+{
+"vai": 637
+}
+]
+},
+{
+"e": "Rifiutate",
+"passi": [
+{
+"eventi10": 1
+},
+{
+"foglio": 210
+}
+]
+}
+]
+}
+],
+"609": [
+{
+"t": [
+"Mentre lasciate la cripta il capo degli Scudi della Luna vi si avvicina e si presenta. «So chi siete», dice. «L’Ordine vi aveva assoldati per trovare il Seme del Vuoto. Spiegatemi perché non ce lo avete portato.»",
+"Cala un silenzio gelido.",
+"«Oppure», ricomincia, «se volete riconquistare la nostra fiducia, ditemi che cosa avete visto nella cripta. Altrimenti dovrete superare una prova.»"
+]
+},
+{
+"segnalino": "qui"
+},
+{
+"togli_segno": "A"
+},
+{
+"scelta": [
+{
+"e": "Diteglielo",
+"passi": [
+{
+"vai": 637
+}
+]
+},
+{
+"e": "Rifiutate",
+"passi": [
+{
+"eventi10": 1
+},
+{
+"foglio": 210
+}
+]
+}
+]
+}
+],
+"637": [
+{
+"t": [
+"Il siniscalco ascolta, ma non sembra convinto."
+]
+},
+{
+"scelta": [
+{
+"e": "Parlate delle difese della cripta",
+"passi": [
+{
+"vai": 661
+}
+],
+"rich": {
+"c10": [
+[
+"ha",
+"effetto",
+"Cripta"
+]
+],
+"perche": "non le conoscete"
+}
+},
+{
+"e": "Restituite l’oggetto come prova",
+"passi": [
+{
+"vai": 679
+}
+],
+"rich": {
+"oggetto": "Ceppi del Flusso Luminoso"
+}
+},
+{
+"e": "Inventate il resto",
+"passi": [
+{
+"tiro": {
+"att": [
+"CAR"
+],
+"diff": 9,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Inganno",
+"Ingegneria"
+]
+}
+],
+"esiti": [
+{
+"min": 2,
+"passi": [
+{
+"vai": 687
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"fiducia10": "scudi",
+"n": -1
+},
+{
+"eventi10": 1
+},
+{
+"foglio": 210
+}
+]
+}
+]
+}
+}
+]
+},
+{
+"e": "Pazienza, peccato",
+"passi": [
+{
+"eventi10": 1
+},
+{
+"foglio": 210
+}
+]
+}
+]
+}
+],
+"661": [
+{
+"t": [
+"«Bene», annuisce il siniscalco. «Ora mi è tutto chiaro.»"
+]
+},
+{
+"fiducia10": "scudi",
+"n": 1
+},
+{
+"marca_sol": "7"
+},
+{
+"togli_segno": "P"
+},
+{
+"eventi10": 1
+},
+{
+"foglio": 210
+}
+],
+"679": [
+{
+"t": [
+"«Bene», dice il siniscalco. «Ora vi credo. Restituite però l’oggetto. Non vorrete commettere un’eresia, vero?»"
+]
+},
+{
+"perdi_oggetto": "Ceppi del Flusso Luminoso"
+},
+{
+"fiducia10": "scudi",
+"n": 1
+},
+{
+"marca_sol": "7"
+},
+{
+"foglio": 210
+}
+],
+"687": [
+{
+"t": [
+"«Bene», annuisce il siniscalco. «Mi sembra perfettamente sensato. Non ho motivo di non fidarmi di voi.»"
+]
+},
+{
+"fiducia10": "scudi",
+"n": 1
+},
+{
+"segna": "P"
+},
+{
+"marca_sol": "7"
+},
+{
+"eventi10": 1
+},
+{
+"foglio": 210
+}
+],
+"630": [
+{
+"primo10": 644
+},
+{
+"se_segno": [
+"L"
+],
+"passi": [
+{
+"vai": 656
+}
+],
+"non": 1
+},
+{
+"t": [
+"Il rappresentante dell’Ordine finisce la preghiera e si volta verso di voi. Ha il volto chiuso e gli occhi privi di emozioni, anche se accenna un sorriso. Vincere il suo riserbo non sarà facile."
+]
+},
+{
+"scelta": [
+{
+"e": "Chiedete degli obiettivi e dei rapporti con le altre fazioni",
+"passi": [
+{
+"vai": 619
+}
+]
+},
+{
+"e": "Offrite accesso alle risorse trovate lungo la via",
+"passi": [
+{
+"vai": 596
+}
+],
+"rich": {
+"c10": [
+[
+"segno",
+"V"
+]
+],
+"perche": "richiede V"
+}
+},
+{
+"e": "Rivelate dove è stato trovato il Seme del Vuoto",
+"passi": [
+{
+"vai": 573
+}
+],
+"rich": {
+"c10": [
+[
+"nosegno",
+"U"
+]
+],
+"perche": "già fatto"
+}
+},
+{
+"e": "Andate via",
+"passi": [
+{
+"eventi10": 1
+},
+{
+"foglio": 210
+}
+]
+}
+]
+}
+],
+"644": [
+{
+"se_segno": [
+"A"
+],
+"passi": [
+{
+"vai": 654
+}
+]
+},
+{
+"se_chiave": [
+"Clero",
+"Scudo di Luna"
+],
+"passi": [
+{
+"vai": 658
+}
+]
+},
+{
+"t": [
+"Il rappresentante dell’Ordine finisce la preghiera e si volta verso di voi. Ha il volto chiuso e gli occhi privi di emozioni, anche se accenna un sorriso. Vincere il suo riserbo non sarà facile."
+]
+},
+{
+"scelta": [
+{
+"e": "Rendete omaggio",
+"passi": [
+{
+"vai": 658
+}
+]
+},
+{
+"e": "Rifiutate",
+"passi": [
+{
+"vai": 647
+}
+]
+}
+]
+}
+],
+"654": [
+{
+"t": [
+"Il cavaliere è sorpreso di vedervi. «Credevo che aveste tradito l’Ordine!», dichiara. «Avreste dovuto portarci il Seme del Vuoto. Perché non lo avete fatto?»",
+"Aggrotta la fronte, sospettoso. «E va bene», decide. «Potrei fidarmi di nuovo di voi, ma solo se superate una prova.»"
+]
+},
+{
+"scelta": [
+{
+"e": "Affrontate la prova",
+"passi": [
+{
+"vai": 663
+}
+]
+},
+{
+"e": "Rifiutate",
+"passi": [
+{
+"foglio": 210
+}
+]
+}
+]
+}
+],
+"647": [
+{
+"t": [
+"«Sono sorpreso», dice il siniscalco. «Credevo che solo i fedeli potessero sentire il Canto. Temo che dovrete superare una prova, se volete essere degni della nostra fiducia!»"
+]
+},
+{
+"scelta": [
+{
+"e": "Affrontate la prova",
+"passi": [
+{
+"vai": 663
+}
+]
+},
+{
+"e": "Rifiutate",
+"passi": [
+{
+"foglio": 210
+}
+]
+}
+]
+}
+],
+"656": [
+{
+"t": [
+"Vi avvicinate allo Scudo della Luna fermo davanti alla porta della cripta. Vi osserva senza emozioni. «Per avere la mia fiducia dovete superare la prova», dice. È piuttosto irritante: che diritto ha di mettervi alla prova qui? E perché resta sempre vicino alla cripta, se gli hanno dato una stanza nel mastio?"
+]
+},
+{
+"scelta": [
+{
+"e": "Affrontate la prova",
+"passi": [
+{
+"vai": 663
+}
+]
+},
+{
+"e": "Chiedetegli perché sta sempre alla cripta",
+"passi": [
+{
+"tiro": {
+"att": [
+"CAR"
+],
+"diff": 9,
+"bonus": [
+{
+"q": 2,
+"chiavi": [
+"Clero"
+]
+},
+{
+"q": 1,
+"chiavi": [
+"Fascino",
+"Indagine"
+]
+}
+],
+"esiti": [
+{
+"min": 4,
+"passi": [
+{
+"vai": 682
+}
+]
+},
+{
+"min": 2,
+"passi": [
+{
+"eventi10": 1
+},
+{
+"vai": 682
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"eventi10": 1
+},
+{
+"foglio": 210
+}
+]
+}
+]
+}
+}
+]
+},
+{
+"e": "Andate via",
+"passi": [
+{
+"foglio": 210
+}
+]
+}
+]
+}
+],
+"663": [
+{
+"t": [
+"Il cavaliere tira fuori una piccola Scatola di Luce, piena di un biancore accecante. «Contiene la luce del Sole Spezzato», dichiara solenne. «Vi guadagnerete la nostra fiducia se avrete il coraggio di infilarvi la mano.»"
+]
+},
+{
+"scelta": [
+{
+"e": "Accettate e infilate la mano – Un Personaggio a scelta perde 1 PF e ottiene 1 Terrore.",
+"passi": [
+{
+"prova_luce10": 1
+},
+{
+"vai": 664
+}
+]
+},
+{
+"e": "Rifiutate",
+"passi": [
+{
+"foglio": 210
+}
+]
+}
+]
+}
+],
+"664": [
+{
+"t": [
+"Annuite e infilate la mano nella scatola. Il bruciore è orribile, ma nei vostri lunghi viaggi avete sopportato di peggio. Il cavaliere sembra colpito e vi fa cenno di toglierla. Ora è molto più bianca dell’altra, ma non vedete altri danni."
+]
+},
+{
+"segna": "L"
+},
+{
+"vai": 630
+}
+],
+"658": [
+{
+"t": [
+"Il rappresentante dell’Ordine recita la sua preghiera, e la finite insieme a lui. Si volta verso di voi con un timido sorriso. «Sono lieto di parlare con ferventi fedeli di Luada», dice. «Renderà senza dubbio la nostra collaborazione molto più facile.»"
+]
+},
+{
+"fiducia10": "scudi",
+"n": 1
+},
+{
+"segna": "L"
+},
+{
+"vai": 630
+}
+],
+"682": [
+{
+"t": [
+"Vi lasciate andare a una conversazione su Veilkeep. «Queste mura sono antiche e belle, ma non reggeranno un lungo assedio», dice. «Peccato che proteggano una cripta così preziosa. A proposito, volevo visitarla, ma l’archivista me lo ha proibito. Potreste scenderci voi e dirmi che cosa avete visto?»"
+]
+},
+{
+"metti10": [
+"missione",
+"Cripta"
+]
+},
+{
+"foglio": 210
+}
+],
+"619": [
+{
+"t": [
+"L’inviato degli Scudi della Luna sembra il ritratto della devozione e della disciplina, con la serietà di un saggio. Notate anche che preferisce non muoversi, per nascondere una zoppia. Più intellettuale che uomo d’azione, sembra trarre conclusioni da ogni vostro gesto. Il suo resoconto è breve e privo di emozioni.",
+"«Quelli delle Terre di Confine sono infidi per natura, e non ce ne fideremo. Né delle Terre di Mezzo, che sembrano avere un piano ma nessuna possibilità di attuarlo bene. Anche i custodi sono pericolosi: solo Luada sa che cosa nascondono nella cripta. Quanto alla Mente Sovrana, andrebbe sterminata. La luce funziona meglio, ma visto che qui è piuttosto buio, spero che basti il fuoco.»"
+]
+},
+{
+"scelta": [
+{
+"e": "Informatelo sulla situazione nel campo della Mente Sovrana",
+"passi": [
+{
+"vai": 627
+}
+],
+"rich": {
+"c10": [
+[
+"ha",
+"segnalino",
+"Campo della Mente"
+]
+],
+"perche": "non ci avete ancora messo mano"
+}
+},
+{
+"e": "Ditegli che siete stati nella cripta",
+"passi": [
+{
+"vai": 635
+}
+],
+"rich": {
+"senza_segno": [
+"7"
+]
+}
+},
+{
+"e": "Andate via",
+"passi": [
+{
+"vai": 630
+}
+]
+}
+]
+}
+],
+"627": [
+{
+"se_segno": [
+"6"
+],
+"passi": [
+{
+"t": [
+"Gliene avete già parlato."
+]
+},
+{
+"vai": 619
+}
+]
+},
+{
+"t": [
+"Il cavaliere vi ringrazia per le informazioni."
+]
+},
+{
+"marca_sol": "6"
+},
+{
+"fiducia10": "scudi",
+"n": 1
+},
+{
+"eventi10": 1
+},
+{
+"foglio": 210
+}
+],
+"635": [
+{
+"t": [
+"Il cavaliere vi ascolta con attenzione, ma è tutt’altro che entusiasta. Non avete ancora conquistato il suo favore."
+]
+},
+{
+"scelta": [
+{
+"e": "Parlate delle difese della cripta",
+"passi": [
+{
+"vai": 661
+}
+],
+"rich": {
+"c10": [
+[
+"ha",
+"effetto",
+"Cripta"
+]
+],
+"perche": "non le conoscete"
+}
+},
+{
+"e": "Mostrate l’oggetto come prova",
+"passi": [
+{
+"vai": 679
+}
+],
+"rich": {
+"oggetto": "Ceppi del Flusso Luminoso"
+}
+},
+{
+"e": "Mentite",
+"passi": [
+{
+"tiro": {
+"att": [
+"CAR"
+],
+"diff": 9,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Inganno",
+"Ingegneria"
+]
+}
+],
+"esiti": [
+{
+"min": 3,
+"passi": [
+{
+"vai": 687
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"fiducia10": "scudi",
+"n": -1
+},
+{
+"foglio": 210
+}
+]
+}
+]
+}
+}
+]
+},
+{
+"e": "Però non ci siamo stati davvero – Il siniscalco lo considera uno scherzo di cattivo gusto.",
+"passi": [
+{
+"fiducia10": "scudi",
+"n": -1
+},
+{
+"foglio": 210
+}
+]
+}
+]
+}
+],
+"596": [
+{
+"t": [
+"L’inviato dell’Ordine vi ringrazia con un breve cenno. «Lo apprezzo. Manderò subito i miei uomini a ritirarle.»"
+]
+},
+{
+"togli_segno": "V"
+},
+{
+"fiducia10": "scudi",
+"n": 1
+},
+{
+"eventi10": 1
+},
+{
+"foglio": 210
+}
+],
+"573": [
+{
+"t": [
+"«Sono lieto di saperlo», dice lo Scudo della Luna. «La Scheggia e tutto ciò che la riguarda sono della massima importanza.»"
+]
+},
+{
+"segna": "U"
+},
+{
+"fiducia10": "scudi",
+"n": 1
+},
+{
+"eventi10": 1
+},
+{
+"foglio": 210
+}
+],
+"691": [
+{
+"t": [
+"Il Guardiano della Cripta ha un grado rispettabile, appena sotto l’archivista. È un custode bolgrim dalla pelle violacea, che non vede l’ora di parlare. Presto passa ai vostri viaggi, e in particolare alle avventure nel Cuore di Evershade. «Vorreste forse offrire qualcosa alla cripta?», chiede."
+]
+},
+{
+"scelta": [
+{
+"e": "Donate una curiosità tipica del Cuore – Scartate il Nucleo di Lurelight.",
+"passi": [
+{
+"perdi_oggetto": "Nucleo di Lurelight"
+},
+{
+"segna": "X"
+},
+{
+"effetto": "esp",
+"q": 1
+},
+{
+"eventi10": 1
+},
+{
+"foglio": 210
+}
+],
+"rich": {
+"oggetto": "Nucleo di Lurelight"
+}
+},
+{
+"e": "Andate via",
+"passi": [
+{
+"vai": 660
+}
+]
+}
+]
+}
+],
+"671": [
+{
+"se_chiave": [
+"Fayling"
+],
+"passi": [
+{
+"vai": 674
+}
+]
+},
+{
+"t": [
+"Dopo un paio di passi sentite uno strano formicolio su tutta la pelle. Probabilmente siete entrati in un’aura magica. Ma perché ce n’è una qui?"
+]
+},
+{
+"tiro": {
+"att": [
+"INT"
+],
+"diff": 9,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Arcano",
+"Vigilanza"
+]
+}
+],
+"esiti": [
+{
+"min": 3,
+"passi": [
+{
+"vai": 688
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"vai": 693
+}
+]
+}
+]
+}
+}
+],
+"674": [
+{
+"t": [
+"Qui c’è senza dubbio un campo magico! La scoperta vi fa dimenticare tutto il resto, e nell’entusiasmo lasciate cadere uno dei vostri ninnoli."
+]
+},
+{
+"metti10": [
+"effetto",
+"Cripta"
+]
+},
+{
+"perde_ninnolo10": "fayling"
+},
+{
+"vai": 660
+}
+],
+"688": [
+{
+"t": [
+"Ora siete sicuri che sulla cripta ci sia un campo magico."
+]
+},
+{
+"metti10": [
+"effetto",
+"Cripta"
+]
+},
+{
+"vai": 660
+}
+],
+"693": [
+{
+"t": [
+"Siete così concentrati che inciampate e lasciate cadere uno dei vostri ninnoli."
+]
+},
+{
+"perde_ninnolo10": "tiratore"
+},
+{
+"vai": 660
+}
+],
+"680": [
+{
+"t": [
+"Le pianure intorno a Veilkeep sono occupate quasi per intero dagli eserciti di quattro nazioni ostili. L’aria è piena di grida e di fumo, e la tensione è palpabile. Dove volete andare?"
+]
+},
+{
+"scelta": [
+{
+"e": "Visitate il campo delle Terre di Mezzo",
+"passi": [
+{
+"vai": 672
+}
+]
+},
+{
+"e": "Visitate il campo delle Terre di Confine",
+"passi": [
+{
+"vai": 652
+}
+]
+},
+{
+"e": "Visitate il campo degli Scudi della Luna",
+"passi": [
+{
+"vai": 646
+}
+]
+},
+{
+"e": "Visitate il campo della Mente Sovrana",
+"passi": [
+{
+"vai": 641
+}
+]
+},
+{
+"e": "Andate via",
+"passi": [
+{
+"foglio": 210
+}
+]
+}
+]
+}
+],
+"672": [
+{
+"se_marciume10": 1,
+"non": 1,
+"passi": [
+{
+"vai": 678
+}
+]
+},
+{
+"t": [
+"Non c’è nulla che la gente delle Terre di Mezzo odi più del Marciume Fioco. Chi ne è contagiato fatica a entrare nel loro campo."
+]
+},
+{
+"scelta": [
+{
+"e": "Passate di nascosto",
+"passi": [
+{
+"tiro": {
+"att": [
+"AGI"
+],
+"diff": 11,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Piccolo",
+"Furtività"
+]
+}
+],
+"esiti": [
+{
+"min": 2,
+"passi": [
+{
+"vai": 678
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"fiducia10": "mezzo",
+"n": -1
+},
+{
+"a_evento10": 1
+}
+]
+}
+],
+"solo_marciume": 1
+}
+}
+]
+},
+{
+"e": "Nascondete i segni della malattia",
+"passi": [
+{
+"tiro": {
+"att": [
+"CAR"
+],
+"diff": 9,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Inganno",
+"Furtività"
+]
+}
+],
+"esiti": [
+{
+"min": 2,
+"passi": [
+{
+"vai": 678
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"fiducia10": "mezzo",
+"n": -1
+},
+{
+"a_evento10": 1
+}
+]
+}
+],
+"solo_marciume": 1
+}
+}
+]
+},
+{
+"e": "Andate via",
+"passi": [
+{
+"vai": 680
+}
+]
+}
+]
+}
+],
+"678": [
+{
+"t": [
+"Nel campo delle Terre di Mezzo vedete soprattutto fanteria pesante mercenaria. Ben equipaggiate, addestrate e disciplinate, truppe simili possono conquistare Veilkeep facilmente."
+]
+},
+{
+"scelta": [
+{
+"e": "Comprate un’arma o un’armatura – Un Oggetto a scelta per 4 brill.",
+"passi": [
+{
+"compra_sol": {
+"costo": 4,
+"una": 1,
+"da": [
+[
+"C",
+"Mano"
+],
+[
+"U",
+"Mano"
+],
+[
+"C",
+"Testa"
+],
+[
+"U",
+"Testa"
+],
+[
+"C",
+"Torso"
+],
+[
+"U",
+"Torso"
+]
+]
+}
+},
+{
+"eventi10": 1
+},
+{
+"foglio": 210
+}
+],
+"rich": {
+"segno": "K"
+}
+},
+{
+"e": "Avvelenate le loro provviste",
+"passi": [
+{
+"tiro": {
+"att": [
+"INT"
+],
+"diff": 11,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Arte",
+"Medicina",
+"Furtività"
+]
+},
+{
+"q": -1,
+"c10": [
+[
+"terrori_min",
+1
+]
+],
+"nome": "un campo già avvelenato"
+}
+],
+"esiti": [
+{
+"min": "C",
+"passi": [
+{
+"segna": "N"
+},
+{
+"metti10": [
+"terrore",
+"Campo di Mezzo"
+]
+},
+{
+"eventi10": 1
+},
+{
+"foglio": 210
+}
+]
+},
+{
+"min": "M",
+"passi": [
+{
+"metti10": [
+"terrore",
+"Campo di Mezzo"
+]
+},
+{
+"eventi10": 1
+},
+{
+"foglio": 210
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"fiducia10": "mezzo",
+"n": -1
+},
+{
+"a_evento10": 1
+}
+]
+}
+]
+}
+}
+]
+},
+{
+"e": "Andate via",
+"passi": [
+{
+"foglio": 210
+}
+]
+}
+]
+}
+],
+"652": [
+{
+"se_c10": [
+[
+"ha",
+"segnalino",
+"Campo di Confine"
+]
+],
+"passi": [
+{
+"vai": 659
+}
+]
+},
+{
+"t": [
+"I guerrieri delle Terre di Confine hanno esperienze diverse, e alcuni impugnano armi vecchie e arrugginite, ma il morale è alto e il loro esercito è il più numeroso. Se si rivolgono contro la fortezza saranno avversari pericolosi."
+]
+},
+{
+"scelta": [
+{
+"e": "Avvelenate il cibo",
+"passi": [
+{
+"tiro": {
+"att": [
+"INT"
+],
+"diff": 11,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Arte",
+"Medicina",
+"Furtività"
+]
+},
+{
+"q": -1,
+"c10": [
+[
+"terrori_min",
+1
+]
+],
+"nome": "un campo già avvelenato"
+}
+],
+"esiti": [
+{
+"min": "C",
+"passi": [
+{
+"segna": "M"
+},
+{
+"metti10": [
+"terrore",
+"Campo di Confine"
+]
+},
+{
+"eventi10": 1
+},
+{
+"foglio": 210
+}
+]
+},
+{
+"min": "M",
+"passi": [
+{
+"metti10": [
+"terrore",
+"Campo di Confine"
+]
+},
+{
+"eventi10": 1
+},
+{
+"foglio": 210
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"fiducia10": "confine",
+"n": -1
+},
+{
+"a_evento10": 1
+}
+]
+}
+]
+}
+}
+]
+},
+{
+"e": "Andate via",
+"passi": [
+{
+"foglio": 210
+}
+]
+}
+]
+}
+],
+"659": [
+{
+"t": [
+"Questa non ve l’aspettavate! Mentre andate verso il campo delle Terre di Confine una banda di predoni vi assale e vi malmena. «Il nostro capo vi manda i suoi saluti», dice uno di loro prima di andarsene."
+]
+},
+{
+"perdi_pf_att": 7,
+"meno": [
+"FOR"
+]
+},
+{
+"t": [
+"Arriva un giovane messaggero. «Quella dei saluti non era una battuta», spiega. «Il capo voleva solo sapere di che pasta siete fatti. Vi aspetta di nuovo a Veilkeep.»"
+]
+},
+{
+"se_segno": [
+"I"
+],
+"passi": [
+{
+"fiducia10": "confine",
+"n": 1
+}
+]
+},
+{
+"segna": "I"
+},
+{
+"togli10": [
+"segnalino",
+"Campo di Confine"
+]
+},
+{
+"vai": 652
+}
+],
+"646": [
+{
+"t": [
+"Il campo degli Scudi della Luna è uno spettacolo da ammirare, per l’incredibile disciplina di cavalieri e soldati. Sono i meno numerosi dei quattro eserciti, ma vi sembrano i meglio addestrati ed equipaggiati."
+]
+},
+{
+"scelta": [
+{
+"e": "Chiedete cure – Pagate 3 brill: un Personaggio scarta una Condizione a scelta.",
+"passi": [
+{
+"cura_cond10": 1
+},
+{
+"ancora": "scelta"
+}
+],
+"rich": {
+"paga": 3
+}
+},
+{
+"e": "Approfittate delle opportunità del campo – Discutete i piani dell’Ordine e usate le loro provviste: potete Riposare di nuovo.",
+"passi": [
+{
+"riposo_libero": 1
+},
+{
+"metti10": [
+"segnalino",
+"Campo degli Scudi"
+]
+},
+{
+"ancora": "scelta"
+}
+],
+"rich": {
+"chiavi": [
+"Scudo di Luna"
+]
+}
+},
+{
+"e": "Scoprite i piani degli Scudi della Luna",
+"passi": [
+{
+"vai": 653
+}
+],
+"rich": {
+"c10": [
+[
+"ha",
+"missione",
+"Mastio"
+]
+],
+"perche": "nessuno ve lo ha ancora chiesto"
+}
+},
+{
+"e": "Avvelenate il cibo",
+"passi": [
+{
+"tiro": {
+"att": [
+"INT"
+],
+"diff": 11,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Arte",
+"Medicina",
+"Furtività"
+]
+},
+{
+"q": -1,
+"c10": [
+[
+"terrori_min",
+1
+]
+],
+"nome": "un campo già avvelenato"
+}
+],
+"esiti": [
+{
+"min": "C",
+"passi": [
+{
+"segna": "P"
+},
+{
+"metti10": [
+"terrore",
+"Campo degli Scudi"
+]
+},
+{
+"eventi10": 1
+},
+{
+"foglio": 210
+}
+]
+},
+{
+"min": "M",
+"passi": [
+{
+"metti10": [
+"terrore",
+"Campo degli Scudi"
+]
+},
+{
+"eventi10": 1
+},
+{
+"foglio": 210
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"fiducia10": "scudi",
+"n": -1
+},
+{
+"a_evento10": 1
+}
+]
+}
+]
+}
+}
+]
+},
+{
+"e": "Andate via",
+"passi": [
+{
+"foglio": 210
+}
+]
+}
+]
+}
+],
+"653": [
+{
+"se_c10": [
+[
+"ha",
+"segnalino",
+"Campo degli Scudi"
+]
+],
+"passi": [
+{
+"t": [
+"Conoscete già i piani degli Scudi della Luna: ve li hanno rivelati loro."
+]
+},
+{
+"foglio": 210
+}
+]
+},
+{
+"t": [
+"È il momento giusto per scoprire che cosa hanno in mente gli Scudi della Luna."
+]
+},
+{
+"tiro": {
+"att": [
+"CAR"
+],
+"diff": 9,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Fascino",
+"Comando"
+]
+}
+],
+"esiti": [
+{
+"min": 2,
+"passi": [
+{
+"metti10": [
+"segnalino",
+"Campo degli Scudi"
+]
+},
+{
+"eventi10": 1
+},
+{
+"foglio": 210
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"fiducia10": "scudi",
+"n": -1
+},
+{
+"a_evento10": 1
+}
+]
+}
+]
+}
+}
+],
+"641": [
+{
+"t": [
+"Il campo dei seguaci della Mente Sovrana sembra a prima vista disordinato e caotico, ma emana grande forza e resistenza. Sarebbe sciocco sottovalutarlo, soprattutto perché ci vedete un gruppo di rotgiant."
+]
+},
+{
+"scelta": [
+{
+"e": "Raccogliete le spore di un rotgiant – Senza Tempra un Personaggio a scelta prende il Marciume Fioco.",
+"passi": [
+{
+"oggetto_unico": "Polvere di Fungo"
+},
+{
+"senza_chiavi_sol": [
+"Tempra"
+],
+"passi": [
+{
+"infetta10": 1,
+"uno": 1
+}
+]
+},
+{
+"ancora": "scelta"
+}
+],
+"rich": {
+"c10": [
+[
+"ha",
+"missione",
+"Dintorni"
+]
+],
+"perche": "nessuno ve lo ha ancora chiesto"
+}
+},
+{
+"e": "Ascoltate il ritmo della Mente Sovrana – Chi ha il Marciume Fioco scarta tutto il Terrore e i Traumi; gli altri 1 Terrore.",
+"passi": [
+{
+"ritmo10": 1
+},
+{
+"eventi10": 1
+},
+{
+"foglio": 210
+}
+]
+},
+{
+"e": "Date fuoco al campo",
+"passi": [
+{
+"tiro": {
+"att": [
+"AGI"
+],
+"diff": 11,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Destrezza di Mano",
+"Furtività",
+"Sopravvivenza"
+]
+}
+],
+"esiti": [
+{
+"min": 4,
+"passi": [
+{
+"segna": "O"
+},
+{
+"metti10": [
+"segnalino",
+"Campo della Mente"
+]
+},
+{
+"eventi10": 1
+},
+{
+"foglio": 210
+}
+]
+},
+{
+"min": 2,
+"passi": [
+{
+"metti10": [
+"segnalino",
+"Campo della Mente"
+]
+},
+{
+"eventi10": 1
+},
+{
+"foglio": 210
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"fiducia10": "mente",
+"n": -1
+},
+{
+"a_evento10": 1
+}
+]
+}
+],
+"diff_se_chiave": [
+"Fuoco",
+7
+]
+}
+}
+]
+},
+{
+"e": "Andate via",
+"passi": [
+{
+"foglio": 210
+}
+]
+}
+]
+}
+],
+"665": [
+{
+"t": [
+"L’inviato degli Scudi della Luna vi convoca con urgenza. «Grazie ai vostri sforzi l’Ordine ha deciso di sostenere i custodi nella difesa del Seme del Vuoto», dichiara solenne. «L’avidità delle altre fazioni mostra quanto sarebbe pericoloso affidarlo a semplici mortali. Vogliamo che resti a Veilkeep, dove nessuno lo userà.»",
+"Nelle ore seguenti definiscono i dettagli, e l’archivista apre le porte ai cavalieri.",
+"Le altre fazioni assistono incredule e mandano subito i loro inviati dai custodi. Il colloquio degenera in una lite furibonda: si sentono tradite, e sono sicure che il nuovo alleato cercherà di rubare il Seme. I custodi non cedono, e gli inviati lasciano la fortezza promettendo di tornare e di prendersi il Seme con la forza."
+]
+},
+{
+"togli_segni": [
+"A",
+"B",
+"C",
+"D",
+"E"
+]
+},
+{
+"segna": "A"
+},
+{
+"vai": 666
+}
+],
+"675": [
+{
+"t": [
+"L’Araldo della Mente Sovrana vi convoca con urgenza. Inclina la testa per ascoltare il messaggio del suo sovrano e dice: «Grazie ai vostri sforzi abbiamo deciso di unire le forze con i custodi. Le altre fazioni mostrano un’avidità incomprensibile, perciò desideriamo che il Seme del Vuoto resti al sicuro a Veilkeep.»",
+"Nasce così un’alleanza improbabile, e una folla di seguaci della Mente Sovrana entra nella fortezza.",
+"Le altre fazioni assistono incredule e mandano subito i loro inviati dai custodi. Il colloquio degenera in una lite furibonda: si sentono tradite, e sono sicure che il nuovo alleato cercherà di rubare il Seme. I custodi non cedono, e gli inviati lasciano la fortezza promettendo di tornare e di prendersi il Seme con la forza."
+]
+},
+{
+"togli_segni": [
+"A",
+"B",
+"C",
+"D",
+"E"
+]
+},
+{
+"segna": "B"
+},
+{
+"vai": 676
+}
+],
+"685": [
+{
+"t": [
+"Il generale delle Terre di Mezzo desidera parlarvi. «Grazie alle vostre azioni ho deciso di difendere la strategia dei custodi», dice. «Le altre parti non meritano il privilegio di occuparsi del Seme del Vuoto. È meglio che resti al sicuro a Veilkeep.»",
+"Il generale discute in fretta i dettagli dell’accordo, e le sue truppe entrano nella fortezza.",
+"Le altre fazioni assistono incredule e mandano subito i loro inviati dai custodi. Il colloquio degenera in una lite furibonda: si sentono tradite, e sono sicure che il nuovo alleato cercherà di rubare il Seme. I custodi non cedono, e gli inviati lasciano la fortezza promettendo di tornare e di prendersi il Seme con la forza."
+]
+},
+{
+"togli_segni": [
+"A",
+"B",
+"C",
+"D",
+"E"
+]
+},
+{
+"segna": "C"
+},
+{
+"vai": 686
+}
+],
+"694": [
+{
+"t": [
+"Il signore della guerra delle Terre di Confine desidera parlarvi. «Ci avete aiutati a decidere», annuncia. «Le città del Bordo di Evershade sosterranno i custodi e difenderanno con loro il Seme del Vuoto. Le altre fazioni hanno mostrato solo avidità e irresponsabilità.»",
+"Discussi i dettagli, i custodi aprono le porte al suo esercito.",
+"Le altre fazioni assistono incredule e mandano subito i loro inviati dai custodi. Il colloquio degenera in una lite furibonda: si sentono tradite, e sono sicure che il nuovo alleato cercherà di rubare il Seme. I custodi non cedono, e gli inviati lasciano la fortezza promettendo di tornare e di prendersi il Seme con la forza."
+]
+},
+{
+"togli_segni": [
+"A",
+"B",
+"C",
+"D",
+"E"
+]
+},
+{
+"segna": "D"
+},
+{
+"vai": 695
+}
+],
+"666": [
+{
+"t": [
+"Siete sulle mura di Veilkeep con il siniscalco degli Scudi della Luna e l’archivista, e guardate gli altri eserciti unirsi in un’alleanza improbabile e prepararsi all’assalto. «Mancano poche ore all’attacco», dice il cavaliere.",
+"«Veilkeep non è pronta a respingere un simile attacco», ammette l’archivista, turbato. «Anche con il vostro aiuto sarà una sfida tremenda. Nelle prossime ore apprezzerò ogni consiglio.»"
+]
+},
+{
+"vai": 698
+}
+],
+"676": [
+{
+"t": [
+"Siete sulle mura di Veilkeep con l’Araldo della Mente Sovrana e l’archivista, e guardate gli altri eserciti allearsi e prepararsi all’assalto. La donna inclina di nuovo la testa e ascolta un messaggio. «Il micelio di alcune nostre spie arriva in profondità nel terreno», dice infine. «Secondo loro l’attacco comincerà fra quattro ore, forse cinque.»",
+"«Veilkeep non è pronta a respingere un simile attacco», ammette l’archivista, turbato. «Anche con il vostro aiuto sarà una sfida tremenda. Nelle prossime ore apprezzerò ogni consiglio.»",
+"Per di più i custodi si rifiutano di combattere al fianco degli infetti."
+]
+},
+{
+"vai": 698
+}
+],
+"686": [
+{
+"t": [
+"Siete sulle mura di Veilkeep con il generale delle Terre di Mezzo e l’archivista, e guardate gli altri eserciti unirsi in un’alleanza improbabile e prepararsi all’assalto. Il generale studia le posizioni nemiche con il cannocchiale. «Abbiamo solo poche ore», dichiara richiudendolo.",
+"«Veilkeep non è pronta a respingere un simile attacco», ammette l’archivista, turbato. «Anche con il vostro aiuto sarà una sfida tremenda. Nelle prossime ore apprezzerò ogni consiglio.»"
+]
+},
+{
+"vai": 698
+}
+],
+"695": [
+{
+"t": [
+"Siete sulle mura di Veilkeep con il signore della guerra delle Terre di Confine e l’archivista, e guardate gli altri eserciti unirsi in un’alleanza improbabile e prepararsi all’assalto. Il signore della guerra studia il nemico, riparandosi gli occhi con la mano. «Abbiamo solo poche ore», dichiara infine.",
+"«Veilkeep non è pronta a respingere un simile attacco», ammette l’archivista, turbato. «Anche con il vostro aiuto sarà una sfida tremenda. Nelle prossime ore apprezzerò ogni consiglio.»"
+]
+},
+{
+"vai": 698
+}
+],
+"698": [
+{
+"t": [
+"È il momento di decidere la prossima mossa. Guardando gli eserciti che si preparano ad abbattersi sulle mura sentite un gelo allo stomaco. Non avete mai preso parte a una battaglia così grande, ma a quanto pare non avete scelta."
+]
+},
+{
+"se_segno": [
+"F"
+],
+"passi": [
+{
+"t": [
+"Dovete aiutare a difendere il Seme del Vuoto."
+]
+}
+]
+},
+{
+"se_segno": [
+"G"
+],
+"passi": [
+{
+"t": [
+"Dovete aiutare a difendere il Seme del Vuoto e, quando scoppierà il caos, afferrarlo e fuggire."
+]
+}
+]
+},
+{
+"se_segno": [
+"H"
+],
+"passi": [
+{
+"t": [
+"Meglio dimenticare il Seme del Vuoto, almeno per un momento. La vostra incolumità è molto più importante."
+]
+}
+]
+},
+{
+"vai": 699
+}
+],
+"699": [
+{
+"t": [
+"Ispezionate le mura con l’archivista, che si fida della vostra esperienza. Il punto più vulnerabile è il giardino, che lui non intende nemmeno difendere: vuole che tutti si concentrino sull’ingresso della cripta, di gran lunga la parte più importante.",
+"Non sarà facile. Le mura non sono alte e sono malridotte. Le rune incise creano un campo di forza, ma serve a impedire alle cose di uscire, non di entrare. E i difensori sono pochi. Dovete decidere come usare il tempo che resta."
+]
+},
+{
+"preparativi10": 1
+},
+{
+"vai": 696
+}
+],
+"696": [
+{
+"se_pronti_zero10": 1,
+"passi": [
+{
+"vai": 697
+}
+]
+},
+{
+"pronti10": 0
+},
+{
+"scelta": [
+{
+"e": "Costruite barricate – Bloccare alcune parti del campo di battaglia incanalerà i nemici.",
+"passi": [
+{
+"sacca10": "barricate"
+},
+{
+"pronti10": -1
+},
+{
+"marca_sol": "1"
+}
+],
+"rich": {
+"senza_segno": [
+"1"
+]
+}
+},
+{
+"e": "Sgombrate le macerie – Con le scale delle mura libere, chi combatte a distanza sarà più al sicuro.",
+"passi": [
+{
+"sacca10": "scale"
+},
+{
+"pronti10": -1
+},
+{
+"marca_sol": "2"
+}
+],
+"rich": {
+"senza_segno": [
+"2"
+]
+}
+},
+{
+"e": "Cercate nella cripta equipaggiamento utile – Un Oggetto a caso e i Ceppi del Flusso Luminoso.",
+"passi": [
+{
+"equip10": 1
+},
+{
+"oggetto_unico": "Ceppi del Flusso Luminoso"
+},
+{
+"pronti10": -1
+}
+],
+"rich": {
+"segno": "X"
+}
+},
+{
+"e": "Preparate imboscate sulle strade verso il mastio – Meno nemici raggiungeranno le mura.",
+"passi": [
+{
+"sacca10": "imboscate"
+},
+{
+"pronti10": -1
+},
+{
+"togli10": [
+"effetto",
+"Dintorni"
+]
+}
+],
+"rich": {
+"c10": [
+[
+"ha",
+"effetto",
+"Dintorni"
+]
+],
+"perche": "prima bisogna osservare il canyon dalla torre"
+}
+},
+{
+"e": "Radunate i difensori – Più gente sulle mura può fare la differenza.",
+"passi": [
+{
+"pronti10": -1
+},
+{
+"marca_sol": "3"
+},
+{
+"tiro": {
+"att": [
+"CAR"
+],
+"diff": 10,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Fascino",
+"Diplomazia",
+"Comando"
+]
+}
+],
+"esiti": [
+{
+"min": "C+2",
+"passi": [
+{
+"sacca10": "difensori"
+}
+]
+},
+{
+"min": "C",
+"passi": [
+{
+"sacca10": "difensori"
+},
+{
+"pronti10": -1
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"t": [
+"Il lavoro richiede tempo, ma non dà frutti."
+]
+},
+{
+"pronti10": -1
+}
+]
+}
+]
+}
+}
+],
+"rich": {
+"c10": [
+[
+"non",
+"effetto",
+"Giardino"
+],
+[
+"nosegno",
+"3"
+]
+],
+"perche": "i profughi se ne sono andati, o lo avete già fatto"
+}
+},
+{
+"e": "Invertite la polarità dello scudo magico – Con la giusta armonizzazione renderà più difficile entrare.",
+"passi": [
+{
+"togli10": [
+"effetto",
+"Cripta"
+]
+},
+{
+"tiro": {
+"att": [
+"INT"
+],
+"diff": 10,
+"bonus": [
+{
+"q": 2,
+"c10": [
+[
+"noto2"
+]
+],
+"nome": "ciò che sapete delle fortificazioni"
+},
+{
+"q": 1,
+"chiavi": [
+"Arcano",
+"Arte",
+"Sapere"
+]
+}
+],
+"esiti": [
+{
+"min": "C+2",
+"passi": [
+{
+"sacca10": "scudo"
+}
+]
+},
+{
+"min": "C",
+"passi": [
+{
+"sacca10": "scudo"
+},
+{
+"pronti10": -1
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"t": [
+"Il lavoro richiede tempo, ma non dà frutti."
+]
+},
+{
+"pronti10": -1
+}
+]
+}
+]
+}
+}
+],
+"rich": {
+"c10": [
+[
+"ha",
+"effetto",
+"Cripta"
+]
+],
+"perche": "prima bisogna studiare le difese della cripta"
+}
+},
+{
+"e": "Liberate il passaggio sotto la corte – Permetteva rapide sortite, ma è in totale abbandono.",
+"passi": [
+{
+"togli10": [
+"effetto",
+"Corte"
+]
+},
+{
+"tiro": {
+"att": [
+"FOR"
+],
+"diff": 10,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Addestrare Animali",
+"Atletica",
+"Tempra"
+]
+}
+],
+"esiti": [
+{
+"min": "C+2",
+"passi": [
+{
+"sacca10": "passaggio"
+}
+]
+},
+{
+"min": "C",
+"passi": [
+{
+"sacca10": "passaggio"
+},
+{
+"pronti10": -1
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"t": [
+"Il lavoro richiede tempo, ma non dà frutti."
+]
+},
+{
+"pronti10": -1
+}
+]
+}
+]
+}
+}
+],
+"rich": {
+"c10": [
+[
+"ha",
+"effetto",
+"Corte"
+]
+],
+"perche": "prima bisogna osservare la corte dalle mura"
+}
+},
+{
+"e": "Ripristinate le trappole nel cortile – Un tempo fermavano chi usciva dalla cripta; ora fermeranno chi si avvicina.",
+"passi": [
+{
+"marca_sol": "4"
+},
+{
+"tiro": {
+"att": [
+"AGI"
+],
+"diff": 10,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Alchimia",
+"Ingegneria",
+"Destrezza di Mano"
+]
+}
+],
+"esiti": [
+{
+"min": "C+2",
+"passi": [
+{
+"sacca10": "trappole"
+}
+]
+},
+{
+"min": "C",
+"passi": [
+{
+"sacca10": "trappole"
+},
+{
+"pronti10": -1
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"t": [
+"Il lavoro richiede tempo, ma non dà frutti."
+]
+},
+{
+"pronti10": -1
+}
+]
+}
+]
+}
+}
+],
+"rich": {
+"c10": [
+[
+"ha",
+"effetto",
+"Giardino"
+],
+[
+"nosegno",
+"4"
+]
+],
+"perche": "richiede che la corte sia stata sgomberata dai profughi, una volta sola"
+}
+},
+{
+"e": "Cominciate la battaglia – Ogni Personaggio ottiene 1 Favore per ogni segnalino rimasto.",
+"passi": [
+{
+"fine_prep10": 1
+},
+{
+"vai": 697
+}
+]
+}
+]
+},
+{
+"vai": 696
+}
+],
+"697": [
+{
+"t": [
+"I preparativi sono finiti. Banchi di nebbia strisciano lungo i pendii e coprono il fondo della valle, ma vedete lo stesso i tre eserciti che marciano all’attacco. Avete fatto tutto il possibile. Ora è tempo che la battaglia cominci."
+]
+},
+{
+"fine_foglio_sol": 1
+},
+{
+"effetto": "esp",
+"q": 2
+},
+{
+"t": [
+"COMPLIMENTI! Avete completato l’Atto 5 del Capitolo III di Song of Luada.",
+"L’Atto 6 non è ancora disponibile in questa versione."
+]
+},
+{
+"fine": 1
 }
 ]
 }
