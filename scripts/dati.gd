@@ -52,6 +52,36 @@ func esagono(da: String, dir: int) -> String:
 func esagoni_vicini(da: String) -> Array:
 	return range(6).map(func(d): return esagono(da, d)).filter(func(x): return x != "")
 
+## SoL Fogli 5 e 4 affiancati, «Antico Dungeon» (scheda 205). Icona del fulmine = la voce si legge appena entrati.
+## Le linee sottili sono confini normali, quelle dorate sono muri: si attraversano solo dove una voce apre un passaggio (s["varchi"]).
+const LUOGHI205 := {
+	"200": {"p": Vector2(0.9180, 0.2890), "v": 200, "fulmine": false, "s": ""},
+	"205": {"p": Vector2(0.4138, 0.8984), "v": 205, "fulmine": true, "s": ""},
+	"210": {"p": Vector2(0.4080, 0.5187), "v": 210, "fulmine": true, "s": ""},
+	"220": {"p": Vector2(0.8320, 0.1856), "v": 220, "fulmine": true, "s": ""},
+	"225": {"p": Vector2(0.2481, 0.8357), "v": 225, "fulmine": false, "s": ""},
+	"230": {"p": Vector2(0.5933, 0.6579), "v": 230, "fulmine": true, "s": ""},
+	"240": {"p": Vector2(0.8695, 0.4291), "v": 240, "fulmine": false, "s": ""},
+	"245": {"p": Vector2(0.2818, 0.6847), "v": 245, "fulmine": true, "s": ""},
+	"250": {"p": Vector2(0.3088, 0.1906), "v": 250, "fulmine": false, "s": ""},
+	"255": {"p": Vector2(0.2887, 0.4670), "v": 255, "fulmine": false, "s": ""},
+	"260": {"p": Vector2(0.7079, 0.1320), "v": 260, "fulmine": false, "s": ""},
+	"265": {"p": Vector2(0.1931, 0.7115), "v": 265, "fulmine": false, "s": ""},
+	"270": {"p": Vector2(0.1725, 0.1688), "v": 270, "fulmine": false, "s": ""},
+	"280": {"p": Vector2(0.5685, 0.1637), "v": 280, "fulmine": false, "s": ""},
+	"290": {"p": Vector2(0.0775, 0.3974), "v": 290, "fulmine": false, "s": ""},
+	"300": {"p": Vector2(0.6466, 0.2671), "v": 300, "fulmine": false, "s": ""},
+	"306": {"p": Vector2(0.0891, 0.6628), "v": 306, "fulmine": true, "s": ""},
+	"310": {"p": Vector2(0.6508, 0.4182), "v": 310, "fulmine": false, "s": ""},
+	"315": {"p": Vector2(0.7638, 0.6499), "v": 315, "fulmine": false, "s": ""},
+	"320": {"p": Vector2(0.4144, 0.2642), "v": 320, "fulmine": false, "s": ""},
+	"330": {"p": Vector2(0.6751, 0.8766), "v": 330, "fulmine": true, "s": ""},
+	"340": {"p": Vector2(0.5458, 0.8685), "v": 340, "fulmine": false, "s": ""},
+	"345": {"p": Vector2(0.8563, 0.5544), "v": 345, "fulmine": false, "s": ""},
+}
+const NOMI205 := {"200": "Ingresso", "205": "Grotta degli appunti", "210": "Scala, in alto", "220": "Passaggio delle trappole", "225": "Officina", "230": "Scala, al centro", "240": "Scala crollata", "245": "Campo di trappole", "250": "Salotto privato", "255": "Grotta nord", "260": "Vestibolo", "265": "Gabbie", "270": "Labirinto", "280": "Affreschi", "290": "Cunicoli", "300": "Cappella", "306": "Sala sigillata", "310": "Archivio", "315": "Laboratorio", "320": "Sala da pranzo", "330": "Fondo della scala", "340": "Biblioteca", "345": "Stanza delle leve"}
+const ADIACENZE205 := [["200", "220"], ["200", "240"], ["220", "240"], ["220", "260"], ["220", "300"], ["260", "280"], ["260", "300"], ["280", "300"], ["280", "320"], ["300", "320"], ["320", "210"], ["210", "230"], ["230", "330"], ["340", "205"], ["205", "225"], ["205", "245"], ["245", "225"], ["245", "265"], ["265", "306"], ["250", "270"], ["270", "290"]]
+
 var LUOGHI201 := {}
 var ADIACENZE201 := []
 var copione_sol := {}
@@ -307,6 +337,8 @@ const GRIGLIE := {
 	105: {"x0": 0.1501, "x1": 0.9746, "y0": 0.1281, "y1": 0.7736, "nx": 9, "ny": 7},
 	116: {"x0": 0.08353, "x1": 0.89927, "y0": 0.1281, "y1": 0.7736, "nx": 16, "ny": 7},
 	202: {"x0": 0.152, "x1": 0.797, "y0": 0.0573, "y1": 0.695, "nx": 7, "ny": 7},
+	206: {"x0": 0.2029, "x1": 0.852, "y0": 0.073, "y1": 0.7112, "nx": 7, "ny": 7},
+	207: {"x0": 0.146, "x1": 0.7914, "y0": 0.0756, "y1": 0.7138, "nx": 7, "ny": 7},
 	103: {"x0": 0.1527, "x1": 0.8877, "y0": 0.0915, "y1": 0.8258, "nx": 8, "ny": 8},
 }
 ## AoH Foglio 3, «Scontro nella Caverna» (colonna, riga). Triangoli 1-6 = tane dei Piccoli Scavatori; cerchi puntati = fonti di rumore
@@ -360,6 +392,29 @@ const FOGLIO202 := {
 	"triangoli": [Vector2i(0, 5), Vector2i(1, 5), Vector2i(0, 6), Vector2i(1, 6), Vector2i(2, 6)],
 	"rosse": [Vector2i(5, 0), Vector2i(0, 2), Vector2i(5, 5)],
 	"bordi": [[Vector2i(0, 4), Vector2i(0, 5)], [Vector2i(2, 6), Vector2i(3, 6)]],
+}
+## SoL Foglio 6, «Sala di Manutenzione» (colonna, riga). Altari negli angoli e quattro pilastri sono chiusi; l'anello intorno al centro
+## (cerchi e rombi, in senso orario) porta i segnalini della Statica Arcana; esagoni 1-4 = grate roventi (3 danni), 5 = Macchinatore, 6 = partenza.
+const FOGLIO206 := {
+	"altari": {Vector2i(0, 0): 355, Vector2i(6, 6): 361, Vector2i(6, 0): 357, Vector2i(0, 6): 352},
+	"pilastri": [Vector2i(3, 1), Vector2i(1, 3), Vector2i(5, 3), Vector2i(3, 5)],
+	"grate": [Vector2i(1, 1), Vector2i(5, 1), Vector2i(1, 5), Vector2i(5, 5)],
+	"anello": [Vector2i(3, 2), Vector2i(4, 2), Vector2i(4, 3), Vector2i(4, 4), Vector2i(3, 4), Vector2i(2, 4), Vector2i(2, 3), Vector2i(2, 2)],
+	"triangoli": [Vector2i(2, 0), Vector2i(4, 6), Vector2i(6, 2), Vector2i(0, 4), Vector2i(2, 6), Vector2i(4, 0), Vector2i(6, 4), Vector2i(0, 2)],
+	"centro": Vector2i(3, 3),
+	"partenza": Vector2i(3, 6),
+	"resti": Vector2i(4, 3),
+}
+## SoL Foglio 7, «Dio Corrotto». Esagoni 1-3 = macchine (dove riappare il Demone), cerchi 1-6 = Vestigiali, triangoli = Gruppo,
+## chiodi = trappole, V = fulmine con la voce 319, caselle rosse = 2 danni, rombo al centro = Seme del Vuoto.
+const FOGLIO207 := {
+	"macchine": [Vector2i(0, 0), Vector2i(0, 6), Vector2i(6, 6)],
+	"cerchi": [Vector2i(2, 0), Vector2i(4, 3), Vector2i(3, 6), Vector2i(0, 2), Vector2i(6, 4), Vector2i(1, 4)],
+	"triangoli": [Vector2i(4, 0), Vector2i(5, 0), Vector2i(6, 0), Vector2i(5, 1), Vector2i(6, 1), Vector2i(6, 2)],
+	"chiodi": [Vector2i(1, 0), Vector2i(3, 0), Vector2i(3, 1), Vector2i(0, 3), Vector2i(1, 3), Vector2i(5, 3), Vector2i(6, 3), Vector2i(3, 5), Vector2i(3, 6), Vector2i(6, 5)],
+	"trappole": [Vector2i(1, 0), Vector2i(6, 5)],
+	"rosse": [Vector2i(2, 1), Vector2i(5, 4)],
+	"seme": Vector2i(3, 3),
 }
 const FOGLIO103 := {
 	"chiuse": [Vector2i(7, 5), Vector2i(0, 7), Vector2i(1, 7), Vector2i(3, 7), Vector2i(5, 7), Vector2i(6, 7), Vector2i(7, 7)],
@@ -437,6 +492,14 @@ const NEMICI := {
 	"radici": {"nome": "Radici", "carta": "SoL_E01", "pf_c": 0, "arm": 0, "diff": 7},
 	"lure": {"nome": "Lurelight", "carta": "SoL_E02", "pf_c": 5, "pf_extra": 50, "arm": 5, "diff": 10, "elite": true},
 	"morsa": {"nome": "Morsa della Natura", "carta": "SoL_E03", "ambiente": true},
+	"servo6": {"nome": "Servitori", "carta": "SoL_E04", "pf_c": 0, "arm": 5, "diff": 9},
+	"forgia": {"nome": "Macchinatore della Forgia", "carta": "SoL_E05", "pf_c": 14, "arm": 0, "diff": 10, "elite": true},
+	"statica": {"nome": "Statica Arcana", "carta": "SoL_E06", "ambiente": true},
+	"vestig": {"nome": "Vestigiali Terrificanti", "carta": "SoL_E07", "pf_c": 0, "arm": 0, "diff": 8},
+	"vestig2": {"nome": "Vestigiali Carichi", "carta": "SoL_E08", "pf_c": 0, "arm": 0, "diff": 8},
+	"demone": {"nome": "Demone del Divinum", "carta": "SoL_E09", "pf_c": 15, "arm": 0, "diff": 12, "elite": true},
+	"demone2": {"nome": "Demone Risorto", "carta": "SoL_E10", "pf_c": 5, "pf_extra": 10, "arm": 0, "diff": 10, "elite": true},
+	"seme": {"nome": "Seme del Vuoto", "carta": "SoL_E11", "pf_c": 0, "pf_extra": 99, "arm": 0, "diff": 12, "elite": true},
 	"tremblor": {"nome": "Scossa", "carta": "AoH_E09", "ambiente": true},
 	"minatori": {"nome": "Minatori", "carta": "AoH_E05", "ambiente": true},
 	"dive": {"nome": "Tuffo Rapido", "carta": "AoH_E04", "ambiente": true},
@@ -656,6 +719,8 @@ func luoghi(scheda: int) -> Dictionary:
 		return LUOGHI201
 	if scheda == 203:
 		return LUOGHI203
+	if scheda == 205:
+		return LUOGHI205
 	if scheda == 101:
 		return LUOGHI101
 	if scheda == 102:
@@ -689,7 +754,7 @@ func vicini(luogo: String, scheda := 1) -> Array:
 	if scheda == 203:
 		return esagoni_vicini(luogo)
 	var out := []
-	for a in (ADIACENZE201 if scheda == 201 else ADIACENZE106 if scheda == 106 else ADIACENZE104 if scheda == 104 else ADIACENZE102 if scheda == 102 else ADIACENZE101 if scheda == 101 else ADIACENZE14 if scheda == 14 else ADIACENZE12 if scheda == 12 else ADIACENZE11 if scheda == 11 else ADIACENZE8 if scheda == 8 else (ADIACENZE5 if scheda == 5 else (ADIACENZE3 if scheda == 3 else ADIACENZE))):
+	for a in (ADIACENZE205 if scheda == 205 else ADIACENZE201 if scheda == 201 else ADIACENZE106 if scheda == 106 else ADIACENZE104 if scheda == 104 else ADIACENZE102 if scheda == 102 else ADIACENZE101 if scheda == 101 else ADIACENZE14 if scheda == 14 else ADIACENZE12 if scheda == 12 else ADIACENZE11 if scheda == 11 else ADIACENZE8 if scheda == 8 else (ADIACENZE5 if scheda == 5 else (ADIACENZE3 if scheda == 3 else ADIACENZE))):
 		if a[0] == luogo:
 			out.append(a[1])
 		elif a[1] == luogo:

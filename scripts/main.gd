@@ -515,12 +515,12 @@ func _menu() -> void:
 	nuova.custom_minimum_size = Vector2(430, 64)
 	nuova.pressed.connect(_nuova.bind("itw"))
 	riga_av.add_child(nuova)
-	var nuova_aoh := _bottone("Ashes of Heavens (Atto 1)", 28, true)
+	var nuova_aoh := _bottone("Ashes of Heavens", 28, true)
 	nuova_aoh.alignment = HORIZONTAL_ALIGNMENT_CENTER
 	nuova_aoh.custom_minimum_size = Vector2(500, 64)
 	nuova_aoh.pressed.connect(_nuova.bind("aoh"))
 	riga_av.add_child(nuova_aoh)
-	var nuova_sol := _bottone("Song of Luada (Atti 1-2)", 28, true)
+	var nuova_sol := _bottone("Song of Luada (Atti 1-3)", 28, true)
 	nuova_sol.alignment = HORIZONTAL_ALIGNMENT_CENTER
 	nuova_sol.custom_minimum_size = Vector2(500, 64)
 	nuova_sol.pressed.connect(_nuova.bind("sol"))
@@ -949,6 +949,20 @@ func _stato() -> void:
 		barra.add_child(_chip("Settimana: %d/4" % int(s.get("settimana", 1)), Color("e8b060")))
 		barra.add_child(_chip("Riposo: %s" % ("usato" if s.get("riposo_sol", false) else "libero"), Color("6aa86a")))
 		barra.add_child(_chip("Brill: %d" % Motore.brill_totali(), DIVINUM))
+	elif int(s.get("scheda", 0)) == 205:
+		if int(s.get("candele_sol", 0)) > 0:
+			barra.add_child(_chip("Candele: %d/3" % int(s["candele_sol"]), Color("e8b060")))
+			barra.add_child(_chip("Mente che Cerca: %d" % int(s.get("mente_sol", 0)), Color("8a4ab0")))
+		barra.add_child(_chip("Brill: %d" % Motore.brill_totali(), DIVINUM))
+	elif int(s.get("scheda", 0)) == 206 and Motore.scontro != null:
+		barra.add_child(_chip("Altari: %d/4" % Motore.scontro.altari_fatti.size(), Color("6aa86a")))
+		barra.add_child(_chip("Statica Arcana: %d" % Motore.scontro.statica, Color("c0604a")))
+	elif int(s.get("scheda", 0)) == 207 and Motore.scontro != null:
+		barra.add_child(_chip("Sotto il vetro: %d Vestigiali%s" % [Motore.scontro._vestig(false).size(), " e il Demone" if Motore.scontro._demone_sotto() else ""], Color("8a4ab0")))
+		if Motore.scontro.intuito > 0:
+			barra.add_child(_chip("Intuizione: %d" % Motore.scontro.intuito, Color("6aa86a")))
+		if Motore.scontro.schemi > 0:
+			barra.add_child(_chip("Schemi: %d" % Motore.scontro.schemi, Color("6aa86a")))
 	elif int(s.get("scheda", 0)) == 201:
 		barra.add_child(_chip("Meteo: %s" % Motore.meteo_nome(), Color("7aa6d8") if Motore.meteo() == 0 else Color("c0604a")))
 		barra.add_child(_chip("Tempo: %d/8" % int(s.get("tsol", 1)), Color("e8b060")))
@@ -1060,6 +1074,14 @@ func _nemici(sc) -> void:
 					d += " - Terrore %d" % sc.terrore_f
 				if e == "lure" and not vivi_e.is_empty():
 					d += " - Arm. %d" % max(0, sc.arm_lure - sc.tagli)
+				if e == "forgia" and not vivi_e.is_empty():
+					d += " - Arm. %d" % (sc.arm_forgia * sc.marc_forgia)
+				if e.begins_with("demone") and not vivi_e.is_empty() and vivi_e[0].get("sotto", false):
+					d += " - sotto il vetro"
+			elif e == "statica":
+				d = "segnalini: %d" % sc.statica
+			elif e == "servo6" or e == "vestig" or e == "vestig2":
+				d = "in campo: %d" % vivi_e.filter(func(u): return not u.get("sotto", false)).size()
 			elif e == "morsa":
 				d = "carica" if sc.morsa_carica else ""
 			elif e == "minatori":

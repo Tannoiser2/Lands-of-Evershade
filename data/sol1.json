@@ -7290,8 +7290,2435 @@
 },
 {
 "t": [
-"COMPLIMENTI! Avete completato l’Atto 2 del Capitolo I di Song of Luada.",
-"L’Atto 3 non è ancora disponibile in questa versione."
+"COMPLIMENTI! Avete completato l’Atto 2 del Capitolo I di Song of Luada."
+]
+},
+{
+"vai": 201
+}
+],
+"201": [
+{
+"t": [
+"Entrate nella grotta buia, pronti a tutto ciò che le tenebre potrebbero lanciarvi contro.",
+"È il culmine di un viaggio durato settimane, nessuna delle quali facile. Per tutto il tempo vi ha tormentati il Canto che vi risuona in testa, così invadente che quasi non ricordate com’era la vita prima. Ora dovete concentrarvi sulla Scheggia, che dev’essere da qualche parte lì, nell’oscurità."
+]
+},
+{
+"setup_sol4": 1
+},
+{
+"foglio": 205
+}
+],
+"200": [
+{
+"se_segno": [
+"U"
+],
+"passi": [
+{
+"vai": 231
+}
+]
+},
+{
+"t": [
+"A prima vista siete in una comune caverna. Poi notate i dettagli: quelle che sembravano stalagmiti sono file di pilastri, e dalle pareti ruvide affiorano rilievi intricati. Non è una caverna, ma una sala scolpita secoli fa e addolcita dall’erosione. Doveva essere sigillata: l’aria è secca, e non ci sono tracce di animali né licheni. Eppure il pavimento polveroso è segnato da innumerevoli graffi, come di lame.",
+"Il Gran Maestro non bada a ciò che lo circonda. Respira a fondo, il corpo fragile gli trema e il volto si contrae per il disgusto.",
+"«Sento l’odore della corruzione nell’aria», dice. «La Scheggia è qui.»"
+]
+},
+{
+"scelta": [
+{
+"e": "Osservate i dintorni",
+"passi": [
+{
+"vai": 262
+}
+]
+},
+{
+"e": "Andate via",
+"passi": [
+{
+"foglio": 205
+}
+]
+}
+]
+}
+],
+"231": [
+{
+"t": [
+"Appena entrate nel buio dell’ingresso nascosto vi assale un fetore di putrefazione. Sapete bene che cosa significa, e ne trovate subito l’origine: un grosso baule di legno accanto alla soglia, con rivoli di sangue mezzo secco che colano da sotto il coperchio. Vi costringete a distogliere lo sguardo.",
+"A prima vista siete in una comune caverna. Poi notate i dettagli: quelle che sembravano stalagmiti sono file di pilastri, e dalle pareti ruvide affiorano rilievi intricati. Non è una caverna, ma una sala scolpita secoli fa e addolcita dall’erosione. Doveva essere sigillata: l’aria è secca, e non ci sono tracce di animali né licheni. Eppure il pavimento polveroso è segnato da innumerevoli graffi, come di lame.",
+"Il Gran Maestro ignora il baule insanguinato e respira a fondo; il corpo fragile gli trema e il volto si contrae.",
+"«Il puzzo della morte è solo una brezza, in confronto a ciò che ci attende», dice. «La Scheggia è qui.»"
+]
+},
+{
+"scelta": [
+{
+"e": "Osservate i dintorni",
+"passi": [
+{
+"vai": 262
+}
+]
+},
+{
+"e": "Esaminate il baule",
+"passi": [
+{
+"vai": 271
+}
+]
+},
+{
+"e": "Andate via",
+"passi": [
+{
+"foglio": 205
+}
+]
+}
+]
+}
+],
+"262": [
+{
+"t": [
+"Guardando meglio i pilastri riconoscete lo stile: lo avete già visto fra le rovine del Regno Superiore, nelle Fadelands. E i graffi sul pavimento… potrebbero essere opera di un uomo molto annoiato con un coltello. Altrimenti vuol dire che qui passano spesso dei servitori meccanici.",
+"Poi notate due simboli rozzi incisi su una parete: un chiodo, con una freccia che punta a ovest, verso il fondo della sala; e un diamante, con un’altra freccia che punta a sud, verso una scala crollata."
+]
+},
+{
+"marca_sol": "4"
+},
+{
+"foglio": 205
+}
+],
+"271": [
+{
+"t": [
+"Lo stomaco vi si rivolta mentre sollevate il coperchio appiccicoso. Dentro, corpi smembrati sono stati disposti con macabra precisione fino a riempire il baule. Impossibile dire quanti fossero, ma le ferite parlano chiaro: li hanno uccisi delle trappole, di vario genere."
+]
+},
+{
+"se_segno": [
+"E"
+],
+"passi": [
+{
+"t": [
+"Dalla massa non sporgono solo carne e ossa. Frammenti di tessuto azzurro e spugnoso rivelano che i vostri sfortunati predecessori soffrivano di un grave Marciume Fioco. Fate un balzo indietro e il coperchio ricade con un tonfo umido."
+]
+}
+]
+},
+{
+"se_segno": [
+"A",
+"B"
+],
+"passi": [
+{
+"t": [
+"Fra il sangue scorgete una macchia di colore e riconoscete gli stemmi dei patrizi di Whitewell. La spedizione dei ricchi nobili è arrivata qui per prima, ma a quanto pare la prudenza non si compra."
+]
+}
+]
+},
+{
+"se_segno": [
+"C",
+"D"
+],
+"passi": [
+{
+"t": [
+"Fra i resti luccicano i pezzi di una corazza che vi sembra familiare. Chiamate il Gran Maestro. Il vecchio sbircia appena e scuote la testa, deluso. «Ai miei tempi», borbotta, «i novizi non venivano mandati in missioni simili. E chiunque avesse un grado più alto non sarebbe caduto in una semplice botola… Che vergogna! Che fine ha fatto l’Ordine degli Scudi della Luna!»"
+]
+}
+]
+},
+{
+"effetto": "terrore",
+"q": 2
+},
+{
+"foglio": 205
+}
+],
+"240": [
+{
+"t": [
+"La scala che un tempo scendeva nel complesso è crollata da molto, e ne resta solo un cumulo di macerie."
+]
+},
+{
+"se_qui_min": 1,
+"passi": [
+{
+"foglio": 205
+}
+]
+},
+{
+"segnalino": "qui"
+},
+{
+"tiro": {
+"att": [
+"INT"
+],
+"diff": 9,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Luce",
+"Furtività"
+]
+}
+],
+"esiti": [
+{
+"min": 2,
+"passi": [
+{
+"vai": 243
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"foglio": 205
+}
+]
+}
+]
+}
+}
+],
+"243": [
+{
+"t": [
+"Le macerie sono compatte e irte di schegge di pietra. Forse però potreste scendere strisciando fra le lastre più grandi.",
+"«Ci state pensando sul serio?», intuisce il Gran Maestro. «Per tutte le pene della dea, perché non risparmiarci il tempo ed entrare dritti in una trappola?»"
+]
+},
+{
+"scelta": [
+{
+"e": "Tentate la sorte",
+"passi": [
+{
+"vai": 251
+}
+]
+},
+{
+"e": "Lasciate perdere – Meglio non rischiare di restare incastrati o feriti.",
+"passi": [
+{
+"foglio": 205
+}
+]
+}
+]
+}
+],
+"251": [
+{
+"t": [
+"Ignorate il vecchio e vi infilate fra le macerie. Sembra che qualcuno vi abbia scavato un passaggio, ma di certo non un umano, e nemmeno uno shrewick. A ogni movimento schegge affilate vi graffiano la pelle…"
+]
+},
+{
+"tiro_pg": {
+"att": [
+"AGI"
+],
+"diff": 11,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Piccolo",
+"Sotterraneo"
+]
+}
+],
+"esiti": [
+[
+2,
+0,
+0
+],
+[
+1,
+2,
+1
+],
+[
+0,
+3,
+2
+]
+]
+}
+},
+{
+"varco_sol": [
+"240",
+"345"
+]
+},
+{
+"gruppo_spazio": "345"
+},
+{
+"foglio": 205
+}
+],
+"220": [
+{
+"se_segnalino": "qui",
+"vai": 215
+},
+{
+"se_segno": [
+"U"
+],
+"passi": [
+{
+"vai": 249
+}
+]
+},
+{
+"tiro": {
+"att": [
+"INT"
+],
+"diff": 9,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Vigilanza"
+]
+}
+],
+"esiti": [
+{
+"min": 3,
+"passi": [
+{
+"t": [
+"L’istinto e l’occhio attento vi salvano la pelle: il passaggio è pieno di trappole nascoste!"
+]
+},
+{
+"vai": 237
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"t": [
+"Far scattare le trappole una dopo l’altra non è certo il modo migliore di trovarle…"
+]
+},
+{
+"perdi_pf": 4
+},
+{
+"effetto": "terrore",
+"q": 1
+},
+{
+"vai": 237
+}
+]
+}
+]
+}
+}
+],
+"249": [
+{
+"t": [
+"Una larga striscia di sangue mezzo secco va dal baule verso ovest: un avvertimento macabro ma inequivocabile che il passaggio può essere pieno di trappole."
+]
+},
+{
+"tiro": {
+"att": [
+"INT"
+],
+"diff": 8,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Vigilanza"
+]
+}
+],
+"esiti": [
+{
+"min": 3,
+"passi": [
+{
+"t": [
+"L’istinto e l’occhio attento vi salvano la pelle prima che le trappole scattino."
+]
+},
+{
+"vai": 241
+}
+]
+},
+{
+"min": 1,
+"passi": [
+{
+"t": [
+"L’istinto e l’occhio attento vi salvano dalle trappole… tranne che da un filo assurdamente sottile, in cui inciampate."
+]
+},
+{
+"vai": 252
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"t": [
+"Far scattare le trappole una dopo l’altra non è certo il modo migliore di trovarle… e come se non bastasse, inciampate in un filo assurdamente sottile!"
+]
+},
+{
+"perdi_pf": 4
+},
+{
+"effetto": "terrore",
+"q": 1
+},
+{
+"vai": 252
+}
+]
+}
+]
+}
+}
+],
+"237": [
+{
+"t": [
+"Fili e inneschi erano ben mimetizzati, ma chi li ha sistemati lo ha fatto decenni fa e da allora nessuno ne ha avuto cura. Macchie di ruggine e tracce di grasso tradiscono il pericolo. Riuscite a smontare le trappole, o almeno a segnarle, e la via è libera."
+]
+},
+{
+"segnalino": "qui"
+},
+{
+"vai": 215
+}
+],
+"241": [
+{
+"t": [
+"Fili e inneschi erano ben mimetizzati. Senza gli schizzi cremisi qua e là non li avreste mai notati, e sarebbe stato il vostro sangue a segnare la via alle prossime spedizioni.",
+"Con sorpresa scoprite che le trappole sono state riarmate dopo le ultime vittime. Riuscite a smontarle, o almeno a segnarle, e la via è libera."
+]
+},
+{
+"segnalino": "qui"
+},
+{
+"vai": 215
+}
+],
+"252": [
+{
+"t": [
+"Il filo si spezza con un sibilo e sparisce in un minuscolo foro nel pavimento."
+]
+},
+{
+"segnalino": "qui"
+},
+{
+"se_segno": [
+"1"
+],
+"passi": [
+{
+"vai": 283
+}
+]
+},
+{
+"marca_sol": "1"
+},
+{
+"vai": 215
+}
+],
+"215": [
+{
+"t": [
+"Il passaggio verso ovest era protetto da numerose trappole nascoste, ormai innocue. Finalmente potete guardarvi intorno. Quei bagliori più a ovest sono bianchi e dorati?"
+]
+},
+{
+"foglio": 205
+}
+],
+"260": [
+{
+"t": [
+"Vi fermate di colpo, sbalorditi: davanti a voi si apre un grande vestibolo. Pareti e pavimenti sono di marmo bianco. Pilastri levigati svettano fino a perdersi nell’ombra di un’alta volta.",
+"Proprio di fronte, su un piedistallo di pietra, c’è una tavoletta dipinta e spezzata che raffigura un banchetto. Ne manca un pezzo, ma si capisce che chi siede a tavola sono dei. Luada è alla destra del capotavola, con Crefd accanto a lei, più a destra. Chi sedesse al centro, e chi a sinistra, non si sa: quella parte è andata persa. «Che oltraggio!», borbotta il Gran Maestro. «Raffigurare la nostra Buona Signora come inferiore a chiunque…»"
+]
+},
+{
+"se_segno": [
+"R"
+],
+"passi": [
+{
+"vai": 242
+}
+]
+},
+{
+"foglio": 205
+}
+],
+"242": [
+{
+"t": [
+"La forma della frattura vi ricorda una lastra spezzata che avete trovato tempo fa. Combacia alla perfezione!",
+"L’immagine completa mostra un dio dalla lunga barba a capotavola, probabilmente Omu il Saggio. Alla sua destra siede Luada, mentre a sinistra… non avete mai visto questa figura: un giovane snello dai capelli lunghi. Guardate il Gran Maestro, sperando che ne sappia più di voi, ma sul suo volto c’è la stessa perplessità."
+]
+},
+{
+"foglio": 205
+}
+],
+"280": [
+{
+"t": [
+"Più avanti nel vestibolo trovate una serie di affreschi. Le prime pennellate sono pesanti, lontane dalla mano divina che vi aspettereste. Lo stile però migliora in fretta, giusto in tempo per celebrare la più grande catastrofe della storia: la Caduta del Regno Superiore. Seguite il racconto straziante. A un certo punto le figure si sgretolano in linee e strisce rosse e nere, che infine si intrecciano di nuovo in una sfera abissale e ardente."
+]
+},
+{
+"foglio": 205
+}
+],
+"300": [
+{
+"t": [
+"La parte meridionale del vestibolo è una cappella. Riconoscete simboli tipici del pantheon del Regno Superiore… Eppure il giovane snello dai capelli lunghi, la cui statua sta sull’altare fra le candele, non è certo Omu, né altri dei che conoscete.",
+"«È davvero insolito!», esclama il Gran Maestro chinandosi sull’idolo. «Questo non lo riconosco.»"
+]
+},
+{
+"scelta": [
+{
+"e": "Prendete l’idolo",
+"passi": [
+{
+"vai": 293
+}
+],
+"rich": {
+"senza_segno": [
+"5"
+]
+}
+},
+{
+"e": "Frugate la cappella",
+"passi": [
+{
+"vai": 308
+}
+],
+"rich": {
+"senza_segnalino": "qui"
+}
+},
+{
+"e": "Andate via",
+"passi": [
+{
+"foglio": 205
+}
+]
+}
+]
+}
+],
+"293": [
+{
+"se_segnalino": "qui",
+"vai": 287
+},
+{
+"t": [
+"Mentre afferrate l’idolo dai capelli lunghi sentite qualcosa scattare dentro l’altare, come una serratura che si chiude."
+]
+},
+{
+"segnalino": "qui"
+},
+{
+"marca_sol": "5"
+},
+{
+"foglio": 205
+}
+],
+"287": [
+{
+"t": [
+"Provate ad afferrare l’idolo dai capelli lunghi, ma è bloccato nel suo alloggiamento. Forse potreste strapparlo via, ma la forza bruta rischia sempre di ritorcersi contro chi la usa."
+]
+},
+{
+"scelta": [
+{
+"e": "Strappatelo via",
+"passi": [
+{
+"tiro": {
+"att": [
+"FOR"
+],
+"diff": 10,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Artigianato"
+]
+}
+],
+"esiti": [
+{
+"min": 2,
+"passi": [
+{
+"t": [
+"Liberate l’idolo con destrezza."
+]
+},
+{
+"marca_sol": "5"
+},
+{
+"foglio": 205
+}
+]
+},
+{
+"min": 1,
+"passi": [
+{
+"t": [
+"Strappate l’idolo con troppa forza e cadete all’indietro, nel peggiore dei modi."
+]
+},
+{
+"pf_tiratore": 4
+},
+{
+"marca_sol": "5"
+},
+{
+"foglio": 205
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"t": [
+"Esagerate con la forza e mandate in frantumi l’alloggiamento: schegge d’acciaio vi si conficcano nella mano."
+]
+},
+{
+"ferita_tiratore": 1
+},
+{
+"marca_sol": "5"
+},
+{
+"foglio": 205
+}
+]
+}
+]
+}
+}
+]
+},
+{
+"e": "Lasciatelo stare",
+"passi": [
+{
+"foglio": 205
+}
+]
+}
+]
+}
+],
+"308": [
+{
+"t": [
+"Seguendo un’intuizione frugate la cappella da cima a fondo. Dietro l’altare, passando le dita sulla pietra liscia, scoprite una leva nascosta. All’inizio il meccanismo resiste: nessuno lo ingrassa da secoli."
+]
+},
+{
+"segnalino": "qui"
+},
+{
+"tiro": {
+"att": [
+"AGI"
+],
+"diff": 11,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Ingegneria",
+"Destrezza di Mano"
+]
+}
+],
+"esiti": [
+{
+"min": 1,
+"passi": [
+{
+"vai": 235
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"t": [
+"La leva si inceppa."
+]
+},
+{
+"foglio": 205
+}
+]
+}
+]
+}
+}
+],
+"235": [
+{
+"t": [
+"La leva è delicata e capricciosa, ma con pazienza la portate in posizione. Subito una delle lastre lucide si solleva e rivela un passaggio nascosto che scende in profondità."
+]
+},
+{
+"varco_sol": [
+"300",
+"310"
+]
+},
+{
+"foglio": 205
+}
+],
+"320": [
+{
+"t": [
+"Il vestibolo si apre su una grandiosa sala da pranzo. Il tavolo potrebbe ospitare l’intero pantheon del Regno Superiore, e forse di più. Ai due lati una folla di dei di pietra banchetta con stoviglie d’oro. Riconoscete Luada e Crefd, ma gli altri vi sfuggono. I tre alloggiamenti a capotavola sono vuoti. Chi siederebbe al posto d’onore?",
+"Il Gran Maestro, naturalmente, ha già la sua opinione, e armeggia con la statua di Luada brontolando sulle buone maniere."
+]
+},
+{
+"scelta": [
+{
+"e": "Risistemate gli idoli",
+"passi": [
+{
+"vai": 254
+}
+]
+},
+{
+"e": "Esaminate gli idoli",
+"passi": [
+{
+"vai": 261
+}
+]
+},
+{
+"e": "Andate via",
+"passi": [
+{
+"foglio": 205
+}
+]
+}
+]
+}
+],
+"261": [
+{
+"t": [
+"Girate intorno al tavolo studiando le statue. La sala è pulitissima, senza un granello di polvere. Per questo stupiscono ancora di più i corti peli marroni sulle basi di alcuni idoli… E dov’è Peliago? Un ghiottone come lui non mancherebbe mai a un banchetto.",
+"La risposta è in basso. Sotto il tavolo c’è la statua del dio uccello, che divora avanzi di cibo dorati e tempestati di gemme. Sbuffate, ma poi notate altro: qui le mattonelle sono diverse e sporgono in modo irregolare. Piastre a pressione. Quelle sotto il tavolo sono bloccate, ma seguendole arrivate a una scala che scende. Tastate con cautela quelle dei gradini: sono attive!"
+]
+},
+{
+"foglio": 205
+}
+],
+"254": [
+{
+"se_statue_bloccate": 1,
+"passi": [
+{
+"t": [
+"Le statue sono bloccate nelle basi. Quando provate a staccarne una, dalla base erompe una potente scarica di Divinum."
+]
+},
+{
+"scelta": [
+{
+"e": "Rinunciate",
+"passi": [
+{
+"foglio": 205
+}
+]
+},
+{
+"e": "Insistete – Ogni Personaggio perde 4 PF.",
+"passi": [
+{
+"perdi_pf": 4
+}
+]
+}
+]
+}
+]
+},
+{
+"t": [
+"Quasi tutti gli idoli sono fissati per sempre, ma riuscite a liberarne due: ora avete Luada e Crefd. I tre alloggiamenti un po’ consumati a capotavola sembrano ancora più invitanti.",
+"Tre posti d’onore attendono tre idoli divini: di questo siete sicuri. Ma per completare l’enigma servirà probabilmente la serie completa di statue."
+]
+},
+{
+"scelta": [
+{
+"e": "Provate a sistemare gli idoli negli alloggiamenti",
+"passi": [
+{
+"vai": 269
+}
+],
+"rich": {
+"segno_o": [
+"5",
+"6"
+]
+}
+},
+{
+"e": "Andate via",
+"passi": [
+{
+"foglio": 205
+}
+]
+}
+]
+}
+],
+"269": [
+{
+"t": [
+"È ora di far sedere la trinità divina al posto che le spetta."
+]
+},
+{
+"tavola_dei": 1,
+"giusto": 244,
+"sbagliato": 273
+}
+],
+"273": [
+{
+"t": [
+"Disponete le statue nell’ordine scelto e fate un passo indietro, in attesa. All’inizio non succede nulla. Poi un fischio acuto e allarmante percorre l’intero complesso. Avete la netta sensazione che l’ordine giusto avrebbe provocato qualcosa di più… notevole."
+]
+},
+{
+"se_segno": [
+"1"
+],
+"passi": [
+{
+"vai": 283
+}
+]
+},
+{
+"marca_sol": "1"
+},
+{
+"foglio": 205
+}
+],
+"244": [
+{
+"t": [
+"Appena mettete l’ultimo idolo nell’alloggiamento, le tre basi scattano insieme e bloccano gli dei al loro posto. Avete risolto l’enigma!",
+"«Non posso dire di approvare questa disposizione», sbuffa il Gran Maestro, «ma un po’ d’eresia bisogna aspettarsela in un luogo che custodisce la Scheggia del Seme del Vuoto, no?»",
+"Uno stridio soffocato attira la vostra attenzione verso la parete più a ovest: una lastra di pietra si solleva lentamente e rivela l’ingresso di una parte segreta del complesso."
+]
+},
+{
+"se_varco": [
+"320",
+"250"
+],
+"non": 1,
+"passi": [
+{
+"effetto": "esp",
+"q": 2
+}
+]
+},
+{
+"varco_sol": [
+"320",
+"250"
+]
+},
+{
+"foglio": 205
+}
+],
+"250": [
+{
+"t": [
+"Entrate in un’altra sala celeste, una specie di salotto privato. C’è uno scrittoio curioso, simile a un altare: chi vi sedesse sembrerebbe una divinità in un santuario. Ma lo spesso strato di polvere dice che nessuno lo fa da molto tempo.",
+"Il letto enorme, invece, è stato usato di recente. Un tempo doveva essere di piume e stoffe finissime… ora sembra la tana di un mostro: un groviglio puzzolente di stracci sporchi. Il pavimento intorno è umido di qualcosa che potete solo sperare sia fango. E nel fango scoprite due impronte fresche di zampe simili a mani. Uno shrewick?",
+"Dai resti di un piumone pescate un dipinto singolare, grande quanto una mano ed eseguito con tale maestria da sembrare vivo. Mostra Omu, dio della saggezza, con un ragazzo dai capelli lunghi sulle ginocchia, che studia attento un grosso tomo. «Non è un ragazzo qualunque, credo», giudica il Gran Maestro. «Essere apprendista del Pensiero Più Profondo sarebbe un grande onore.»"
+]
+},
+{
+"foglio": 205
+}
+],
+"270": [
+{
+"t": [
+"A ovest del salotto lo sfarzo divino svanisce di colpo, e con lui ogni senso pratico: siete in un labirinto di corridoi stretti e sconcertanti.",
+"Porte ornate si aprono su muri di pietra. File di trappole già scattate giacciono inerti, coperte di sangue così vecchio da essere nero. Nelle crepe della roccia trovate dipinti di stoviglie e avanzi di cibo.",
+"I pavimenti sono coperti di pergamene strappate, che dicono poco sulla mente turbata di chi costruì il labirinto. Nessuna frase intera, ma alcune parole tornano di continuo, come un mantra minaccioso:",
+"NASCONDERE. MINACCIA. SEME. RESPONSABILITÀ. PROTEGGERE LA ZIA. SALVEZZA. SACRIFICIO."
+]
+},
+{
+"se_qui_min": 1,
+"passi": [
+{
+"foglio": 205
+}
+]
+},
+{
+"t": [
+"Una delle crepe nasconde un pezzo d’armatura ancora utilizzabile!"
+]
+},
+{
+"oggetto_o": [
+"Corazza da Battaglia Temprata",
+"U",
+"Torso"
+]
+},
+{
+"segnalino": "qui"
+},
+{
+"foglio": 205
+}
+],
+"290": [
+{
+"t": [
+"I corridoi si restringono ancora e diventano cunicoli primitivi, simili a tane. Alcuni sono più larghi e foderati di giacigli sporchi; altri, a giudicare dal fetore, sono pozzi neri. Trovate perfino un pozzo profondo pieno di corpi in decomposizione da secoli. Passare così in fretta dal lusso dorato a questo degrado è inquietante quanto inspiegabile.",
+"Le pareti sono coperte di scritte graffiate:",
+"DEVO PROTEGGERLI… NON CAPISCONO! VOGLIONO ENTRARE. NON POSSO LASCIARLI ENTRARE. NON VOGLIO UCCIDERLI. È PER IL LORO BENE. MUORI, MUORI, MUORI. NON POSSO FIDARMI DI NESSUNO. NEMMENO DI ME. LE MACCHINE TRAMANO, TRAMANO… I LORO INGRANAGGI GIRANO CONTRO DI ME! NON POSSONO TROVARE QUESTO POSTO. NESSUNO SA CHE HO SCAVATO IL PASSAGGIO.",
+"Allora capite: chi ha scavato questi cunicoli crede che siano ancora segreti.",
+"Si apre un passaggio verso lo spazio 306. Attenzione: entrare nello spazio 306 porta alla fine dell’esplorazione di questo Foglio."
+]
+},
+{
+"varco_sol": [
+"290",
+"306"
+]
+},
+{
+"foglio": 205
+}
+],
+"210": [
+{
+"se_segno": [
+"7"
+],
+"passi": [
+{
+"vai": 272
+}
+],
+"non": 1
+},
+{
+"t": [
+"Mentre scendete la scala ornata, le mattonelle dei gradini scattano sotto i vostri piedi. Vi immobilizzate, ma non succede nulla e proseguite.",
+"Le piastre a pressione non sembrano avere effetti, eppure ogni passo è una prova per i nervi."
+]
+},
+{
+"scelta": [
+{
+"e": "Cercate di capire la sequenza degli scatti",
+"passi": [
+{
+"tiro": {
+"att": [
+"INT"
+],
+"diff": 10,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Sapere",
+"Indagine"
+]
+}
+],
+"esiti": [
+{
+"min": 2,
+"passi": [
+{
+"vai": 312
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"candele_avanza": 1
+},
+{
+"foglio": 205
+}
+]
+}
+]
+}
+}
+]
+},
+{
+"e": "Andate via",
+"passi": [
+{
+"foglio": 205
+}
+]
+}
+]
+}
+],
+"312": [
+{
+"t": [
+"Andate su e giù per la scala, saltando sui gradini in innumerevoli combinazioni. Infine qualcosa scatta: avete trovato la sequenza giusta, e sul pianerottolo si apre un passaggio nascosto.",
+"Solo allora notate un dardo di balestra spezzato che spunta da sotto una mattonella e ne blocca la piastra. Lì sotto c’era un innesco! Alzate gli occhi e intravedete punte d’acciaio appese al soffitto in ombra.",
+"Senza quel dardo la vostra danza spericolata sarebbe finita molto male. Se solo sapeste chi ringraziare…"
+]
+},
+{
+"varco_sol": [
+"210",
+"310"
+]
+},
+{
+"foglio": 205
+}
+],
+"272": [
+{
+"t": [
+"Un continuo ticchettio di zampe d’acciaio simili a lame echeggia più in basso lungo la scala: i servitori pattugliano la zona.",
+"Sembra che non si siano accorti di voi. Potreste passare inosservati, ma difficilmente li ingannerete due volte. E se avete già fatto scattare un allarme, non li ingannerete nemmeno una.",
+"Da ora il segnalino delle Candele misura il tempo: ogni spostamento le consuma, e quando si spengono una mente ostile vi cerca."
+]
+},
+{
+"marca_sol": "7"
+},
+{
+"pericolo_spazio": "230"
+},
+{
+"candele_metti": 3
+},
+{
+"foglio": 205
+}
+],
+"230": [
+{
+"se_senza_segnalino_qui": 1,
+"vai": 299
+},
+{
+"t": [
+"Anche al centro della scala ci sono piastre a pressione che scattano sotto i vostri piedi."
+]
+},
+{
+"foglio": 205
+}
+],
+"299": [
+{
+"t": [
+"Scendendo vi abituate un po’ agli scatti delle mattonelle. Ma in un luogo come questo, chi abbassa la guardia una volta può non rialzarsi più…"
+]
+},
+{
+"segnalino": "qui"
+},
+{
+"tiro_pg": {
+"att": [
+"AGI"
+],
+"diff": 11,
+"bonus": [
+{
+"q": 2,
+"chiavi": [
+"Arcano",
+"Sopravvivenza"
+]
+}
+],
+"esiti": [
+[
+1,
+0,
+0
+],
+[
+0,
+5,
+1
+]
+]
+}
+},
+{
+"foglio": 205
+}
+],
+"330": [
+{
+"se_segno": [
+"7"
+],
+"passi": [
+{
+"vai": 272
+}
+],
+"non": 1
+},
+{
+"se_varco": [
+"330",
+"340"
+],
+"passi": [
+{
+"t": [
+"In fondo alla scala un passaggio nascosto è aperto davanti a voi."
+]
+},
+{
+"foglio": 205
+}
+]
+},
+{
+"t": [
+"La scala scende nel sottosuolo fino a quello che sembra un vicolo cieco. Ma notate subito una lastra di marmo più consumata delle altre: nasconde un passaggio usato troppo spesso per restare davvero segreto.",
+"Basta spostarla: risolvendo l’enigma che comanda la porta, oppure con la forza bruta."
+]
+},
+{
+"scelta": [
+{
+"e": "Trovate il meccanismo del passaggio segreto",
+"passi": [
+{
+"tiro": {
+"att": [
+"CAR"
+],
+"diff": 7,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Inganno"
+]
+}
+],
+"esiti": [
+{
+"min": 2,
+"passi": [
+{
+"varco_sol": [
+"330",
+"340"
+]
+},
+{
+"foglio": 205
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"candele_avanza": 1
+},
+{
+"ancora": "scelta"
+}
+]
+}
+]
+}
+}
+]
+},
+{
+"e": "Demolite la parete – Fa molto rumore.",
+"passi": [
+{
+"varco_sol": [
+"330",
+"340"
+]
+},
+{
+"se_segno": [
+"1"
+],
+"passi": [
+{
+"vai": 283
+}
+]
+},
+{
+"marca_sol": "1"
+},
+{
+"foglio": 205
+}
+]
+},
+{
+"e": "Andate via",
+"passi": [
+{
+"foglio": 205
+}
+]
+}
+]
+}
+],
+"310": [
+{
+"t": [
+"Entrate in una sala allungata, piena di scaffali stipati di pergamene. Una mappa alla parete mostra che il complesso si estende verso sud e verso ovest; un biglietto appuntato sopra dice: «La leva grande viene per terza». Aggrottate la fronte: che cosa vorrà dire?",
+"Frugando fra gli scaffali, il nome di Makrash attira la vostra attenzione. Il testo lo chiama il Traditore, ultimo e infimo fra gli dei: colui che rifiutò la luce, percorse gli abissi, ne riportò il Seme e sterminò la famiglia divina, compresa quella di chi scrive.",
+"Tornate alla mappa e vedete che mostra anche un’altra porta in questa stanza. Trovare un ingresso nascosto è molto più facile quando si sa dov’è…"
+]
+},
+{
+"varco_sol": [
+"310",
+"315"
+]
+},
+{
+"foglio": 205
+}
+],
+"315": [
+{
+"t": [
+"Il passaggio nascosto porta a un laboratorio pieno di strumenti così raffinati da far sembrare le Accademie Arcane di Evershade semplici capanni degli attrezzi. Un bagliore pallido vi attira in un angolo: in fondo a una spessa fiasca di cristallo c’è una minuscola sfera ardente. La sua luce dorata sembra calda, quasi… sicura?",
+"Solo quando riuscite a distogliere lo sguardo notate decine di fiasche simili, disposte in cerchi perfetti intorno a un piedistallo vuoto. Il loro contenuto ricorda la brace, ma anche il marciume.",
+"«La Scheggia», sussurra il Gran Maestro. «Qui la studiavano. Vedete come cambiano i campioni? Più sono vicini al piedistallo, più forte è la corruzione. È così che il sole… È stata l’esistenza stessa del Regno Superiore a renderlo possibile…»",
+"Lasciate il vecchio ai suoi pensieri e frugate il laboratorio. Fra gli strumenti meno impolverati trovate una bobina di filo lucido con un pezzo di pergamena: «Installare e attivare per prima».",
+"Infine osservate il foro perfettamente rotondo alla base della parete est, con i bordi graffiati. Dev’essere il cunicolo di servizio dei servitori. Ma dove porta?"
+]
+},
+{
+"varco_sol": [
+"315",
+"330"
+]
+},
+{
+"foglio": 205
+}
+],
+"345": [
+{
+"t": [
+"Vi chiedete se questo spazio si possa chiamare stanza: nessun abitante di Evershade ci starebbe comodo, nemmeno i piccoli shrewick che amano le tane.",
+"In fondo però c’è una serie di leve, e continuate a strisciare verso di loro."
+]
+},
+{
+"leve_sol": 1
+},
+{
+"scelta": [
+{
+"e": "Usate la Leva 1",
+"passi": [
+{
+"vai": 279
+}
+]
+},
+{
+"e": "Usate la Leva 2",
+"passi": [
+{
+"vai": 282
+}
+]
+},
+{
+"e": "Usate la Leva 3",
+"passi": [
+{
+"vai": 289
+}
+]
+},
+{
+"e": "Usate la Leva 4",
+"passi": [
+{
+"vai": 305
+}
+]
+},
+{
+"e": "Usate la Leva 5",
+"passi": [
+{
+"vai": 294
+}
+]
+},
+{
+"e": "Non toccate niente",
+"passi": [
+{
+"foglio": 205
+}
+]
+}
+]
+}
+],
+"279": [
+{
+"se_segno": [
+"Leva 1"
+],
+"passi": [
+{
+"t": [
+"La leva è bloccata."
+]
+},
+{
+"vai": 345
+}
+]
+},
+{
+"t": [
+"Fareste un salto per la sorpresa, ma il soffitto è così basso che sussultate soltanto: accanto a voi si è aperta di colpo una porta nascosta."
+]
+},
+{
+"marca_sol": "Leva 1"
+},
+{
+"varco_sol": [
+"315",
+"345"
+]
+},
+{
+"vai": 345
+}
+],
+"282": [
+{
+"t": [
+"Spostate la leva e sentite uno scatto. Per il resto non succede nulla."
+]
+},
+{
+"smarca_sol": "Leva 2"
+},
+{
+"segnalino": "220"
+},
+{
+"vai": 345
+}
+],
+"305": [
+{
+"t": [
+"Riposizionate la barra e qualcosa scatta nel profondo del meccanismo."
+]
+},
+{
+"smarca_sol": "Leva 4"
+},
+{
+"segnalino": "230"
+},
+{
+"vai": 345
+}
+],
+"289": [
+{
+"t": [
+"Ottenete solo uno scatto fortissimo."
+]
+},
+{
+"se_segno": [
+"Leva 3"
+],
+"passi": [
+{
+"smarca_sol": "Leva 3"
+},
+{
+"vai": 345
+}
+]
+},
+{
+"marca_sol": "Leva 3"
+},
+{
+"se_segno": [
+"1"
+],
+"passi": [
+{
+"vai": 283
+}
+]
+},
+{
+"marca_sol": "1"
+},
+{
+"vai": 345
+}
+],
+"294": [
+{
+"se_segno": [
+"Leva 5"
+],
+"passi": [
+{
+"t": [
+"La leva è rotta."
+]
+},
+{
+"vai": 345
+}
+]
+},
+{
+"t": [
+"La leva scatta con forza. Per un attimo non succede altro. Poi un rombo profondo, simile a un tuono, sale dal cuore del complesso, e l’aria nella stanza angusta prende il sapore elettrico di una tempesta in arrivo.",
+"La leva che avete appena spostato si sbriciola."
+]
+},
+{
+"marca_sol": "Leva 5"
+},
+{
+"vai": 345
+}
+],
+"283": [
+{
+"t": [
+"Un mormorio echeggia in lontananza, come monete su un pavimento di marmo… Mentre si avvicina capite che cos’è: centinaia di lame d’acciaio che raschiano la pietra. Il rumore che avete fatto ha messo in allarme uno sciame di servitori!",
+"Cercate di fuggire e di seminarli, ma gli automi vi danno la caccia con precisione implacabile e vi spingono verso un punto preciso, accanto alla scala crollata… Lo capite solo quando la botola si apre sotto i vostri piedi."
+]
+},
+{
+"se_segno": [
+"7"
+],
+"passi": [
+{
+"marca_sol": "7"
+},
+{
+"candele_metti": 3
+},
+{
+"vai": 351
+}
+],
+"non": 1
+},
+{
+"se_pericolo_in_gioco": 1,
+"passi": [
+{
+"vai": 351
+}
+]
+},
+{
+"perdi_pf_att": 5,
+"meno": [
+"FOR",
+"AGI"
+]
+},
+{
+"foglio": 205
+}
+],
+"322": [
+{
+"se_segno": [
+"1"
+],
+"passi": [
+{
+"t": [
+"Riuscite a evitare i servitori di pattuglia, ma gli automi restano in allerta e continuano a cercarvi."
+]
+},
+{
+"marca_sol": "1"
+},
+{
+"pericolo_spazio": "210_230"
+},
+{
+"foglio": 205
+}
+],
+"non": 1
+},
+{
+"t": [
+"Vi hanno visti!"
+]
+},
+{
+"vai": 283
+}
+],
+"340": [
+{
+"t": [
+"Entrate nel sogno di ogni studioso: un labirinto di scaffali di pietra che salgono fino al soffitto a volta, stipati di grossi volumi rilegati in stoffe più preziose del cuoio. A ovest, uno squarcio nella parete rivela una vasta grotta. I segni sulla roccia dicono che è stata scavata, o almeno allargata, con artigli nudi e lame d’acciaio. I servitori ci hanno messo mano di certo, ma quale bestia misteriosa lavorava con loro?",
+"Nel cuore della biblioteca c’è uno splendido idolo di un vecchio barbuto. Davanti ha un mucchio di pergamene che ricorda gli inginocchiatoi dei templi di Luada. La ciotola delle offerte è piena di cenere, e il pavimento intorno è coperto di fuliggine.",
+"Purtroppo i volumi non mantengono le promesse: le pagine sono state strappate. Uno solo sembra intero, ed è anche meno impolverato degli altri. Sul dorso si legge «Il Seme del Vuoto»."
+]
+},
+{
+"scelta": [
+{
+"e": "Prendete l’idolo – Segnate 6 sul Foglio 5.",
+"passi": [
+{
+"marca_sol": "6"
+},
+{
+"ancora": "scelta"
+}
+],
+"rich": {
+"senza_segno": [
+"6"
+]
+}
+},
+{
+"e": "Leggete del Seme – Le Candele calano di 1.",
+"passi": [
+{
+"candele_avanza": 1
+},
+{
+"vai": 344
+}
+]
+},
+{
+"e": "Esaminate uno scaffale storto",
+"passi": [
+{
+"vai": 346
+}
+]
+},
+{
+"e": "Andate via",
+"passi": [
+{
+"foglio": 205
+}
+]
+}
+]
+}
+],
+"344": [
+{
+"t": [
+"È strano leggere di un artefatto leggendario descritto con tanta fredda precisione. Ma più andate avanti, meno capite: l’influsso del Vuoto sulla sostanza, la materia, lo spirito e la loro emivita, qualunque cosa voglia dire, è spiegato con grafici complessi e numeri imperscrutabili, seguiti dalla misteriosa sigla «div.».",
+"L’ultimo capitolo, incompiuto, abbandona di colpo i calcoli e somiglia a un diario. Parla di un altro influsso, più inquietante: quello del Seme sul divino. Il Divinum celeste, dice, è il più denso e il più lento a corrompersi. Ma una volta corrotto non svanisce come le altre sostanze: si trasforma in un nulla che esiste, un nulla che ha fame. E chi scrive ha paura di quella fame."
+]
+},
+{
+"marca_sol": "9"
+},
+{
+"vai": 340
+}
+],
+"346": [
+{
+"t": [
+"Come immaginavate, lo scaffale si sposta. Dietro c’è uno strano tubo circondato da ingranaggi e pistoni, con una piccola leva. Infilate un libro nel tubo e tirate la leva: il libro viene risucchiato all’istante, e poco dopo sentite un tonfo dalla parte alta della scala. Una scorciatoia, forse?"
+]
+},
+{
+"scelta": [
+{
+"e": "Entrate nel tubo – Ogni Personaggio ottiene 1 Terrore e il Gruppo va nello spazio 320.",
+"passi": [
+{
+"effetto": "terrore",
+"q": 1
+},
+{
+"gruppo_spazio": "320"
+},
+{
+"foglio": 205
+}
+]
+},
+{
+"e": "Tornate alla biblioteca",
+"passi": [
+{
+"vai": 340
+}
+]
+}
+]
+}
+],
+"205": [
+{
+"se_U_senza_segnalino": 1,
+"vai": 206
+},
+{
+"t": [
+"Le pareti grezze della grotta sono un palinsesto di appunti: strati di parole si intrecciano e le incisioni nuove coprono le vecchie. Potete cercare di ricavarne un senso, ma nulla garantisce che ci riusciate."
+]
+},
+{
+"scelta": [
+{
+"e": "Cercate di capire gli scarabocchi",
+"passi": [
+{
+"tiro": {
+"att": [
+"CAR"
+],
+"diff": 10,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Fascino",
+"Sapere"
+]
+}
+],
+"esiti": [
+{
+"min": 3,
+"passi": [
+{
+"vai": 247
+}
+]
+},
+{
+"min": 1,
+"passi": [
+{
+"terrore_ultimo": 2
+},
+{
+"vai": 247
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"terrore_ultimo": 1
+},
+{
+"candele_avanza": 1
+},
+{
+"ancora": "scelta"
+}
+]
+}
+]
+}
+}
+]
+},
+{
+"e": "Andate via",
+"passi": [
+{
+"foglio": 205
+}
+]
+}
+]
+}
+],
+"206": [
+{
+"t": [
+"Vi fermate davanti a una serie di pendoli che fendono l’aria e sbarrano la via. Alcuni sono affilati come rasoi, altri pesanti, fatti con ciò che c’era a portata di mano: ingranaggi giganti, lame, lastre di pietra, perfino pezzi di servitori smontati. Che ci fa qui una cosa simile?",
+"Capite che forma e dimensioni dei pendoli non sono casuali: ne determinano lo slancio. Dovete attraversare la trappola a un ritmo calcolato, perché non c’è spazio per fermarsi a metà."
+]
+},
+{
+"segnalino": "qui"
+},
+{
+"tiro_pg": {
+"att": [
+"AGI"
+],
+"diff": 11,
+"bonus": [
+{
+"q": 2,
+"chiavi": [
+"Luce",
+"Orientamento"
+]
+}
+],
+"esiti": [
+[
+1,
+0,
+0
+],
+[
+0,
+3,
+3
+]
+]
+}
+},
+{
+"vai": 205
+}
+],
+"247": [
+{
+"t": [
+"Dal caos inciso sulle pareti estraete qualche frammento di senso. A un certo punto l’autore ha chiaramente perso la ragione, ma la logica delle sue scoperte regge ancora:",
+"IL SEME SI PUÒ TRATTENERE. HO COSTRUITO L’APPARATO. GLI SERVE DIVINUM PER FUNZIONARE, E UNA SOSTANZA IN CUI FAR COLARE LA CORRUZIONE.",
+"HA FAME COME IL VUOTO, MA TIENE IL VUOTO ADDORMENTATO. DEVO NUTRIRLO. LA MIA SOSTANZA SI ESAURISCE. ME NE SERVE ALTRA. QUELLA DEI MEZZI-ESSERI."
+]
+},
+{
+"marca_sol": "8"
+},
+{
+"foglio": 205
+}
+],
+"225": [
+{
+"t": [
+"Una nicchia profonda sul lato sud della grotta è stata trasformata in officina. Capite subito a che cosa serviva: qui venivano progettati e montati i servitori che pattugliano il complesso. Vedendo le nuove invenzioni, ancora più complesse, in attesa di essere installate, siete contenti di non essere arrivati un giorno più tardi.",
+"«Per la dolce Signora della Luna!», dice con voce tremante il Gran Maestro. È in ginocchio davanti a una lastra di pietra, le dita sospese sopra la superficie. È un modello del disco, scolpito con tale precisione da riprodurne ogni graffio e ogni curva. Meglio non interrompere la sua concentrazione: continuate a esplorare."
+]
+},
+{
+"scelta": [
+{
+"e": "Frugate l’officina – Mettete un segnalino in questo spazio.",
+"passi": [
+{
+"segnalino": "qui"
+},
+{
+"tiro": {
+"att": [
+"FOR"
+],
+"diff": 10,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Vigilanza"
+]
+}
+],
+"esiti": [
+{
+"min": 2,
+"passi": [
+{
+"vai": 276
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"terrore_ultimo": 1
+},
+{
+"ancora": "scelta"
+}
+]
+}
+]
+}
+}
+],
+"rich": {
+"senza_segnalino": "qui"
+}
+},
+{
+"e": "Esaminate i progetti",
+"passi": [
+{
+"tiro": {
+"att": [
+"INT"
+],
+"diff": 11,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Arcano",
+"Erudizione"
+]
+}
+],
+"esiti": [
+{
+"min": 2,
+"passi": [
+{
+"vai": 281
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"candele_avanza": 1
+},
+{
+"ancora": "scelta"
+}
+]
+}
+]
+}
+}
+]
+},
+{
+"e": "Andate via",
+"passi": [
+{
+"foglio": 205
+}
+]
+}
+]
+}
+],
+"276": [
+{
+"t": [
+"Uno dei banchi di pietra è un po’ spostato, come se qualcuno l’avesse mosso di recente. A fatica lo allontanate dalla parete. Avevate ragione: nascondeva una fessura nella roccia, abbastanza larga da passarci. Prima però dovete togliere gli oggetti nascosti all’interno."
+]
+},
+{
+"oggetto_casuale": 1
+},
+{
+"varco_sol": [
+"225",
+"265"
+]
+},
+{
+"foglio": 205
+}
+],
+"281": [
+{
+"t": [
+"Sfogliate le pergamene coperte di schizzi di automi. Alcuni servono a scopi generali, come tenere puliti i pavimenti o cuocere il pane; altri a compiti molto precisi, come tagliare corpi maciullati.",
+"La varietà vi stupisce, ma il vero genio sta nel fatto che tutti si montano con gli stessi pezzi di base. È così facile che potreste costruirne uno voi, qui e ora… o quando ne avrete bisogno, pensate, mentre piegate il vostro progetto preferito e ve lo mettete in tasca. Raccogliete qualche ingranaggio, delle lame e una bobina di filo, e siete a posto."
+]
+},
+{
+"oggetto_unico": "Cuore del Servitore"
+},
+{
+"foglio": 205
+}
+],
+"245": [
+{
+"se_senza_segnalino_qui": 1,
+"vai": 288
+},
+{
+"t": [
+"Siete in quello che si può solo definire un campo di trappole: un terreno di prova per ogni genere di insidia ideata da una mente brillante ma turbata. I servitori obbedienti le hanno sistemate ovunque, lasciando graffi su pavimenti e pareti. Per ironia della sorte, sono proprio quei segni a svelare dove si trovano."
+]
+},
+{
+"foglio": 205
+}
+],
+"288": [
+{
+"t": [
+"Attraversando il campo di trappole passate accanto a una segnata e disarmata apposta. Non vi accorgete che è un’esca, pensata per farvi abbassare la guardia e portarvi dritti a una botola nascosta pochi passi più avanti."
+]
+},
+{
+"segnalino": "qui"
+},
+{
+"tiro_minimo": {
+"att": [
+"INT"
+],
+"diff": 11,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Ingegneria",
+"Luce"
+]
+}
+],
+"min": 2,
+"ko": 292
+}
+},
+{
+"t": [
+"Non succede nulla."
+]
+},
+{
+"foglio": 205
+}
+],
+"292": [
+{
+"t": [
+"Toccate il fondo di una buca profonda e tirate un sospiro di sollievo: vi aspettavate punte di metallo o una pozza d’acido.",
+"Il sollievo dura poco. Sentite le vene gonfiarsi sotto la pelle, scintillanti di pagliuzze dorate di Divinum. L’elemento divino in voi reagisce a qualche forza invisibile chiusa nella fenditura e vuole uscire… È come se vi bollisse il sangue. Cercate subito una via per risalire."
+]
+},
+{
+"perdi_pf": 2
+},
+{
+"effetto": "terrore",
+"q": 1
+},
+{
+"tiro": {
+"att": [
+"FOR",
+"AGI"
+],
+"diff": 8,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Atletica"
+]
+}
+],
+"esiti": [
+{
+"min": 3,
+"passi": [
+{
+"vai": 301
+}
+]
+},
+{
+"min": 1,
+"passi": [
+{
+"foglio": 205
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"perdi_pf": 1
+},
+{
+"effetto": "terrore",
+"q": 1
+},
+{
+"foglio": 205
+}
+]
+}
+]
+}
+}
+],
+"301": [
+{
+"t": [
+"Risalite il pendio grezzo con facilità. A metà strada notate un’ampia crepa nella parete, visibile solo da quell’angolo basso. Tornati in superficie la esaminate: porta a nord, in un’altra parte della grotta."
+]
+},
+{
+"varco_sol": [
+"245",
+"255"
+]
+},
+{
+"foglio": 205
+}
+],
+"255": [
+{
+"t": [
+"La parte più a nord della grotta, scoperta solo grazie al doloroso incontro con la trappola intrisa di Divinum, è vuota. Ma anche qui le pareti sono coperte dagli scritti oscuri del folle abitante del complesso.",
+"Parlano di un orfano del cielo e del sottosuolo, che condivide il destino dei cieli spezzati; di un custode che non custodisce più nulla. Dove il dio è svanito, dicono, è rimasto un demone."
+]
+},
+{
+"se_qui_min": 1,
+"passi": [
+{
+"foglio": 205
+}
+]
+},
+{
+"effetto": "esp",
+"q": 1
+},
+{
+"pace_sol": 1
+},
+{
+"segnalino": "qui"
+},
+{
+"foglio": 205
+}
+],
+"265": [
+{
+"t": [
+"Nel cuore della grotta, pesanti gabbie d’acciaio sbarrano la via verso ovest. Sono storte in quel modo particolare che il metallo assume solo dopo essere stato piegato e raddrizzato molte volte. Una forza formidabile abbatte di continuo la barricata, solo per rimetterla in piedi.",
+"«Il frammento del Seme è molto vicino…», sussurra il Gran Maestro, fra curiosità e cautela. «Dobbiamo prepararci, perché qui non basta provarci: la Signora in persona ci affida la sua sopravvivenza.»",
+"Attenzione: entrare nello spazio 306 porta alla fine dell’esplorazione di questo Foglio."
+]
+},
+{
+"scelta": [
+{
+"e": "Accampatevi",
+"passi": [
+{
+"segnalino": "qui"
+},
+{
+"campo": 1
+},
+{
+"foglio": 205
+}
+],
+"rich": {
+"senza_segnalino": "qui"
+}
+},
+{
+"e": "Andate via",
+"passi": [
+{
+"foglio": 205
+}
+]
+}
+]
+}
+],
+"351": [
+{
+"pericolo_spazio": ""
+},
+{
+"t": [
+"Per fortuna la caduta non è mortale. Vi guardate intorno, massaggiandovi le tempie.",
+"La stanza è angusta, ingombra di pezzi di macchinari e illuminata appena da una struttura simile a una fucina al centro. Ne escono innumerevoli fili e condotti: alcuni spariscono nelle pareti e nel soffitto, mentre quattro tubi dorati portano a una specie di altari negli angoli in ombra.",
+"«State bene, laggiù?», chiama una voce dall’alto. È il Gran Maestro, che non si sa come ha evitato la trappola dei servitori. «Le macchine si sono fermate appena siete caduti, ma temo che abbiano…»",
+"Le sue parole si perdono in un tuono improvviso. Il nucleo fuso della fucina si accende di una fiamma azzurra e libera sfere di fulmini che cominciano a vorticare per la stanza. L’intera macchina si muove e si dispiega davanti ai vostri occhi. A un segnale invisibile, i servitori si riversano fuori dai cunicoli di servizio. Vedete il Gran Maestro muovere le labbra, ma nel frastuono non lo sentite. Potete solo sperare che trovi il modo di aiutarvi."
+]
+},
+{
+"combatti": {
+"foglio": 206,
+"bianchi": 2,
+"neri": 2,
+"vittoria": 353,
+"sconfitta": 359
+}
+}
+],
+"353": [
+{
+"fine_scontro": 1
+},
+{
+"scheda": 205
+},
+{
+"t": [
+"Fra lame rotanti, ruote dentate e fulmini, tenendo a bada le punture degli automi più piccoli, non c’era tempo per pensare: solo per agire. E avete agito nel modo giusto.",
+"Il Macchinatore gira per l’ultima volta. Poi il suo nucleo ardente si spegne, e della macchina resta solo un ammasso di fili e acciaio.",
+"Vi accasciate contro un pilastro, quando un trambusto dal foro nel soffitto attira la vostra attenzione. «Giù, maledetto aggeggio!», grida il vecchio Gran Maestro. Un attimo dopo un servitore precipita agitando le zampe e si schianta sul macchinatore inerte. Balzate in piedi, ma la macchina non si muove.",
+"«Oh! Non vi serviva un altro spavento», si scusa il vecchio. «Ma sarebbe stato un ottimo cuneo, se non foste stati così bravi, credetemi!»",
+"Frugando fra i rottami trovate qualche pezzo raro. E fra tutti i meccanismi attivati nello scontro, uno ha aperto una porta nascosta che porta fuori dalla stanza."
+]
+},
+{
+"effetto": "esp",
+"q": 1
+},
+{
+"oggetto_da": [
+"U",
+"Piccolo"
+]
+},
+{
+"se_statica_max": 3,
+"passi": [
+{
+"t": [
+"Riuscite a recuperare del bottino in più!"
+]
+},
+{
+"oggetto_da": [
+"U",
+"Testa"
+]
+}
+]
+},
+{
+"marca_sol": "2"
+},
+{
+"varco_sol": [
+"330",
+"340"
+]
+},
+{
+"foglio": 205
+}
+],
+"359": [
+{
+"fine_scontro": 1
+},
+{
+"scheda": 205
+},
+{
+"t": [
+"Schivare lame rotanti, ruote dentate e fulmini, e intanto tenere a bada gli automi più piccoli, è davvero troppo. Il Macchinatore vi sconfigge: la macchina trionfa sulla carne…",
+"Un trambusto dal foro nel soffitto vi distoglie dal vostro triste destino. «Giù, maledetto aggeggio!», grida il vecchio Gran Maestro. Un attimo dopo un servitore precipita agitando le zampe, dritto sul macchinatore… anzi, dentro?",
+"Un rumore orrendo riempie la stanza e tutto trema. Una pioggia di scintille vi esplode in faccia. La macchina gira sempre più veloce, fuori controllo, finché comincia a farsi a pezzi da sola. L’ultima cosa che ricordate è il tuffo dietro un pilastro. Quando vi svegliate, il vecchio è accanto a voi.",
+"«Perdonatemi se ci ho messo tanto», sorride. «Dovevo trovare il cuneo giusto…» Aveva notato una presa d’aria in cima all’automa e voleva incastrarne il meccanismo. Le pietre non bastavano; un servitore, invece, era perfetto.",
+"Fra tutti i meccanismi attivati nello scontro, uno ha aperto una porta nascosta che porta fuori dalla stanza."
+]
+},
+{
+"se_statica_min": 4,
+"passi": [
+{
+"marca_sol": "2"
+}
+]
+},
+{
+"varco_sol": [
+"330",
+"340"
+]
+},
+{
+"foglio": 205
+}
+],
+"306": [
+{
+"t": [
+"Davanti a voi si apre una sala a volta, o così credete, finché una parete quasi invisibile vi sbarra la strada. È di vetro spesso, o di cristallo, e ogni tentativo di romperla fallisce. Non vi resta che guardare.",
+"Anche il pavimento della parte sigillata è di vetro: molto più in basso si vede quello vero, di marmo. Negli angoli ronzano strane macchine, intrichi di ingranaggi e fili.",
+"Qualcosa si muove: in fondo alla sala è accovacciata una piccola figura pelosa. È una shrewick, con il braccio inchiodato a terra dalla sbarra d’acciaio di una trappola. Vi vede anche lei. Muove le labbra, ma dal vetro non passa alcun suono. Indicate le orecchie e scuotete la testa.",
+"Amica o nemica? Di certo una concorrente. Ma in questo momento avete bisogno gli uni dell’altra, e lo sapete entrambi. La shrewick indica un filo sottile che va dalla trappola al vostro lato della stanza; voi sorridete e indicate la parete di vetro. Il negoziato muto dura un po’, ma alla fine decidete di agire insieme, dopo un conto alla rovescia a cenni del capo. Con il cuore in gola fate la vostra parte, e lei fa la sua. La parete si alza e correte verso di lei, che ha già cominciato a medicarsi. A metà strada uno strattone alla spalla vi ferma.",
+"«Lì», dice con un filo di voce il Gran Maestro. «È proprio lì.» Indica sotto i vostri piedi, e la vedete: la Scheggia del Seme del Vuoto. Un pezzo di nulla che esiste. Giace sul pavimento vero, là sotto, avvolta in un alone di oscurità perfetta.",
+"Prima che possiate afferrare fino in fondo questa meraviglia terribile, l’aria intorno a voi comincia a tremolare di una luce strana. Compaiono i Vestigiali più ripugnanti che abbiate mai visto, e attaccano subito."
+]
+},
+{
+"via_da_sol4": 1
+},
+{
+"combatti": {
+"foglio": 207,
+"bianchi": 1,
+"neri": 3,
+"vittoria": 314,
+"sconfitta": 321
+}
+}
+],
+"321": [
+{
+"se_seme": 1,
+"non": 1,
+"passi": [
+{
+"vai": 323
+}
+]
+},
+{
+"vai": 325
+}
+],
+"323": [
+{
+"t": [
+"Nessuna vostra forza può reggere il confronto con il Demone dei cieli corrotti. Sopraffatti, scivolate nel buio. Il Vuoto vi ha già divorati? Fra uno svenimento e l’altro intravedete una spada che trapassa il petto del Demone. Era il Gran Maestro? Di nuovo buio.",
+"Uno schianto vi riporta in voi mentre un’ombra sfreccia oltre e resta sospesa sopra le vostre teste: la Scheggia. Ma come? Una potente ondata di Divinum travolge il Gran Maestro. Perdete ancora i sensi. Quando riaprite gli occhi, due pozzi senza fondo vi fissano: gli occhi del Demone. Ma non era morto?"
+]
+},
+{
+"vai": 325
+}
+],
+"325": [
+{
+"t": [
+"Tutto è perduto. Terrestri che osano sfidare insieme la divinità e l’abisso… che altro potevate aspettarvi, se non il fallimento? Siete pronti ad affrontare il vostro destino, quando uno strano sibilo riempie l’aria e vi si tappano le orecchie.",
+"Vi voltate: la shrewick tiene nella mano tesa uno strano apparecchio a forma di tubo, rovente come se uscisse dalla forgia. Sibila di dolore e lo lascia cadere, e quello si frantuma in cento pezzi simili a carbone.",
+"Poi notate il Seme del Vuoto, inerte, a portata di mano. Con le ultime forze lo sollevate e lo chiudete in un reliquiario di cristallo grezzo. Appena sigillate il coperchio, è come se una valanga invisibile vi fosse crollata addosso. Il Canto risuona dai cieli, così carico di dolore che vi reggete a stento in piedi. Un nuovo verso si unisce alla supplica della Signora della Luna. Cercate una risposta sul volto del Gran Maestro. Il vecchio ascolta attento, aggrotta la fronte, scuote la testa e continua a scuoterla, con gli occhi fissi sul Seme. Gli afferrate il braccio per riscuoterlo, ma resta immobile, pietrificato."
+]
+},
+{
+"vai": 317
+}
+],
+"314": [
+{
+"t": [
+"Avete affrontato il dio caduto. Due volte. Avete affrontato il vuoto stesso. Eppure voi, semplici terrestri, siete ancora in piedi, mentre il Seme cade a terra, vinto e di nuovo addormentato. Anche i burattini mossi dalla sua forza abissale si sgretolano. La Scheggia è vostra.",
+"Con cautela la chiudete in un reliquiario di cristallo grezzo. Appena sigillate il coperchio, è come se una valanga invisibile vi fosse crollata addosso. Il Canto risuona dai cieli, così carico di dolore che vi reggete a stento in piedi.",
+"Un nuovo verso si unisce alla supplica della Signora della Luna. Cercate una risposta sul volto del Gran Maestro. Il vecchio ascolta attento, aggrotta la fronte, scuote la testa e continua a scuoterla, con gli occhi fissi sul Seme. Gli afferrate il braccio per riscuoterlo, ma resta immobile, pietrificato."
+]
+},
+{
+"effetto": "esp",
+"q": 1
+},
+{
+"vai": 317
+}
+],
+"317": [
+{
+"fine_scontro": 1
+},
+{
+"t": [
+"«Non vedete che è ferito?!» Un grido acuto squarcia l’aria.",
+"Una piccola figura pelosa sbuca dal nulla e corre dal Gran Maestro. La shrewick preme le zampette sulla macchia scarlatta che si allarga sul ventre del vecchio, colpito dalle schegge. Lui resta assorto nel suo stupore, scuote la testa e borbotta parole incomprensibili.",
+"Vorreste farle mille domande. Il Seme pesa nello zaino, e ancora di più pesa nella mente il nuovo verso del Canto. Ma non è il momento: quella ferita non si cura con una semplice fasciatura. Dovete uscire da questo maledetto sotterraneo e trovare un guaritore.",
+"Mentre correte per i corridoi, la shrewick vi aiuta a portare il vecchio come le permette la sua piccola statura. Riuscite a scambiare appena due parole.",
+"«Sono Skeev», si presenta. «Una custode.»"
+]
+},
+{
+"fine_foglio_sol": 1
+},
+{
+"togli_segni": [
+"U",
+"1",
+"2",
+"3",
+"4",
+"5",
+"6",
+"7",
+"8",
+"9",
+"Leva 1",
+"Leva 2",
+"Leva 3",
+"Leva 4",
+"Leva 5"
+]
+},
+{
+"effetto": "esp",
+"q": 2
+},
+{
+"t": [
+"COMPLIMENTI! Avete completato l’Atto 3 del Capitolo II di Song of Luada.",
+"L’Atto 4 non è ancora disponibile in questa versione."
 ]
 },
 {

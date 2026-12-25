@@ -73,6 +73,26 @@ var nucleo := false         # la carta Estrarre il Nucleo (R05) è in gioco
 var morsa_carica := false   # segnalino sulla carta Morsa della Natura
 var divorato = null         # Personaggio nello spazio Divorato!
 var div_traccia := 0
+var officina := false        # SoL Foglio 6 (Sala di Manutenzione)
+var corrotto := false        # SoL Foglio 7 (Dio Corrotto)
+var adatta := true           # versione adattata al Gruppo (altrimenti «come stampato»)
+var scala_danni := 0.4       # nella versione adattata i colpi fanno questa parte dei danni stampati
+var marc_forgia := 0         # segnalini sulla carta del Macchinatore: ognuno vale Armatura
+var arm_forgia := 5
+var statica := 0             # segnalini sulla carta Statica Arcana
+var anello: Array = []       # segnalini che girano: [indice nell'anello, pericoloso]
+var altari_fatti: Array = [] # altari con un segnalino Terrore
+var crollati: Array = []     # pilastri abbattuti
+var resti_presi := false
+var spegni := false          # la carta Spegnetelo! (R06) è in gioco
+var intuito := 0             # segni di Intuizione sul Foglio 7
+var macchine_viste: Array = []
+var schemi := 0              # segnalini su Riconoscere gli Schemi (R07)
+var su_trappola: Array = []  # chi è appena entrato in una casella con il fulmine (voce 319)
+var demone_mosso := false    # il Demone ha subito danni e deve cambiare posto
+var seme_perde: Array = []   # dadi che tolgono PF al Seme (4 = Vestigiale sconfitto, 20 = Demone Risorto sconfitto)
+var fase_seme := false
+var nuovo_round := false
 var esito := ""             # voce da leggere al posto di vittoria/sconfitta ("87" Scavatori spaventati, "84" tane crollate)
 var da_fase2 = null        # Valerius è a 0 PF: la fase 2 comincia al prossimo punto sicuro
 
@@ -87,7 +107,7 @@ func in_piedi() -> Array:
 	return unita.filter(func(u): return u["tipo"] == "pg" and not u.get("ko", false))
 
 func nemici() -> Array:
-	return unita.filter(func(u): return u["tipo"] != "pg" and u["tipo"] != "minatore" and u.get("id", "") != "valerius2" and u.get("id", "") != "piccoli")
+	return unita.filter(func(u): return u["tipo"] != "pg" and u["tipo"] != "minatore" and u.get("id", "") != "valerius2" and u.get("id", "") != "piccoli" and not u.get("sotto", false))
 
 static func cheb(a: Vector2i, b: Vector2i) -> int:
 	return max(abs(a.x - b.x), abs(a.y - b.y))
@@ -109,7 +129,7 @@ func dentro(c: Vector2i) -> bool:
 
 ## Bordo speciale Entresol (Foglio 8): invalicabile fra le colonne 4 e 5, righe 1-5.
 func _bordo(a: Vector2i, b: Vector2i) -> bool:
-	if nido or agguato:
+	if nido or agguato or officina or corrotto:
 		for e in bordi:
 			if (e[0] == a and e[1] == b) or (e[0] == b and e[1] == a):
 				return true
@@ -214,6 +234,14 @@ func _finito():
 		if unita.filter(func(u): return u.get("id", "") == "lure").is_empty():
 			return true
 		return null
+	if generico and officina:
+		if in_piedi().is_empty():
+			return false
+		return true if _di("forgia").is_empty() else null
+	if generico and corrotto:
+		if in_piedi().is_empty():
+			return false
+		return true if fase_seme and _di("seme").is_empty() else null
 	if generico and miniera:
 		if in_piedi().is_empty():
 			return false
@@ -294,6 +322,11 @@ func _round():
 			await _inizia_fase2(da_fase2)
 		if da_ritiro:
 			await _ritiro5()
+		if corrotto:
+			await _dopo_corrotto()
+			if nuovo_round:
+				nuovo_round = false
+				return _finito()
 		var f = _finito()
 		if f != null:
 			return f
@@ -304,6 +337,11 @@ func _round():
 			await _inizia_fase2(da_fase2)
 		if da_ritiro:
 			await _ritiro5()
+		if corrotto:
+			await _dopo_corrotto()
+			if nuovo_round:
+				nuovo_round = false
+				return _finito()
 		var f = _finito()
 		if f != null:
 			return f
@@ -316,6 +354,11 @@ func _round():
 			await _inizia_fase2(da_fase2)
 		if da_ritiro:
 			await _ritiro5()
+		if corrotto:
+			await _dopo_corrotto()
+			if nuovo_round:
+				nuovo_round = false
+				return _finito()
 		var f = _finito()
 		if f != null:
 			return f
@@ -352,6 +395,10 @@ func _attiva_pg(u: Dictionary) -> void:
 	var azioni := 2
 	var divinum_usato := false
 	while azioni > 0 and not u.get("ko", false) and _finito() == null:
+		if corrotto:
+			await _dopo_corrotto()
+			if nuovo_round or u.get("ko", false) or _finito() != null:
+				break
 		if da_fase2 != null:
 			await _inizia_fase2(da_fase2)
 		if da_ritiro:
@@ -410,6 +457,13 @@ func _attiva_pg(u: Dictionary) -> void:
 			cosa.append("catena")
 		if miniera:
 			_azioni_miniera(u, ops, cosa)
+		if officina:
+			_azioni_officina(u, ops, cosa)
+		if corrotto:
+			var im: int = Dati.FOGLIO207["macchine"].find(u["cella"])
+			if im >= 0:
+				ops.append({"e": "Indagare la macchina (INT, difficoltà 10%s, +1 dado con Splendore, Divinum, Indagine o Sapere: servono 4 successi, con 2 costa 2 Terrore)" % (", +2 dadi per ciò che avete letto nella grotta" if m.s["segni"].has("8") else ""), "attiva": not macchine_viste.has(im)})
+				cosa.append("macchina")
 		if agguato:
 			ops.append({"e": "Esaminare le liane (INT, difficoltà 10, +1 dado con Indagine, Sapere o Vigilanza: con 3 successi leggete la voce di una casa entro 2 caselle)", "attiva": not _case_libere(u["cella"], 2).is_empty()})
 			cosa.append("liane")
@@ -439,7 +493,7 @@ func _attiva_pg(u: Dictionary) -> void:
 			cosa.append("rumore")
 			ops.append({"e": "Far crollare il terreno (richiede la polvere dwergen; AGI o INT, difficoltà 10, +1 dado con Ingegneria: toglie gli Scavatori intorno a te)", "attiva": m.s["segni"].has("H")})
 			cosa.append("crollo")
-		ops.append({"e": "Esplosione di Divinum (INT e dado Divinum, difficoltà 10; dà 1 Terrore)", "attiva": not divinum_usato, "carta": "DIV"})
+		ops.append({"e": "Esplosione di Divinum (INT e dado Divinum, difficoltà 10; dà 1 Terrore)", "attiva": not divinum_usato and not nemici().is_empty(), "carta": "DIV"})
 		cosa.append("divinum")
 		var caduti := pgs().filter(func(x): return x.get("ko", false) and dist(x["cella"], u["cella"]) <= 1)
 		if not caduti.is_empty():
@@ -461,6 +515,10 @@ func _attiva_pg(u: Dictionary) -> void:
 			if agguato and _radice_in(u["cella"]) != null:
 				unita.erase(_radice_in(u["cella"]))
 				m.nota("%s calpesta la Radice: viene scartata." % g["nome"])
+		elif a == "macchina":
+			await _indaga_macchina(u)
+		elif a.begins_with("off:"):
+			await _interagisci_officina(u, a)
 		elif a == "liane":
 			await _esamina_liane(u)
 		elif a == "nucleo":
@@ -565,7 +623,9 @@ func _sposta(u: Dictionary, a: Vector2i) -> void:
 		salvati += 1
 		m.nota("Un Minatore è in salvo (%d segnalini sulla carta Minatori)." % salvati)
 		_controlla_minatori()
-	if (burrowers or nido or miniera or agguato) and u["tipo"] == "pg":
+	if corrotto and Dati.FOGLIO207["trappole"].has(a):
+		su_trappola.append(u)
+	if (burrowers or nido or miniera or agguato or officina or corrotto) and u["tipo"] == "pg":
 		if danger.has(a):
 			var g3: Dictionary = u["pg"]
 			g3["pf"] = max(0, g3["pf"] - int(danger[a]))
@@ -634,6 +694,10 @@ func _nome(u: Dictionary) -> String:
 			return "Figmento Ritornato"
 		if u.get("id", "") == "radici":
 			return "Radice"
+		if u.get("id", "") == "servo6":
+			return "Servitore %s" % u["lettera"]
+		if u.get("id", "") == "vestig" or u.get("id", "") == "vestig2":
+			return "Vestigiale %s" % u["lettera"]
 		if u.get("id", "") == "servo5":
 			return "Servitore %s" % u["lettera"]
 		if u.get("id", "") == "piccoli":
@@ -642,18 +706,20 @@ func _nome(u: Dictionary) -> String:
 			return ("Servitore %s" if u["id"] == "servitore" else "Guardia %s") % u["lettera"]
 		return Dati.NEMICI[u["id"]]["nome"] if not u.has("lettera") else ("Divling %s" if u["id"] == "divling" else "Scagnozzo %s") % u["lettera"]
 	if u["tipo"] == "ambiente":
-		return "Salva di Frecce"
+		return u.get("nome", "Salva di Frecce")
 	return "Assassino" if u["tipo"] == "assassino" else "Melmoso %s" % u["lettera"]
 
 func _difficolta(n: Dictionary) -> int:
 	if n["tipo"] == "nemico" and n["id"] == "femmina":
 		return max(2, 11 - min(4, terrore_f))
 	if n["tipo"] == "nemico":
-		return int(Dati.NEMICI[n["id"]]["diff"])
+		return max(2, int(Dati.NEMICI[n["id"]]["diff"]) - 2 * intuito)
 	return 9 if n["tipo"] == "assassino" else 6
 
 func _supporti(u: Dictionary, reazione: bool) -> Array:
 	var out := []
+	if schemi > 0:
+		out.append({"pg": u["pg"], "nome": "Riconoscere gli Schemi (segnalini: %d)" % schemi, "dadi": 2, "usa": func(): schemi -= 1})
 	for x in in_piedi():
 		if x == u:
 			continue
@@ -732,6 +798,12 @@ func _armatura(n: Dictionary) -> int:
 		return 2
 	if n["id"] == "lure":
 		return max(0, arm_lure - tagli)
+	if n["id"] == "forgia":
+		return arm_forgia * marc_forgia
+	if n["id"] == "servo6":
+		return 1 if adatta else 5
+	if n["id"] == "seme":
+		return max(0, (0 if adatta else m.n_pg() + 5) - (5 if _demone_sotto() else 0))
 	if n["id"] == "femmina":
 		return max(0, int(ceil(m.n_pg() / 2.0)) + 2 - min(4, terrore_f))
 	var a = Dati.NEMICI[n["id"]]["arm"]
@@ -748,6 +820,8 @@ func _ferisci_nemico(u: Dictionary, n: Dictionary, danni: int, divinum := false,
 		if distanza and not ignora:
 			danni += 2
 			m.nota("La Femmina è debole ai colpi a distanza: l'Armatura cala di 2.")
+	if corrotto:
+		danni = _debolezze_corrotto(u, n, danni, divinum, distanza)
 	if divinum and n.get("id", "") == "valerius":
 		danni = max(0, danni - 3)
 		m.nota("Valerius resiste al Divinum: 3 danni in meno.")
@@ -795,7 +869,9 @@ func _ferisci_nemico(u: Dictionary, n: Dictionary, danni: int, divinum := false,
 		_rinforzi()
 	if n["tipo"] == "nemico":
 		n["pf"] = int(n["pf"]) - danni
-		if n["pf"] <= 0 and n["id"] == "valerius" and trono and not fase2:
+		if corrotto:
+			_colpito_corrotto(n, danni)
+		elif n["pf"] <= 0 and n["id"] == "valerius" and trono and not fase2:
 			m.nota("Valerius è sconfitto... ma non è finita.")
 			n["pf"] = 0
 			da_fase2 = n
@@ -1031,6 +1107,12 @@ func _prepara_generico() -> void:
 	if int(cfg["foglio"]) == 202:
 		await _prepara_agguato()
 		return
+	if int(cfg["foglio"]) == 206:
+		await _prepara_officina()
+		return
+	if int(cfg["foglio"]) == 207:
+		await _prepara_corrotto()
+		return
 	if int(cfg["foglio"]) == 108:
 		await _prepara_cantina()
 		return
@@ -1157,6 +1239,12 @@ func _attiva_generico(carta: String) -> void:
 		return
 	if agguato:
 		await _attiva_agguato(carta)
+		return
+	if officina:
+		await _attiva_officina(carta)
+		return
+	if corrotto:
+		await _attiva_corrotto(carta)
 		return
 	if carta == "dorso":
 		await _rodeo()
@@ -2889,3 +2977,593 @@ func _carta_lurelight() -> void:
 		m.nota("%s si divincola." % t["pg"]["nome"])
 	else:
 		await _divora(t)
+
+
+## ---------- Song of Luada, Foglio 6 «Sala di Manutenzione» ----------
+
+func _di(id: String) -> Array:
+	return unita.filter(func(u): return u.get("id", "") == id)
+
+func _danno6(q: int) -> int:
+	return max(1, int(ceil(q * scala_danni))) if adatta else q
+
+func _chiedi_versione(titolo: String, stampata: String) -> void:
+	var i: int = await m.chiedi({"tipo": "scelta", "titolo": titolo, "testo": "È uno scontro pensato per Personaggi con molti Avanzamenti, Oggetti e Compagni, che nel gioco non hanno ancora tutti i loro effetti. Come lo affrontate? Anche perdendo la storia continua.",
+		"opzioni": [{"e": "Adattato al vostro Gruppo: Nemici con meno PF, meno Armatura e colpi più deboli"}, {"e": "Come stampato: %s (durissimo)" % stampata}]})
+	adatta = i == 0
+
+func _schiera(testo: String) -> void:
+	for g in m.vivi():
+		usate[g["nome"]] = []
+		var libere: Array = celle_gruppo.filter(func(x): return a_cella(x) == null)
+		var i: int = await m.chiedi({"tipo": "casella", "titolo": "Schieramento", "testo": "Dove parte %s? %s" % [g["nome"], testo],
+			"opzioni": libere.map(func(x): return {"e": "Colonna %d, riga %d" % [x.x + 1, x.y + 1], "cella": x})})
+		unita.append({"tipo": "pg", "pg": g, "cella": libere[i]})
+		m.aggiornato.emit()
+
+func _prepara_officina() -> void:
+	officina = true
+	var c: int = m.n_pg()
+	var f: Dictionary = Dati.FOGLIO206
+	nx = 7
+	ny = 7
+	vuoti = []
+	bordi = []
+	chiuse = f["altari"].keys() + f["pilastri"]
+	await _chiedi_versione("Sala di Manutenzione", "Macchinatore con %d PF e Armatura %d" % [14 * c, 5 * (c + 2)])
+	var pf: int = 14 * c
+	marc_forgia = c + 2
+	if adatta:
+		pf = 3 * c + 2
+		marc_forgia = 1 + _meta()
+		arm_forgia = 1
+	# rombo 1 = casella sicura, gli altri tre rombi = segnalini pericolosi
+	anello = [[0, false], [2, true], [4, true], [6, true]]
+	_pericoli6()
+	unita.append({"tipo": "nemico", "id": "forgia", "cella": f["centro"], "pf": pf, "pfmax": pf})
+	mazzi["forgia"] = []
+	elite_ids = ["forgia"]
+	_servitori6(false)
+	linea = ["servo6", "forgia", "statica"]
+	if c >= 4 and not adatta:
+		linea.append("sprone")
+	celle_gruppo = []
+	for x in nx:
+		for y in ny:
+			var k := Vector2i(x, y)
+			if dentro(k) and dist(k, f["partenza"]) <= 2 and not danger.has(k):
+				celle_gruppo.append(k)
+	await _schiera("Scegliete una casella entro 2 dal lato sud.")
+	m.nota("Inizia il Combattimento: Macchinatore della Forgia (%d PF, Armatura %d) e 4 Servitori. Obiettivo: sconfiggete il Macchinatore. Altari e pilastri ne riducono l'Armatura." % [pf, arm_forgia * marc_forgia])
+
+func _pericoli6() -> void:
+	danger = {}
+	for k in Dati.FOGLIO206["grate"]:
+		danger[k] = 3
+	for k in crollati:
+		danger[k] = 2
+	for t in anello:
+		if t[1]:
+			danger[Dati.FOGLIO206["anello"][t[0]]] = 5
+
+func _gira_anello() -> void:
+	for t in anello:
+		t[0] = (t[0] + 1) % 8
+	_pericoli6()
+	m.nota("Le sfere di fulmini girano di una casella in senso orario.")
+	m.aggiornato.emit()
+
+func _servitori6(alti: bool) -> void:
+	for x in _di("servo6"):
+		unita.erase(x)
+	var celle: Array = Dati.FOGLIO206["triangoli"].duplicate()
+	if alti:
+		celle.reverse()
+	var fatti := 0
+	for k in celle:
+		if fatti < 4 and a_cella(k) == null:
+			unita.append({"tipo": "nemico", "id": "servo6", "cella": k, "pf": 1, "pfmax": 1, "lettera": "ABCD"[fatti]})
+			fatti += 1
+	m.aggiornato.emit()
+
+## Reazione di Supporto stampata sul Foglio 6: FOR o AGI, difficoltà 11, per ignorare una Spinta o un Traino.
+func _resiste6(t: Dictionary, cosa: String) -> bool:
+	if await m.chiedi({"tipo": "scelta", "titolo": "%s viene %s" % [t["pg"]["nome"], cosa], "testo": "Reazione: Resistere allo Spostamento.",
+		"opzioni": [{"e": "Resistere (FOR o AGI, difficoltà 11, +1 dado con Atletica o Tempra: basta 1 successo)"}, {"e": "Nessuna reazione"}], "attivo": t["pg"]["nome"]}) == 1:
+		return false
+	var r: Dictionary = await _tira({"chi": t["pg"], "att": ["FOR", "AGI"], "diff": 11, "bonus": [{"q": 1, "chiavi": ["Atletica", "Tempra"]}], "soglia": 1,
+		"titolo": "Resistere allo Spostamento: FOR o AGI, difficoltà 11.", "supporti": _supporti(t, true)})
+	return r["succ"] >= 1
+
+func _attiva_officina(carta: String) -> void:
+	if carta == "servo6":
+		# compaiono di nuovo dal lato opposto a dove sono
+		var bassi: Array = Dati.FOGLIO206["triangoli"].slice(0, 4)
+		_servitori6(_di("servo6").any(func(x): return bassi.has(x["cella"])))
+		m.nota("I Servitori spariscono nei cunicoli e ricompaiono altrove. Spazzata!")
+		for x in _di("servo6"):
+			for t in in_piedi().filter(func(u): return dist(u["cella"], x["cella"]) <= 1):
+				if not t.get("ko", false) and not await _resiste6(t, "spinto"):
+					_spingi(t, _via_da(x["cella"], t["cella"]), 1)
+		if statica % 2 == 0:
+			_gira_anello()
+	elif carta == "forgia":
+		await _carta_forgia()
+	elif carta == "sprone":
+		m.nota("Sprone: il Macchinatore si attiva di nuovo.")
+		await _carta_forgia()
+	elif carta == "statica":
+		_gira_anello()
+		statica += 1
+		m.s["statica_sol"] = statica
+		var q: int = int(ceil(statica / 3.0)) if adatta else statica
+		m.nota("Statica Arcana: %d segnalini sulla carta, %d danni a tutto il Gruppo." % [statica, q])
+		for t in in_piedi():
+			await _colpisci({"tipo": "ambiente", "nome": "Statica Arcana", "cella": Dati.FOGLIO206["centro"]}, t, q, 8, "Statica Arcana")
+	m.aggiornato.emit()
+
+func _combustione(x: Dictionary) -> void:
+	for t in in_piedi().filter(func(u): return dist(u["cella"], x["cella"]) <= 2):
+		await _colpisci(x, t, _danno6(m.n_pg() + 7), 10, "Combustione del Nucleo")
+		if not t.get("ko", false):
+			for k in (1 if adatta else 2):
+				await _terrore(t["pg"])
+
+func _carta_forgia() -> void:
+	var a := _di("forgia")
+	if a.is_empty() or in_piedi().is_empty():
+		return
+	var x: Dictionary = a[0]
+	if mazzi["forgia"].is_empty():
+		mazzi["forgia"] = ["A23", "A24", "A25"]
+	var carta: String = mazzi["forgia"].pop_at(m.rng.randi() % mazzi["forgia"].size())
+	m.nota("Il Macchinatore rivela la carta di Attivazione %s." % carta)
+	var gr: Array = Dati.FOGLIO206["grate"]
+	if carta == "A25":
+		var fonti: Array = gr + [Dati.FOGLIO206["centro"], Dati.FOGLIO206["partenza"]]
+		for t in in_piedi().filter(func(u): return fonti.any(func(c): return dist(c, u["cella"]) <= 1)):
+			await _colpisci(x, t, _danno6(_meta() + 5), 10, "Regolare la Temperatura")
+		var ordine := _ordina(x["cella"], "sole", in_piedi())
+		ordine.reverse()
+		for t in ordine:
+			if dist(t["cella"], x["cella"]) > 1 and not t.get("ko", false) and not await _resiste6(t, "trainato"):
+				_tira_verso(t, x["cella"], 4)
+		await _combustione(x)
+		return
+	await _combustione(x)
+	var due: Array = [gr[0], gr[3]] if carta == "A23" else [gr[1], gr[2]]
+	for t in in_piedi().filter(func(u): return due.any(func(c): return dist(c, u["cella"]) <= 1)):
+		await _colpisci(x, t, _danno6(_meta() + 6), 10, "Esplosione Spontanea")
+
+const ALTARI6 := {
+	355: {"n": 0, "nome": "Sistemare la sfera di cristallo", "att": ["AGI", "INT"], "chiavi": ["Destrezza di Mano"], "pf": 2, "ter": 0,
+		"t": "In un angolo, fra i rottami, c’è una struttura simile a un altare, collegata al Macchinatore e agli altri angoli. Sulla superficie sono incastonate quattro sfere di cristallo. Quella in alto è un po’ spostata e lampeggia: forse si accenderebbe, se la rimetteste a posto."},
+	361: {"n": 1, "nome": "Provare a calibrare", "att": ["INT", "CAR"], "chiavi": ["Arcano"], "pf": 0, "ter": 2,
+		"t": "Un altro altare. Al posto delle sfere ha una serie di manopole e due aste rigide che spuntano dalla cima: sembra servire a qualche calibrazione."},
+	357: {"n": 2, "nome": "Tirare la leva", "att": ["FOR", "AGI"], "chiavi": ["Tempra"], "pf": 1, "ter": 0,
+		"t": "Una leva pesante spunta da un mucchio di rottami. Fra i pezzi di metallo trovate una pergamena accartocciata: «Azionare solo se il nastro è calibrato e acceso»."},
+	352: {"n": 3, "nome": "Premere il pulsante", "att": ["AGI", "CAR"], "chiavi": ["Sapere"], "pf": 0, "ter": 2,
+		"t": "Un nastro rialzato esce da un foro nella parete e arriva a un banco simile a un altare, forse per montare o smontare i servitori. E soprattutto, sul banco c’è un grosso pulsante rosso."},
+}
+
+func _azioni_officina(u: Dictionary, ops: Array, cosa: Array) -> void:
+	var f: Dictionary = Dati.FOGLIO206
+	for c in f["altari"]:
+		if dist(c, u["cella"]) <= 1 and not altari_fatti.has(c):
+			var v: int = f["altari"][c]
+			var al: Dictionary = ALTARI6[v]
+			var giusto: bool = altari_fatti.size() == int(al["n"])
+			ops.append({"e": "%s (%s, difficoltà 9, +1 dado con %s: serve 1 successo, con 3 non costa nulla)%s" % [al["nome"], " o ".join(al["att"]), al["chiavi"][0], "" if giusto else "  (richiede esattamente %d altari già attivati)" % int(al["n"])], "attiva": giusto})
+			cosa.append("off:%d" % v)
+	for c in f["pilastri"]:
+		if dist(c, u["cella"]) <= 1 and not crollati.has(c):
+			ops.append({"e": "Abbattere il pilastro (FOR, difficoltà 9, +1 dado con Grande o Comando: servono 4 successi, con 2 perdete 1 PF)"})
+			cosa.append("off:p%d,%d" % [c.x, c.y])
+	if dist(f["resti"], u["cella"]) <= 1:
+		ops.append({"e": "Frugare lo zaino incastrato fra gli ingranaggi", "attiva": not resti_presi})
+		cosa.append("off:resti")
+	if spegni:
+		var fo := _di("forgia")
+		ops.append({"e": "Spegnetelo! (AGI o INT, difficoltà 11, +1 dado con Arcano o Ingegneria: 15 danni al Macchinatore con 1 successo; con meno di 3 perdete 1 PF)", "attiva": not fo.is_empty() and dist(fo[0]["cella"], u["cella"]) <= 1})
+		cosa.append("off:spegni")
+
+func _perde6(u: Dictionary, q: int) -> void:
+	if q > 0:
+		_perde(u, q)
+
+func _danno_forgia(q: int) -> void:
+	for x in _di("forgia"):
+		x["pf"] = int(x["pf"]) - max(0, q - _armatura(x))
+		m.nota("Il Macchinatore subisce %d danni." % max(0, q - _armatura(x)))
+		if x["pf"] <= 0:
+			unita.erase(x)
+			m.nota("Il Macchinatore della Forgia è sconfitto.")
+
+func _togli_marcatore() -> void:
+	if marc_forgia > 0:
+		marc_forgia -= 1
+		m.nota("Un segnalino in meno sul Macchinatore: la sua Armatura scende a %d." % (arm_forgia * marc_forgia))
+	else:
+		_danno_forgia(10)
+
+func _interagisci_officina(u: Dictionary, a: String) -> void:
+	var g: Dictionary = u["pg"]
+	var k := a.substr(4)
+	if k == "resti":
+		m.nota("Voce 358")
+		await m._leggi(["Tutt’intorno macchine misteriose si agitano e migliaia di ruote dentate girano senza sosta. Tranne una, grande quanto voi, bloccata da un corpo maciullato: il meccanismo si sforza di completare il giro, avanzando a scatti. Per fortuna lo zaino di quel poveretto non è finito fra gli ingranaggi."])
+		resti_presi = true
+		await m._passi([{"oggetto_casuale": 1}])
+		return
+	if k == "spegni":
+		var rs: Dictionary = await _tira({"chi": g, "att": ["AGI", "INT"], "diff": 11, "bonus": [{"q": 1, "chiavi": ["Arcano", "Ingegneria"]}], "soglia": 1, "titolo": "Spegnetelo! AGI o INT, difficoltà 11.", "supporti": _supporti(u, false)})
+		if rs["succ"] < 3:
+			_perde6(u, 1)
+		if rs["succ"] >= 1:
+			_danno_forgia(15)
+		return
+	if k.begins_with("p"):
+		var xy := k.substr(1).split(",")
+		var c := Vector2i(int(xy[0]), int(xy[1]))
+		if crollati.is_empty() and not m.s.get("letto356", false):
+			m.s["letto356"] = true
+			m.nota("Voce 356")
+			await m._leggi(["I pilastri intorno al Macchinatore hanno crepe così profonde da indebolirli. Potreste provare a farne cadere uno sull’automa vorticante.", "Un altro dettaglio attira la vostra attenzione: sul pilastro è graffiato uno schema con quattro strutture simili ad altari, ognuna con un simbolo enigmatico. Forse indicano una sequenza."])
+		var rp: Dictionary = await _tira({"chi": g, "att": ["FOR"], "diff": 9, "bonus": [{"q": 1, "chiavi": ["Grande", "Comando"]}], "soglia": 2, "titolo": "Abbattere il pilastro: FOR, difficoltà 9. Servono 4 successi, con 2 riesce ma perdete 1 PF.", "supporti": _supporti(u, false)})
+		if rp["succ"] < 2:
+			m.nota("Il pilastro regge.")
+			return
+		if rp["succ"] < 4:
+			_perde6(u, 1)
+		crollati.append(c)
+		chiuse.erase(c)
+		_pericoli6()
+		m.nota("Il pilastro crolla sul Macchinatore: la sua casella diventa pericolosa (2 PF).")
+		_togli_marcatore()
+		return
+	var v := int(k)
+	var al: Dictionary = ALTARI6[v]
+	m.nota("Voce %d" % v)
+	await m._leggi([al["t"]])
+	var r: Dictionary = await _tira({"chi": g, "att": al["att"], "diff": 9, "bonus": [{"q": 1, "chiavi": al["chiavi"]}], "soglia": 1, "titolo": "%s: %s, difficoltà 9. Serve 1 successo; con meno di 3 %s." % [al["nome"], " o ".join(al["att"]), "perdete %d PF" % int(al["pf"]) if int(al["pf"]) > 0 else "ottenete %d Terrore" % int(al["ter"])], "supporti": _supporti(u, false)})
+	if r["succ"] < 1:
+		return
+	if r["succ"] < 3:
+		_perde6(u, int(al["pf"]))
+		for q in int(al["ter"]):
+			await _terrore(g)
+	altari_fatti.append(Dati.FOGLIO206["altari"].find_key(v))
+	g["fato"] = min(10, g["fato"] + 1)
+	m.nota("L'altare si attiva (%d di 4). %s ottiene 1 Fato." % [altari_fatti.size(), g["nome"]])
+	_togli_marcatore()
+	if v == 352:
+		spegni = true
+		m.nota("Ora potete usare l'azione Spegnetelo!")
+
+## ---------- Song of Luada, Foglio 7 «Dio Corrotto» ----------
+
+func _demone() -> Array:
+	return unita.filter(func(u): return u.get("id", "") == "demone" or u.get("id", "") == "demone2")
+
+func _demone_sotto() -> bool:
+	return _demone().any(func(x): return x.get("sotto", false))
+
+func _vestig(in_campo: bool) -> Array:
+	return unita.filter(func(u): return (u.get("id", "") == "vestig" or u.get("id", "") == "vestig2") and u.get("sotto", false) != in_campo)
+
+func _metti_sotto(x: Dictionary) -> void:
+	x["sotto"] = true
+	x["fuori"] = true
+	x["cella"] = Vector2i(-9, -9)
+
+func _metti_in(x: Dictionary, c: Vector2i) -> void:
+	x["sotto"] = false
+	x["fuori"] = false
+	x["cella"] = c
+
+func _prepara_corrotto() -> void:
+	corrotto = true
+	var c: int = m.n_pg()
+	var f: Dictionary = Dati.FOGLIO207
+	nx = 7
+	ny = 7
+	vuoti = []
+	bordi = []
+	chiuse = [f["seme"]]
+	celle_gruppo = f["triangoli"]
+	danger = {}
+	for k in f["rosse"]:
+		danger[k] = 2
+	m.s["fase_seme"] = false
+	if m._varco("290", "306"):
+		cfg["bianchi"] = int(cfg["bianchi"]) + 2
+		m.nota("Siete arrivati dai cunicoli segreti: due segnalini bianchi in più nella sacca.")
+	await _chiedi_versione("Il Dio Corrotto", "Demone con %d PF, poi il Seme con 99 PF e Armatura %d" % [15 * c, c + 5])
+	var pf: int = 15 * c
+	if adatta:
+		pf = 2 * c + 2
+		scala_danni = 0.34
+	unita.append({"tipo": "nemico", "id": "demone", "cella": Vector2i(-9, -9), "pf": pf, "pfmax": pf, "sotto": true, "fuori": true})
+	mazzi["demone"] = []
+	var quanti: int = _meta() + (1 if adatta else 2)
+	for k in quanti:
+		unita.append({"tipo": "nemico", "id": "vestig", "cella": f["cerchi"][k], "pf": 1, "pfmax": 1, "lettera": "ABCDEF"[k]})
+	elite_ids = ["demone"]
+	linea = ["vestig", "demone"]
+	if c >= 4 and not adatta:
+		linea.append("frenesia")
+	await _schiera("Scegliete una casella con il triangolo.")
+	m.nota("Inizia il Combattimento: %d Vestigiali Terrificanti. Il Demone del Divinum (%d PF) è sotto il vetro e sale quando non restano Vestigiali. Obiettivo: sconfiggete il Boss." % [quanti, pf])
+
+func _debolezze_corrotto(u: Dictionary, n: Dictionary, danni: int, divinum: bool, distanza: bool) -> int:
+	var ch: Array = u["pg"]["chiavi"]
+	match n["id"]:
+		"vestig", "vestig2":
+			if (distanza or divinum) and not adatta:
+				m.nota("I Vestigiali resistono a Distanza e Incantesimo: 3 danni in meno.")
+				return max(0, danni - 3)
+		"demone", "demone2":
+			if ch.has("Fuoco") or ch.has("Tuono"):
+				danni += 3
+				m.nota("Il Demone è debole a Fuoco e Tuono: 3 danni in più.")
+			if divinum:
+				danni = max(0, danni - 3)
+				m.nota("Il Demone resiste al Divinum: 3 danni in meno.")
+		"seme":
+			if ch.has("Oscurità"):
+				danni += 4
+				m.nota("Il Seme è debole all'Oscurità: 4 danni in più.")
+			if divinum:
+				danni = max(0, danni - 4)
+				m.nota("Il Seme resiste al Divinum: 4 danni in meno.")
+	return danni
+
+## Conseguenze immediate dei danni; il resto si risolve al prossimo punto sicuro (_dopo_corrotto).
+func _colpito_corrotto(n: Dictionary, danni: int) -> void:
+	if danni > 0 and str(n["id"]).begins_with("demone"):
+		demone_mosso = true
+	if int(n["pf"]) > 0:
+		return
+	m.nota("%s è sconfitto." % _nome(n))
+	match n["id"]:
+		"vestig":
+			_metti_sotto(n)
+		"vestig2":
+			_metti_sotto(n)
+			seme_perde.append(4)
+		"demone":
+			da_fase2 = null
+			n["pf"] = 0
+		"demone2":
+			unita.erase(n)
+			linea.erase("demone2")
+			nemici_attivi.erase("demone2")
+			seme_perde.append(20)
+		"seme":
+			unita.erase(n)
+
+## Il Seme perde PF: lo si risolve prima di tutto il resto.
+func _seme_perde(q: int, perche: String) -> void:
+	for x in _di("seme"):
+		x["pf"] = int(x["pf"]) - q
+		m.nota("Il Seme del Vuoto perde %d PF (%s)." % [q, perche])
+		if x["pf"] <= 0:
+			unita.erase(x)
+			m.nota("Il Seme del Vuoto è sconfitto.")
+	m.aggiornato.emit()
+
+func _dopo_corrotto() -> void:
+	for giro in 8:
+		if _finito() != null:
+			return
+		if not seme_perde.is_empty():
+			var d: int = seme_perde.pop_front()
+			_seme_perde(m.rng.randi_range(1, d), "D%d" % d)
+			if d == 20 and not _di("seme").is_empty():
+				m.nota("Voce 307")
+				_spunta_vestigiali()
+			continue
+		if not su_trappola.is_empty():
+			await _voce319(su_trappola.pop_front())
+			continue
+		if not fase_seme and _demone()[0]["pf"] <= 0:
+			await _fase_seme()
+			return
+		var de := _demone()
+		if not de.is_empty() and ((demone_mosso and not de[0].get("sotto", false)) or (de[0].get("sotto", false) and _vestig(true).is_empty())):
+			demone_mosso = false
+			await _mossa_demone(de[0])
+			continue
+		demone_mosso = false
+		return
+
+func _vuota_vicina(da: Vector2i) -> Vector2i:
+	var best := da
+	var bd := 99
+	for x in nx:
+		for y in ny:
+			var c := Vector2i(x, y)
+			if c != da and dentro(c) and a_cella(c) == null and not danger.has(c) and not Dati.FOGLIO207["trappole"].has(c) and dist(c, da) < bd:
+				bd = dist(c, da)
+				best = c
+	return best
+
+func _mossa_demone(x: Dictionary) -> void:
+	var d6: int = m.rng.randi_range(1, 6)
+	var c: Vector2i = Dati.FOGLIO207["macchine"][(d6 - 1) / 2]
+	for u in unita.filter(func(k): return k != x and k["cella"] == c and not k.get("ko", false) and not k.get("fuori", false)):
+		u["cella"] = _vuota_vicina(c)
+		m.nota("%s viene spinto via." % _nome(u))
+		if u["tipo"] == "pg":
+			for k in 2:
+				await _terrore(u["pg"])
+	_metti_in(x, c)
+	m.nota("Il Demone si sposta (D6: %d): colonna %d, riga %d." % [d6, c.x + 1, c.y + 1])
+	m.aggiornato.emit()
+
+func _spunta_vestigiali() -> void:
+	var celle: Array = Dati.FOGLIO207["cerchi"].duplicate()
+	celle.reverse()
+	for x in _vestig(false):
+		for c in celle:
+			if a_cella(c) == null:
+				x["pf"] = 1
+				_metti_in(x, c)
+				break
+	m.nota("I Vestigiali risalgono dal vetro: %d in campo." % _vestig(true).size())
+	m.aggiornato.emit()
+
+func _voce319(u: Dictionary) -> void:
+	if u.get("ko", false) or u.get("fuori", false) or not Dati.FOGLIO207["trappole"].has(u["cella"]):
+		return
+	m.nota("Voce 319")
+	if m.s["segni"].has("Leva 5"):
+		m.s["segni"].erase("Leva 5")
+		m.nota("La trappola scatta ed esplode!")
+		for x in unita.duplicate():
+			if x.get("ko", false) or not Dati.FOGLIO207["trappole"].has(x["cella"]):
+				continue
+			if x["tipo"] == "pg":
+				await _colpisci({"tipo": "ambiente", "nome": "Trappola", "cella": x["cella"]}, x, _danno6(8), 10, "Trappola")
+			else:
+				x["pf"] = int(x["pf"]) - 8
+				m.nota("%s subisce 8 danni." % _nome(x))
+				_colpito_corrotto(x, 8)
+		return
+	if u["tipo"] != "pg":
+		return
+	if await m.chiedi({"tipo": "scelta", "titolo": "Una piastra a pressione", "testo": "Sentite lo scatto inconfondibile di una piastra a pressione. La trappola non è attiva: %s può armarla, così esploderà sul prossimo che ci passa." % u["pg"]["nome"],
+		"opzioni": [{"e": "Armare la trappola (AGI o INT, difficoltà 10, +2 dadi con Ingegneria, +1 con Vigilanza o Sopravvivenza: servono 2 successi, con meno di 4 subite 4 danni)"}, {"e": "Lasciarla stare"}], "attivo": u["pg"]["nome"]}) == 1:
+		return
+	var r: Dictionary = await _tira({"chi": u["pg"], "att": ["AGI", "INT"], "diff": 10, "bonus": [{"q": 2, "chiavi": ["Ingegneria"]}, {"q": 1, "chiavi": ["Vigilanza", "Sopravvivenza"]}], "soglia": 2, "titolo": "Armare la trappola: AGI o INT, difficoltà 10. Con 4 successi riesce senza danni, con 2 riesce ma subite 4 danni, altrimenti solo i danni.", "supporti": _supporti(u, false)})
+	if r["succ"] >= 2:
+		m.s["segni"].append("Leva 5")
+		m.nota("La trappola è armata.")
+	u["cella"] = _vuota_vicina(u["cella"])
+	if r["succ"] < 4:
+		_perde(u, _danno6(4))
+	m.aggiornato.emit()
+
+func _indaga_macchina(u: Dictionary) -> void:
+	var i: int = Dati.FOGLIO207["macchine"].find(u["cella"])
+	var r: Dictionary = await _tira({"chi": u["pg"], "att": ["INT"], "diff": 10, "bonus": [{"q": 1, "chiavi": ["Splendore", "Divinum", "Indagine", "Sapere"]}], "extra": 2 if m.s["segni"].has("8") else 0, "soglia": 2,
+		"titolo": "Indagare la macchina: INT, difficoltà 10. Servono 4 successi; con 2 riesce ma costa 2 Terrore.", "supporti": _supporti(u, false)})
+	if r["succ"] < 2:
+		return
+	if r["succ"] < 4:
+		for k in 2:
+			await _terrore(u["pg"])
+	macchine_viste.append(i)
+	m.nota("Voce %d" % [313, 318, 329][i])
+	var t0 := "Vi avvicinate a una delle macchine che ronzano nell’angolo e capite che è il meccanismo di una botola, un varco che porta sotto il pavimento di vetro."
+	if i == 1:
+		schemi = 7 if m.s["segni"].has("9") else 4
+		await m._leggi([t0, "È robustissimo, costruito per resistere a continui attacchi magici, soprattutto dal basso. Ora capite meglio i vostri nemici.", "Avete %d segnalini Riconoscere gli Schemi: durante un tiro potete spenderne uno per 2 dadi in più." % schemi])
+		return
+	intuito += 1
+	await m._leggi([t0, ("Probabilmente è da qui che sono arrivati i Vestigiali corrotti, ed è un luogo dove non vorrebbero tornare." if i == 0 else "È fatto di brillanza e trattiene la corruzione della Scheggia, impedendole di salire. Ma i vostri nemici ne hanno già subito l’influsso.") + " Ora li capite meglio.", "La Difficoltà di tutti i Nemici di questo Combattimento cala di 2."])
+
+func _attiva_corrotto(carta: String) -> void:
+	if carta == "vestig" or carta == "vestig2":
+		if _vestig(true).is_empty():
+			await _carta_demone()
+		else:
+			await _carta_vestigiali()
+	elif carta == "demone" or carta == "demone2":
+		if _demone_sotto():
+			await _carta_vestigiali()
+		else:
+			await _carta_demone()
+	elif carta == "seme":
+		await _carta_seme()
+	elif carta == "frenesia":
+		m.nota("Frenesia: il Boss si attiva di nuovo.")
+		await _attiva_corrotto("seme" if fase_seme else "demone")
+	m.aggiornato.emit()
+
+func _carta_vestigiali() -> void:
+	for x in _vestig(true):
+		if in_piedi().is_empty() or _finito() != null:
+			return
+		if x.get("sotto", false):
+			continue
+		var t: Dictionary = _ordina(x["cella"], "vicino", in_piedi())[0]
+		_muovi_nemico_gen(x, t["cella"], 4, false)
+		await _dopo_corrotto()
+		if nuovo_round or x.get("sotto", false) or in_piedi().is_empty() or _finito() != null:
+			return
+		t = _ordina(x["cella"], "vicino", in_piedi())[0]
+		if dist(t["cella"], x["cella"]) <= 1:
+			var prima: int = t["pg"]["pf"]
+			await _colpisci(x, t, _danno6(2 + _meta()), _difficolta(x), "Scarica d'Energia")
+			if not t.get("ko", false) and (not adatta or t["pg"]["pf"] < prima):
+				await _terrore(t["pg"])
+
+func _scatta_chiodi(x: Dictionary) -> void:
+	for t in in_piedi().filter(func(u): return Dati.FOGLIO207["chiodi"].has(u["cella"])):
+		await _colpisci({"tipo": "ambiente", "nome": "Trappole", "cella": t["cella"]}, t, _danno6(4), _difficolta(x), "Trappole")
+		if not t.get("ko", false):
+			await _terrore(t["pg"])
+
+func _carta_demone() -> void:
+	var a := _demone()
+	if a.is_empty() or a[0].get("sotto", false) or in_piedi().is_empty() or int(a[0]["pf"]) <= 0:
+		return
+	var x: Dictionary = a[0]
+	var id: String = x["id"]
+	if mazzi[id].is_empty():
+		mazzi[id] = ["A27", "A28"]
+	var carta: String = mazzi[id].pop_at(m.rng.randi() % mazzi[id].size())
+	m.nota("Il Demone rivela la carta di Attivazione %s." % carta)
+	if carta == "A27":
+		await _scatta_chiodi(x)
+		_spunta_vestigiali()
+		_metti_sotto(x)
+		m.nota("Il Demone sparisce sotto il vetro.")
+		return
+	for t in in_piedi().filter(func(u): return dist(u["cella"], x["cella"]) <= 1):
+		await _colpisci(x, t, _danno6(4 + _meta()), _difficolta(x), "Fendente")
+		if not t.get("ko", false):
+			await _terrore(t["pg"])
+			_spingi(t, _via_da(x["cella"], t["cella"]), 1)
+	await _scatta_chiodi(x)
+
+func _carta_seme() -> void:
+	var a := _di("seme")
+	if a.is_empty():
+		return
+	var d: int = m.rng.randi_range(1, 6 if adatta else 12)
+	m.nota("Ondata di Divinum: il D%d dà %d, danni a tutto il Gruppo." % [6 if adatta else 12, d])
+	for t in in_piedi():
+		await _colpisci(a[0], t, d, _difficolta(a[0]), "Ondata di Divinum")
+	_seme_perde(m.rng.randi_range(1, 20), "Luce Prosciugante")
+
+func _fase_seme() -> void:
+	fase_seme = true
+	m.s["fase_seme"] = true
+	m.nota("Voce 316")
+	await m._leggi(["Il Demone cade morto, con un sangue nero come la pece che gli cola dalle ferite. Poco dopo un’altra essenza vitale comincia ad abbandonarne il corpo: il Divinum. Ma i nastri dorati di puro potere non scorrono verso di voi. Attraversano il vetro e cadono sul Seme del Vuoto, avvolgendolo come una rete delicata e tremolante…",
+		"Mentre assorbe il Divinum, la Scheggia comincia a pulsare. All’improvviso schizza verso l’alto, manda in frantumi il vetro come una lastra di ghiaccio e resta sospesa al centro della sala. Fili di puro Vuoto raggiungono il corpo del Demone. Con orrore lo vedete sussultare come una marionetta: il Seme lo trascina di nuovo in vita, e altri Vestigiali irrompono da sotto il pavimento.",
+		"Dovete affrontare ancora una volta i vostri nemici, e il Vuoto stesso. Nuovo obiettivo: sconfiggete il Boss, che ora è il Seme del Vuoto."])
+	var c: int = m.n_pg()
+	var d: Dictionary = _demone()[0]
+	d["id"] = "demone2"
+	d["pf"] = c + 3 if adatta else 5 * c + 10
+	d["pfmax"] = d["pf"]
+	mazzi["demone2"] = []
+	for x in unita:
+		if x.get("id", "") == "vestig":
+			x["id"] = "vestig2"
+			_metti_sotto(x)
+	var pf: int = 20 + 2 * c if adatta else 99
+	unita.append({"tipo": "nemico", "id": "seme", "cella": Dati.FOGLIO207["seme"], "pf": pf, "pfmax": pf})
+	elite_ids = ["demone2", "seme"]
+	linea = ["vestig2", "demone2", "seme"]
+	if c >= 4 and not adatta:
+		linea.append("frenesia")
+	demone_mosso = false
+	su_trappola = []
+	seme_perde = []
+	await _mossa_demone(d)
+	nuovo_round = true
+	m.nota("Comincia un nuovo Round.")

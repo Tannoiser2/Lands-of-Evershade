@@ -237,6 +237,8 @@ func _passi(passi: Array):
 	return null
 
 func _passo(p: Dictionary):
+	if vivi().is_empty():
+		return {"vai": int(s["voce"])}   # tutti caduti: la partita finisce al giro successivo
 	if p.has("t"):
 		await _leggi(p["t"])
 	elif p.has("vai") and p.size() == 1:
@@ -874,7 +876,8 @@ func _muovi_nemico():
 const DNG_NOMI := ["Basso", "Moderato", "Alto", "Critico"]
 const PASSI_SOL := ["imprese_sol", "perdi_pf_chiavi", "setup_sol1", "tempo_sol", "giorni_sol_avanza", "gruppo_in_sol", "se_meteo", "dado_tab", "nota",
 	"preparazione_sol", "gruppo_scelta_sol", "aquilone_verso", "caduta_sol", "ponte_sol", "spore_sol", "cura_marciume", "scegli_operatore", "arco_elettrico", "tempo_tempesta", "giorni_via", "mercato_sol", "oggetto_da", "se_pg_min", "terrore_ultimo", "brill_perdi_pg", "scarta_ciascuno", "fine_foglio_sol",
-	"settimane", "segnalini_tranne_uno", "giorno_enigma", "se_giorni_enigma_max", "setup_sol3", "terrore_con", "se_spazio", "adiacente_sol", "riposo_libero", "senza_chiavi_sol", "compra_sol", "tiro_ognuno", "tiro_somma", "perdi_impresa", "ferita_minore", "danni_scelto", "ferita_scelta", "trauma_tutti", "perdi_pf_mob", "fungo_sol", "nebbia_sol", "se_qui_min", "se_qui_max", "obelisco_sol", "bonus_terreno", "fiume_sol", "spazio_sol", "marciume_via"]
+	"settimane", "segnalini_tranne_uno", "giorno_enigma", "se_giorni_enigma_max", "setup_sol3", "terrore_con", "se_spazio", "adiacente_sol", "riposo_libero", "senza_chiavi_sol", "compra_sol", "tiro_ognuno", "tiro_somma", "perdi_impresa", "ferita_minore", "danni_scelto", "ferita_scelta", "trauma_tutti", "perdi_pf_mob", "fungo_sol", "nebbia_sol", "se_qui_min", "se_qui_max", "obelisco_sol", "bonus_terreno", "fiume_sol", "spazio_sol", "marciume_via",
+	"marca_sol", "smarca_sol", "varco_sol", "se_varco", "candele_avanza", "candele_metti", "tiro_pg", "tiro_minimo", "setup_sol4", "se_statue_bloccate", "tavola_dei", "oggetto_o", "gruppo_spazio", "pericolo_spazio", "se_senza_segnalino_qui", "se_U_senza_segnalino", "leve_sol", "se_pericolo_in_gioco", "pf_tiratore", "pace_sol", "se_statica_max", "se_statica_min", "se_seme", "via_da_sol4"]
 const PASSI2 := ["imprese_sol", "perdi_pf_chiavi", "nota", "setup_sol1", "tempo_sol", "se_meteo", "dado_tab", "gruppo_in_sol", "giorni_sol_avanza", "fato_zero", "reliquia111", "splendore111", "strisciare111", "setup111", "pers111", "perdi_pf_ultimo", "gruppo_ombra113", "gruppo_non_ombra113", "se_tre_condizioni", "se_segnalini_n", "danger_prog", "setup113", "tempo_passa", "gaze_pone", "gaze_via", "evil_azzera", "trasporto", "cargo_pone", "cargo_togli", "se_cargo", "se_gaze", "gruppo_adiacente113", "se_gaze_lontano", "quest_pone", "enigma12", "cura_div", "se_fugace_max", "carica_o_dng", "dng_set", "dng_prog", "dng_riduci", "dng_stress", "cariche", "dng_via", "setup109", "allerta", "se_div_min", "se_dado_div", "terrore_se_zero", "terrore_per_oggetto", "limbo", "limbo_azzera", "sunbleached_via", "tempo_imposta", "tempo", "tempo_via", "se_giorni", "se_senza_tempo", "missione", "missione_via", "se_missione", "se_due",
 	"segnalini_via", "brill", "oggetto_casuale", "perde", "ottieni_carta", "se_ha", "se_piu", "se_luogo", "divinum", "pericolo_dado", "se_pericolo",
 	"campo", "campo_carte", "scontro_scavatori", "gruppo_ripristina", "se_senza_gruppo", "pericolo_zero", "segreto", "segreti", "se_offerte_meno", "offerta", "tiro_div", "tiro_ciascuno", "ferite_divise", "perdi_pf", "cura_ferita",
@@ -1881,6 +1884,8 @@ func _azione_foglio(n: int):
 		return await _azione_foglio201()
 	if n == 203:
 		return await _azione_foglio203()
+	if n == 205:
+		return await _azione_foglio205()
 	if n == 101:
 		return await _azione_foglio101()
 	if n == 102:
@@ -3663,6 +3668,128 @@ func _passo_sol(p: Dictionary) -> Variant:
 			return await _passi(p["passi"])
 	elif p.has("preparazione_sol"):
 		await _preparazione_sol()
+	elif p.has("setup_sol4"):
+		s["scheda"] = 205
+		s["gruppo"] = "200"
+		s["segnalini"] = []
+		s["pericolo"] = ""
+		s["varchi"] = []
+		s["candele_sol"] = 0
+		s["mente_sol"] = 0
+		s["fase_seme"] = false
+		for k in ["Leva 2", "Leva 3", "Leva 4"]:
+			if not s["segni"].has(k):
+				s["segni"].append(k)
+		aggiornato.emit()
+	elif p.has("marca_sol"):
+		if not s["segni"].has(p["marca_sol"]):
+			s["segni"].append(p["marca_sol"])
+			nota(("%s: segnata sul Foglio 4." if str(p["marca_sol"]).begins_with("Leva") else "Segnate %s sul Foglio 5.") % p["marca_sol"])
+			aggiornato.emit()
+	elif p.has("smarca_sol"):
+		if s["segni"].has(p["smarca_sol"]):
+			s["segni"].erase(p["smarca_sol"])
+			nota("%s: il segno viene tolto." % p["smarca_sol"])
+			aggiornato.emit()
+	elif p.has("varco_sol"):
+		if not _varco(p["varco_sol"][0], p["varco_sol"][1]):
+			s["varchi"].append(p["varco_sol"])
+			nota("Passaggio aperto fra %s e %s." % p["varco_sol"])
+			aggiornato.emit()
+	elif p.has("se_varco"):
+		if _varco(p["se_varco"][0], p["se_varco"][1]) != p.has("non"):
+			return await _passi(p["passi"])
+	elif p.has("candele_metti"):
+		s["candele_sol"] = int(p["candele_metti"])
+		nota("Il segnalino Tempo mostra %d Candele." % s["candele_sol"])
+		aggiornato.emit()
+	elif p.has("candele_avanza"):
+		await _candele_sol()
+	elif p.has("tiro_pg"):
+		var tp: Dictionary = p["tiro_pg"]
+		for g in vivi():
+			var parti := []
+			for e in tp["esiti"]:
+				parti.append("%s %s" % ["con %d successi" % int(e[0]) if int(e[0]) > 1 else ("con 1 successo" if int(e[0]) == 1 else "senza successi"), "nessun danno" if int(e[1]) == 0 else "perde %d PF e ottiene %d Terrore" % [int(e[1]), int(e[2])]])
+			var rp: Dictionary = await tira({"chi": g, "att": tp["att"], "diff": tp["diff"], "bonus": tp["bonus"], "soglia": 1, "titolo": "%s tira %s, difficoltà %d: %s." % [g["nome"], " o ".join(tp["att"]), int(tp["diff"]), ", ".join(parti)]})
+			for e in tp["esiti"]:
+				if int(rp["succ"]) >= int(e[0]):
+					if int(e[1]) > 0:
+						g["pf"] = max(1, g["pf"] - int(e[1]))
+						nota("%s perde %d PF." % [g["nome"], int(e[1])])
+						await effetto(g, "terrore", int(e[2]))
+					break
+		aggiornato.emit()
+	elif p.has("tiro_minimo"):
+		var tm: Dictionary = p["tiro_minimo"]
+		var gm: Dictionary = vivi()[0]
+		for g in vivi():
+			if int(g["att"][tm["att"][0]]) < int(gm["att"][tm["att"][0]]):
+				gm = g
+		var rm: Dictionary = await tira({"chi": gm, "att": tm["att"], "diff": tm["diff"], "bonus": tm["bonus"], "aiuti": true, "soglia": int(tm["min"]), "titolo": "Tira chi ha meno %s, cioè %s: difficoltà %d, servono %d successi." % [tm["att"][0], gm["nome"], int(tm["diff"]), int(tm["min"])]})
+		if int(rm["succ"]) < int(tm["min"]):
+			return {"vai": tm["ko"]}
+	elif p.has("se_statue_bloccate"):
+		if s["segni"].has("2") or not s["segni"].has("Leva 3"):
+			return await _passi(p["passi"])
+	elif p.has("tavola_dei"):
+		return {"vai": p["giusto"] if await _tavola_dei() else p["sbagliato"]}
+	elif p.has("oggetto_o"):
+		var oo: Array = p["oggetto_o"]
+		if not _possiede(oo[0]):
+			await _dai_oggetto(oo[0])
+		else:
+			return await _passi([{"oggetto_da": [oo[1], oo[2]]}])
+	elif p.has("gruppo_spazio"):
+		s["gruppo"] = p["gruppo_spazio"]
+		nota("Il Gruppo è nello spazio %s." % s["gruppo"])
+		aggiornato.emit()
+	elif p.has("pericolo_spazio"):
+		var ps: String = p["pericolo_spazio"]
+		if ps == "210_230":
+			ps = "230" if s["gruppo"] == "210" else ("210" if s["gruppo"] == "230" else ["210", "230"][rng.randi() % 2])
+		s["pericolo"] = ps
+		nota("I servitori lasciano il Foglio." if ps == "" else "I servitori sono nello spazio %s." % ps)
+		aggiornato.emit()
+	elif p.has("se_pericolo_in_gioco"):
+		if str(s["pericolo"]) != "":
+			return await _passi(p["passi"])
+	elif p.has("se_senza_segnalino_qui"):
+		if not s["segnalini"].has(s["gruppo"]):
+			return {"vai": p["vai"]}
+	elif p.has("se_U_senza_segnalino"):
+		if s["segni"].has("U") and not s["segnalini"].has(s["gruppo"]):
+			return {"vai": p["vai"]}
+	elif p.has("leve_sol"):
+		var segnate: Array = range(1, 6).filter(func(k): return s["segni"].has("Leva %d" % k))
+		nota("Leve segnate: %s." % (", ".join(segnate.map(func(k): return str(k))) if not segnate.is_empty() else "nessuna"))
+	elif p.has("pf_tiratore"):
+		for g in vivi():
+			if g["nome"] == str(s.get("ultimo_tiratore", "")):
+				g["pf"] = max(1, g["pf"] - int(p["pf_tiratore"]))
+				nota("%s perde %d PF." % [g["nome"], int(p["pf_tiratore"])])
+		aggiornato.emit()
+	elif p.has("pace_sol"):
+		for g in vivi():
+			g["terrore"] = 0
+			if g["traumi"] > 0:
+				g["traumi"] -= 1
+				nota("%s scarta una Condizione Trauma." % g["nome"])
+		nota("Ogni Personaggio scarta tutto il Terrore.")
+		aggiornato.emit()
+	elif p.has("se_statica_max"):
+		if int(s.get("statica_sol", 0)) <= int(p["se_statica_max"]):
+			return await _passi(p["passi"])
+	elif p.has("se_statica_min"):
+		if int(s.get("statica_sol", 0)) >= int(p["se_statica_min"]):
+			return await _passi(p["passi"])
+	elif p.has("se_seme"):
+		if bool(s.get("fase_seme", false)) != p.has("non"):
+			return await _passi(p["passi"])
+	elif p.has("via_da_sol4"):
+		s["pericolo"] = ""
+		s["candele_sol"] = 0
+		aggiornato.emit()
 	elif p.has("gruppo_scelta_sol"):
 		var dove: Array = p["gruppo_scelta_sol"]
 		var gi := await chiedi({"tipo": "casella", "titolo": "Dove arrivate?", "testo": "Toccate lo spazio dove mettere il Gruppo: %s o %s." % dove, "opzioni": dove.map(func(v): return {"e": v, "luogo": v})})
@@ -3966,6 +4093,95 @@ func _azione_foglio203():
 					mete[x] = true
 			await _vai_spazio("Viaggia", "Toccate la destinazione. Si attraversa un solo tipo di terreno per volta: Pianure %d spazi, Vie d'Acqua %d, Boschi %d, Colline e Montagne %d." % [_passi_terreno("piane"), _passi_terreno("acque"), _passi_terreno("boschi"), _passi_terreno("monti")], mete.keys())
 			_settimane(1)
+	return null
+
+## ---------- Song of Luada, Fogli 5 e 4 «Antico Dungeon» ----------
+
+func _varco(a: String, b: String) -> bool:
+	return s.get("varchi", []).any(func(v): return (v[0] == a and v[1] == b) or (v[0] == b and v[1] == a))
+
+## Le Candele calano di 1; quando si spengono la Mente che Cerca riceve un segnalino, poi si riparte da 3.
+func _candele_sol() -> void:
+	if int(s.get("candele_sol", 0)) <= 0:
+		return
+	s["candele_sol"] = int(s["candele_sol"]) - 1
+	if int(s["candele_sol"]) == 0:
+		s["mente_sol"] = int(s.get("mente_sol", 0)) + 1
+		s["candele_sol"] = 3
+		var q: int = int(s["mente_sol"]) / 3
+		nota("Le Candele si spengono: una forza misteriosa cerca la vostra presenza (segnalini sulla Mente che Cerca: %d)." % s["mente_sol"])
+		if q > 0:
+			for g in vivi():
+				await effetto(g, "terrore", q)
+	else:
+		nota("Candele: %d." % s["candele_sol"])
+	aggiornato.emit()
+
+func _tavola_dei() -> bool:
+	var dei := ["Uomo barbuto", "Giovane dai capelli lunghi", "Luada", "Crefd"]
+	var posti := ["Chi siede al centro, nel posto più degno?", "Quale divinità siede a destra?", "Chi merita il posto a sinistra?"]
+	var messi := []
+	for k in 3:
+		var ops := []
+		var chi := []
+		for d in dei:
+			if messi.has(d):
+				continue
+			var manca: bool = (d == dei[0] and not s["segni"].has("6")) or (d == dei[1] and not s["segni"].has("5"))
+			ops.append({"e": d + ("  (non avete questo idolo)" if manca else ""), "attiva": not manca})
+			chi.append(d)
+		var i := await chiedi({"tipo": "scelta", "titolo": "La tavola degli dei", "testo": posti[k], "opzioni": ops})
+		messi.append(chi[i])
+	nota("Al centro %s, a destra %s, a sinistra %s." % messi)
+	return messi == [dei[0], dei[2], dei[1]]
+
+func _nome205(k: String) -> String:
+	return "%s: %s" % [k, Dati.NOMI205[k]]
+
+func _azione_foglio205():
+	while true:
+		if s.get("finito", false) or pausa:
+			return null
+		var qui: String = s["gruppo"]
+		if str(s["pericolo"]) == qui:
+			nota("I servitori sono nel vostro spazio.")
+			return 322
+		var candele := ""
+		if int(s.get("candele_sol", 0)) > 0:
+			candele = " Candele: %d." % int(s["candele_sol"])
+		var i := await chiedi({"tipo": "scelta", "titolo": "Antico Dungeon", "testo": "Siete nello spazio %s.%s%s" % [_nome205(qui), candele, " I servitori sono nello spazio %s." % s["pericolo"] if str(s["pericolo"]) != "" else ""],
+			"opzioni": [{"e": "Addentratevi in uno spazio vicino%s" % (": le Candele calano di 1" if candele != "" else "")}, {"e": "Esplorate: leggete la voce %s%s" % [qui, " (prima i servitori si spostano)" if str(s["pericolo"]) != "" else ""]},
+				{"e": "Accampatevi (una sola volta)%s" % ("  (già fatto)" if s["segni"].has("3") else ""), "attiva": not s["segni"].has("3")}]})
+		if i == 0:
+			await _candele_sol()
+			var mete: Array = Dati.vicini(qui, 205)
+			for v in s.get("varchi", []):
+				if v[0] == qui:
+					mete.append(v[1])
+				elif v[1] == qui:
+					mete.append(v[0])
+			mete.sort()
+			var j := await chiedi({"tipo": "casella", "titolo": "Addentratevi", "testo": "Toccate lo spazio dove spostare il Gruppo. I muri dorati si attraversano solo dove avete aperto un passaggio.", "opzioni": mete.map(func(v): return {"e": _nome205(v), "luogo": v})})
+			s["gruppo"] = mete[j]
+			nota("Il Gruppo va nello spazio %s." % _nome205(mete[j]))
+			aggiornato.emit()
+			if str(s["pericolo"]) == mete[j]:
+				nota("I servitori sono nel vostro spazio.")
+				return 322
+			if Dati.LUOGHI205[mete[j]]["fulmine"]:
+				return int(mete[j])
+		elif i == 1:
+			if str(s["pericolo"]) != "":
+				var d4 := rng.randi_range(1, 4)
+				s["pericolo"] = "210" if d4 == 1 else ("330" if d4 == 2 else "230")
+				nota("I servitori si spostano (D4: %d): spazio %s." % [d4, s["pericolo"]])
+				aggiornato.emit()
+				if s["pericolo"] == qui:
+					return 322
+			return int(qui)
+		else:
+			s["segni"].append("3")
+			await _campo(false)
 	return null
 
 func _att_max(g: Dictionary) -> String:

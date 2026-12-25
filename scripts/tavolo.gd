@@ -6,7 +6,7 @@ signal cella_scelta(i: int)
 
 const LARGO := 10.0
 func larg() -> float:
-	return LARGO * (1.8 if scheda_vista == 13 else 1.0)
+	return LARGO * (1.8 if scheda_vista == 13 else (1.45 if scheda_vista == 205 else 1.0))
 var cam: Camera3D
 var bersaglio := Vector3(0, 0, 0.4)
 var imbardata := 0.0
@@ -109,9 +109,9 @@ func _metti_scheda(n: int) -> void:
 	for k in pedine:
 		pedine[k].queue_free()
 	pedine.clear()
-	var scontro: bool = n == 2 or n == 4 or n == 6 or n == 7 or n == 10 or n == 13 or n == 15 or n == 103 or n == 107 or n == 108 or n == 105 or n == 116 or n == 202
+	var scontro: bool = n == 2 or n == 4 or n == 6 or n == 7 or n == 10 or n == 13 or n == 15 or n == 103 or n == 107 or n == 108 or n == 105 or n == 116 or n == 202 or n == 206 or n == 207
 	bersaglio = Vector3(0, 0, 0.3) if scontro else Vector3(0, 0, -0.6 if n <= 1 else 0.9)
-	distanza = (19.0 if n == 13 else 14.5 if n == 116 else (14.0 if n == 4 or n == 6 or n == 10 or n == 103 or n == 107 or n == 108 or n == 105 or n == 116 or n == 202 else (13.0 if n == 7 else 11.5))) if scontro else (12.5 if n <= 1 else 16.5)
+	distanza = (19.0 if n == 13 else 14.5 if n == 116 else (14.0 if n == 4 or n == 6 or n == 10 or n == 103 or n == 107 or n == 108 or n == 105 or n == 116 or n == 202 or n == 206 or n == 207 else (13.0 if n == 7 else 11.5))) if scontro else (12.5 if n <= 1 else 16.5)
 	imbardata = 0.0
 	_camera()
 
@@ -262,7 +262,7 @@ func aggiorna() -> void:
 	var n: int = int(s.get("scheda", 0))
 	_metti_scheda(n)
 	var voluti := {}   # chiave -> {pos, crea: Callable, giu: bool}
-	if (n == 2 or n == 4 or n == 6 or n == 7 or n == 10 or n == 13 or n == 15 or n == 103 or n == 107 or n == 108 or n == 105 or n == 116 or n == 202) and Motore.scontro != null:
+	if (n == 2 or n == 4 or n == 6 or n == 7 or n == 10 or n == 13 or n == 15 or n == 103 or n == 107 or n == 108 or n == 105 or n == 116 or n == 202 or n == 206 or n == 207) and Motore.scontro != null:
 		var sc = Motore.scontro
 		var alta: float = lato_cella() * 1.05
 		for u in sc.unita:
@@ -283,6 +283,10 @@ func aggiorna() -> void:
 					voluti["piccolo:" + u["lettera"]] = {"pos": p, "crea": _sagoma.bind("piccolo_" + u["lettera"], alta * 0.75, Color(0.45, 0.35, 0.15))}
 				elif u["id"] == "radici":
 					voluti["radice:" + u["lettera"]] = {"pos": p, "crea": _radice.bind(lato_cella())}
+				elif u["id"] in ["servo6", "vestig", "vestig2"]:
+					voluti[u["id"] + ":" + u["lettera"]] = {"pos": p, "crea": _sagoma.bind(("servo6_" if u["id"] == "servo6" else "vestig_") + u["lettera"], alta, Color(0.35, 0.35, 0.45))}
+				elif u["id"] in ["forgia", "seme", "demone", "demone2"]:
+					voluti["nemico:" + u["id"]] = {"pos": p, "crea": _sagoma.bind("demone" if u["id"] == "demone2" else u["id"], alta * 1.2, Color(0.5, 0.3, 0.1))}
 				elif u["id"] == "servo5":
 					voluti["servo5:" + u["lettera"]] = {"pos": p, "crea": _sagoma.bind("servo", alta * 0.9, Color(0.45, 0.4, 0.3))}
 				elif u["id"] == "sgherri" or u["id"] == "infetti":
@@ -305,12 +309,19 @@ func aggiorna() -> void:
 					voluti["pozzo:%d,%d" % [k.x, k.y]] = {"pos": _mondo_cella(k), "crea": _gettone.bind(Color(0.3, 0.04, 0.06), 0.3)}
 			for k in sc.case_fatte:
 				voluti["casa:%d,%d" % [k.x, k.y]] = {"pos": _mondo_cella(k) + Vector3(-0.3, 0, 0.3), "crea": _gettone.bind(Color(0.4, 0.3, 0.55), 0.18)}
+		if sc.officina:
+			for t in sc.anello:
+				voluti["sfera:%d" % sc.anello.find(t)] = {"pos": _mondo_cella(Dati.FOGLIO206["anello"][t[0]]), "crea": _gettone.bind(Color(0.25, 0.35, 0.95) if t[1] else Color(0.75, 0.75, 0.75), 0.32 if t[1] else 0.2)}
+			for k in sc.altari_fatti:
+				voluti["altare:%d,%d" % [k.x, k.y]] = {"pos": _mondo_cella(k), "crea": _gettone.bind(Color(0.4, 0.3, 0.55), 0.28)}
+			for k in sc.crollati:
+				voluti["crollato:%d,%d" % [k.x, k.y]] = {"pos": _mondo_cella(k), "crea": _gettone.bind(Color(0.55, 0.12, 0.1), 0.34)}
 		if sc.gettone != null:
 			voluti["effetto"] = {"pos": _mondo_cella(sc.gettone), "crea": _gettone.bind(Color(0.75, 0.15, 0.1), 0.3)}
 		if sc.ultimo.has("t") and sc.ultimo["t"] != ultimo_colpo:
 			ultimo_colpo = sc.ultimo["t"]
 			_colpo(_mondo_cella(sc.ultimo["da"]), _mondo_cella(sc.ultimo["a"]), sc.ultimo.get("divinum", false))
-	elif n <= 1 or n == 3 or n == 5 or n == 8 or n == 11 or n == 12 or n == 14 or n == 101 or n == 102 or n == 103 or n == 104 or n == 106 or n == 109 or n == 111 or n == 113 or n == 201 or n == 203:
+	elif n <= 1 or n == 3 or n == 5 or n == 8 or n == 11 or n == 12 or n == 14 or n == 101 or n == 102 or n == 103 or n == 104 or n == 106 or n == 109 or n == 111 or n == 113 or n == 201 or n == 203 or n == 205:
 		var L: Dictionary = Dati.luoghi(n)
 		if L.has(s.get("gruppo", "")):
 			var p := _mondo(L[s["gruppo"]]["p"]) + Vector3(-0.3, 0, 0.42)
@@ -322,6 +333,9 @@ func aggiorna() -> void:
 			var lp: String = s["pericoli"][pi]
 			if L.has(lp):
 				voluti["pericolo%d" % pi] = {"pos": _mondo(L[lp]["p"]) + Vector3(0.32 + 0.3 * pi, 0, 0.42), "crea": _miniatura.bind("pericolo", 0.9, Color(0.46, 0.13, 0.12))}
+		if n == 205:
+			for v in s.get("varchi", []):
+				voluti["varco:%s-%s" % v] = {"pos": (_mondo(L[v[0]]["p"]) + _mondo(L[v[1]]["p"])) * 0.5, "crea": _gettone.bind(Color(0.35, 0.8, 0.95), 0.2)}
 		var contati := {}
 		for l in s.get("segnalini", []):
 			if not L.has(l):

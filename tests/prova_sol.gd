@@ -27,11 +27,14 @@ func _avvia() -> void:
 				ok.append(i)
 		if ok.is_empty():
 			push_error("richiesta senza opzioni: %s" % str(M.richiesta))
+			print("\n".join(M.diario.slice(-14)))
 			quit(1)
 			return
 		var i: int = ok[rnd.randi() % ok.size()]
 		if OS.get_environment("LOE_FURBO") != "" and M.scontro != null and M.scontro.agguato:
 			i = _furbo(M, o, ok, i)
+		if OS.get_environment("LOE_FURBO") != "" and M.scontro != null and (M.scontro.officina or M.scontro.corrotto):
+			i = _furbo3(M, o, ok, i)
 		if fermo[0] > (int(OS.get_environment("LOE_MAX")) if OS.get_environment("LOE_MAX") != "" else 500):
 			M.s["finito"] = true
 			M.s["voce"] = 99999
@@ -54,17 +57,20 @@ func _avvia() -> void:
 			root.get_node("Dati").copione["900"] = [{"preparazione_sol": 1}, {"vai": int(OS.get_environment("LOE_START"))}]
 			M.s["voce"] = 900
 		if OS.get_environment("LOE_LUOGO") != "":
-			M.s["scheda"] = 203 if OS.get_environment("LOE_LUOGO").is_valid_int() else 201
+			M.s["varchi"] = []
+			M.s["scheda"] = (205 if int(OS.get_environment("LOE_LUOGO")) >= 200 else 203) if OS.get_environment("LOE_LUOGO").is_valid_int() else 201
 			M.s["settimana"] = 1
 			M.s["imprese"] = Array(OS.get_environment("LOE_IMPRESE").split(",", false))
 			M.s["terreni_bonus"] = []
 			M.s["tsol"] = 1 + seme % 8
 			M.s["gruppo"] = OS.get_environment("LOE_LUOGO")
+		if not M.s.has("varchi"): M.s["varchi"] = []
+		if OS.get_environment("LOE_START") in ["351", "306"]: M.s["scheda"] = 205; M.s["gruppo"] = "210"
 		fermo[0] = 0
 		await M.gioca()
 		var chi: int = M.s["pg"].size()
 		conta[chi] = conta.get(chi, [0, 0])
-		for v in [[42, 0], [49, 1]]:
+		for v in [[42, 0], [49, 1], [353, 0], [359, 1], [314, 0], [321, 1]]:
 			if M.diario.has("Voce %d" % v[0]) or tot_prima.get(v[0], 0) < viste.get("Voce %d" % v[0], 0):
 				conta[chi][v[1]] += 1
 			tot_prima[v[0]] = viste.get("Voce %d" % v[0], 0)
@@ -113,5 +119,48 @@ func _furbo(M, o: Array, ok: Array, caso: int) -> int:
 			continue
 		for i in ok:
 			if o[i]["e"].contains(chiave) and not (chiave == "Difficoltà del Nemico" and sc._lurelight()[0]["cella"].distance_to(Vector2i(0, 0)) < -1):
+				return i
+	return ok[0]
+
+
+## Giocatore sensato per i Fogli 6 e 7: soccorre, attiva altari e pilastri, attacca, si avvicina al bersaglio utile.
+func _furbo3(M, o: Array, ok: Array, caso: int) -> int:
+	var t: String = M.richiesta.get("tipo", "")
+	var tit: String = M.richiesta.get("titolo", "")
+	var sc = M.scontro
+	if tit in ["Sala di Manutenzione", "Il Dio Corrotto"]:
+		return 1 if OS.get_environment("LOE_STAMPA") != "" else 0
+	if t == "casella" and tit.begins_with("Movimento"):
+		var qui: Vector2i = sc.in_piedi().filter(func(u): return u["pg"]["nome"] == M.richiesta["attivo"])[0]["cella"]
+		var mete := []
+		if sc.officina:
+			var D = root.get_node("Dati")
+			for c in D.FOGLIO206["altari"]:
+				if int(sc.ALTARI6[D.FOGLIO206["altari"][c]]["n"]) == sc.altari_fatti.size():
+					mete.append(c)
+			if mete.is_empty() or sc.marc_forgia <= 1:
+				mete = [Vector2i(3, 3)]
+		else:
+			for n in sc.nemici():
+				mete.append(n["cella"])
+		mete.sort_custom(func(a, b): return sc.dist(a, qui) < sc.dist(b, qui))
+		var best := caso
+		var bd := 99
+		for i in ok:
+			if o[i].has("cella") and not mete.is_empty() and not sc.danger.has(o[i]["cella"]):
+				var d: int = sc.dist(o[i]["cella"], mete[0])
+				if d < bd:
+					bd = d
+					best = i
+		return best
+	if t == "casella":
+		return caso
+	if t == "tiro":
+		return ok[-1] if ok.size() > 1 and not M.richiesta.get("successo", false) else ok[0]
+	for chiave in ["Primo Soccorso", "Spegnetelo", "Sistemare", "Provare a cal", "Tirare la leva", "Premere", "Resistere", "Difficoltà del Nemico", "Abbattere", "Indagare", "Esplosione", "Muovi"]:
+		if chiave == "Esplosione" and M.rng.randi() % 3 != 0:
+			continue
+		for i in ok:
+			if o[i]["e"].contains(chiave):
 				return i
 	return ok[0]

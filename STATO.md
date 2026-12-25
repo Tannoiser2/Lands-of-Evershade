@@ -268,3 +268,10 @@ Immagini originali dei Fogli 1-3 in `tools/libro/fogli_aoh/` (1_9, 2_10, 3_11; g
 - Interpretazione da verificare: nella 105/106 il segnalino dei Giorni dell'enigma conta in avanti (il libro dice «riducete» partendo da 1); fino al giorno 4 nessuna spia.
 - Rimandi al Manuale del giocatore (P18, P20, P22, P24, P26, P29, P48, P63) omessi: dipendono da parole chiave personali non presenti. L'Armatura non riduce i danni del Fungo (nel gioco gli Oggetti non hanno ancora effetti).
 - Tocco sulla mappa: ora vince il luogo più vicino al dito (prima il primo dell'elenco entro il raggio).
+
+### Song of Luada: Atto 3 (25/12)
+- tools/mano_sol4.py: Antico Dungeon (Fogli 5 e 4 affiancati = scheda 205). 253 voci in tutto. L’Atto 4 comincia dalla 400 (Foglio 8).
+- s["segni"] contiene anche i segni 1-9 e «Leva 1-5»; s["varchi"] = passaggi aperti (brill sui muri); s["candele_sol"], s["mente_sol"] = Candele e Mente che Cerca; s["pericolo"] = servitori.
+- Foglio 6 (scheda 206, modo `officina`): altari in ordine 355-361-357-352, pilastri, Statica Arcana che gira. Foglio 7 (scheda 207, modo `corrotto`): Vestigiali e Demone sotto il vetro, poi fase 2 con il Seme (_fase_seme). Gli eventi in coda si risolvono in _dopo_corrotto.
+- Versione «Adattata» (taratura in _prepara_officina, _prepara_corrotto, _fase_seme): il giocatore automatico vince circa 1 volta su 3; come stampato quasi mai.
+- Interpretazioni: voce 254 presa alla lettera (statue bloccate se il 2 è segnato o la Leva 3 non lo è); Vortice di Lame una volta per attivazione, non per ogni Servitore; un segnalino che ruota su un Personaggio fermo non fa danni; il danno degli spazi pericolosi vale solo nella casella d'arrivo; Riconoscere gli Schemi = 2 dadi in più invece di ritirare un dado fino a 2 volte; Accampamento della 265 separato da quello del Foglio (segno 3). Oggetti di 276, 353: rarità illeggibile, scelta da me. P24 omesso.

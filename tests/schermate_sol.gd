@@ -13,6 +13,7 @@ func _ready() -> void:
 		get_tree().quit()
 		return
 	var quale := OS.get_environment("LOE_QUALE")
+	var max_scontro := 0
 	main.scelti = [0, 1, 2, 3]
 	Motore.rng.seed = 5
 	Motore.nuova(main.scelti, 5, "aoh" if quale in ["105", "116"] else "sol")
@@ -28,6 +29,18 @@ func _ready() -> void:
 		Motore.s["segnalini"] = ["145", "166", "166"]
 		Motore.s["settimana"] = 3
 		Motore.s["terreni_bonus"] = ["piane", "acque", "boschi", "monti"]
+	if quale in ["quarta", "forgia", "dio", "0345", "00205"]:
+		Motore.s["voce"] = {"quarta": 201, "forgia": 351, "dio": 306, "0345": 345, "00205": -205}[quale]
+		Motore.s["scheda"] = 205
+		Motore.s["gruppo"] = "345" if quale == "0345" else "210"
+		Motore.s["segnalini"] = ["220", "225"]
+		Motore.s["segni"] = ["U", "1", "4", "5", "7", "Leva 2", "Leva 3"]
+		Motore.s["varchi"] = [["330", "340"], ["320", "250"], ["210", "310"]]
+		Motore.s["pericolo"] = "230"
+		Motore.s["candele_sol"] = 2
+		Motore.s["mente_sol"] = 1
+		if quale == "dio":
+			max_scontro = 30
 	main._parti()
 	var n := 0
 	var foto := 0
@@ -40,7 +53,7 @@ func _ready() -> void:
 		n += 1
 		var t: String = r.get("tipo", "")
 		var tit: String = r.get("titolo", "")
-		if (quale in ["mappa", "terza"]) or quale.begins_with("0") or (quale == "prep" and t == "scelta") or tit.begins_with("Agguato") or tit.contains("azione") or tit.contains("Azione") or (t == "casella" and foto < 2):
+		if (quale in ["mappa", "terza"]) or quale.begins_with("0") or (quale == "prep" and t == "scelta") or tit.begins_with("Agguato") or quale == "quarta" or tit.contains("azione") or tit.contains("Azione") or (t == "casella" and foto < 2):
 			await get_tree().create_timer(0.7).timeout
 			await RenderingServer.frame_post_draw
 			get_viewport().get_texture().get_image().save_png("%s/%s_%d.png" % [OS.get_environment("LOE_FOTO"), quale, foto])
