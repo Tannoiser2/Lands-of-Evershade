@@ -248,3 +248,8 @@ Immagini originali dei Fogli 1-3 in `tools/libro/fogli_aoh/` (1_9, 2_10, 3_11; g
 - Foglio 1 «Cuore Piangente» = scheda 201 (`data/sol_foglio1.json`, immagine `assets/img/scheda201.webp`): Esplora, Riposa, Aspetta, Viaggia; segnalino Tempo (8 caselle), Meteo, Giorni; Terreno Alto/Basso con pioggia e tempesta.
 - PROVVISORIO: il Tracciato della Storia non è tra i materiali estratti, quindi la sequenza del meteo (`METEO_SLOT`), l'avanzamento dei Giorni (`GIORNI_SOL`: caselle 1-4, voce 11, casella 5, voce 99), il Terreno Alto/Basso degli spazi e le adiacenze sono stime. Servono l'immagine del Tracciato della Storia e il Foglio del Campo.
 - Imprese di partenza scelte a mano (nomi italiani miei); Doni (Boon) solo annotati; il combattimento della voce 95 (Foglio 2) non c'è ancora.
+
+### Song of Luada: correzioni dal Foglio 1 e dai segnalini (25/12)
+- Segnalino Meteo (8 caselle): 1 Sereno, 2 Tempesta, 3 Pioggia, 4 Pioggia, 5 Sereno, 6 Pioggia, 7 Tempesta, 8 Pioggia (letto dal segnalino). Tracciato dei Giorni 1-2-3-4, voce 11, 5, voce 99: confermato dal Foglio 1.
+- Terreno Alto/Basso letto dalle icone del Foglio 1 (Nuovo Monastero, Ponte di Corda e Diga: nessuna icona, solo fulmine). Pioggia in Terreno Basso: -1 PF; tempesta in Terreno Alto: 3 Tuono + 1 Terrore.
+- Ancora stimate: adiacenze tra gli spazi (dai confini della mappa); Foglio del Campo (carte C01 ecc.).

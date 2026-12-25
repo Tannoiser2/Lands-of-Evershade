@@ -573,7 +573,7 @@ func _ready() -> void:
 		if js1 is Dictionary:
 			for k in js1["luoghi"]:
 				var l1: Dictionary = js1["luoghi"][k]
-				LUOGHI201[k] = {"p": Vector2(float(l1["x"]), float(l1["y"])), "v": int(l1["voce"]), "alto": int(l1["alto"]) == 1, "s": ""}
+				LUOGHI201[k] = {"p": Vector2(float(l1["x"]), float(l1["y"])), "v": int(l1["voce"]), "alto": int(l1["alto"]), "s": ""}
 			ADIACENZE201 = js1["adiacenze"]
 	var fs := FileAccess.open("res://data/segreti.json", FileAccess.READ)
 	if fs:

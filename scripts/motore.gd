@@ -3373,9 +3373,10 @@ func _azione_foglio113():
 
 
 ## ---------- Song of Luada ----------
-## Tracciato del Tempo (provvisorio: il Tracciato della Storia non è tra i materiali estratti): 8 caselle, meteo 0 = sereno, 1 = pioggia, 2 = tempesta.
-const METEO_SLOT := [0, 0, 1, 1, 0, 2, 1, 0]
-## Tracciato dei Giorni: caselle 1-4, voce 11, casella 5, voce 99.
+## Segnalino Tempo del Meteo (8 caselle, come sul segnalino): 1 Sereno, 2 Tempesta, 3 Pioggia, 4 Pioggia, 5 Sereno, 6 Pioggia, 7 Tempesta, 8 Pioggia.
+## meteo 0 = sereno, 1 = pioggia, 2 = tempesta.
+const METEO_SLOT := [0, 2, 1, 1, 0, 1, 2, 1]
+## Tracciato dei Giorni (Foglio 1): caselle 1-4, voce 11, casella 5, voce 99.
 const GIORNI_SOL := [0, 0, 0, 0, 11, 0, 99]
 const IMPRESE_SOL := ["Alleato degli Scudi della Luna", "Agente dei Livellatori", "Spia della Mente Sovrana", "Compagno di Kestrel", "Salvatore delle Terre di Mezzo", "Salvatore delle Terre di Confine", "Salvatore delle Fadelands"]
 
@@ -3467,7 +3468,7 @@ func _azione_foglio201():
 		var l: Dictionary = Dati.LUOGHI201.get(qui, {})
 		var ops := [{"e": "Esplora: leggete la voce %d" % int(l.get("v", 0)), "attiva": int(l.get("v", 0)) > 0},
 			{"e": "Riposa: Accampamento, il Tempo avanza di 2"}, {"e": "Aspetta: il Tempo avanza di 1"}, {"e": "Viaggia verso uno spazio adiacente: il Tempo avanza di 1"}]
-		var i := await chiedi({"tipo": "scelta", "titolo": "Cuore Piangente", "testo": "Siete in: %s (%s). Meteo: %s. Tempo %d/8, Giorno %d." % [qui, "Terreno Alto" if l.get("alto", false) else "Terreno Basso", meteo_nome(), int(s.get("tsol", 1)), g_i + 1], "opzioni": ops})
+		var i := await chiedi({"tipo": "scelta", "titolo": "Cuore Piangente", "testo": "Siete in: %s (%s). Meteo: %s. Tempo %d/8, Giorno %d." % [qui, ["Terreno Basso", "Terreno Alto"][int(l.get("alto", 0))] if int(l.get("alto", 0)) >= 0 else "senza Terreno", meteo_nome(), int(s.get("tsol", 1)), g_i + 1], "opzioni": ops})
 		if i == 0:
 			return int(l["v"])
 		elif i == 1:
@@ -3481,12 +3482,12 @@ func _azione_foglio201():
 			_tempo_sol(1)
 			s["gruppo"] = vic[j]
 			nota("Il Gruppo si sposta in: %s." % vic[j])
-			var alto: bool = Dati.LUOGHI201[vic[j]]["alto"]
-			if meteo() == 1 and not alto:
+			var alto: int = int(Dati.LUOGHI201[vic[j]]["alto"])
+			if meteo() == 1 and alto == 0:
 				nota("Le piogge torrenziali allagano la zona: ogni Personaggio perde 1 PF.")
 				for g in vivi():
 					g["pf"] = max(1, g["pf"] - 1)
-			elif meteo() == 2 and alto:
+			elif meteo() == 2 and alto == 1:
 				nota("Un fulmine colpisce le cime esposte: ogni Personaggio subisce 3 danni da Tuono e riceve 1 Terrore.")
 				for g in vivi():
 					g["pf"] = max(1, g["pf"] - 3)
