@@ -86,6 +86,26 @@ var colpite11: Array = []    # cerchi già colpiti dalla Catapulta
 var sgombre11: Array = []    # macerie tolte prima della battaglia
 var alleato11 := ""
 var guida11 := 0             # dadi offerti dal Campione alleato
+var drago := false           # SoL Fogli 15-18, il rituale di Makrash
+var difesa := false          # Fogli 17 e 18: si combatte per il culto
+var altari7: Array = []      # {cella, segn, rotto}
+var rito := 1
+var rinascita := 3
+var esilio := 1
+var gett_drago := 0
+var pf_drago := 30
+var drago_tri := true        # il prossimo colpo del drago cade sui triangoli (o sui quadrati)
+var drago_uno := true        # ... sugli spazi I (o II)
+var adepti: Array = []       # caselle con un Adepto (Fogli 17 e 18)
+var pf_squadra := 0
+var pf_squadra_max := 0
+var feriti7: Array = []
+var infermeria := false
+var squadra_giu := false
+var inf_segno := false
+var inf_gett := 0
+var usati7: Array = []
+var pend7: Array = []        # chi deve ottenere Terrore per lo spazio in cui è entrato
 var voci9: Array = []        # caselle con una voce già risolta
 var adatta := true           # versione adattata al Gruppo (altrimenti «come stampato»)
 var scala_danni := 0.4       # nella versione adattata i colpi fanno questa parte dei danni stampati
@@ -122,6 +142,8 @@ func nemici() -> Array:
 	return unita.filter(func(u): return u["tipo"] != "pg" and u["tipo"] != "minatore" and u.get("id", "") != "valerius2" and u.get("id", "") != "piccoli" and not u.get("sotto", false))
 
 static func cheb(a: Vector2i, b: Vector2i) -> int:
+	if a.x >= 100 or b.x >= 100:
+		return _dist7(a, b)
 	return max(abs(a.x - b.x), abs(a.y - b.y))
 
 func _femmina() -> Array:
@@ -141,7 +163,7 @@ func dentro(c: Vector2i) -> bool:
 
 ## Bordo speciale Entresol (Foglio 8): invalicabile fra le colonne 4 e 5, righe 1-5.
 func _bordo(a: Vector2i, b: Vector2i) -> bool:
-	if nido or agguato or officina or corrotto or blorc or assedio:
+	if nido or agguato or officina or corrotto or blorc or assedio or drago:
 		for e in bordi:
 			if (e[0] == a and e[1] == b) or (e[0] == b and e[1] == a):
 				return true
@@ -151,6 +173,8 @@ func _bordo(a: Vector2i, b: Vector2i) -> bool:
 	return a.y == b.y and a.y >= 1 and a.y <= 5 and min(a.x, b.x) == 4 and max(a.x, b.x) == 5
 
 static func dist(a: Vector2i, b: Vector2i) -> int:
+	if a.x >= 100 or b.x >= 100:
+		return _dist7(a, b)
 	return abs(a.x - b.x) + abs(a.y - b.y)
 
 const DIR := [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]
@@ -193,7 +217,7 @@ func cammino(da: Vector2i) -> Dictionary:
 ## Copertura: il bersaglio è accanto a una casella chiusa e l'attaccante sta dall'altra parte.
 func coperto(bersaglio: Vector2i, attaccante: Vector2i) -> bool:
 	for v in DIR:
-		if chiuse.has(bersaglio + v) or (assedio and _bordo(bersaglio, bersaglio + v)):
+		if chiuse.has(bersaglio + v) or ((assedio or drago) and _bordo(bersaglio, bersaglio + v)):
 			var rel: Vector2i = attaccante - bersaglio
 			if rel.x * v.x + rel.y * v.y >= 1:
 				return true
@@ -210,6 +234,11 @@ func esegui() -> bool:
 			var esito_g = await _round()
 			if esito_g != null:
 				return esito_g
+			if difesa:
+				_fine_round7()
+				var fine7 = _finito()
+				if fine7 != null:
+					return fine7
 			if trono and fase2:
 				marcatori -= 1
 				m.nota("Fine del Round: Valerius si calma un poco (marcatori %d)." % marcatori)
@@ -258,6 +287,15 @@ func _finito():
 		if in_piedi().is_empty() or _cripta_violata():
 			return false
 		return true if rinforzi_n <= 0 and nemici().is_empty() else null
+	if generico and drago:
+		_fuori_zona7()
+		if in_piedi().is_empty():
+			return false
+		if difesa:
+			return false if esilio >= rinascita else (true if rinascita >= 10 else null)
+		if _di("dracolich").is_empty():
+			return true
+		return false if rito >= 18 else null
 	if generico and corrotto:
 		if in_piedi().is_empty():
 			return false
@@ -396,6 +434,7 @@ func _attiva_scelto(da_attivare: Array) -> void:
 func _attiva_pg(u: Dictionary) -> void:
 	attivati.append(u)
 	u["lure"] = 0
+	u["rip7"] = false
 	if assedio:
 		_rinforzi11()
 	var g: Dictionary = u["pg"]
@@ -421,6 +460,10 @@ func _attiva_pg(u: Dictionary) -> void:
 	var azioni := 2
 	var divinum_usato := false
 	while azioni > 0 and not u.get("ko", false) and _finito() == null:
+		if drago:
+			await _dopo7()
+			if u.get("ko", false) or _finito() != null:
+				break
 		if corrotto:
 			await _dopo_corrotto()
 			if nuovo_round or u.get("ko", false) or _finito() != null:
@@ -485,6 +528,8 @@ func _attiva_pg(u: Dictionary) -> void:
 			_azioni_miniera(u, ops, cosa)
 		if officina:
 			_azioni_officina(u, ops, cosa)
+		if drago:
+			_azioni_drago(u, ops, cosa)
 		if assedio and Dati.FOGLIO211["cunicoli"].has(u["cella"]):
 			ops.append({"e": "Il passaggio segreto: attraversarlo (AGI o INT, difficoltà 8)" if scorciatoia else "Il passaggio segreto: sgombrarlo (FOR, difficoltà 10, servono almeno 4 successi)"})
 			cosa.append("cunicolo11")
@@ -526,7 +571,7 @@ func _attiva_pg(u: Dictionary) -> void:
 			cosa.append("rumore")
 			ops.append({"e": "Far crollare il terreno (richiede la polvere dwergen; AGI o INT, difficoltà 10, +1 dado con Ingegneria: toglie gli Scavatori intorno a te)", "attiva": m.s["segni"].has("H")})
 			cosa.append("crollo")
-		ops.append({"e": "Esplosione di Divinum (INT e dado Divinum, difficoltà 10; dà 1 Terrore)", "attiva": not divinum_usato and not nemici().is_empty(), "carta": "DIV"})
+		ops.append({"e": "Esplosione di Divinum (INT e dado Divinum, difficoltà 10; dà 1 Terrore)", "attiva": not divinum_usato and not _raggiunge(u).is_empty(), "carta": "DIV"})
 		cosa.append("divinum")
 		var caduti := pgs().filter(func(x): return x.get("ko", false) and dist(x["cella"], u["cella"]) <= 1)
 		if not caduti.is_empty():
@@ -548,6 +593,9 @@ func _attiva_pg(u: Dictionary) -> void:
 			if agguato and _radice_in(u["cella"]) != null:
 				unita.erase(_radice_in(u["cella"]))
 				m.nota("%s calpesta la Radice: viene scartata." % g["nome"])
+		elif a.ends_with("7") and a in ["rip7", "disturba7", "ballista7", "passo7", "fonte7", "evoca7", "assalta7"]:
+			if await _fa_drago(u, a):
+				continue
 		elif a == "cunicolo11":
 			if await _cunicolo11(u):
 				break
@@ -625,6 +673,8 @@ func _attiva_pg(u: Dictionary) -> void:
 		m.aggiornato.emit()
 	if da_porta != null and not u.get("ko", false) and _finito() == null:
 		await _porta(da_porta)
+	if drago:
+		await _dopo7()
 
 func _comandabili(u: Dictionary, k: Dictionary) -> Array:
 	return in_piedi().filter(func(x): return x != u and not attivati.has(x) and dist(x["cella"], u["cella"]) <= int(k["raggio"]))
@@ -635,7 +685,7 @@ func _bersagli(u: Dictionary, carta: String) -> Array:
 	var mischia: bool = Dati.CARTE[carta]["arma"] == "mischia"
 	return nemici().filter(func(x):
 		var d := dist(x["cella"], u["cella"])
-		return d == 1 if mischia else d >= 2)
+		return d == 1 if mischia else (d >= 2 and d < 99))
 
 func _sposta(u: Dictionary, a: Vector2i) -> void:
 	registro.append({"chi": _nome(u), "da": u["cella"], "a": a})
@@ -649,6 +699,13 @@ func _sposta(u: Dictionary, a: Vector2i) -> void:
 		if (polarita == "normale" and prima11.x > 7 and a.x <= 7) or (polarita == "inversa" and prima11.x < 7 and a.x >= 7):
 			m.nota("%s attraversa lo scudo magico." % u["pg"]["nome"])
 			_perde(u, _danno6(5))
+	if drago and u["tipo"] == "pg":
+		if _f7().get("terrore", []).has(a):
+			pend7.append(u)
+		for al in altari7:
+			if al["rotto"] and al["segn"] > 0 and _vicino_altare(a, al, 1):
+				al["segn"] = 0
+				m.nota("%s spegne l'altare riacceso." % u["pg"]["nome"])
 	if nido and u.get("id", "") == "rogue":
 		for k in pgs():
 			if k.get("dorso", false):
@@ -672,7 +729,7 @@ func _sposta(u: Dictionary, a: Vector2i) -> void:
 		_controlla_minatori()
 	if corrotto and Dati.FOGLIO207["trappole"].has(a):
 		su_trappola.append(u)
-	if (burrowers or nido or miniera or agguato or officina or corrotto or blorc or assedio) and u["tipo"] == "pg":
+	if (burrowers or nido or miniera or agguato or officina or corrotto or blorc or assedio or drago) and u["tipo"] == "pg":
 		if danger.has(a):
 			var g3: Dictionary = u["pg"]
 			g3["pf"] = max(0, g3["pf"] - int(danger[a]))
@@ -743,6 +800,10 @@ func _nome(u: Dictionary) -> String:
 			return "Figmento Ritornato"
 		if u.get("id", "") == "radici":
 			return "Radice"
+		if u.get("id", "") == "cultista":
+			return "Cultista %s" % u["lettera"]
+		if u.get("id", "") == "scudo7":
+			return "Scudo della Luna %s" % u["lettera"]
 		if u.get("id", "") == "fante":
 			return "Fante %s" % u["lettera"]
 		if u.get("id", "") == "blorc":
@@ -812,7 +873,7 @@ func _attacco(u: Dictionary, carta: String) -> void:
 
 func _divinum(u: Dictionary) -> void:
 	var g: Dictionary = u["pg"]
-	var n: Dictionary = await _scegli_nemico(u, nemici(), "Esplosione di Divinum")
+	var n: Dictionary = await _scegli_nemico(u, _raggiunge(u), "Esplosione di Divinum")
 	var r: Dictionary = await _tira({"chi": g, "att": ["INT"], "diff": 10, "bonus": [], "soglia": 2, "div": true,
 		"titolo": "Esplosione di Divinum contro %s: INT, difficoltà 10. Con 2 successi: dado Divinum +1 danni. Altrimenti: metà del dado." % _nome(n),
 		"supporti": _supporti(u, false)})
@@ -864,6 +925,18 @@ func _armatura(n: Dictionary) -> int:
 			"tiratore": return 0 if adatta else m.n_pg()
 			"gigante": return 0 if adatta else 2
 			"arcimago": return 0 if adatta else 1
+	if drago:
+		match n["id"]:
+			"cultista": return 0 if adatta else _meta() + 1
+			"scudo7": return 0 if adatta else _meta() + 2
+			"guardiano": return 1 if adatta else 5
+			"sacerdotessa": return 0 if adatta else 2
+			"dracolich":
+				var att7: int = altari7.filter(func(a): return a["segn"] > 0 and not a["rotto"]).size()
+				return (att7 + 1) / 2 if adatta else m.n_pg() + att7
+			"eroe_druido": return 1 if adatta else 4
+			"eroe_barbaro": return 0 if adatta else 2
+		return 0
 	if n["id"] == "capoblorc":
 		return 0 if adatta else _meta()
 	if n["id"] == "servo6":
@@ -893,6 +966,8 @@ func _ferisci_nemico(u: Dictionary, n: Dictionary, danni: int, divinum := false,
 		elif not distanza and not adatta:
 			danni = max(0, danni - 2)
 			m.nota("Il Capo dei Blorc resiste alla Mischia: 2 danni in meno.")
+	if drago:
+		danni = _debolezze7(u, n, danni, divinum)
 	if corrotto:
 		danni = _debolezze_corrotto(u, n, danni, divinum, distanza)
 	if divinum and n.get("id", "") == "valerius":
@@ -935,7 +1010,7 @@ func _ferisci_nemico(u: Dictionary, n: Dictionary, danni: int, divinum := false,
 	if not ignora and _armatura(n) > 0 and danni > 0:
 		danni = max(0, danni - _armatura(n))
 		m.nota("L'Armatura di %s assorbe %d danni." % [_nome(n), _armatura(n)])
-	if assedio and danni > 0 and _zona11(u["cella"]) != _zona11(n["cella"]) and not Dati.FOGLIO211["cerchi"].has(u["cella"]):
+	if danni > 0 and _zone_diverse(u["cella"], n["cella"]) and not (assedio and Dati.FOGLIO211["cerchi"].has(u["cella"])):
 		danni = danni / 2
 		m.nota("Il bersaglio è in un'altra Zona: danni dimezzati (%d)." % danni)
 	ultimo = {"da": u["cella"], "a": n["cella"], "divinum": divinum, "t": Time.get_ticks_msec()}
@@ -947,6 +1022,8 @@ func _ferisci_nemico(u: Dictionary, n: Dictionary, danni: int, divinum := false,
 		n["pf"] = int(n["pf"]) - danni
 		if corrotto:
 			_colpito_corrotto(n, danni)
+		elif drago:
+			_colpito7(n, danni)
 		elif blorc and n["id"] == "blorc":
 			_colpito_blorc(n)
 		elif n["pf"] <= 0 and n["id"] == "valerius" and trono and not fase2:
@@ -1153,7 +1230,7 @@ func _colpisci(n: Dictionary, t: Dictionary, danni: int, diff: int, nome: String
 					danni -= int(k["previene"])
 		break
 	danni = max(0, danni)
-	if assedio and danni > 0 and _zona11(t["cella"]) != _zona11(n["cella"]):
+	if danni > 0 and _zone_diverse(t["cella"], n["cella"]):
 		danni = danni / 2
 		m.nota("Il colpo arriva da un'altra Zona: danni dimezzati.")
 	g["pf"] = max(0, g["pf"] - danni)
@@ -1196,6 +1273,9 @@ func _prepara_generico() -> void:
 		return
 	if int(cfg["foglio"]) == 211:
 		await _prepara_assedio()
+		return
+	if int(cfg["foglio"]) in [215, 217]:
+		await _prepara_drago()
 		return
 	if int(cfg["foglio"]) == 207:
 		await _prepara_corrotto()
@@ -1335,6 +1415,9 @@ func _attiva_generico(carta: String) -> void:
 		return
 	if assedio:
 		await _attiva_assedio(carta)
+		return
+	if drago:
+		await _attiva_drago(carta)
 		return
 	if corrotto:
 		await _attiva_corrotto(carta)
@@ -4041,7 +4124,7 @@ func _rinforzi11() -> void:
 func _marcia(x: Dictionary, mete: Array, passi: int) -> void:
 	if mete.is_empty() or mete.has(x["cella"]):
 		return
-	var fante: bool = x["id"] == "fante"
+	var fante: bool = x["id"] == "fante" or drago
 	var vieta := func(k: Vector2i) -> bool: return not dentro(k) or (fante and danger.has(k))
 	var campo := {}
 	var coda := []
@@ -4069,7 +4152,7 @@ func _marcia(x: Dictionary, mete: Array, passi: int) -> void:
 			if vieta.call(z2) or da.has(z2) or _bordo(q2, z2):
 				continue
 			var chi: Variant = a_cella(z2)
-			if chi is Dictionary and (chi["tipo"] == "pg" or chi["tipo"] == "minatore" or z2.x == 7):
+			if chi is Dictionary and (chi["tipo"] == "pg" or chi["tipo"] == "minatore" or (assedio and z2.x == 7)):
 				continue
 			da[z2] = da[q2] + 1
 			prima[z2] = q2
@@ -4412,3 +4495,733 @@ func _cunicolo11(u: Dictionary) -> bool:
 	m.nota("%s sbuca dall'altra parte delle mura." % g["nome"])
 	m.aggiornato.emit()
 	return int(r2["succ"]) < 3
+
+## ---------- SoL Fogli 15-18, il rituale di Makrash (Atto 7) ----------
+## Fogli 15 e 16 (scheda 215): fermare il rituale. Fogli 17 e 18 (scheda 217, `difesa`): portarlo a termine.
+
+## Le due distanze della Zona del Dracolich: dentro si è tutti vicini, da fuori non si colpisce.
+static func _dist7(a: Vector2i, b: Vector2i) -> int:
+	if a == b:
+		return 0
+	if a.x < 100 or b.x < 100:
+		return 99
+	if a.x == 105 or b.x == 105:
+		return 1 if mini(a.x, b.x) >= 103 else 2
+	return 1
+
+func _f7() -> Dictionary:
+	return Dati.FOGLIO217 if difesa else Dati.FOGLIO215
+
+## Nella versione adattata PF e danni del Dracolich sono in proporzione.
+func _pro7(q: int) -> int:
+	return maxi(1, int(ceil(q * 0.2))) if adatta else q
+
+func etichette7() -> Array:
+	if unita.is_empty():
+		return []
+	if difesa:
+		var out := [["Rinascita: %d/10" % rinascita, "e0b040"], ["Esilio: %d" % esilio, "c0604a"], ["Drago: %d PF" % pf_drago, "8fb0d8"], ["Adepti: %d" % adepti.size(), "6aa86a"]]
+		out.append(["Eroi: %d PF, feriti %d" % [maxi(0, pf_squadra), feriti7.size()] if not infermeria else "Eroi in infermeria", "c08a60"])
+		return out
+	var d: Array = _di("dracolich")
+	return [["Rituale: %d/18" % mini(18, rito), "c0604a"], ["Drago: %d PF" % (0 if d.is_empty() else int(d[0]["pf"])), "e0b040"], ["Altari attivi: %d" % altari7.filter(func(a): return a["segn"] > 0).size(), "a070c0"]]
+
+func scritta7(e: String) -> String:
+	match e:
+		"rito": return "rituale %d di 18" % mini(18, rito)
+		"dracolich": return "%s, %s" % ["triangolo" if drago_tri else "quadrato", "I" if drago_uno else "II"]
+		"drago_b": return "alleato, %d PF" % pf_drago
+		"squadra": return "%d PF, feriti %d su 3" % [maxi(0, pf_squadra), mini(3, feriti7.size())]
+		"infermeria": return "gettoni %d di 4" % inf_gett
+		"cultista", "scudo7": return "in campo: %d" % _di(e).size()
+		"abbraccio": return "un'attivazione in più"
+		"infusione": return "rialza chi è a terra"
+	return ""
+
+func _zona7(c: Vector2i) -> int:
+	return 2 if c.x >= 100 else (0 if c.x <= 7 else 1)
+
+func _zone_diverse(a: Vector2i, b: Vector2i) -> bool:
+	return (assedio and _zona11(a) != _zona11(b)) or (difesa and _zona7(a) != _zona7(b))
+
+func _raggiunge(u: Dictionary) -> Array:
+	return nemici().filter(func(n): return dist(n["cella"], u["cella"]) < 99) if drago else nemici()
+
+func _prepara_drago() -> void:
+	drago = true
+	difesa = int(cfg["foglio"]) == 217
+	var c: int = m.n_pg()
+	var f: Dictionary = _f7()
+	nx = 14 if difesa else 13
+	ny = 6
+	vuoti = []
+	bordi = f["bordi"].duplicate()
+	chiuse = f["chiuse"].duplicate()
+	danger = f["rosse"].duplicate()
+	altari7 = f["altari"].map(func(k): return {"cella": k, "segn": 0, "rotto": false})
+	elite_ids = [] if difesa else ["guardiano", "sacerdotessa"]
+	if difesa:
+		await m._leggi(["Come si vince. Il rituale deve arrivare a 10 sul tracciato della Rinascita, che parte da 3. Alla fine di ogni Round sale di 1, più 1 ogni due Adepti vicino agli altari: proteggeteli ed evocatene altri.",
+			"Come si perde. Il Dracolich è vostro alleato, ma i Nemici lo colpiscono. Ogni volta che i suoi PF arrivano a 0 li recupera tutti, e l’Esilio sale, ogni volta di più. Se l’Esilio raggiunge la Rinascita, il drago è bandito.",
+			"La Squadra di Eroi ha PF in comune: per sconfiggerla dovete azzerarli e aver ferito almeno tre dei quattro eroi. Si ritira in infermeria e più tardi ritorna.",
+			"La Zona del Dracolich ha cinque cerchi. Ci si entra e ci si esce solo con Riposizionarsi, da una casella accanto alla zona. Fra zone diverse i danni si dimezzano. Attenti: il drago colpisce i cerchi senza distinguere amici e nemici."])
+		await _chiedi_versione("Il rituale di Makrash", "una Squadra di Eroi da %d PF con Armatura fino a 4 e Scudi della Luna con Armatura %d" % [20 * c, _meta() + 2])
+	else:
+		await m._leggi(["Come si vince. Dovete sconfiggere il Dracolich. Ogni altare ancora attivo gli dà Armatura: con l’azione Disturbare il Rituale togliete i segnalini dagli altari, e quando un altare si spezza anche il drago perde PF.",
+			"Come si perde. Il tracciato del Rituale avanza a ogni Round, e più in fretta se ci sono Cultisti accanto agli altari attivi. A 18 il drago si alza in volo e avete perso.",
+			"La Zona del Dracolich ha cinque cerchi. Ci si entra e ci si esce solo con Riposizionarsi, da una casella accanto alla zona. Dai due cerchi più vicini si colpisce il drago in Mischia, dagli altri tre a distanza. Il drago prende di mira certi cerchi, a turno: sotto la sua carta leggete i prossimi, triangolo o quadrato e spazi I o II."])
+		await _chiedi_versione("Il rituale di Makrash", "un Dracolich da %d PF con Armatura fino a %d, un Guardiano da %d PF e una Sacerdotessa da %d PF" % [30 * c, c + 3, 25 * c, 16 * c])
+	scala_danni = 0.5 if difesa else (0.2 if c <= 3 else 0.16)
+	if difesa:
+		pf_squadra_max = (6 * c + 2) if adatta else 20 * c
+		pf_squadra = pf_squadra_max
+		pf_drago = 30
+		_entrano_eroi()
+		unita.append({"tipo": "minatore", "alleato": "dracolich", "nome": "Dracolich", "lettera": "A", "cella": Vector2i(105, 0), "pf": 30, "pfmax": 30})
+		drago_tri = false
+		drago_uno = false
+		mazzi = {"scudo7": [], "squadra": [], "drago_b": []}
+		for k in (mini(5, c + 1) if adatta else _meta() + 2):
+			_nasce7("scudo7", f["rombi"], false)
+		for k in [0, 1, 1, 2]:
+			_adepto(k)
+		if m.s["segni"].has("S"):
+			adepti.shuffle()
+			adepti = adepti.slice(0, maxi(1, adepti.size() - 2))
+			m.nota("Avete eliminato molti cultisti nel campo: ora mancano due Adepti.")
+		linea = ["scudo7", "squadra"] + (["abbraccio"] if c <= 4 else []) + ["drago_b", "infusione"] + (["sprone"] if c >= 4 and not adatta else [])
+		celle_gruppo = _celle(func(k): return dist(k, f["gruppo"]) <= 2 and not danger.has(k))
+		await _schiera("Scegliete una casella nell'angolo a sud-ovest, vicino agli altari.")
+	else:
+		for a in altari7:
+			a["segn"] = 2 if adatta else 3
+		for x in [["guardiano", 25, 4, f["rombi"][0]], ["sacerdotessa", 16, 3, f["rombi"][1]], ["dracolich", 30, 2, Vector2i(105, 0)]]:
+			var pf: int = x[2] * c + (2 if x[0] != "dracolich" else 3) if adatta else x[1] * c
+			unita.append({"tipo": "nemico", "id": x[0], "cella": x[3], "pf": pf, "pfmax": pf})
+			mazzi[x[0]] = []
+		mazzi["cultista"] = []
+		var quanti: int = _meta() + 1 if adatta else c + 2
+		if m.s["segni"].has("S"):
+			quanti = maxi(1, quanti - _meta() - 1)
+			m.nota("Avete eliminato molti cultisti nel campo: il rituale ha meno difensori.")
+		for k in mini(6, quanti):
+			_nasce7("cultista", f["cerchi"], false)
+		linea = ["guardiano", "cultista", "sacerdotessa"] + (["abbraccio"] if c <= 2 else []) + ["dracolich", "rito"] + (["sprone"] if c >= 4 and not adatta else [])
+		if m.s["carte_campo"].has("SoL C01"):
+			m.nota("Voce 861")
+			await m._leggi(["Mentre correte verso il luogo del rito lasciate indietro Skeev e le chiedete di restare nascosta. Ma la piccola custode non sopporta di lasciarvi affrontare da soli tutto lo scontro. Mentre tutti guardano voi, sgattaiola verso una delle balliste al margine del campo, la punta contro il Dracolich e scaglia un potente dardo d’assedio, che lo colpisce in pieno.",
+				"Poi sparisce nell’oscurità, lasciando la bestia ferita e i difensori confusi."])
+			usati7.append("ballista")
+			_drago_perde(5 * c, "è colpito dal dardo di Skeev")
+		celle_gruppo = f["triangoli"].duplicate()
+		await _schiera("Scegliete una casella con il triangolo.")
+	m.nota("Comincia l'ultima battaglia.")
+	m.aggiornato.emit()
+
+func _entrano_eroi() -> void:
+	var f: Dictionary = Dati.FOGLIO217
+	for x in [["eroe_mago", f["mago"]], ["eroe_druido", f["druido"]], ["eroe_cacciatore", Vector2i(100, 0)], ["eroe_barbaro", Vector2i(104, 0)]]:
+		var chi: Variant = a_cella(x[1])
+		if chi is Dictionary:
+			chi["cella"] = _libera7(x[1])
+		unita.append({"tipo": "nemico", "id": x[0], "cella": x[1], "pf": pf_squadra, "pfmax": pf_squadra_max})
+
+func _libera7(da: Vector2i) -> Vector2i:
+	if da.x >= 100:
+		for k in 5:
+			if a_cella(Vector2i(100 + k, 0)) == null:
+				return Vector2i(100 + k, 0)
+		da = _f7()["accanto"][1]
+	var campo := cammino(da)
+	var best: Variant = null
+	for k in campo:
+		if a_cella(k) == null and not danger.has(k) and (best == null or campo[k] < campo[best]):
+			best = k
+	return best if best != null else da
+
+## Un Gregario entra nella prima casella numerata libera (o nell'ultima, se `alta`).
+func _nasce7(id: String, posti: Array, alta: bool) -> void:
+	var let := _lettera_libera(id)
+	if let == "":
+		return
+	var l := posti.duplicate()
+	if alta:
+		l.reverse()
+	for k in l:
+		if a_cella(k) == null:
+			unita.append({"tipo": "nemico", "id": id, "cella": k, "pf": 1, "pfmax": 1, "lettera": let})
+			return
+
+func _vicino_altare(k: Vector2i, a: Dictionary, r: int) -> bool:
+	return dist(k, a["cella"]) <= r
+
+func _adepto(i: int) -> void:
+	for r in [1, 2]:
+		var l: Array = _celle(func(k): return _vicino_altare(k, altari7[i], r) and not adepti.has(k) and not danger.has(k) and not nemici().any(func(n): return n["cella"] == k))
+		if not l.is_empty():
+			adepti.append(l[0])
+			return
+
+func _togli_adepto(k: Vector2i) -> void:
+	if adepti.has(k):
+		adepti.erase(k)
+		m.nota("Un Adepto cade.")
+		m.aggiornato.emit()
+
+## Chi va a terra nella Zona del Dracolich viene portato nella casella libera più vicina, fuori.
+func _fuori_zona7() -> void:
+	for u in pgs():
+		if u.get("ko", false) and u["cella"].x >= 100 and not u.get("fuori", false):
+			u["cella"] = _libera7(_f7()["accanto"][2])
+
+func _drago_perde(q: int, perche: String) -> void:
+	var d: Array = _di("dracolich")
+	if not d.is_empty():
+		_nemico_perde(d[0], _pro7(q), perche)
+
+func _drago_colpito(q: int, chi: String) -> void:
+	pf_drago -= q
+	m.nota("%s ferisce il Dracolich: %d PF in meno." % [chi, q])
+	while pf_drago <= 0:
+		esilio += 1 + gett_drago
+		gett_drago += 1
+		pf_drago += 30
+		m.nota("Il Dracolich vacilla, poi recupera i PF: l'Esilio sale a %d." % esilio)
+	var a: Array = unita.filter(func(u): return u.get("alleato", "") == "dracolich")
+	if not a.is_empty():
+		a[0]["pf"] = pf_drago
+	m.aggiornato.emit()
+
+func _debolezze7(u: Dictionary, n: Dictionary, danni: int, divinum: bool) -> int:
+	var deb: String = {"guardiano": "Luce", "sacerdotessa": "Oscurità"}.get(n["id"], "")
+	var res: String = {"guardiano": "Oscurità", "sacerdotessa": "Luce"}.get(n["id"], "")
+	if deb == "":
+		return danni
+	if u["pg"]["chiavi"].has(deb):
+		danni += 3
+		m.nota("%s è debole: %s, 3 danni in più." % [_nome(n), deb])
+	if divinum or u["pg"]["chiavi"].has(res):
+		danni = maxi(0, danni - (1 if adatta else 3))
+		m.nota("%s resiste: Divinum e %s fanno meno danni." % [_nome(n), res])
+	return danni
+
+func _colpito7(n: Dictionary, danni: int) -> void:
+	if n["id"].begins_with("eroe_"):
+		if danni > 0:
+			pf_squadra = maxi(0, pf_squadra - danni)
+			if not feriti7.has(n["id"]):
+				feriti7.append(n["id"])
+			for x in unita:
+				if x.get("id", "").begins_with("eroe_"):
+					x["pf"] = pf_squadra
+			m.nota("La Squadra di Eroi scende a %d PF (eroi feriti: %d)." % [pf_squadra, feriti7.size()])
+		if pf_squadra <= 0 and feriti7.size() >= 3 and not infermeria:
+			infermeria = true
+			squadra_giu = true
+			inf_segno = false
+			inf_gett = 0
+			unita = unita.filter(func(x): return not x.get("id", "").begins_with("eroe_"))
+			linea[linea.find("squadra")] = "infermeria"
+			_adepto(m.rng.randi() % 3)
+			_adepto(m.rng.randi() % 3)
+	elif int(n["pf"]) <= 0:
+		unita.erase(n)
+		m.nota("%s è sconfitto." % _nome(n))
+
+## Effetti rimandati, che hanno bisogno di letture o scelte.
+func _dopo7() -> void:
+	while not pend7.is_empty():
+		var u: Dictionary = pend7.pop_front()
+		if not u.get("ko", false):
+			await _terrore(u["pg"])
+	if squadra_giu:
+		squadra_giu = false
+		m.nota("Voce 872")
+		await m._leggi(["Il gruppo di eroi veterani, convinto di potervi fermare e di salvare Luada, si ritira malconcio. Ma non si arrende ancora. In un angolo del cimitero prepara un punto di cura di fortuna, e la maga lo circonda con una barriera protettiva.", "Imbaldanziti da questa vittoria, due nuovi Adepti si uniscono al rituale. Se raggiungete l’infermeria, a nord-est, potete assaltarla: gli eroi torneranno più deboli."])
+	_fuori_zona7()
+
+func _rito7(n: int) -> void:
+	for k in n:
+		if rito >= 18 or in_piedi().is_empty() or _di("dracolich").is_empty():
+			return
+		rito += 1
+		m.nota("Il Rituale avanza: %d su 18." % rito)
+		m.aggiornato.emit()
+		if rito in [5, 9, 13, 17]:
+			m.nota("Voce %d" % {5: 865, 9: 876, 13: 887, 17: 868}[rito])
+			await m._leggi([{5: "I poteri scatenati dal rituale diventano insopportabili. Capite di non avere molto tempo.",
+				9: "Un sapore metallico riempie l’aria. È difficile resistere alla forza grezza raccolta qui. All’improvviso gli altari cominciano a sprizzare scintille di Divinum puro e caotico.\nIl tempo sta per finire.",
+				13: "I cultisti intorno al cimitero cominciano a indietreggiare, in soggezione davanti ai poteri scatenati. Solo i più forti possono camminare fra tanto Divinum e restare illesi. Il Dracolich apre le ali e prova a spiccare il volo. Avete pochissimo tempo!",
+				17: "Sentite avvicinarsi gli ultimi momenti del rituale. Adesso o mai più!"}[rito]])
+			var dadi := {}
+			for u in in_piedi():
+				dadi[u["pg"]["nome"]] = m.rng.randi_range(1, int(u["pg"]["div"]))
+				if rito != 9:
+					m.nota("%s tira il dado Divinum: %d." % [u["pg"]["nome"], dadi[u["pg"]["nome"]]])
+			var alto: int = dadi.values().max()
+			var primo := true
+			for u in in_piedi():
+				var g: Dictionary = u["pg"]
+				var d: int = dadi[g["nome"]]
+				var vicino: int = altari7.map(func(a): return dist(u["cella"], a["cella"])).min()
+				match rito:
+					5, 17:
+						if d <= (7 if rito == 5 else 9):
+							await _terrore(g)
+							await _terrore(g)
+						if rito == 5 and vicino <= 2:
+							await _terrore(g)
+						g["fato"] = mini(10, int(g["fato"]) + 1)
+					9:
+						if vicino <= 3:
+							var q: int = maxi(0, 12 - d)
+							m.nota("Il Divinum degli altari investe %s: dado Divinum %d, danni %d." % [g["nome"], d, _danno6(q) if q > 0 else 0])
+							if q > 0:
+								await _colpisci({"tipo": "ambiente", "nome": "Divinum caotico", "cella": u["cella"]}, u, _danno6(q), 9, "Divinum caotico")
+					13:
+						if d == alto and primo:
+							primo = false
+							g["fato"] = mini(10, int(g["fato"]) + 1)
+						else:
+							await _terrore(g)
+							await _terrore(g)
+
+## ---------- azioni dei Personaggi ----------
+
+func _azioni_drago(u: Dictionary, ops: Array, cosa: Array) -> void:
+	var qui: Vector2i = u["cella"]
+	var puo: bool = (qui.x >= 100 or _f7()["accanto"].has(qui)) and not u.get("rip7", false)
+	ops.insert(0, {"e": "Riposizionarsi, gratis una volta per Attivazione (AGI, difficoltà 10%s; con meno di 2 successi perde 2 PF ma si sposta lo stesso): un cerchio del Dracolich o una casella accanto alla zona" % (", +2 dadi" if qui.x >= 100 else ""), "attiva": puo})
+	cosa.insert(0, "rip7")
+	if difesa:
+		var vic: Array = altari7.filter(func(a): return _vicino_altare(qui, a, 1))
+		ops.append({"e": "Evocare Adepti (CAR, difficoltà 10, +1 dado con Arcano o Comando, 1 dado in meno per Adepto entro 2: %s)" % ("servono %d successi, un Adepto ogni 2" % (2 if adatta else _meta() + 1)), "attiva": not vic.is_empty() and qui.x < 100})
+		cosa.append("evoca7")
+		if infermeria:
+			ops.append({"e": "Assaltare l'Infermeria (FOR o CAR, difficoltà 10, +2 dadi con Intimidazione: con 2 successi un gettone, con 4 due)", "attiva": dist(qui, Dati.FOGLIO217["infermeria"]) == 1 and inf_gett < 4})
+			cosa.append("assalta7")
+		return
+	var alt: Array = altari7.filter(func(a): return a["segn"] > 0 and dist(qui, a["cella"]) <= 2)
+	ops.append({"e": "Disturbare il Rituale, a 2 caselle da un altare attivo (INT o CAR, difficoltà 9, +1 dado con Arcano, Splendore o Sapere: %s successi tolgono 1, 2 o 3 segnalini)" % ("1, 3 o 5" if adatta else "3, 5 o 7"), "attiva": not alt.is_empty()})
+	cosa.append("disturba7")
+	if qui == Vector2i(6, 0):
+		ops.append({"e": "La ballista: tirare al Dracolich (il vostro Attributo migliore, difficoltà 10, +1 dado con Ingegneria: con 4 successi perde %d PF, con 2 ne perde %d, altrimenti %d)" % [_pro7(14), _pro7(7), _pro7(3)], "attiva": not usati7.has("ballista")})
+		cosa.append("ballista7")
+	if qui == Vector2i(6, 4):
+		ops.append({"e": "Infilarsi nel passaggio fra le rocce (AGI, difficoltà 9, +1 dado con Piccolo: con 3 successi sbucate a est, con 2 anche ma perdete 2 PF)"})
+		cosa.append("passo7")
+	if qui == Vector2i(12, 0):
+		ops.append({"e": "Assorbire la pozza di Divinum", "attiva": not usati7.has("fonte")})
+		cosa.append("fonte7")
+
+## Restituisce true se l'azione è gratuita.
+func _fa_drago(u: Dictionary, a: String) -> bool:
+	var g: Dictionary = u["pg"]
+	var qui: Vector2i = u["cella"]
+	match a:
+		"rip7":
+			var mete := []
+			for k in 5:
+				mete.append(Vector2i(100 + k, 0))
+			mete.append_array(_f7()["accanto"])
+			mete = mete.filter(func(k): return a_cella(k) == null)
+			var nomi := ["Cerchio in alto (II, due triangoli)", "Cerchio al centro (II, triangolo e quadrato)", "Cerchio in basso (II, due quadrati)", "Cerchio vicino al drago (I, triangolo)", "Cerchio vicino al drago (I, quadrato)"]
+			var i: int = await m.chiedi({"tipo": "casella", "titolo": "Riposizionarsi", "testo": "Dove va %s?" % g["nome"], "opzioni": mete.map(func(k): return {"e": nomi[k.x - 100], "cella": k} if k.x >= 100 else _op_cella(k)) + [{"e": "Annulla"}], "attivo": g["nome"]})
+			if i >= mete.size():
+				return true
+			u["rip7"] = true
+			var r: Dictionary = await _tira({"chi": g, "att": ["AGI"], "diff": 10, "bonus": [{"q": 1, "chiavi": ["Intrattenitore"]}], "extra": 2 if qui.x >= 100 else 0, "soglia": 2,
+				"titolo": "Riposizionarsi: AGI, difficoltà 10. Con meno di 2 successi perde 2 PF.", "supporti": _supporti(u, false)})
+			if int(r["succ"]) < 2:
+				_perde(u, 2 if not adatta else 1)
+			if not u.get("ko", false):
+				_sposta(u, mete[i])
+			return true
+		"disturba7":
+			var alt: Array = altari7.filter(func(k): return k["segn"] > 0 and dist(qui, k["cella"]) <= 2)
+			var j := 0
+			if alt.size() > 1:
+				j = await m.chiedi({"tipo": "casella", "titolo": "Disturbare il Rituale", "testo": "Quale altare?", "opzioni": alt.map(func(k): return _op_cella(k["cella"]))})
+			var s: Array = [1, 3, 5] if adatta else [3, 5, 7]
+			var r2: Dictionary = await _tira({"chi": g, "att": ["INT", "CAR"], "diff": 9, "bonus": [{"q": 1, "chiavi": ["Arcano"]}, {"q": 1, "chiavi": ["Splendore"]}, {"q": 1, "chiavi": ["Sapere"]}], "soglia": s[0],
+				"titolo": "Disturbare il Rituale: INT o CAR, difficoltà 9. Con %d, %d o %d successi togliete 1, 2 o 3 segnalini." % s, "supporti": _supporti(u, false)})
+			var n: int = s.filter(func(x): return int(r2["succ"]) >= x).size()
+			if n > 0:
+				_togli_altare(alt[j], n)
+		"ballista7":
+			usati7.append("ballista")
+			m.nota("Voce 883")
+			await m._leggi(["Al margine del cimitero c’è una ballista già carica. L’hanno trascinata qui i cultisti, nel caso qualcuno provasse a disturbare il rito dall’alto."])
+			var att: String = m._att_max(g)
+			var r3: Dictionary = await _tira({"chi": g, "att": [att], "diff": 10, "bonus": [{"q": 1, "chiavi": ["Ingegneria"]}], "soglia": 2, "titolo": "La ballista: %s, difficoltà 10. Con 4 successi il drago perde %d PF, con 2 %d, altrimenti %d." % [att, _pro7(14), _pro7(7), _pro7(3)], "supporti": _supporti(u, false)})
+			ultimo = {"da": qui, "a": Vector2i(105, 0), "divinum": false, "t": Time.get_ticks_msec()}
+			_drago_perde(14 if int(r3["succ"]) >= 4 else (7 if int(r3["succ"]) >= 2 else 3), "è colpito dal dardo della ballista")
+		"passo7":
+			m.nota("Voce 864")
+			await m._leggi(["Trovate un passaggio fra le rocce: stringendovi potreste sbucare dall’altra parte dell’arena."])
+			var r4: Dictionary = await _tira({"chi": g, "att": ["AGI"], "diff": 9, "bonus": [{"q": 1, "chiavi": ["Piccolo"]}], "soglia": 2, "titolo": "Il passaggio fra le rocce: AGI, difficoltà 9. Con 3 successi passate, con 2 passate e perdete 2 PF, con 1 perdete solo 2 PF.", "supporti": _supporti(u, false)})
+			if int(r4["succ"]) in [1, 2]:
+				_perde(u, 2)
+			if int(r4["succ"]) >= 2 and not u.get("ko", false):
+				var usc: Array = _f7()["passaggio"].filter(func(k): return a_cella(k) == null)
+				if not usc.is_empty():
+					var i4: int = await m.chiedi({"tipo": "casella", "titolo": "Dove sbucate?", "testo": "Scegliete la casella.", "opzioni": usc.map(_op_cella), "attivo": g["nome"]})
+					_sposta(u, usc[i4])
+		"fonte7":
+			usati7.append("fonte")
+			m.nota("Voce 867")
+			await m._leggi(["Non tutto il Divinum convogliato qui dai cultisti si è fuso con le ossa del drago. Molto si è raccolto sotto di esse, e ora fluttua verso di voi. Presto ne sentite l’abbraccio caldo sulla pelle."])
+			m._migliora_divinum(g)
+			for h in m.vivi():
+				m._migliora_divinum(h)
+		"evoca7":
+			var vic: Array = altari7.filter(func(k): return _vicino_altare(qui, k, 1))
+			var ia: int = altari7.find(vic[0])
+			var meno: int = adepti.filter(func(k): return dist(k, qui) <= 2).size()
+			var serve: int = 2 if adatta else _meta() + 1
+			var r5: Dictionary = await _tira({"chi": g, "att": ["CAR"], "diff": 10, "bonus": [{"q": 1, "chiavi": ["Arcano"]}, {"q": 1, "chiavi": ["Comando"]}], "extra": -meno, "soglia": serve,
+				"titolo": "Evocare Adepti: CAR, difficoltà 10 (%d dadi in meno per gli Adepti vicini)." % meno, "supporti": _supporti(u, false)})
+			if int(r5["succ"]) >= serve:
+				for k in int(r5["succ"]) / 2:
+					_adepto(ia)
+				m.nota("Nuovi Adepti si uniscono al rituale: ora sono %d." % adepti.size())
+		"assalta7":
+			var r6: Dictionary = await _tira({"chi": g, "att": ["FOR", "CAR"], "diff": 10, "bonus": [{"q": 2, "chiavi": ["Intimidazione"]}], "soglia": 2, "titolo": "Assaltare l'Infermeria: FOR o CAR, difficoltà 10. Con 2 successi un gettone, con 4 due.", "supporti": _supporti(u, false)})
+			inf_gett = mini(4, inf_gett + (2 if int(r6["succ"]) >= 4 else (1 if int(r6["succ"]) >= 2 else 0)))
+			m.nota("Gettoni sull'infermeria: %d. Ognuno toglie PF agli eroi che tornano." % inf_gett)
+	m.aggiornato.emit()
+	return false
+
+func _togli_altare(a: Dictionary, n: int) -> void:
+	a["segn"] = maxi(0, int(a["segn"]) - n)
+	m.nota("Segnalini rimasti sull'altare: %d." % a["segn"])
+	if a["segn"] == 0 and not a["rotto"]:
+		a["rotto"] = true
+		m.nota("L'altare si spezza!")
+		_drago_perde(2 * m.n_pg(), "risente dell'altare spezzato")
+	m.aggiornato.emit()
+
+## ---------- carte dei Nemici ----------
+
+func _pesca7(id: String, mazzo: Array) -> String:
+	if mazzi[id].is_empty():
+		mazzi[id] = mazzo.duplicate()
+	var c: String = mazzi[id].pop_at(m.rng.randi() % mazzi[id].size())
+	ultima_carta[id] = c
+	m.nota("%s: carta di Attivazione %s." % [Dati.NEMICI[id]["nome"], c])
+	m.aggiornato.emit()
+	return c
+
+func _accanto7(c: Vector2i, x: Dictionary) -> Array:
+	return _celle(func(k): return dist(k, c) == 1 and not _bordo(k, c) and (a_cella(k) == null or a_cella(k) == x))
+
+func _entro7(c: Vector2i, r: int) -> Array:
+	return in_piedi().filter(func(u): return dist(u["cella"], c) <= r)
+
+func _nella_zona() -> Array:
+	return in_piedi().filter(func(u): return u["cella"].x >= 100)
+
+func _attiva_drago(carta: String) -> void:
+	match carta:
+		"sprone":
+			m.nota("Sprone: %s." % ("la Squadra di Eroi si attiva di nuovo" if difesa else "i Nemici Élite si attivano di nuovo"))
+			if difesa:
+				if not infermeria:
+					await _carta_squadra()
+			else:
+				await _carta_guardiano()
+				await _carta_sacerdotessa()
+		"abbraccio":
+			var l: Array = in_piedi()
+			var i: int = await m.chiedi({"tipo": "scelta", "titolo": "Abbraccio del Divinum", "testo": "Un Personaggio ottiene 1 Terrore e si attiva subito una volta in più.", "opzioni": l.map(func(u): return {"e": "%s (%d PF, Terrore %d)" % [u["pg"]["nome"], u["pg"]["pf"], u["pg"]["terrore"]]}) + [{"e": "Nessuno"}]})
+			if i < l.size():
+				await _terrore(l[i]["pg"])
+				var prima: Array = attivati.duplicate()
+				if int(l[i]["pg"]["pf"]) > 0:
+					await _attiva_pg(l[i])
+				attivati = prima
+		"cultista": await _carta_cultisti()
+		"guardiano": await _carta_guardiano()
+		"sacerdotessa": await _carta_sacerdotessa()
+		"dracolich": await _carta_dracolich()
+		"rito":
+			var att: Array = altari7.filter(func(a): return a["segn"] > 0)
+			var vicini := 0
+			var riparato := false
+			for x in _di("cultista"):
+				if att.any(func(a): return _vicino_altare(x["cella"], a, 1)):
+					vicini += 1
+				for a in altari7:
+					if a["segn"] == 0 and _vicino_altare(x["cella"], a, 1) and (not adatta or not riparato):
+						a["segn"] = 1
+						riparato = true
+						m.nota("Un Cultista riaccende un altare spezzato.")
+			var n_c: int = _di("cultista").size()
+			if n_c <= (_meta() if adatta else m.n_pg()):
+				for k in (1 if adatta else m.n_pg() + 1 - n_c):
+					_nasce7("cultista", _f7()["cerchi"], false)
+			await _rito7(1 + (1 if vicini > 0 else 0))
+		"scudo7": await _carta_scudi()
+		"squadra": await _carta_squadra()
+		"infermeria":
+			if not inf_segno:
+				inf_segno = true
+				m.nota("Gli eroi si curano. Alla prossima attivazione torneranno a combattere.")
+			else:
+				var pieno: int = 10 * m.n_pg() + 30 - 10 * inf_gett
+				if adatta:
+					pieno = int(round(pf_squadra_max * (1.0 - 0.2 * inf_gett)))
+				pf_squadra = clampi(pieno, 1, pf_squadra_max)
+				infermeria = false
+				feriti7 = []
+				linea[linea.find("infermeria")] = "squadra"
+				m.nota("Voce 882")
+				await m._leggi(["Gli eroi si sono ripresi e tornano a combattere, decisi a fermare il rituale o a morire nel tentativo."])
+				_entrano_eroi()
+				m.nota("La Squadra di Eroi torna con %d PF." % pf_squadra)
+		"drago_b":
+			if _pesca7("drago_b", ["A20", "A21"]) == "A20":
+				await _soffio_b(range(3, 5) if drago_uno else range(0, 3), _meta() + (6 if drago_uno else 3), "spazi I" if drago_uno else "spazi II")
+				drago_uno = not drago_uno
+			else:
+				await _soffio_b([0, 1, 3] if drago_tri else [1, 2, 4], _meta() + 5, "triangoli" if drago_tri else "quadrati")
+				drago_tri = not drago_tri
+		"infusione":
+			var giu: Array = pgs().filter(func(u): return u.get("ko", false) and not u.get("fuori", false))
+			if giu.is_empty():
+				m.nota("Infusione di Divinum: nessuno è a terra.")
+			else:
+				_drago_colpito(m.n_pg() * giu.size(), "L'Infusione di Divinum")
+				for u in giu:
+					_stabilizza(u)
+	await _dopo7()
+	m.aggiornato.emit()
+
+func _carta_cultisti() -> void:
+	if _di("cultista").is_empty():
+		return
+	var carta := _pesca7("cultista", ["A01", "A02"])
+	for x in _di("cultista"):
+		if in_piedi().is_empty() or not unita.has(x):
+			return
+		var mete := []
+		for a in altari7:
+			mete.append_array(_accanto7(a["cella"], x))
+			if a_cella(a["cella"]) == null or a_cella(a["cella"]) == x:
+				mete.append(a["cella"])
+		_marcia(x, mete, 3)
+		var l: Array = _entro7(x["cella"], 3)
+		if not l.is_empty():
+			var t: Dictionary = _ordina(x["cella"], "sole" if carta == "A01" else "luna", l)[0]
+			await _colpisci(x, t, _danno6(_meta() + 2 + (2 if t["pg"]["chiavi"].has("Luce") else 0)), 8, "Scintilla di %s" % _nome(x))
+	if carta == "A01":
+		var n: int = _di("cultista").filter(func(x): return altari7.any(func(a): return a["segn"] > 0 and _vicino_altare(x["cella"], a, 1))).size()
+		await _rito7(mini(n, 1) if adatta else n)
+
+func _carta_guardiano() -> void:
+	var l: Array = _di("guardiano")
+	if l.is_empty() or in_piedi().is_empty():
+		return
+	var x: Dictionary = l[0]
+	if _pesca7("guardiano", ["A03", "A04"]) == "A03":
+		_marcia(x, [_f7()["rombi"][0]], 4)
+		for t in _ordina(x["cella"], "sole", in_piedi()).slice(0, _meta() + (0 if adatta else 1)):
+			await _colpisci(x, t, _danno6(m.n_pg() + 2), 10, "Dardo del Guardiano")
+		_nasce7("cultista", _f7()["cerchi"], true)
+	else:
+		for t in _entro7(x["cella"], 1):
+			await _colpisci(x, t, _danno6(m.n_pg() + 4), 10, "Mazza del Guardiano")
+			if not t.get("ko", false):
+				await _terrore(t["pg"])
+		for t in _ordina(x["cella"], "luna", in_piedi()).slice(0, _meta() + (0 if adatta else 1)):
+			await _colpisci(x, t, _danno6(m.n_pg() + 2), 10, "Dardo del Guardiano")
+		for t in _nella_zona():
+			if not t.get("ko", false):
+				await _colpisci(x, t, _danno6(m.n_pg() + (2 if adatta else 5)), 10, "Onda del Guardiano")
+				if not t.get("ko", false):
+					await _terrore(t["pg"])
+
+func _carta_sacerdotessa() -> void:
+	var l: Array = _di("sacerdotessa")
+	if l.is_empty() or in_piedi().is_empty():
+		return
+	var x: Dictionary = l[0]
+	if _pesca7("sacerdotessa", ["A05", "A06"]) == "A05":
+		var meno: Dictionary = altari7[0]
+		for a in altari7:
+			if int(a["segn"]) < int(meno["segn"]):
+				meno = a
+		var posti: Array = _accanto7(meno["cella"], x).filter(func(k): return not danger.has(k))
+		if not posti.is_empty() and not posti.has(x["cella"]):
+			m.nota("La Sacerdotessa svanisce e riappare accanto a un altare.")
+			_sposta(x, posti[0])
+		for t in _ordina(x["cella"], "vicino", _entro7(x["cella"], 4)).slice(0, _meta()):
+			await _terrore(t["pg"])
+			await _terrore(t["pg"])
+		for t in in_piedi().filter(func(u): return altari7.any(func(a): return dist(u["cella"], a["cella"]) <= 2)):
+			await _colpisci(x, t, _danno6(m.n_pg() + 2), 10, "Eco degli altari")
+	else:
+		for a in altari7:
+			if int(a["segn"]) <= (1 if adatta else 2) and _vicino_altare(x["cella"], a, 1):
+				a["segn"] += 1
+				m.nota("La Sacerdotessa rafforza un altare (segnalini: %d)." % a["segn"])
+		var t0: Dictionary = _ordina(x["cella"], "luna", in_piedi())[0]
+		var r: Array = _f7()["rombi"].filter(func(k): return a_cella(k) == null or a_cella(k) == x)
+		r.sort_custom(func(p, q): return dist(p, t0["cella"]) < dist(q, t0["cella"]))
+		if not r.is_empty():
+			_marcia(x, [r[0]], 12)
+		for t in _ordina(x["cella"], "luna", in_piedi()).slice(0, 2):
+			await _colpisci(x, t, _danno6(m.n_pg() + 2), 10, "Lamento della Sacerdotessa")
+			for k in (1 if adatta else 2):
+				if not t.get("ko", false):
+					await _terrore(t["pg"])
+
+func _carta_dracolich(giri := 0) -> void:
+	var l: Array = _di("dracolich")
+	if l.is_empty() or in_piedi().is_empty():
+		return
+	var x: Dictionary = l[0]
+	var c: int = m.n_pg()
+	match _pesca7("dracolich", ["A07", "A08", "A09", "A10"]):
+		"A07":
+			var d: int = m.rng.randi_range(1, 6)
+			m.nota("Il Dracolich ruggisce: D6 %d." % d)
+			for t in (in_piedi() if d <= 3 else _nella_zona()):
+				await _colpisci(x, t, _danno6(c + (2 if adatta and d <= 3 else 5)), 10, "Soffio del Dracolich")
+		"A08":
+			m.nota("Un colpo d'ali: tutti vengono respinti.")
+			for u in _nella_zona():
+				if u["cella"].x <= 102:
+					_sposta(u, _libera7(_f7()["accanto"][[1, 2, 3][u["cella"].x - 100]]))
+			for u in _nella_zona():
+				for k in ([0, 1, 2] if u["cella"].x == 103 else [2, 1, 0]):
+					if a_cella(Vector2i(100 + k, 0)) == null:
+						_sposta(u, Vector2i(100 + k, 0))
+						break
+			var fuori: Array = in_piedi().filter(func(u): return u["cella"].x < 100)
+			fuori.sort_custom(func(p, q): return p["cella"].x < q["cella"].x)
+			for u in fuori:
+				var k: Vector2i = u["cella"] + Vector2i(-1, 0)
+				if dentro(k) and a_cella(k) == null and not _bordo(u["cella"], k):
+					_sposta(u, k)
+			for t in in_piedi().filter(func(u): return altari7.any(func(a): return a["segn"] > 0 and dist(u["cella"], a["cella"]) <= 3)):
+				await _colpisci(x, t, _danno6(c + 3), 10, "Scarica degli altari")
+			await _dopo7()
+			if giri < 1:
+				await _carta_dracolich(giri + 1)
+		"A09":
+			await _artigli(x, [0, 1, 3] if drago_tri else [1, 2, 4], c + 5)
+			drago_tri = not drago_tri
+		"A10":
+			await _artigli(x, [3, 4] if drago_uno else [0, 1, 2], c + 3)
+			drago_uno = not drago_uno
+
+func _artigli(x: Dictionary, posti: Array, q: int) -> void:
+	var l: Array = _nella_zona().filter(func(u): return posti.has(u["cella"].x - 100))
+	if l.is_empty():
+		m.nota("Gli artigli del Dracolich colpiscono cerchi vuoti.")
+	for t in l:
+		await _colpisci(x, t, _danno6(q), 10, "Artigli del Dracolich")
+
+## Il drago alleato colpisce chiunque sia nei cerchi indicati.
+func _soffio_b(posti: Array, q: int, dove: String) -> void:
+	m.nota("Il Dracolich colpisce i cerchi: %s." % dove)
+	for k in posti:
+		var u: Variant = a_cella(Vector2i(100 + k, 0))
+		if not (u is Dictionary):
+			continue
+		ultimo = {"da": Vector2i(105, 0), "a": u["cella"], "divinum": true, "t": Time.get_ticks_msec()}
+		if u["tipo"] == "pg":
+			await _colpisci({"tipo": "ambiente", "nome": "Dracolich", "cella": Vector2i(105, 0)}, u, _danno6(q), 10, "Soffio del Dracolich")
+		elif not infermeria:
+			_colpito7(u, maxi(0, _danno6(q) - _armatura(u)))
+
+func _carta_scudi() -> void:
+	var l: Array = _di("scudo7")
+	var carta := _pesca7("scudo7", ["A14", "A15"])
+	for x in l:
+		if in_piedi().is_empty() or not unita.has(x):
+			return
+		if carta == "A14":
+			var mete := []
+			for u in in_piedi():
+				mete.append_array(_accanto7(u["cella"], x))
+			for k in adepti:
+				mete.append_array(_accanto7(k, x))
+				if a_cella(k) == null or a_cella(k) == x:
+					mete.append(k)
+			_marcia(x, mete, 4)
+			var vic: Array = _entro7(x["cella"], 1)
+			var ad: Array = adepti.filter(func(k): return dist(k, x["cella"]) <= 1)
+			if not vic.is_empty():
+				await _colpisci(x, _ordina(x["cella"], "vicino", vic)[0], _danno6(_meta() + 4), 10, "Colpo di Scudo di %s" % _nome(x))
+			elif not ad.is_empty():
+				_togli_adepto(ad[0])
+		else:
+			var mete2 := []
+			for a in altari7:
+				mete2.append_array(_accanto7(a["cella"], x))
+			_marcia(x, mete2, 4)
+			if altari7.any(func(a): return _vicino_altare(x["cella"], a, 1)):
+				_drago_colpito(_meta() + 2, _nome(x))
+	if carta == "A14":
+		for k in (_meta() + 1 if adatta else m.n_pg()):
+			_nasce7("scudo7", _f7()["rombi"], false)
+
+func _carta_squadra() -> void:
+	for giro in 2:
+		if infermeria or in_piedi().is_empty() or esilio >= rinascita:
+			return
+		var c: int = m.n_pg()
+		var carta := _pesca7("squadra", ["A16", "A17", "A18", "A19"])
+		var id: String = {"A16": "eroe_cacciatore", "A17": "eroe_barbaro", "A18": "eroe_druido", "A19": "eroe_mago"}[carta]
+		var x: Dictionary = _di(id)[0]
+		var ferito: bool = feriti7.has(id)
+		match carta:
+			"A16":
+				if _meta() + 5 - (5 if ferito else 0) > 0:
+					_drago_colpito(_meta() + (0 if ferito else 5), "Il Cacciatore")
+				ign_arm = true
+				await _colpisci(x, _ordina(x["cella"], "sole", in_piedi())[0], _danno6(_meta() + 5), 10, "Freccia del Cacciatore")
+				ign_arm = false
+				if c >= 3 and not adepti.is_empty():
+					_togli_adepto(adepti[-1])
+			"A17":
+				_drago_colpito(c + 10 + (5 if ferito else 0), "Il Barbaro")
+				for t in _entro7(x["cella"], 1):
+					await _colpisci(x, t, _danno6(c + 3), 10, "Furia del Barbaro")
+				if ferito or not adatta:
+					_drago_colpito(c + 3, "La furia del Barbaro")
+			"A18":
+				var l: Array = in_piedi().filter(func(u): return _zona7(u["cella"]) == 1)
+				if not l.is_empty():
+					var t: Dictionary = _ordina(x["cella"], "vicino", l)[0]
+					_verso_pg(x, t, 6)
+					if dist(t["cella"], x["cella"]) <= 1:
+						await _colpisci(x, t, _danno6(3 if ferito else 6), 10, "Randello del Druido")
+						if not t.get("ko", false):
+							_spingi(t, _via_da(x["cella"], t["cella"]), 2)
+			"A19":
+				var cura: int = maxi(0, 2 * c - (4 if ferito else 0))
+				if adatta:
+					cura = 0 if ferito else _meta()
+				if cura > 0:
+					pf_squadra = mini(pf_squadra_max, pf_squadra + cura)
+					for u in unita:
+						if u.get("id", "").begins_with("eroe_"):
+							u["pf"] = pf_squadra
+					m.nota("La Maga cura gli eroi: %d PF." % pf_squadra)
+				var t2: Dictionary = _ordina(x["cella"], "luna", in_piedi())[0]
+				var centro: Vector2i = t2["cella"]
+				for t in _entro7(centro, 3 if not adatta else 1):
+					await _colpisci(x, t, _danno6(8), 10, "Palla di Fuoco della Maga")
+				for k in adepti.filter(func(k): return dist(k, centro) <= (3 if not adatta else 1)):
+					_togli_adepto(k)
+		await _dopo7()
+
+## Fine del Round nella difesa del rituale.
+func _fine_round7() -> void:
+	var n: int = 1 + adepti.size() / 2
+	rinascita = mini(10, rinascita + n)
+	m.nota("Fine del Round: la Rinascita sale di %d, a %d su 10. L'Esilio è a %d." % [n, rinascita, esilio])
+	m.aggiornato.emit()

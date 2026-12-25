@@ -128,6 +128,44 @@ const NOMI213 := {"527": "Veilkeep", "543": "Nebuc", "563": "Monastero di Weepin
 const VOCI213 := ["501", "503", "506", "512", "513", "521", "523", "524", "527", "535", "543", "554", "555", "561", "563", "564"]
 var LUOGHI213 := {}
 
+## SoL Foglio 14 «Infiltrazione». Le guardie girano nell'ordine di GIRO214; quando passano dai Carri l'Allarme sale.
+const LUOGHI214 := {
+	"Scavi": {"p": Vector2(0.185, 0.20), "v": 796, "s": ""}, "Cucina da Campo": {"p": Vector2(0.49, 0.17), "v": 785, "s": ""}, "Sentiero": {"p": Vector2(0.868, 0.085), "v": 787, "s": ""},
+	"Altare del Toro": {"p": Vector2(0.868, 0.38), "v": 790, "s": ""}, "Margine del Campo": {"p": Vector2(0.90, 0.83), "v": 0, "s": ""}, "Stalla": {"p": Vector2(0.505, 0.86), "v": 781, "s": ""},
+	"Armeria": {"p": Vector2(0.15, 0.87), "v": 801, "s": ""}, "Carri": {"p": Vector2(0.135, 0.50), "v": 0, "s": ""}, "Grande Tenda": {"p": Vector2(0.517, 0.52), "v": 791, "s": ""},
+}
+const ADIACENZE214 := [["Scavi", "Cucina da Campo"], ["Cucina da Campo", "Sentiero"], ["Cucina da Campo", "Altare del Toro"], ["Altare del Toro", "Margine del Campo"], ["Margine del Campo", "Stalla"], ["Stalla", "Armeria"], ["Armeria", "Carri"], ["Carri", "Scavi"]]
+const GIRO214 := ["Carri", "Scavi", "Cucina da Campo", "Altare del Toro", "Margine del Campo", "Stalla", "Armeria"]
+const ROMBI214 := ["Scavi", "Cucina da Campo", "Altare del Toro", "Stalla", "Armeria"]
+
+## SoL Fogli 15 e 16, il rituale visto da chi vuole fermarlo (colonna 0-12, riga 0-5). La Zona del Dracolich ha caselle fittizie:
+## colonna 100-104 = i cinque cerchi (0 e 1 e 2 = spazi II, 3 e 4 = spazi I), colonna 105 = il Dracolich.
+const FOGLIO215 := {
+	"chiuse": [Vector2i(7, 0), Vector2i(5, 1), Vector2i(7, 3), Vector2i(7, 4), Vector2i(8, 4), Vector2i(6, 5), Vector2i(10, 1), Vector2i(11, 1), Vector2i(12, 1), Vector2i(10, 2), Vector2i(11, 2), Vector2i(12, 2), Vector2i(10, 3), Vector2i(11, 3), Vector2i(12, 3), Vector2i(10, 4), Vector2i(11, 4), Vector2i(12, 4), Vector2i(12, 5)],
+	"bordi": [[Vector2i(1, 1), Vector2i(2, 1)], [Vector2i(1, 2), Vector2i(2, 2)], [Vector2i(1, 3), Vector2i(1, 4)], [Vector2i(3, 3), Vector2i(4, 3)], [Vector2i(2, 4), Vector2i(3, 4)], [Vector2i(6, 0), Vector2i(6, 1)]],
+	"rosse": {Vector2i(2, 3): 2, Vector2i(6, 1): 4, Vector2i(8, 2): 2, Vector2i(8, 3): 2, Vector2i(10, 0): 6},
+	"cerchi": [Vector2i(5, 5), Vector2i(1, 2), Vector2i(11, 5), Vector2i(2, 0), Vector2i(5, 0), Vector2i(9, 2)],
+	"altari": [Vector2i(0, 0), Vector2i(4, 2), Vector2i(8, 5)],
+	"passaggio": [Vector2i(9, 4), Vector2i(9, 3), Vector2i(9, 5)],
+	"rombi": [Vector2i(7, 2), Vector2i(7, 5), Vector2i(4, 1), Vector2i(1, 0)],
+	"triangoli": [Vector2i(0, 4), Vector2i(1, 4), Vector2i(2, 4), Vector2i(0, 5), Vector2i(1, 5), Vector2i(2, 5)],
+	"accanto": [Vector2i(9, 1), Vector2i(9, 2), Vector2i(9, 3), Vector2i(9, 4), Vector2i(10, 0), Vector2i(11, 0), Vector2i(12, 0), Vector2i(10, 5), Vector2i(11, 5)],
+	"zona": [Vector2(0.7366, 0.3360), Vector2(0.7302, 0.5018), Vector2(0.7366, 0.6712), Vector2(0.7996, 0.4144), Vector2(0.7996, 0.5829), Vector2(0.9235, 0.5)],
+}
+## SoL Fogli 17 e 18, lo stesso rituale visto da chi lo difende (colonna 0-13, riga 0-5).
+const FOGLIO217 := {
+	"chiuse": [Vector2i(0, 0), Vector2i(4, 2), Vector2i(3, 4), Vector2i(6, 5), Vector2i(7, 5), Vector2i(8, 0), Vector2i(8, 2), Vector2i(8, 4), Vector2i(9, 4), Vector2i(8, 5), Vector2i(13, 0),
+		Vector2i(11, 1), Vector2i(12, 1), Vector2i(13, 1), Vector2i(11, 2), Vector2i(12, 2), Vector2i(13, 2), Vector2i(11, 3), Vector2i(12, 3), Vector2i(13, 3), Vector2i(11, 4), Vector2i(12, 4), Vector2i(13, 4), Vector2i(13, 5)],
+	"bordi": [[Vector2i(1, 1), Vector2i(2, 1)], [Vector2i(1, 2), Vector2i(2, 2)], [Vector2i(0, 3), Vector2i(0, 4)]],
+	"rosse": {Vector2i(2, 1): 1, Vector2i(5, 1): 2, Vector2i(1, 3): 2, Vector2i(8, 3): 3, Vector2i(10, 4): 2},
+	"terrore": [Vector2i(8, 3), Vector2i(10, 4)],
+	"altari": [Vector2i(0, 0), Vector2i(4, 2), Vector2i(6, 5)],
+	"rombi": [Vector2i(0, 2), Vector2i(4, 5), Vector2i(6, 0), Vector2i(3, 0), Vector2i(6, 3)],
+	"mago": Vector2i(9, 5), "druido": Vector2i(9, 1), "infermeria": Vector2i(13, 0), "gruppo": Vector2i(1, 5),
+	"accanto": [Vector2i(10, 1), Vector2i(10, 2), Vector2i(10, 3), Vector2i(10, 4), Vector2i(11, 0), Vector2i(12, 0), Vector2i(11, 5), Vector2i(12, 5)],
+	"zona": [Vector2(0.7546, 0.4144), Vector2(0.7487, 0.5624), Vector2(0.7546, 0.7104), Vector2(0.8133, 0.4856), Vector2(0.8133, 0.6344), Vector2(0.9279, 0.5624)],
+}
+
 ## SoL Fogli 11 e 12 affiancati, «Veilkeep sotto assedio» (colonna 0-16, riga 0-7). Cerchi 1-5 = mura (bersagli della Catapulta; il 3 è una roccia
 ## che la Catapulta può abbattere), pentagoni 1-4 = arrivo dei Nemici, rombi = attorno alla Cripta, triangoli = barricate, colonna 7 = Linea della Polarità.
 const FOGLIO211 := {
@@ -402,6 +440,8 @@ const GRIGLIE := {
 	105: {"x0": 0.1501, "x1": 0.9746, "y0": 0.1281, "y1": 0.7736, "nx": 9, "ny": 7},
 	116: {"x0": 0.08353, "x1": 0.89927, "y0": 0.1281, "y1": 0.7736, "nx": 16, "ny": 7},
 	202: {"x0": 0.152, "x1": 0.797, "y0": 0.0573, "y1": 0.695, "nx": 7, "ny": 7},
+	215: {"x0": 0.0131, "x1": 0.8336, "y0": 0.0243, "y1": 0.9775, "nx": 13, "ny": 6},
+	217: {"x0": 0.0252, "x1": 0.8434, "y0": 0.1304, "y1": 0.9736, "nx": 14, "ny": 6},
 	211: {"x0": 0.06976, "x1": 0.97156, "y0": 0.04516, "y1": 0.95484, "nx": 17, "ny": 8},
 	209: {"x0": 0.1511, "x1": 0.8882, "y0": 0.0709, "y1": 0.7086, "nx": 8, "ny": 7},
 	206: {"x0": 0.2029, "x1": 0.852, "y0": 0.073, "y1": 0.7112, "nx": 7, "ny": 7},
@@ -593,6 +633,21 @@ const NEMICI := {
 	"all_gigante": {"nome": "Gigante Marcio alleato", "carta": "SoL_O03", "ambiente": true},
 	"all_arcimago": {"nome": "Arcimago alleato", "carta": "SoL_O02", "ambiente": true},
 	"all_tiratore": {"nome": "Tiratore alleato", "carta": "SoL_O04", "ambiente": true},
+	"cultista": {"nome": "Cultisti", "carta": "SoL_E20", "pf_c": 0, "arm": 0, "diff": 8},
+	"guardiano": {"nome": "Guardiano del Rituale", "carta": "SoL_E21", "pf_c": 25, "arm": 5, "diff": 10, "elite": true},
+	"sacerdotessa": {"nome": "Sacerdotessa degli Scudi della Luna", "carta": "SoL_E22", "pf_c": 16, "arm": 2, "diff": 10, "elite": true},
+	"dracolich": {"nome": "Dracolich", "carta": "SoL_E23", "pf_c": 30, "arm": 0, "diff": 10, "elite": true},
+	"rito": {"nome": "Avanzamento del Rituale", "carta": "SoL_E24", "ambiente": true},
+	"abbraccio": {"nome": "Abbraccio del Divinum", "carta": "SoL_E18", "ambiente": true},
+	"scudo7": {"nome": "Scudi della Luna", "carta": "SoL_E15", "pf_c": 0, "arm": 0, "diff": 10},
+	"squadra": {"nome": "Squadra di Eroi", "carta": "SoL_E16", "ambiente": true},
+	"infermeria": {"nome": "Infermeria Improvvisata", "carta": "SoL_E16_r", "ambiente": true},
+	"drago_b": {"nome": "Dracolich", "carta": "SoL_E17", "ambiente": true},
+	"infusione": {"nome": "Infusione di Divinum", "carta": "SoL_E19", "ambiente": true},
+	"eroe_mago": {"nome": "Maga degli Eroi", "carta": "SoL_E16", "pf_c": 20, "arm": 0, "diff": 10},
+	"eroe_druido": {"nome": "Druido degli Eroi", "carta": "SoL_E16", "pf_c": 20, "arm": 4, "diff": 10},
+	"eroe_cacciatore": {"nome": "Cacciatore degli Eroi", "carta": "SoL_E16", "pf_c": 20, "arm": 0, "diff": 10},
+	"eroe_barbaro": {"nome": "Barbaro degli Eroi", "carta": "SoL_E16", "pf_c": 20, "arm": 2, "diff": 10},
 	"tremblor": {"nome": "Scossa", "carta": "AoH_E09", "ambiente": true},
 	"minatori": {"nome": "Minatori", "carta": "AoH_E05", "ambiente": true},
 	"dive": {"nome": "Tuffo Rapido", "carta": "AoH_E04", "ambiente": true},
@@ -823,6 +878,8 @@ func luoghi(scheda: int) -> Dictionary:
 		return LUOGHI210
 	if scheda == 213:
 		return LUOGHI213
+	if scheda == 214:
+		return LUOGHI214
 	if scheda == 208:
 		return LUOGHI208
 	if scheda == 205:
@@ -860,7 +917,7 @@ func vicini(luogo: String, scheda := 1) -> Array:
 	if scheda == 203 or scheda == 208 or scheda == 213:
 		return esagoni_vicini(luogo)
 	var out := []
-	for a in (ADIACENZE205 if scheda == 205 else ADIACENZE201 if scheda == 201 else ADIACENZE106 if scheda == 106 else ADIACENZE104 if scheda == 104 else ADIACENZE102 if scheda == 102 else ADIACENZE101 if scheda == 101 else ADIACENZE14 if scheda == 14 else ADIACENZE12 if scheda == 12 else ADIACENZE11 if scheda == 11 else ADIACENZE8 if scheda == 8 else (ADIACENZE5 if scheda == 5 else (ADIACENZE3 if scheda == 3 else ADIACENZE))):
+	for a in (ADIACENZE214 if scheda == 214 else ADIACENZE205 if scheda == 205 else ADIACENZE201 if scheda == 201 else ADIACENZE106 if scheda == 106 else ADIACENZE104 if scheda == 104 else ADIACENZE102 if scheda == 102 else ADIACENZE101 if scheda == 101 else ADIACENZE14 if scheda == 14 else ADIACENZE12 if scheda == 12 else ADIACENZE11 if scheda == 11 else ADIACENZE8 if scheda == 8 else (ADIACENZE5 if scheda == 5 else (ADIACENZE3 if scheda == 3 else ADIACENZE))):
 		if a[0] == luogo:
 			out.append(a[1])
 		elif a[1] == luogo:

@@ -46,7 +46,7 @@ func nuova(indici: Array, seme := 0, avv := "itw") -> void:
 
 ## Ultima voce di ogni Atto di Song of Luada e prima voce di quello dopo.
 const DOPO_ATTO_SOL := {89: 115, 145: 201, 317: 400, 585: 590, 697: 730, 716: 775, 712: 775}
-const ULTIMA_SOL := [716, 712]
+const ULTIMA_SOL := [945]
 
 func carica(dati: Dictionary, cod: String) -> void:
 	s = dati
@@ -187,6 +187,9 @@ func gioca() -> void:
 	if s.get("fine_avventura", false):
 		await chiedi({"tipo": "fine", "titolo": "Into the Whitewell: avventura completata", "testo": "COMPLIMENTI! Avete completato l'Avventura Into the Whitewell.\n\nOgni Personaggio ha ottenuto 2 Esperienza, ha scartato Terrore, Favori e Condizioni, ha recuperato tutti i PF e ha lasciato gli Oggetti di Whitewell. Chi ha un Avanzamento può applicarlo.%s Quando siete pronti, continuate con un'Avventura Avanzata.\n\nGrazie per aver giocato!" % ("\n\nImprese ottenute: " + ", ".join(s["imprese"]) + "." if not s.get("imprese", []).is_empty() else ""), "opzioni": [{"e": "Torna al menu"}]})
 		return
+	if str(s.get("avv", "itw")) == "sol" and int(s["voce"]) in ULTIMA_SOL:
+		await chiedi({"tipo": "fine", "titolo": "Song of Luada: campagna completata", "testo": "Avete completato Song of Luada, l'Avventura finale della vostra campagna.\n\nImprese: %s.\n\nLa campagna resta salvata con il codice %s. Grazie per aver giocato!" % [", ".join(s.get("imprese", [])), codice], "opzioni": [{"e": "Torna al menu"}]})
+		return
 	if str(s.get("avv", "itw")) == "sol":
 		await chiedi({"tipo": "fine", "titolo": "Song of Luada", "testo": "Siete arrivati alla fine della parte di Song of Luada oggi disponibile. La campagna è salvata con il codice %s e riprenderà da qui quando arriveranno le prossime voci." % codice, "opzioni": [{"e": "Torna al menu"}]})
 		return
@@ -222,7 +225,7 @@ func _voce(n: int):
 			nota("Questa parte dell'Atto 3 non è ancora disponibile: si torna alle Azioni del Foglio 5.")
 			return -5
 		nota("Voce %d non presente in questo Atto." % n)
-		if int(s.get("scheda", 0)) in [11, 12, 201, 203, 205, 208, 210, 213, 101, 102, 104, 106, 109, 111, 113]:
+		if int(s.get("scheda", 0)) in [11, 12, 201, 203, 205, 208, 210, 213, 214, 101, 102, 104, 106, 109, 111, 113]:
 			return -int(s["scheda"])
 		return null
 	nota("Voce %d" % n)
@@ -233,7 +236,7 @@ func _voce(n: int):
 		return -int(r["foglio"])
 	if r is Dictionary and r.has("fine"):
 		return null
-	if int(s.get("scheda", 0)) in [3, 5, 11, 12, 14, 201, 203, 205, 208, 210, 213, 101, 102, 104, 106, 109, 111, 113]:
+	if int(s.get("scheda", 0)) in [3, 5, 11, 12, 14, 201, 203, 205, 208, 210, 213, 214, 101, 102, 104, 106, 109, 111, 113]:
 		# una voce senza seguito sul Foglio 3: si torna alle Azioni del Foglio
 		buchi.append(n)
 		return -int(s["scheda"])
@@ -613,7 +616,7 @@ func _tiro_storia(t: Dictionary):
 			elif b.has("segnalino_qui") and s["segnalini"].has(s["gruppo"]):
 				descr += "%+d dado per il segnalino in questo spazio. " % b["q"]
 			elif b.has("per_segnalino") and s["segnalini"].has(s["gruppo"]):
-				descr += "%+d dadi per i segnalini in questo spazio. " % (int(b["q"]) * s["segnalini"].count(s["gruppo"]))
+				descr += "%+d dadi per i segnalini in questo spazio. " % (int(b["q"]) * int(s["segnalini"].count(s["gruppo"]) / int(b["per_segnalino"])))
 			elif b.has("c10") and b["c10"].all(_c10):
 				descr += "%+d dado: %s. " % [b["q"], b.get("nome", "")]
 			elif b.has("meteo") and meteo() == int(b["meteo"]):
@@ -674,7 +677,7 @@ func _mod(g: Dictionary, bonus: Array) -> int:
 	var n := 0
 	for b in bonus:
 		if b.has("per_segnalino"):
-			n += int(b["q"]) * s["segnalini"].count(s["gruppo"])
+			n += int(b["q"]) * int(s["segnalini"].count(s["gruppo"]) / int(b["per_segnalino"]))
 			continue
 		if b.has("c10"):
 			if b["c10"].all(_c10):
@@ -913,6 +916,7 @@ const DNG_NOMI := ["Basso", "Moderato", "Alto", "Critico"]
 const PASSI_SOL := ["imprese_sol", "perdi_pf_chiavi", "setup_sol1", "tempo_sol", "giorni_sol_avanza", "gruppo_in_sol", "se_meteo", "dado_tab", "nota",
 	"preparazione_sol", "gruppo_scelta_sol", "aquilone_verso", "caduta_sol", "ponte_sol", "spore_sol", "cura_marciume", "scegli_operatore", "arco_elettrico", "tempo_tempesta", "giorni_via", "mercato_sol", "oggetto_da", "se_pg_min", "terrore_ultimo", "brill_perdi_pg", "scarta_ciascuno", "fine_foglio_sol",
 	"settimane", "segnalini_tranne_uno", "giorno_enigma", "se_giorni_enigma_max", "setup_sol3", "terrore_con", "se_spazio", "adiacente_sol", "riposo_libero", "senza_chiavi_sol", "compra_sol", "tiro_ognuno", "tiro_somma", "perdi_impresa", "ferita_minore", "danni_scelto", "ferita_scelta", "trauma_tutti", "perdi_pf_mob", "fungo_sol", "nebbia_sol", "se_qui_min", "se_qui_max", "obelisco_sol", "bonus_terreno", "fiume_sol", "spazio_sol", "marciume_via",
+	"setup_sol14", "allarme14", "guardie14", "pattuglia14", "nascondersi14", "fuga14", "passaggio14", "via_segn14", "gettoni14", "attraversa14", "uccidi14", "uccisi_s14", "assorbi14", "ruba14", "pesca_rari14", "vigilia14", "via_skeev14", "fine_campagna14",
 	"setup_sol13", "svuota13", "oggetto13", "favori_uno13", "ferite13", "somma13", "ognuno13", "mare13", "perdi_dado13", "fato_oggetto13", "cura_meta13", "barca13", "terrore_uno13", "pf_marciume13", "terrore_marciume13", "aiuto13", "settimana_indietro13", "duello13", "neve13", "reliquia13", "effetto_ultimo13",
 	"setup_sol10", "fiducia10", "fiducia_scelta10", "tensione10", "eventi10", "a_evento10", "evento690", "se_non_evento10", "se_fid_max10", "climax10", "metti10", "togli10", "se_c10", "primo10", "infetta10", "se_infetti10", "se_marciume10", "brill_meta10", "dono10", "cura_cond10", "prova_luce10", "ritmo10", "fid_terrori10", "perde_ninnolo10", "ritrova10", "preparativi10", "pronti10", "se_pronti_zero10", "sacca10", "equip10", "fine_prep10", "fato_zero2",
 	"imprese_piu", "carta_campo_sol", "setup_sol8", "mese_caccia", "caccia_sol", "danni_c_sol", "gruppo_spazio8", "pf_pieni_sol", "scava_brill", "terrore_meno_sol", "cura_scelta_sol", "marciume_tiro", "pesca_compra", "tiro_maggioranza", "perdi_impresa_se", "pg_campo", "foglio_sol",
@@ -1931,6 +1935,8 @@ func _azione_foglio(n: int):
 		return await _azione_foglio210()
 	if n == 213:
 		return await _azione_foglio213()
+	if n == 214:
+		return await _azione_foglio214()
 	if n == 101:
 		return await _azione_foglio101()
 	if n == 102:
@@ -3707,6 +3713,132 @@ func _passo_sol(p: Dictionary) -> Variant:
 			return await _passi(p["passi"])
 	elif p.has("preparazione_sol"):
 		await _preparazione_sol()
+	elif p.has("setup_sol14"):
+		s["scheda"] = 214
+		s["gruppo"] = "Margine del Campo"
+		s["pericolo"] = "Carri"
+		s["segnalini"] = []
+		for l in Dati.ROMBI214:
+			for k in 3:
+				s["segnalini"].append(l)
+		s["missioni"] = ["Grande Tenda"]
+		s["effetti10"] = []
+		s["terrori10"] = []
+		s["allarme14"] = 0
+		s["passaggio14"] = false
+		s["uccisi14"] = 0
+		aggiornato.emit()
+	elif p.has("allarme14"):
+		return await _allarme14(int(p["allarme14"]))
+	elif p.has("guardie14"):
+		return await _guardie14()
+	elif p.has("pattuglia14"):
+		return await _muovi_guardie14(1, false)
+	elif p.has("nascondersi14"):
+		var n14: Dictionary = p["nascondersi14"]
+		var piu14: int = 0
+		for g in vivi():
+			var dn: int = int(n14["diff"]) + _allerte14()
+			var rn: Dictionary = await tira({"chi": g, "att": n14["att"], "diff": dn, "bonus": n14["bonus"], "soglia": 2, "titolo": "%s si nasconde: AGI o INT, difficoltà %d (%d Allerte). Con 2 successi non succede nulla, con 1 ottiene 2 Terrore, senza successi l'Allarme sale." % [g["nome"], dn, _allerte14()]})
+			if int(rn["succ"]) == 1:
+				await effetto(g, "terrore", 2)
+			elif int(rn["succ"]) < 1:
+				piu14 += 1
+		return await _allarme14(piu14)
+	elif p.has("fuga14"):
+		var piu_f := 2
+		for g in vivi():
+			var af := _att_max(g)
+			var rf14: Dictionary = await tira({"chi": g, "att": [af], "diff": 10, "bonus": [], "soglia": 5, "titolo": "%s si fa largo: %s, difficoltà 10. Con 5 successi non succede nulla, con 3 l'Allarme sale di 1, altrimenti sale e il Personaggio ottiene 1 Terrore." % [g["nome"], af]})
+			if int(rf14["succ"]) < 5:
+				piu_f += 1
+			if int(rf14["succ"]) < 3:
+				await effetto(g, "terrore", 1)
+		return await _allarme14(piu_f)
+	elif p.has("passaggio14"):
+		s["passaggio14"] = true
+		nota("Ora potete passare fra la Cucina da Campo e la Grande Tenda.")
+		aggiornato.emit()
+	elif p.has("via_segn14"):
+		for l in p["via_segn14"][1]:
+			for k in int(p["via_segn14"][0]):
+				s["segnalini"].erase(_qui(l))
+		nota("Alcuni cultisti si allontanano.")
+		aggiornato.emit()
+	elif p.has("gettoni14"):
+		return await _gettoni14(p["gettoni14"])
+	elif p.has("attraversa14"):
+		s["gruppo"] = "Stalla" if s["gruppo"] == "Grande Tenda" else "Grande Tenda"
+		nota("Il Gruppo va in: %s." % s["gruppo"])
+		aggiornato.emit()
+	elif p.has("uccidi14"):
+		if s["segnalini"].has(s["gruppo"]):
+			s["segnalini"].erase(s["gruppo"])
+			s["uccisi14"] = int(s["uccisi14"]) + 1
+			nota("Cultisti eliminati: %d." % s["uccisi14"])
+			aggiornato.emit()
+	elif p.has("uccisi_s14"):
+		if int(s.get("uccisi14", 0)) >= int(p["uccisi_s14"]):
+			return await _passi([{"segna": "S"}])
+	elif p.has("assorbi14"):
+		var piu_a := 0
+		for g in vivi():
+			var aa := _att_max(g)
+			var spa := {"chi": g, "att": [aa], "diff": 10, "bonus": [{"q": 1, "chiavi": ["Divinum"]}, {"q": -1, "per_segnalino": 1}], "extra": 2 if int(g["div"]) <= 8 else 0, "soglia": 3}
+			if await chiedi({"tipo": "scelta", "titolo": g["nome"], "testo": "%s prova ad assorbire il Divinum? %s, difficoltà 10, %d dadi. Con 5 successi il dado Divinum migliora; con 3 migliora, ma ottiene un Trauma; altrimenti solo il Trauma, e l'Allarme sale." % [g["nome"], aa, maxi(1, _dadi_di(g, spa) + int(spa["extra"]))], "opzioni": [{"e": "Sì"}, {"e": "No"}]}) == 1:
+				continue
+			spa["titolo"] = "%s assorbe il Divinum: %s, difficoltà 10. Con 5 successi il dado migliora, con 3 migliora ma ottiene un Trauma." % [g["nome"], aa]
+			var ra: Dictionary = await tira(spa)
+			if int(ra["succ"]) >= 3:
+				_migliora_divinum(g)
+			if int(ra["succ"]) < 5:
+				g["traumi"] += 1
+				nota("%s ottiene una Condizione Trauma." % g["nome"])
+			if int(ra["succ"]) < 3:
+				piu_a += 1
+		return await _allarme14(piu_a)
+	elif p.has("ruba14"):
+		var piu_r := 0
+		for g in vivi():
+			var spr := {"chi": g, "att": ["AGI"], "diff": 10, "bonus": [{"q": 2, "chiavi": ["Oscurità", "Intrattenitore", "Destrezza di Mano", "Furtività"]}, {"q": 1, "segno": "Q"}, {"q": -1, "per_segnalino": 1}], "soglia": 1}
+			if await chiedi({"tipo": "scelta", "titolo": g["nome"], "testo": "%s prova a rubare dai bauli? AGI, difficoltà 10, %d dadi. Per ogni successo pesca un Oggetto Raro e ne tiene uno; con meno di 3 successi l'Allarme sale." % [g["nome"], _dadi_di(g, spr)], "opzioni": [{"e": "Sì"}, {"e": "No"}]}) == 1:
+				continue
+			spr["titolo"] = "%s fruga nei bauli: AGI, difficoltà 10. Pesca un Oggetto Raro per ogni successo e ne tiene uno; con meno di 3 successi l'Allarme sale." % g["nome"]
+			var rr: Dictionary = await tira(spr)
+			if int(rr["succ"]) < 3:
+				piu_r += 1
+			await _pesca_rari14(int(rr["succ"]), g)
+		return await _allarme14(piu_r)
+	elif p.has("pesca_rari14"):
+		await _pesca_rari14(int(p["pesca_rari14"]), {})
+	elif p.has("vigilia14"):
+		var al14 := _allerte14()
+		for g in vivi():
+			var iv := await chiedi({"tipo": "scelta", "titolo": "La vigilia: %s" % g["nome"], "testo": "Che cosa fa %s prima del rituale? (Terrore %d, Fato %d)" % [g["nome"], int(g["terrore"]), int(g["fato"])], "opzioni": [
+				{"e": "Parla con i sommi sacerdoti: scarta %d Terrore" % maxi(0, 4 - al14)}, {"e": "Riceve la benedizione di Makrash: %d Favori" % (1 if al14 >= 2 else 2)},
+				{"e": "Visita l'armeria: pesca %d Oggetti Rari e ne tiene uno" % maxi(0, 4 - al14), "attiva": al14 < 4}, {"e": "Si allena: %d Fato" % maxi(0, 3 - al14)}]})
+			match iv:
+				0: await effetto(g, "scarta_terrore", maxi(0, 4 - al14))
+				1: await effetto(g, "favori", 1 if al14 >= 2 else 2)
+				2: await _pesca_rari14(maxi(0, 4 - al14), g)
+				3: await effetto(g, "fato", maxi(0, 3 - al14))
+		aggiornato.emit()
+	elif p.has("via_skeev14"):
+		s["carte_campo"].erase("SoL C01")
+	elif p.has("fine_campagna14"):
+		for g in vivi():
+			await effetto(g, "esp", 4)
+			for k in ["terrore", "favori", "ferite", "traumi"]:
+				g[k] = 0
+			g["marciume"] = false
+			g["sunbleached"] = false
+			g["pf"] = g["pfmax"]
+			while int(g.get("avanz", 0)) > 0:
+				g["avanz"] -= 1
+				await _avanza(g)
+			g["pf"] = g["pfmax"]
+		s["segni"] = []
+		aggiornato.emit()
 	elif p.has("setup_sol13"):
 		s["scheda"] = 213
 		s["gruppo"] = "527"
@@ -4622,6 +4754,133 @@ func _terreni_bonus_sol(chiavi: Dictionary) -> void:
 			s["terreni_bonus"].append(t)
 			nota("Il Gruppo conosce bene questo terreno: %s." % Dati.NOMI_TERRENI[t])
 
+## ---------- Song of Luada, Foglio 14 «Infiltrazione» ----------
+
+## Tracciato dell'Allarme: 0 inizio, 1 Allerta, 2 +2 cultisti, 3 triangolo (cancello incustodito), 4 Allerta, 5 +4 cultisti, 6 Allerta, 7 triangolo, 8 = voce 779.
+const ALLERTE14 := [1, 4, 6]
+
+func _allerte14() -> int:
+	return ALLERTE14.filter(func(k): return k <= int(s.get("allarme14", 0))).size()
+
+func _allarme14(n: int):
+	for k in n:
+		if int(s["allarme14"]) >= 8:
+			break
+		s["allarme14"] = int(s["allarme14"]) + 1
+		var a: int = s["allarme14"]
+		nota("L'Allarme sale a %d su 8%s." % [a, ": Allerta" if ALLERTE14.has(a) else (": le guardie lasciano il cancello della tenda" if a in [3, 7] else "")])
+		if a in [2, 5]:
+			for l in Dati.ROMBI214:
+				for j in (2 if a == 2 else 4):
+					s["segnalini"].append(l)
+			nota("Altri cultisti si aggirano per il campo.")
+		aggiornato.emit()
+	return {"vai": 779} if int(s["allarme14"]) >= 8 else null
+
+## Le guardie seguono le frecce; se entrano nello spazio del Gruppo si fermano e si legge la 780.
+func _muovi_guardie14(passi: int, incontro := true):
+	for k in passi:
+		s["pericolo"] = Dati.GIRO214[(Dati.GIRO214.find(s["pericolo"]) + 1) % Dati.GIRO214.size()]
+		aggiornato.emit()
+		if s["pericolo"] == "Carri":
+			var a = await _allarme14(1)
+			if a != null:
+				return a
+		if incontro and s["pericolo"] == s["gruppo"]:
+			nota("Le guardie arrivano nel vostro spazio!")
+			return {"vai": 780}
+	nota("Le guardie sono in: %s." % s["pericolo"])
+	return null
+
+func _guardie14():
+	var d := rng.randi_range(1, 8)
+	nota("Le guardie si muovono: D8 %d." % d)
+	if d >= 7 and Dati.vicini(s["pericolo"], 214).has(s["gruppo"]):
+		return {"vai": 780}
+	if d in [5, 6]:
+		for l in Dati.vicini(s["pericolo"], 214):
+			if Dati.ROMBI214.has(l):
+				s["segnalini"].append(l)
+				s["segnalini"].append(l)
+	return await _muovi_guardie14(1 if d <= 2 else (2 if d <= 6 else 3))
+
+func _gettoni14(t: Dictionary):
+	var tot := 0
+	var servono: Array = t["soglie"].map(func(x): return "%d successi = %d" % [int(x[0]), int(x[1])])
+	for g in vivi():
+		var att: Array = t["att"].duplicate()
+		var diff: int = int(t["diff"])
+		if t.has("veste") and g["zaino"].has("Veste dei Cultisti"):
+			diff -= 2
+			att.append("CAR")
+		var r: Dictionary = await tira({"chi": g, "att": att, "diff": diff, "bonus": t["bonus"], "extra": int(t["scettro"]) if t.has("scettro") and g["zaino"].has("Scettro del Sole Infranto") else 0, "soglia": int(t["soglie"][-1][0]),
+			"titolo": "%s tira %s, difficoltà %d. Gettoni: %s. Il Gruppo ne ha %d: con %d riesce del tutto, con %d riesce ma si fa notare." % [g["nome"], " o ".join(att), diff, ", ".join(servono), tot, n_pg(), int(ceil(n_pg() / 2.0))]})
+		for x in t["soglie"]:
+			if int(r["succ"]) >= int(x[0]):
+				tot += int(x[1])
+				break
+	nota("Gettoni del Gruppo: %d." % tot)
+	return await _passi(t["tutti" if tot >= n_pg() else ("meta" if tot >= int(ceil(n_pg() / 2.0)) else "poco")])
+
+func _pesca_rari14(n: int, g: Dictionary) -> void:
+	var sacco := []
+	for t in ["Mano", "Testa", "Torso", "Piedi", "Piccolo"]:
+		sacco.append_array(Dati.pool("R", t).filter(func(x): return not _possiede(x)))
+	var pescati := []
+	while pescati.size() < n and not sacco.is_empty():
+		pescati.append(sacco.pop_at(rng.randi() % sacco.size()))
+	if pescati.is_empty():
+		return
+	var ops: Array = pescati.map(func(x): return {"e": x})
+	ops.append({"e": "Nessuno"})
+	var i := await chiedi({"tipo": "scelta", "titolo": "Oggetti Rari", "testo": "Potete tenerne uno solo.", "opzioni": ops})
+	if i >= pescati.size():
+		return
+	if g.is_empty():
+		await _dai_oggetto(pescati[i])
+	else:
+		g["zaino"].append(pescati[i])
+		nota("%s prende: %s." % [g["nome"], pescati[i]])
+		aggiornato.emit()
+
+func _vicini_f14(l: String) -> Array:
+	var v: Array = Dati.vicini(l, 214)
+	if s.get("passaggio14", false):
+		if l == "Cucina da Campo":
+			v.append("Grande Tenda")
+		elif l == "Grande Tenda":
+			v.append("Cucina da Campo")
+	return v
+
+func _azione_foglio214():
+	while true:
+		if s.get("finito", false) or pausa:
+			return null
+		var qui: String = s["gruppo"]
+		var voce: int = int(Dati.LUOGHI214[qui]["v"])
+		var occhi: int = s["segnalini"].count(qui)
+		var mete := []
+		for v in _vicini_f14(qui):
+			for w in [v] + _vicini_f14(v):
+				if w != qui and not mete.has(w):
+					mete.append(w)
+		var i := await chiedi({"tipo": "scelta", "titolo": "Infiltrazione", "testo": "Siete qui: %s, con %d cultisti intorno. Guardie: %s. Allarme %d su 8, Allerte %d. %s" % [qui, occhi, s["pericolo"], int(s["allarme14"]), _allerte14(), "Obiettivo: scoprire i piani del culto nella Grande Tenda." if s["missioni"].has("Grande Tenda") else "Il Sentiero porta al luogo del rito."],
+			"opzioni": [{"e": "Esplorate%s" % (": leggete la voce %d" % voce if voce > 0 else "  (qui non c'è nulla)"), "attiva": voce > 0}, {"e": "Spostatevi fino a 2 spazi, poi si muovono le guardie", "attiva": not mete.is_empty()}, {"e": "Aspettate: si muovono le guardie"},
+				{"e": "Liberatevi dei cultisti", "attiva": occhi > 0}]})
+		if i == 0:
+			return voce
+		if i == 3:
+			return 794
+		if i == 1:
+			var j := await chiedi({"tipo": "casella", "titolo": "Spostatevi", "testo": "Toccate lo spazio dove andare.", "opzioni": mete.map(func(v): return {"e": v, "luogo": v})})
+			s["gruppo"] = mete[j]
+			nota("Il Gruppo va in: %s." % mete[j])
+			aggiornato.emit()
+		var r: Variant = await _guardie14()
+		if r is Dictionary:
+			return int(r["vai"])
+	return null
+
 ## ---------- Song of Luada, Foglio 13 «Sulle sue tracce» ----------
 
 func _segnalini_mare() -> int:
@@ -4717,6 +4976,10 @@ func _c10(c: Array) -> bool:
 		"indizi": return ["3", "4", "5", "6"].filter(func(k): return s["segni"].has(k)).size() >= int(c[1])
 		"pf_meta": return vivi().any(func(g): return int(g["pf"]) * 2 < int(g["pfmax"]))
 		"chiave_meta": return vivi().filter(func(g): return g["chiavi"].has(c[1])).size() * 2 >= n_pg()
+		"skeev": return s["carte_campo"].has("SoL C01")
+		"oggetto": return _possiede(c[1])
+		"allarme_tri": return int(s.get("allarme14", 0)) in [3, 7]
+		"senza_passaggio": return not s.get("passaggio14", false)
 		"senza_skeev": return not s["carte_campo"].has("SoL C01")
 		"segno": return s["segni"].has(c[1])
 		"nosegno": return not s["segni"].has(c[1])

@@ -61,13 +61,18 @@ func _ready() -> void:
 		Motore.s["segni"] = ["A", "F", "X"]
 		Motore.s["sacca6"] = ["barricate", "imboscate", "trappole", "difensori", "scale"]
 		Motore.s["voce"] = 731
+	if quale == "00214":
+		Dati.copione["900"] = [{"setup_sol14": 1}, {"foglio": 214}]
+		Motore.s["voce"] = 900
+	if quale in ["finaleA", "finaleB"]:
+		Motore.s["voce"] = 852 if quale == "finaleA" else 857
 	if quale == "0696":
 		Dati.copione["900"] = [{"setup_sol10": 1}, {"metti10": ["effetto", "Cripta"]}, {"metti10": ["effetto", "Giardino"]}, {"preparativi10": 1}, {"vai": 696}]
 		Motore.s["voce"] = 900
 	main._parti()
 	var n := 0
 	var foto := 0
-	var max_foto := 8 if quale != "assedio" else 14
+	var max_foto := 14 if quale in ["assedio", "finaleA", "finaleB"] else 8
 	while n < 60 and foto < max_foto:
 		await get_tree().create_timer(0.15).timeout
 		var r: Dictionary = Motore.richiesta
@@ -76,7 +81,7 @@ func _ready() -> void:
 		n += 1
 		var t: String = r.get("tipo", "")
 		var tit: String = r.get("titolo", "")
-		if (quale in ["mappa", "terza"]) or quale.begins_with("0") or (quale == "prep" and t == "scelta") or tit.begins_with("Agguato") or quale == "quarta" or (quale == "assedio" and n % 2 == 1) or tit.contains("azione") or tit.contains("Azione") or (t == "casella" and foto < 2):
+		if (quale in ["mappa", "terza"]) or quale.begins_with("0") or (quale == "prep" and t == "scelta") or tit.begins_with("Agguato") or quale == "quarta" or (quale in ["assedio", "finaleA", "finaleB"] and (n < 6 or n % 3 == 1)) or tit.contains("azione") or tit.contains("Azione") or (t == "casella" and foto < 2):
 			await get_tree().create_timer(0.7).timeout
 			await RenderingServer.frame_post_draw
 			get_viewport().get_texture().get_image().save_png("%s/%s_%d.png" % [OS.get_environment("LOE_FOTO"), quale, foto])
@@ -86,6 +91,9 @@ func _ready() -> void:
 		for i in o.size():
 			if o[i].get("attiva", true) and o[i]["e"] != "Annulla":
 				ok.append(i)
+		if quale == "00214" and tit == "Infiltrazione":
+			Motore.rispondi(1 if n < 8 else 0)
+			continue
 		if quale == "00213" and tit == "Sulle sue tracce":
 			Motore.rispondi(1)
 			continue

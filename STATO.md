@@ -298,3 +298,10 @@ Immagini originali dei Fogli 1-3 in `tools/libro/fogli_aoh/` (1_9, 2_10, 3_11; g
 - Interpretazioni: Catapulta attiva a ogni Round; il Gigante Marcio occupa una casella; le macerie da sgombrare si scelgono (tutte o solo le mura: toglierle tutte apre la strada a sud alla Fanteria); il Dardo Perforamura non si può fermare (nessuna parola chiave Incantesimo sulle carte); la galleria segreta costa un'Azione.
 - Foglio 13: segni 1-8 azzerati all'inizio; brill = s["effetti10"], Terrore = s["terrori10"], Missioni = s["missioni"]. Doni = Favori (Maggiore = 2). Dove uno spazio ha più terreni si sceglie quale esplorare. Omessi P31, P42, P48, P63, P65. La 561 (Scudi della Luna) è presa alla lettera, anche se sulla mappa il campo è disegnato nella 562.
 - Prove: 60 partite su 60 dalla voce 590 alla fine dell'Atto 6; tutte le voci del Foglio 13 lette senza errori. prova_sol.gd: LOE_SOLO=1 (solo assedio), LOE_SACCA, LOE_F13=<spazio>.
+
+### Song of Luada: Atto 7, fine della campagna (25/12)
+- tools/mano_sol8.py: Foglio 14 «Infiltrazione» (scheda 214), due battaglie finali alternative ed epilogo. 610 voci in sol1.json, più le voci 861-887 delle battaglie in scontro.gd. ULTIMA_SOL = 945.
+- Battaglie (`drago` in scontro.gd): scheda 215 = Fogli 15+16 (fermare il rituale, voce 852), scheda 217 = Fogli 17+18 (difenderlo, `difesa`, voce 857). La Zona del Dracolich usa caselle fittizie x = 100-105, con distanze in _dist7: da fuori non si colpisce chi è dentro.
+- Versione «Adattato» (_prepara_drago): il giocatore automatico vince circa 23 volte su 40 la 852 e circa 16 su 20 la 857; come stampata la 852 0 su 20. Cambiano anche le soglie di Disturbare il Rituale (1/3/5), i segnalini sugli altari (2) e il numero di Cultisti.
+- Interpretazioni: 779 corretta (se la Missione è ancora nella 791 si va alla 814, il libro dice il contrario); 791 con i cancelli incustoditi solo con l'Allarme sul triangolo; chi va a terra nella Zona del Dracolich viene portato fuori; i Nemici non entrano negli spazi rossi.
+- Prove: 100 partite su 100 dalla 775 alla 945, 16 su 16 dalla 590 alla 945. prova_sol.gd: LOE_F14=<spazio>, LOE_IMPRESE, LOE_POSTI, LOE_DIARIO, LOE_VIVO.

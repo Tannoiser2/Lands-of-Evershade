@@ -35,6 +35,12 @@ func _avvia() -> void:
 			i = _furbo(M, o, ok, i)
 		if OS.get_environment("LOE_FURBO") != "" and M.scontro != null and (M.scontro.officina or M.scontro.corrotto or M.scontro.blorc or M.scontro.assedio):
 			i = _furbo3(M, o, ok, i)
+		if OS.get_environment("LOE_POSTI") != "" and M.scontro != null and M.richiesta.get("titolo", "") == "Schieramento":
+			M.scontro.celle_gruppo = [Vector2i(6, 0), Vector2i(12, 0), Vector2i(6, 4), Vector2i(12, 5), Vector2i(3, 0)]
+		if OS.get_environment("LOE_FURBO") != "" and M.scontro != null and M.scontro.drago:
+			i = _furbo7(M, o, ok, i)
+		if OS.get_environment("LOE_FURBO") != "" and int(M.s.get("scheda", 0)) == 214 and M.scontro == null:
+			i = _furbo14(M, o, ok, i)
 		if OS.get_environment("LOE_FURBO") != "" and int(M.s.get("scheda", 0)) == 213 and M.scontro == null:
 			i = _furbo13(M, o, ok, i)
 		if fermo[0] > (int(OS.get_environment("LOE_MAX")) if OS.get_environment("LOE_MAX") != "" else 500):
@@ -43,6 +49,7 @@ func _avvia() -> void:
 		M.rispondi.call_deferred(i))
 	M.diario_cambiato.connect(func():
 		var u: String = M.diario[-1]
+		if OS.get_environment("LOE_VIVO") != "": print(u)
 		if u.begins_with("Voce "):
 			viste[u] = viste.get(u, 0) + 1)
 	var fini := 0
@@ -65,6 +72,11 @@ func _avvia() -> void:
 		if OS.get_environment("LOE_F13") != "":
 			root.get_node("Dati").copione["900"] = [{"setup_sol13": 1}, {"gruppo_spazio8": OS.get_environment("LOE_F13")}, {"brill": 9}, {"vai": int(OS.get_environment("LOE_START"))}]
 			M.s["voce"] = 900
+		if OS.get_environment("LOE_F14") != "":
+			root.get_node("Dati").copione["900"] = [{"setup_sol14": 1}, {"gruppo_spazio8": OS.get_environment("LOE_F14")}, {"oggetto_unico": "Veste dei Cultisti"}, {"oggetto_unico": "Scettro del Sole Infranto"}, {"brill": 9}, {"vai": int(OS.get_environment("LOE_START"))}]
+			M.s["voce"] = 900
+		if OS.get_environment("LOE_IMPRESE") != "":
+			M.s["imprese"] = Array(OS.get_environment("LOE_IMPRESE").split(",", false))
 		if OS.get_environment("LOE_F10") != "":
 			root.get_node("Dati").copione["900"] = [{"setup_sol10": 1}, {"metti10": ["effetto", "Cripta"]}, {"metti10": ["missione", "Cripta"]}, {"metti10": ["terrore", "Campo di Mezzo"]}, {"metti10": ["segnalino", "Campo della Mente"]}, {"oggetto_unico": "Ceppi del Flusso Luminoso"}, {"gruppo_spazio8": "Cripta"}, {"vai": int(OS.get_environment("LOE_START"))}]
 			M.s["voce"] = 900
@@ -82,6 +94,8 @@ func _avvia() -> void:
 		if OS.get_environment("LOE_SOLO") != "":
 			root.get_node("Dati").copione["740"] = [{"fine": 1}]
 			root.get_node("Dati").copione["750"] = [{"fine": 1}]
+			for k in ["879", "866", "884", "888"]:
+				root.get_node("Dati").copione[k] = [{"fine": 1}]
 		fermo[0] = 0
 		await M.gioca()
 		if not M.ULTIMA_SOL.has(int(M.s["voce"])):
@@ -96,7 +110,10 @@ func _avvia() -> void:
 			if M.diario.has("Voce %d" % v[0]) or tot_prima.get(v[0], 0) < viste.get("Voce %d" % v[0], 0):
 				conta[chi][v[1]] += 1
 			tot_prima[v[0]] = viste.get("Voce %d" % v[0], 0)
-		if OS.get_environment("LOE_SOLO") != "":
+		if OS.get_environment("LOE_SOLO") != "" and M.diario.any(func(r): return r in ["Voce 879", "Voce 866", "Voce 884", "Voce 888"]):
+			print("Finale: pg %d %s round %d | " % [M.s["pg"].size(), "vinto" if M.diario.has("Voce 879") or M.diario.has("Voce 884") else "perso", int(M.diario.filter(func(r): return r.begins_with("Round ")).slice(-1)[0].substr(6))], M.diario.filter(func(r): return r.contains("Il Rituale avanza") or r.begins_with("Fine del Round")).slice(-1), " ko ", M.s["pg"].filter(func(g): return g["pf"] <= 0).size(), M.diario.filter(func(r): return r.contains("perde") and r.contains("racolich")).size())
+			if OS.get_environment("LOE_DIARIO") != "": print("\n".join(M.diario))
+		elif OS.get_environment("LOE_SOLO") != "":
 			var rr: int = M.diario.filter(func(r): return r.begins_with("Round ")).size()
 			print("Assedio: pg %d %s round %d, brecce %d" % [M.s["pg"].size(), "vinto" if M.diario.has("Voce 740") else "perso", rr, M.diario.filter(func(r): return r.contains("la Cripta scende")).size()], " ", M.diario.filter(func(r): return r.contains("la Cripta scende")).slice(-1))
 		if M.diario.has("Voce 700"):
@@ -245,3 +262,93 @@ func _furbo13(M, o: Array, ok: Array, caso: int) -> int:
 			if o[i]["e"].contains(chiave):
 				return i
 	return caso
+
+
+## Giocatore sensato per l'infiltrazione: raccoglie veste e scettro o il passaggio dei cuochi, poi va alla tenda.
+func _furbo14(M, o: Array, ok: Array, caso: int) -> int:
+	var t: String = M.richiesta.get("tipo", "")
+	var tit: String = M.richiesta.get("titolo", "")
+	if t == "tiro":
+		return ok[-1] if ok.size() > 1 and not M.richiesta.get("successo", false) else ok[0]
+	var meta := "Cucina da Campo"
+	if M.s.get("passaggio14", false) or M.s["gruppo"] == "Grande Tenda":
+		meta = "Grande Tenda"
+	elif M.s["terrori10"].has("Cucina da Campo"):
+		meta = "Stalla"
+	if not M.s["missioni"].has("Grande Tenda"):
+		meta = "Sentiero"
+	if tit == "Infiltrazione":
+		if M.rng.randi() % 4 == 0: return caso
+		return 0 if (M.s["gruppo"] in [meta, "Grande Tenda"] and ok.has(0)) or not ok.has(1) else 1
+	if t == "casella" and tit == "Spostatevi":
+		for i in ok:
+			if o[i]["e"] == meta:
+				return i
+		return caso
+	for k in ["Seguite i cuochi", "Sgusciate", "Passate davanti", "Andate al luogo"]:
+		for i in ok:
+			if o[i]["e"].contains(k):
+				return i
+	return caso
+
+## Giocatore sensato per le due battaglie finali.
+func _furbo7(M, o: Array, ok: Array, caso: int) -> int:
+	var t: String = M.richiesta.get("tipo", "")
+	var tit: String = M.richiesta.get("titolo", "")
+	var sc = M.scontro
+	if tit == "Il rituale di Makrash":
+		return 1 if OS.get_environment("LOE_STAMPA") != "" else 0
+	if t == "tiro":
+		return ok[-1] if ok.size() > 1 and not M.richiesta.get("successo", false) else ok[0]
+	var att: Array = sc.altari7.filter(func(a): return a["segn"] > 0 and not a["rotto"]) if not sc.difesa else []
+	if tit == "Riposizionarsi":
+		var d_ranged := false
+		for u in sc.in_piedi():
+			if u["pg"]["nome"] == M.richiesta.get("attivo", ""):
+				d_ranged = u["pg"]["arma"] == "distanza"
+		for i in ok:
+			if o[i].has("cella") and o[i]["cella"].x >= (100 if d_ranged else 103):
+				return i
+		for i in ok:
+			if o[i].has("cella") and o[i]["cella"].x >= 100:
+				return i
+		return ok[0]
+	if t == "casella" and tit.begins_with("Movimento"):
+		var chi: Dictionary = sc.in_piedi().filter(func(u): return u["pg"]["nome"] == M.richiesta["attivo"])[0]
+		var qui: Vector2i = chi["cella"]
+		var mete := []
+		if sc.difesa:
+			for a in sc.altari7: mete.append(a["cella"])
+			for n in sc.nemici():
+				if n["cella"].x < 100: mete.append(n["cella"])
+		elif not att.is_empty() and sc.in_piedi().find(chi) % 2 == 0 or qui.x < 6 and not att.is_empty():
+			for a in att: mete.append(a["cella"])
+		else:
+			mete = sc._f7()["accanto"].duplicate()
+		mete.sort_custom(func(a, b): return sc.dist(a, qui) < sc.dist(b, qui))
+		var campo: Dictionary = sc.cammino(mete[0])
+		var best := caso
+		for i in ok:
+			if o[i].has("cella") and not sc.danger.has(o[i]["cella"]) and int(campo.get(o[i]["cella"], 99)) < int(campo.get(o[best].get("cella", Vector2i(-5, -5)), 99)):
+				best = i
+		return best
+	if tit == "Disturbare il Rituale":
+		for i in ok:
+			if att.any(func(a): return a["cella"] == o[i]["cella"]): return i
+	if t == "casella":
+		for i in ok:
+			if o[i].get("cella", Vector2i(0, 0)) == Vector2i(105, 0): return i
+		return caso
+	if tit == "Abbraccio del Divinum":
+		return ok[0]
+	for chiave in ["Primo Soccorso", "Disturbare", "La ballista", "Assorbire", "Riposizionarsi", "Evocare", "Difficoltà del Nemico", "Esplosione", "Assaltare", "Muovi"]:
+		if chiave == "Evocare" and sc.adepti.size() >= 6: continue
+		if chiave == "Esplosione" and M.rng.randi() % 3 != 0: continue
+		if chiave == "Disturbare" and not sc.in_piedi().any(func(u): return u["pg"]["nome"] == M.richiesta.get("attivo", "") and att.any(func(a): return sc.dist(a["cella"], u["cella"]) <= 2)): continue
+		if chiave == "Riposizionarsi":
+			var u7: Array = sc.in_piedi().filter(func(u): return u["pg"]["nome"] == M.richiesta.get("attivo", ""))
+			if att.size() > 1 or sc.difesa or u7.is_empty() or u7[0]["cella"].x >= 100: continue
+		for i in ok:
+			if o[i]["e"].contains(chiave):
+				return i
+	return ok[-1] if o[0]["e"].begins_with("Riposiz") else ok[0]

@@ -520,7 +520,7 @@ func _menu() -> void:
 	nuova_aoh.custom_minimum_size = Vector2(500, 64)
 	nuova_aoh.pressed.connect(_nuova.bind("aoh"))
 	riga_av.add_child(nuova_aoh)
-	var nuova_sol := _bottone("Song of Luada (Atti 1-6)", 28, true)
+	var nuova_sol := _bottone("Song of Luada (completa)", 28, true)
 	nuova_sol.alignment = HORIZONTAL_ALIGNMENT_CENTER
 	nuova_sol.custom_minimum_size = Vector2(500, 64)
 	nuova_sol.pressed.connect(_nuova.bind("sol"))
@@ -953,6 +953,14 @@ func _stato() -> void:
 		barra.add_child(_chip("Cripta: %d/8" % maxi(0, Motore.scontro.cripta), Color("6aa86a")))
 		barra.add_child(_chip("Rinforzi nemici: %d" % Motore.scontro.rinforzi_n, Color("c0604a")))
 		barra.add_child(_chip("Polarità: %s" % {"normale": "normale", "inversa": "invertita", "": "spenta"}[Motore.scontro.polarita], DIVINUM))
+	elif int(s.get("scheda", 0)) == 214:
+		barra.add_child(_chip("Allarme: %d/8" % int(s.get("allarme14", 0)), Color("c0604a")))
+		barra.add_child(_chip("Allerte: %d" % Motore._allerte14(), Color("e8b060")))
+		barra.add_child(_chip("Cultisti eliminati: %d/9" % int(s.get("uccisi14", 0)), Color("6aa86a")))
+		barra.add_child(_chip("Brill: %d" % Motore.brill_totali(), DIVINUM))
+	elif int(s.get("scheda", 0)) in [215, 217] and Motore.scontro != null:
+		for ch in Motore.scontro.etichette7():
+			barra.add_child(_chip(ch[0], Color(ch[1])))
 	elif int(s.get("scheda", 0)) == 213:
 		barra.add_child(_chip("Settimana: %d/4" % int(s.get("settimana", 1)), Color("e8b060")))
 		barra.add_child(_chip("Riposo: %s" % ("usato" if s.get("riposo_sol", false) else "libero"), Color("6aa86a")))
@@ -1083,7 +1091,9 @@ func _nemici(sc) -> void:
 		var d := ""
 		if sc.generico:
 			var vivi_e: Array = sc.unita.filter(func(u): return u["tipo"] == "nemico" and u["id"] == e)
-			if e == "barili":
+			if sc.drago and sc.scritta7(e) != "":
+				d = sc.scritta7(e)
+			elif e == "barili":
 				d = "barili usati: %d di 4" % sc.barili_bloccati
 			elif e == "valerius2":
 				d = "marcatori: %d" % sc.marcatori
