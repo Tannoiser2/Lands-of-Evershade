@@ -486,7 +486,8 @@ const FOGLIO116 := {
 	"pendii": [Vector2i(0, 1), Vector2i(1, 1), Vector2i(2, 1), Vector2i(3, 1), Vector2i(4, 1), Vector2i(5, 2), Vector2i(6, 2), Vector2i(7, 2), Vector2i(8, 2), Vector2i(9, 2), Vector2i(10, 2), Vector2i(11, 2), Vector2i(14, 4), Vector2i(15, 4)],
 	"pericoli": {Vector2i(2, 3): 2, Vector2i(1, 4): 2, Vector2i(4, 4): 2, Vector2i(1, 5): 2, Vector2i(6, 5): 2, Vector2i(3, 6): 2, Vector2i(8, 0): 2, Vector2i(11, 0): 1, Vector2i(13, 0): 2, Vector2i(8, 1): 1, Vector2i(9, 1): 1, Vector2i(12, 2): 1, Vector2i(7, 3): 1, Vector2i(8, 3): 1, Vector2i(10, 4): 1, Vector2i(8, 5): 2, Vector2i(10, 6): 1},
 	"cerchi": [Vector2i(11, 6), Vector2i(10, 0), Vector2i(10, 3), Vector2i(8, 6), Vector2i(12, 1)],
-	"capo": Vector2i(15, 2),
+	"capo": Vector2i(13, 3),   # esagono 1
+	"bordi": [[Vector2i(12, 2), Vector2i(12, 3)], [Vector2i(13, 2), Vector2i(13, 3)], [Vector2i(13, 3), Vector2i(14, 3)]],
 	"roccia": Vector2i(14, 1),
 }
 ## SoL Foglio 2, «Agguato dei Lurelight» (colonna, riga). Case 1-4 = dove spunta il Lurelight (chiuse da bordi invalicabili, con la voce da

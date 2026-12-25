@@ -57,6 +57,7 @@ var senza_bersaglio := false
 var miniera := false         # AoH Foglio 5 (Pozzo Minerario) e Foglio 16 (Camera Dissigillata)
 var fase5 := 1
 var pendii: Array = []
+var ignora_bordi := false
 var integrita := 0
 var salvati := 0
 var dive_n := 0
@@ -163,7 +164,9 @@ func dentro(c: Vector2i) -> bool:
 
 ## Bordo speciale Entresol (Foglio 8): invalicabile fra le colonne 4 e 5, righe 1-5.
 func _bordo(a: Vector2i, b: Vector2i) -> bool:
-	if nido or agguato or officina or corrotto or blorc or assedio or drago:
+	if miniera and ignora_bordi:   # i Servitori ignorano i bordi
+		return false
+	if miniera or nido or agguato or officina or corrotto or blorc or assedio or drago:
 		for e in bordi:
 			if (e[0] == a and e[1] == b) or (e[0] == b and e[1] == a):
 				return true
@@ -2453,6 +2456,7 @@ func _prepara_miniera() -> void:
 	pendii = f["pendii"].duplicate()
 	chiuse = pendii.duplicate()
 	danger = f["pericoli"]
+	bordi = f.get("bordi", [])
 	cerchi5 = f.get("cerchi", [])
 	salvati = int(st.get("salvati", 0))
 	if fase5 == 1:
@@ -2642,8 +2646,10 @@ func _servitori5() -> void:
 			var vis: Array = in_piedi()
 			if not vis.is_empty():
 				var b: Dictionary = _ordina(x["cella"], "vicino", vis)[0]
+				ignora_bordi = true
 				var campo := cammino(b["cella"])
 				var mosse := raggiungibili(x["cella"], 3, func(k): return k["tipo"] == "pg")
+				ignora_bordi = false
 				var best: Vector2i = x["cella"]
 				var bd: int = campo.get(best, 0)
 				for c in mosse:

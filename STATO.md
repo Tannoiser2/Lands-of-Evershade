@@ -310,3 +310,8 @@ Immagini originali dei Fogli 1-3 in `tools/libro/fogli_aoh/` (1_9, 2_10, 3_11; g
 - `tools/sol_it.py` + `tools/sol_specs.py`: 13 Fogli (201-217; il 214 non ha scritte), 32 carte E, 4 carte O e Skeev (C01). Cancella il testo in un riquadro, va a capo e si adatta da solo; icone in `tools/libro/icone_sol/`, originali inglesi in `carte_en/SoL_*` e `mappe_en/scheda2*`. Uso: `python3 tools/sol_it.py E09 scheda202`, poi reimport.
 - Nelle schede unite (205, 211, 215, 217) i riquadri tagliati a metà dal ritaglio hanno un testo riassunto, non tradotto parola per parola.
 - Carte di combattimento comuni: parole chiave ora in italiano (Mischia, Distanza, Comando) e «Esplosione di Divinum».
+
+### Ashes of Heavens in italiano: Fogli e carte (25/12)
+- `tools/aoh_specs.py` (usato da `tools/sol_it.py`): 12 Fogli (101-116), 15 carte E e il retro delle 16 carte di combattimento comuni. Opzioni nuove di sol_it: `angolo` (testo inclinato), `pieno` (titolo con ombra larga), `ruota` -1.
+- Parole chiave inglesi rimaste nelle carte di Into the Whitewell e dell'accampamento: ora in italiano (`carte_specs2.py`).
+- Foglio 5/16 verificato sul libro inglese (pdf5, voci 306 e 369): Servitori su A e C giusti; Sovrintendente sull'esagono 1 = (13, 3), prima era in (15, 2). Aggiunti i bordi invalicabili del Foglio 16; i Servitori li ignorano. RISOLTA la nota «da verificare» sopra.

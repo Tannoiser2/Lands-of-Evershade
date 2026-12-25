@@ -37,7 +37,7 @@ def icona(n, h, col):
     """Icona della libreria alta h px (nativi), tinta del testo; DAN e GET hanno i colori loro."""
     if n not in _ic: _ic[n] = Image.open(IC + n + ".png").convert("RGBA")
     i = _ic[n]
-    if n not in ("DAN", "GET", "FRE"):
+    if n not in ("DAN", "GET", "FRE", "FATO"):
         t = Image.new("RGBA", i.size, col + (0,)); t.putalpha(i.split()[3]); i = t
     return i.resize((max(1, round(i.width * h * S / i.height)), round(h * S)), Image.LANCZOS)
 ALT = {"DAN": .92, "TER": 1.02, "SCU": 1.0, "BAN": 1.02, "MEZ": 1.02, "GET": 1.0, "FRE": .8}
@@ -113,28 +113,39 @@ def blocco(ov, b, orig):
             x += sp
 
 def fai(nome, sp):
-    carta = not nome.startswith("scheda"); img = "assets/img/" + ("SoL_" if carta else "") + nome + ".webp"
-    src = "tools/libro/" + ("carte_en/SoL_" if carta else "mappe_en/") + nome + ".webp"
+    carta = not nome.startswith("scheda"); pre = "SoL_" if re.match(r"[EOC]\d", nome) else ""; img = "assets/img/" + pre + nome + ".webp"
+    src = "tools/libro/" + ("carte_en/" + pre if carta else "mappe_en/") + nome + ".webp"
     if not os.path.exists(src): shutil.copy(img, src)
     orig = Image.open(src).convert("RGB"); f = orig.width / sp.get("ref", orig.width); rgb = np.asarray(orig).copy()
     m = np.zeros(rgb.shape[:2], np.uint8)
     for b in sp["b"]:
+        if b.get("angolo"):   # testo inclinato: maschera nel riquadro ruotato
+            x0, y0, x1, y1 = [v * f for v in b["r"]]; c = ((x0 + x1) / 2, (y0 + y1) / 2); L_ = max(x1 - x0, y1 - y0)
+            q = maschera(rgb, (c[0] - L_ / 2 - 9, c[1] - L_ / 2, c[0] + L_ / 2 + 9, c[1] + L_ / 2), False, 21, 22)
+            z = np.zeros_like(q); cv2.fillPoly(z, [cv2.boxPoints((c, (x1 - x0, y1 - y0), -b["angolo"])).astype(np.int32)], 1); m |= q * z; continue
         for r in b.get("m", [b["r"]]):
-            if r: m |= maschera(rgb, [v * f for v in r], b.get("scuro", False), b.get("mk", 41), b.get("soglia", 26))
+            if r and b.get("pieno"):   # titolo con ombra scura attorno: si allarga la maschera
+                q = maschera(rgb, [v * f for v in r], False, b.get("mk", 41), 20); m |= cv2.dilate(q, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (round(b["pieno"] * f) * 2 + 1,) * 2))
+            elif r: m |= maschera(rgb, [v * f for v in r], b.get("scuro", False), b.get("mk", 41), b.get("soglia", 26))
     for r in sp.get("tieni", []): m[int(r[1] * f):int(r[3] * f), int(r[0] * f):int(r[2] * f)] = 0
     base = Image.fromarray(cv2.inpaint(rgb, m, 5, cv2.INPAINT_TELEA)).convert("RGBA")
     ov = Image.new("RGBA", (orig.width * S, orig.height * S), (0, 0, 0, 0))
     for b in sp["b"]:
         if not b.get("p"): continue
         b = {**b, "r": [v * f for v in b["r"]], "s": b["s"] * f}
-        if b.get("ruota"):   # testo verticale: si compone in orizzontale e si gira
+        if b.get("angolo"):
+            x0, y0, x1, y1 = b["r"]; w, h = x1 - x0 + 30, y1 - y0 + 8
+            t = Image.new("RGBA", (round(w * S), round(h * S)), (0, 0, 0, 0)); blocco(t, {**b, "r": (0, 0, w, h)}, orig); t = t.rotate(b["angolo"], expand=True, resample=Image.BICUBIC)
+            ov.alpha_composite(t, (round((x0 + x1) / 2 * S - t.width / 2), round((y0 + y1) / 2 * S - t.height / 2)))
+        elif b.get("ruota"):   # testo verticale: si compone in orizzontale e si gira
             x0, y0, x1, y1 = b["r"]; w, h = y1 - y0, x1 - x0
             t = Image.new("RGBA", (round(w * S), round(h * S)), (0, 0, 0, 0)); blocco(t, {**b, "r": (0, 0, w, h)}, orig)
-            ov.alpha_composite(t.rotate(90, expand=True), (round(x0 * S), round(y0 * S)))
+            ov.alpha_composite(t.rotate(90 * b["ruota"], expand=True), (round(x0 * S), round(y0 * S)))
         else: blocco(ov, b, orig)
     base.alpha_composite(ov.resize(base.size, Image.LANCZOS)); im = base.convert("RGB"); im.save(img, quality=92); im.save(f"/tmp/ci/{nome}.png"); return im
 
 if __name__ == "__main__":
     sys.path.insert(0, QUI)
     from sol_specs import SPECS
+    import aoh_specs
     for k in sys.argv[1:] or list(SPECS): fai(k, SPECS[k]); print("ok", k)
