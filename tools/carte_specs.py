@@ -15,14 +15,14 @@ def comando(titolo, destra, **k):
     return {"titolo": titolo, **SUP_A, "destra": destra, "y_corpo": 147,
             "size": 25, "pitch": 26,
             "corpo": [{"t": ["Tira per CAR", "I", ","], "h": 29},
-                      {"t": ["+1 dado: *Leadership*,"], "h": 37},
+                      {"t": ["+1 dado: *Comando*,"], "h": 37},
                       {"t": ["I", ": Piazza un segnalino Attivazione bianco dalla riserva su un Personaggio non ancora Attivato in questo Round. Termina la tua Attivazione, poi Attiva quel Personaggio."], "dx": 26, "ind": 26}], **k}
 def tira(stat): return {"t": ["Tira per " + stat, "I", ","], "h": 40}
 SPECS = {
- "B00": attacco("Colpo", "Richiede *Melee*", [tira("FOR"), {"t": ["I", ": Infligge ", "I", "I", "."], "dx": 28, "ind": 28}], ["1 in R1"]),
- "B14": attacco("Colpo Possente", "Richiede *Melee*", [tira("FOR"), {"t": ["I", ": Infligge (", "I", "+1) ", "I", " ignorando AGI ", "I", "."], "dx": 28, "ind": 28, "h": 30}], ["1 in R1"]),
- "B15": attacco("Tiro", "Richiede *Ranged*", [tira("AGI"), {"t": ["I", ": Infligge ", "I", "I", "."], "dx": 28, "ind": 28}], ["1 in R2+"]),
- "B16": attacco("Tiro Possente", "Richiede *Ranged*", [tira("FOR o AGI"), {"t": ["I", ": Infligge (", "I", "+2) ", "I", "."], "dx": 28, "ind": 28}], ["1 in R2+"]),
+ "B00": attacco("Colpo", "Richiede *Mischia*", [tira("FOR"), {"t": ["I", ": Infligge ", "I", "I", "."], "dx": 28, "ind": 28}], ["1 in R1"]),
+ "B14": attacco("Colpo Possente", "Richiede *Mischia*", [tira("FOR"), {"t": ["I", ": Infligge (", "I", "+1) ", "I", " ignorando AGI ", "I", "."], "dx": 28, "ind": 28, "h": 30}], ["1 in R1"]),
+ "B15": attacco("Tiro", "Richiede *Distanza*", [tira("AGI"), {"t": ["I", ": Infligge ", "I", "I", "."], "dx": 28, "ind": 28}], ["1 in R2+"]),
+ "B16": attacco("Tiro Possente", "Richiede *Distanza*", [tira("FOR o AGI"), {"t": ["I", ": Infligge (", "I", "+2) ", "I", "."], "dx": 28, "ind": 28}], ["1 in R2+"]),
  "B01": difesa("Resistenza", [tira("FOR"), {"t": ["I", ": Previene ", "I", "I", " o 1", "I", "."], "dx": 28, "ind": 28}]),
  "B02": difesa("Resistenza Eccezionale", [tira("FOR"), {"t": ["I", ": Previene (", "I", "+1) ", "I", " e 1", "I", "."], "dx": 28, "ind": 28}]),
  "B03": difesa("Resistenza Limitata", [tira("FOR"), {"t": ["I", ": Previene 1", "I", " o 1", "I", "."], "dx": 28, "ind": 28}]),
@@ -37,9 +37,9 @@ SPECS = {
  "B12": comando("Comando Pietoso", ["PG in R1"], ydestra=127),
 }
 
-SPECS["DIV"] = {"scala": 560 / 492, "titolo": "Divinum Blast", "cx": 275, "ytit": 46, "sub": ["*Divinum, Incantesimo*", "Una volta per Attivazione"], "sub_step": 27,
+SPECS["DIV"] = {"scala": 560 / 492, "titolo": "Esplosione di Divinum", "cx": 275, "ytit": 46, "sub": ["*Divinum, Incantesimo*", "Una volta per Attivazione"], "sub_step": 27,
     **OFF, "tab_c": (42, 158), "tab_max": 104, "tab_z": (8, 100, 80, 228), "destra": ["1 in qualsiasi", "raggio"], "xdestra": 486, "ydestra": 118,
-    "corpo_z": (100, 128, 546, 292), "icone_man": [[345,133,375,161],[150,169,217,199],[285,172,312,197],[443,173,469,196],[328,198,355,225],[150,234,217,264],[278,236,305,263],[313,239,338,261],[457,235,484,262]], "x_corpo": 124, "y_corpo": 156, "size": 25, "pitch": 28,
+    "corpo_z": (100, 128, 546, 292), "icone_man": [[345,133,375,161],[150,169,217,199],[285,172,312,197],[443,173,469,196],[328,198,355,225],[150,234,217,264],[278,236,305,263],[313,239,338,261],[457,235,484,262]], "x_corpo": 124, "y_corpo": 165, "size": 25, "pitch": 28,
     "corpo": [{"t": ["Tira per INT e DIV", "I", ","], "h": 35},
               {"t": ["I", " Infligge (", "I", "+1) *Divinum* ", "I", "."], "dx": 24, "ind": 24, "h": 30},
               {"t": ["Ottieni 1", "I", ","], "dx": 50, "h": 40},

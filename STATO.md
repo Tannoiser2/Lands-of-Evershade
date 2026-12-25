@@ -305,3 +305,8 @@ Immagini originali dei Fogli 1-3 in `tools/libro/fogli_aoh/` (1_9, 2_10, 3_11; g
 - Versione «Adattato» (_prepara_drago): il giocatore automatico vince circa 23 volte su 40 la 852 e circa 16 su 20 la 857; come stampata la 852 0 su 20. Cambiano anche le soglie di Disturbare il Rituale (1/3/5), i segnalini sugli altari (2) e il numero di Cultisti.
 - Interpretazioni: 779 corretta (se la Missione è ancora nella 791 si va alla 814, il libro dice il contrario); 791 con i cancelli incustoditi solo con l'Allarme sul triangolo; chi va a terra nella Zona del Dracolich viene portato fuori; i Nemici non entrano negli spazi rossi.
 - Prove: 100 partite su 100 dalla 775 alla 945, 16 su 16 dalla 590 alla 945. prova_sol.gd: LOE_F14=<spazio>, LOE_IMPRESE, LOE_POSTI, LOE_DIARIO, LOE_VIVO.
+
+### Song of Luada in italiano: Fogli e carte (25/12)
+- `tools/sol_it.py` + `tools/sol_specs.py`: 13 Fogli (201-217; il 214 non ha scritte), 32 carte E, 4 carte O e Skeev (C01). Cancella il testo in un riquadro, va a capo e si adatta da solo; icone in `tools/libro/icone_sol/`, originali inglesi in `carte_en/SoL_*` e `mappe_en/scheda2*`. Uso: `python3 tools/sol_it.py E09 scheda202`, poi reimport.
+- Nelle schede unite (205, 211, 215, 217) i riquadri tagliati a metà dal ritaglio hanno un testo riassunto, non tradotto parola per parola.
+- Carte di combattimento comuni: parole chiave ora in italiano (Mischia, Distanza, Comando) e «Esplosione di Divinum».
