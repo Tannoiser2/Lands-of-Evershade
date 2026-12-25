@@ -514,6 +514,11 @@ func _menu() -> void:
 	nuova_aoh.custom_minimum_size = Vector2(500, 64)
 	nuova_aoh.pressed.connect(_nuova.bind("aoh"))
 	riga_av.add_child(nuova_aoh)
+	var nuova_sol := _bottone("Song of Luada (anteprima)", 28, true)
+	nuova_sol.alignment = HORIZONTAL_ALIGNMENT_CENTER
+	nuova_sol.custom_minimum_size = Vector2(500, 64)
+	nuova_sol.pressed.connect(_nuova.bind("sol"))
+	riga_av.add_child(nuova_sol)
 	messaggio = _ombra(_etichetta("", 22, Color("ff9c86")))
 	messaggio.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	messaggio.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -918,6 +923,10 @@ func _stato() -> void:
 	elif int(s.get("scheda", 0)) == 109:
 		barra.add_child(_chip("Allerta: %d/9" % int(s.get("allerta", 0)), Color("c0604a")))
 		barra.add_child(_chip("Brill: %d" % Motore.brill_totali(), DIVINUM))
+	elif int(s.get("scheda", 0)) == 201:
+		barra.add_child(_chip("Meteo: %s" % Motore.meteo_nome(), Color("7aa6d8") if Motore.meteo() == 0 else Color("c0604a")))
+		barra.add_child(_chip("Tempo: %d/8" % int(s.get("tsol", 1)), Color("e8b060")))
+		barra.add_child(_chip("Giorno: %d/5" % (min(int(s.get("gsol", 0)), 6) + 1), Color("8a4ab0")))
 	elif int(s.get("scheda", 0)) == 111:
 		barra.add_child(_chip("Pericolo: %s" % Motore.DNG_NOMI[clampi(int(s.get("dng", 0)), 0, 3)], Color("c0604a")))
 		barra.add_child(_chip("Inseguimento: %d/3" % int(s.get("pers111", 0)), Color("8a4ab0")))

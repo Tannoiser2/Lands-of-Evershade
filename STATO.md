@@ -242,3 +242,9 @@ Immagini originali dei Fogli 1-3 in `tools/libro/fogli_aoh/` (1_9, 2_10, 3_11; g
 - scontro.gd modo `miniera` (schede 105 e 116): Integrità del Tunnel, Servitori (salto/pungiglione), Minatori da guidare all'uscita (0,0), Tremblor, Tuffo Rapido, Raduno (C≥4); fase 2 con Sovrintendente (Rattoppo/Evocazione/Tuono, Tentacoli), Spingere la Roccia, Strappare i Tentacoli.
 - Semplificazioni: mappa (pendii, pericoli, cerchi) approssimata dalla Scheda; Obiettivo alternativo «sconfiggere più Nemici» (voci 363/375/376) non implementato; Sovrintendente = una sola casella.
 - Voci 334, 346, 369 scritte; 306 ora porta al combattimento reale.
+
+## Song of Luada (anteprima, avv «sol»)
+- Pulsante nel menu; copione `data/sol1.json` da `tools/mano_sol1.py` (voci 1-5, 7, 8, 10-16, 18, 20, 23-28, 33, 99); test `tests/prova_sol.gd`.
+- Foglio 1 «Cuore Piangente» = scheda 201 (`data/sol_foglio1.json`, immagine `assets/img/scheda201.webp`): Esplora, Riposa, Aspetta, Viaggia; segnalino Tempo (8 caselle), Meteo, Giorni; Terreno Alto/Basso con pioggia e tempesta.
+- PROVVISORIO: il Tracciato della Storia non è tra i materiali estratti, quindi la sequenza del meteo (`METEO_SLOT`), l'avanzamento dei Giorni (`GIORNI_SOL`: caselle 1-4, voce 11, casella 5, voce 99), il Terreno Alto/Basso degli spazi e le adiacenze sono stime. Servono l'immagine del Tracciato della Storia e il Foglio del Campo.
+- Imprese di partenza scelte a mano (nomi italiani miei); Doni (Boon) solo annotati; il combattimento della voce 95 (Foglio 2) non c'è ancora.

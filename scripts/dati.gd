@@ -17,6 +17,9 @@ var LUOGHI104 := {}
 var LUOGHI109 := {}
 var LUOGHI113 := {}
 var LUOGHI111 := {}
+var LUOGHI201 := {}
+var ADIACENZE201 := []
+var copione_sol := {}
 var ADIACENZE104 := []
 var LUOGHI106 := {}
 var ADIACENZE106 := []
@@ -559,6 +562,19 @@ func _ready() -> void:
 					ADIACENZE104 = j4["adiacenze"]
 				elif par[0] == 106:
 					ADIACENZE106 = j4["adiacenze"]
+	var fso := FileAccess.open("res://data/sol1.json", FileAccess.READ)
+	if fso:
+		var jso = JSON.parse_string(fso.get_as_text())
+		if jso is Dictionary:
+			copione_sol = jso
+	var fs1 := FileAccess.open("res://data/sol_foglio1.json", FileAccess.READ)
+	if fs1:
+		var js1 = JSON.parse_string(fs1.get_as_text())
+		if js1 is Dictionary:
+			for k in js1["luoghi"]:
+				var l1: Dictionary = js1["luoghi"][k]
+				LUOGHI201[k] = {"p": Vector2(float(l1["x"]), float(l1["y"])), "v": int(l1["voce"]), "alto": int(l1["alto"]) == 1, "s": ""}
+			ADIACENZE201 = js1["adiacenze"]
 	var fs := FileAccess.open("res://data/segreti.json", FileAccess.READ)
 	if fs:
 		var js = JSON.parse_string(fs.get_as_text())
@@ -567,9 +583,11 @@ func _ready() -> void:
 
 ## Sceglie il copione dell'avventura in corso: «itw» (Into the Whitewell) o «aoh» (Ashes of Heavens).
 func usa(avv: String) -> void:
-	copione = copione_aoh if avv == "aoh" else copione_itw
+	copione = copione_aoh if avv == "aoh" else (copione_sol if avv == "sol" else copione_itw)
 
 func luoghi(scheda: int) -> Dictionary:
+	if scheda == 201:
+		return LUOGHI201
 	if scheda == 101:
 		return LUOGHI101
 	if scheda == 102:
@@ -601,7 +619,7 @@ func griglia(scheda: int) -> Dictionary:
 
 func vicini(luogo: String, scheda := 1) -> Array:
 	var out := []
-	for a in (ADIACENZE106 if scheda == 106 else ADIACENZE104 if scheda == 104 else ADIACENZE102 if scheda == 102 else ADIACENZE101 if scheda == 101 else ADIACENZE14 if scheda == 14 else ADIACENZE12 if scheda == 12 else ADIACENZE11 if scheda == 11 else ADIACENZE8 if scheda == 8 else (ADIACENZE5 if scheda == 5 else (ADIACENZE3 if scheda == 3 else ADIACENZE))):
+	for a in (ADIACENZE201 if scheda == 201 else ADIACENZE106 if scheda == 106 else ADIACENZE104 if scheda == 104 else ADIACENZE102 if scheda == 102 else ADIACENZE101 if scheda == 101 else ADIACENZE14 if scheda == 14 else ADIACENZE12 if scheda == 12 else ADIACENZE11 if scheda == 11 else ADIACENZE8 if scheda == 8 else (ADIACENZE5 if scheda == 5 else (ADIACENZE3 if scheda == 3 else ADIACENZE))):
 		if a[0] == luogo:
 			out.append(a[1])
 		elif a[1] == luogo:
