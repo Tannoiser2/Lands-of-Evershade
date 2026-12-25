@@ -76,6 +76,16 @@ var div_traccia := 0
 var officina := false        # SoL Foglio 6 (Sala di Manutenzione)
 var corrotto := false        # SoL Foglio 7 (Dio Corrotto)
 var blorc := false           # SoL Foglio 9 (Blorc delle Cascate Ardenti Gemelle)
+var assedio := false         # SoL Fogli 11 e 12 (Veilkeep sotto assedio)
+var cripta := 8              # Resistenza della Cripta
+var rinforzi_n := 0          # ondate ancora da respingere
+var polarita := ""           # "normale", "inversa" o "" (scudo spento)
+var scorciatoia := false
+var trappole11: Array = []
+var colpite11: Array = []    # cerchi già colpiti dalla Catapulta
+var sgombre11: Array = []    # macerie tolte prima della battaglia
+var alleato11 := ""
+var guida11 := 0             # dadi offerti dal Campione alleato
 var voci9: Array = []        # caselle con una voce già risolta
 var adatta := true           # versione adattata al Gruppo (altrimenti «come stampato»)
 var scala_danni := 0.4       # nella versione adattata i colpi fanno questa parte dei danni stampati
@@ -131,7 +141,7 @@ func dentro(c: Vector2i) -> bool:
 
 ## Bordo speciale Entresol (Foglio 8): invalicabile fra le colonne 4 e 5, righe 1-5.
 func _bordo(a: Vector2i, b: Vector2i) -> bool:
-	if nido or agguato or officina or corrotto or blorc:
+	if nido or agguato or officina or corrotto or blorc or assedio:
 		for e in bordi:
 			if (e[0] == a and e[1] == b) or (e[0] == b and e[1] == a):
 				return true
@@ -183,7 +193,7 @@ func cammino(da: Vector2i) -> Dictionary:
 ## Copertura: il bersaglio è accanto a una casella chiusa e l'attaccante sta dall'altra parte.
 func coperto(bersaglio: Vector2i, attaccante: Vector2i) -> bool:
 	for v in DIR:
-		if chiuse.has(bersaglio + v):
+		if chiuse.has(bersaglio + v) or (assedio and _bordo(bersaglio, bersaglio + v)):
 			var rel: Vector2i = attaccante - bersaglio
 			if rel.x * v.x + rel.y * v.y >= 1:
 				return true
@@ -244,6 +254,10 @@ func _finito():
 		if in_piedi().is_empty():
 			return false
 		return true if _di("capoblorc").is_empty() else null
+	if generico and assedio:
+		if in_piedi().is_empty() or _cripta_violata():
+			return false
+		return true if rinforzi_n <= 0 and nemici().is_empty() else null
 	if generico and corrotto:
 		if in_piedi().is_empty():
 			return false
@@ -382,6 +396,8 @@ func _attiva_scelto(da_attivare: Array) -> void:
 func _attiva_pg(u: Dictionary) -> void:
 	attivati.append(u)
 	u["lure"] = 0
+	if assedio:
+		_rinforzi11()
 	var g: Dictionary = u["pg"]
 	if u.get("divorato", false):
 		await _attiva_divorato(u)
@@ -469,6 +485,9 @@ func _attiva_pg(u: Dictionary) -> void:
 			_azioni_miniera(u, ops, cosa)
 		if officina:
 			_azioni_officina(u, ops, cosa)
+		if assedio and Dati.FOGLIO211["cunicoli"].has(u["cella"]):
+			ops.append({"e": "Il passaggio segreto: attraversarlo (AGI o INT, difficoltà 8)" if scorciatoia else "Il passaggio segreto: sgombrarlo (FOR, difficoltà 10, servono almeno 4 successi)"})
+			cosa.append("cunicolo11")
 		if blorc and Dati.FOGLIO209["voci"].has(u["cella"]):
 			var v9: int = Dati.FOGLIO209["voci"][u["cella"]]
 			ops.append({"e": {483: "Suonare il corno d'ottone (FOR o CAR, difficoltà 9, +1 dado con Intrattenitore o Atletica: con 2 successi crollano due massi)", 488: "Esaminare la pozza rossa fra le rocce", 493: "Frugare lo zaino strappato"}[v9], "attiva": not voci9.has(u["cella"])})
@@ -529,6 +548,9 @@ func _attiva_pg(u: Dictionary) -> void:
 			if agguato and _radice_in(u["cella"]) != null:
 				unita.erase(_radice_in(u["cella"]))
 				m.nota("%s calpesta la Radice: viene scartata." % g["nome"])
+		elif a == "cunicolo11":
+			if await _cunicolo11(u):
+				break
 		elif a == "voce9":
 			await _voce9(u)
 		elif a == "macchina":
@@ -617,7 +639,16 @@ func _bersagli(u: Dictionary, carta: String) -> Array:
 
 func _sposta(u: Dictionary, a: Vector2i) -> void:
 	registro.append({"chi": _nome(u), "da": u["cella"], "a": a})
+	var prima11: Vector2i = u["cella"]
 	u["cella"] = a
+	if assedio and u["tipo"] == "pg":
+		if trappole11.has(a):
+			trappole11.erase(a)
+			m.nota("%s fa scattare una trappola." % u["pg"]["nome"])
+			_perde(u, 3)
+		if (polarita == "normale" and prima11.x > 7 and a.x <= 7) or (polarita == "inversa" and prima11.x < 7 and a.x >= 7):
+			m.nota("%s attraversa lo scudo magico." % u["pg"]["nome"])
+			_perde(u, _danno6(5))
 	if nido and u.get("id", "") == "rogue":
 		for k in pgs():
 			if k.get("dorso", false):
@@ -634,14 +665,14 @@ func _sposta(u: Dictionary, a: Vector2i) -> void:
 		m.nota("Il segnalino fungo si sposta nella casella vuota più vicina.")
 	if fuga and u["tipo"] == "pg" and uscite.has(a) and not m.s["segni"].has("H"):
 		da_porta = u
-	if u["tipo"] == "minatore" and a == Vector2i(0, 0):
+	if u["tipo"] == "minatore" and not assedio and a == Vector2i(0, 0):
 		unita.erase(u)
 		salvati += 1
 		m.nota("Un Minatore è in salvo (%d segnalini sulla carta Minatori)." % salvati)
 		_controlla_minatori()
 	if corrotto and Dati.FOGLIO207["trappole"].has(a):
 		su_trappola.append(u)
-	if (burrowers or nido or miniera or agguato or officina or corrotto or blorc) and u["tipo"] == "pg":
+	if (burrowers or nido or miniera or agguato or officina or corrotto or blorc or assedio) and u["tipo"] == "pg":
 		if danger.has(a):
 			var g3: Dictionary = u["pg"]
 			g3["pf"] = max(0, g3["pf"] - int(danger[a]))
@@ -705,11 +736,15 @@ func _spingi(u: Dictionary, v: Vector2i, n: int) -> void:
 func _nome(u: Dictionary) -> String:
 	if u["tipo"] == "pg":
 		return u["pg"]["nome"]
+	if u.has("alleato"):
+		return u["nome"]
 	if u["tipo"] == "nemico":
 		if u.get("ritornato", false):
 			return "Figmento Ritornato"
 		if u.get("id", "") == "radici":
 			return "Radice"
+		if u.get("id", "") == "fante":
+			return "Fante %s" % u["lettera"]
 		if u.get("id", "") == "blorc":
 			return "Blorc %s" % u["lettera"]
 		if u.get("id", "") == "servo6":
@@ -730,6 +765,8 @@ func _nome(u: Dictionary) -> String:
 func _difficolta(n: Dictionary) -> int:
 	if n["tipo"] == "nemico" and n["id"] == "femmina":
 		return max(2, 11 - min(4, terrore_f))
+	if assedio and n["tipo"] == "nemico" and n["id"] == "fante":
+		return 8 + (2 if _campione_vicino(n["cella"]) else 0)
 	if n["tipo"] == "nemico":
 		return max(2, int(Dati.NEMICI[n["id"]]["diff"]) - 2 * intuito)
 	return 9 if n["tipo"] == "assassino" else 6
@@ -738,6 +775,8 @@ func _supporti(u: Dictionary, reazione: bool) -> Array:
 	var out := []
 	if schemi > 0:
 		out.append({"pg": u["pg"], "nome": "Riconoscere gli Schemi (segnalini: %d)" % schemi, "dadi": 2, "usa": func(): schemi -= 1})
+	if guida11 > 0:
+		out.append({"pg": u["pg"], "nome": "la Guida del Campione (dadi rimasti: %d)" % guida11, "dadi": 1, "usa": func(): guida11 -= 1})
 	for x in in_piedi():
 		if x == u:
 			continue
@@ -818,6 +857,13 @@ func _armatura(n: Dictionary) -> int:
 		return max(0, arm_lure - tagli)
 	if n["id"] == "forgia":
 		return arm_forgia * marc_forgia
+	if assedio:
+		match n["id"]:
+			"fante": return 0 if adatta else _meta() + 5
+			"campione": return (0 if adatta else m.n_pg()) + ((1 if adatta else 4) if _di("fante").any(func(k): return dist(k["cella"], n["cella"]) <= 2) else 0)
+			"tiratore": return 0 if adatta else m.n_pg()
+			"gigante": return 0 if adatta else 2
+			"arcimago": return 0 if adatta else 1
 	if n["id"] == "capoblorc":
 		return 0 if adatta else _meta()
 	if n["id"] == "servo6":
@@ -889,6 +935,9 @@ func _ferisci_nemico(u: Dictionary, n: Dictionary, danni: int, divinum := false,
 	if not ignora and _armatura(n) > 0 and danni > 0:
 		danni = max(0, danni - _armatura(n))
 		m.nota("L'Armatura di %s assorbe %d danni." % [_nome(n), _armatura(n)])
+	if assedio and danni > 0 and _zona11(u["cella"]) != _zona11(n["cella"]) and not Dati.FOGLIO211["cerchi"].has(u["cella"]):
+		danni = danni / 2
+		m.nota("Il bersaglio è in un'altra Zona: danni dimezzati (%d)." % danni)
 	ultimo = {"da": u["cella"], "a": n["cella"], "divinum": divinum, "t": Time.get_ticks_msec()}
 	registro.append({"chi": _nome(u), "colpo": n["cella"], "da": u["cella"]})
 	m.nota("%s infligge %d danni a %s." % [u["pg"]["nome"], danni, _nome(n)])
@@ -1104,6 +1153,9 @@ func _colpisci(n: Dictionary, t: Dictionary, danni: int, diff: int, nome: String
 					danni -= int(k["previene"])
 		break
 	danni = max(0, danni)
+	if assedio and danni > 0 and _zona11(t["cella"]) != _zona11(n["cella"]):
+		danni = danni / 2
+		m.nota("Il colpo arriva da un'altra Zona: danni dimezzati.")
 	g["pf"] = max(0, g["pf"] - danni)
 	m.nota("%s: %s subisce %d danni (%d PF)." % [nome, g["nome"], danni, g["pf"]])
 	if g["pf"] <= 0:
@@ -1141,6 +1193,9 @@ func _prepara_generico() -> void:
 		return
 	if int(cfg["foglio"]) == 209:
 		await _prepara_blorc()
+		return
+	if int(cfg["foglio"]) == 211:
+		await _prepara_assedio()
 		return
 	if int(cfg["foglio"]) == 207:
 		await _prepara_corrotto()
@@ -1277,6 +1332,9 @@ func _attiva_generico(carta: String) -> void:
 		return
 	if blorc:
 		await _attiva_blorc(carta)
+		return
+	if assedio:
+		await _attiva_assedio(carta)
 		return
 	if corrotto:
 		await _attiva_corrotto(carta)
@@ -3317,7 +3375,10 @@ func _prepara_corrotto() -> void:
 	var pf: int = 15 * c
 	if adatta:
 		pf = 2 * c + 2
-		scala_danni = 0.34
+		scala_danni = 0.34 if c > 1 else 0.24
+	await m._leggi(["Difendete la Cripta: respingete tutte le ondate e sconfiggete ogni Nemico. Un Nemico che arriva su una casella con il rombo apre una breccia: perde 2 PF e la Cripta perde 1 di Resistenza. A 0, con un Nemico lì accanto, Veilkeep cade.",
+		"Zone: le mura separano il campo di battaglia dalla Cripta, e i danni da una Zona all'altra si dimezzano. Fanno eccezione gli attacchi a distanza e gli Incantesimi del Gruppo dalle caselle numerate sulle mura. La Catapulta però mira proprio a quelle.",
+		"Polarità: la linea azzurra che attraversa la porta è lo scudo magico. Finché è normale danneggia chi va verso ovest; se è invertita ferma la Fanteria che arriva da ovest e danneggia i condottieri. Le caselle rosse tolgono 3 PF, e la Fanteria non vi entra."])
 	unita.append({"tipo": "nemico", "id": "demone", "cella": Vector2i(-9, -9), "pf": pf, "pfmax": pf, "sotto": true, "fuori": true})
 	mazzi["demone"] = []
 	var quanti: int = _meta() + (1 if adatta else 2)
@@ -3839,3 +3900,515 @@ func _voce9(u: Dictionary) -> void:
 				unita.erase(chi)
 				m.nota("%s è sconfitto." % _nome(chi))
 		m.aggiornato.emit()
+
+## ---------- SoL Fogli 11 e 12, «Veilkeep sotto assedio» ----------
+
+const ELITE11 := {"A": "campione", "B": "gigante", "C": "arcimago", "D": "tiratore"}
+
+func _prepara_assedio() -> void:
+	assedio = true
+	var c: int = m.n_pg()
+	var f: Dictionary = Dati.FOGLIO211
+	nx = 17
+	ny = 8
+	vuoti = []
+	bordi = f["bordi"].duplicate()
+	chiuse = f["chiuse"].duplicate()
+	danger = {}
+	for k in f["rosse"]:
+		danger[k] = 3
+	await _chiedi_versione("Veilkeep sotto assedio", "tre condottieri da %d a %d PF e %d ondate di %d Fanti con Armatura %d" % [5 * c + 30 if 5 * c + 30 < 16 * c else 16 * c, 25 * c, _meta() + 2, c + 1, _meta() + 5])
+	scala_danni = 0.34 if c > 1 else 0.24
+	cripta = 8
+	rinforzi_n = _meta() + (1 if adatta else 2)
+	polarita = "normale"
+	var sacca: Array = m.s.get("sacca6", [])
+	if sacca.has("barricate"):
+		chiuse.append_array(f["triangoli"])
+		m.nota("Le barricate bloccano tre spazi del campo di battaglia.")
+	if sacca.has("scale"):
+		var mura: Array = [Vector2i(6, 0), Vector2i(6, 1), Vector2i(15, 0), Vector2i(16, 2)]
+		var tutte: bool = await m.chiedi({"tipo": "scelta", "titolo": "Le macerie", "testo": "Quali spazi pericolosi avete sgombrato? La Fanteria non attraversa le macerie: finché restano, la strada più breve verso la Cripta, a sud, le è chiusa.",
+			"opzioni": [{"e": "Solo le scale delle mura e i passaggi interni: la strada a sud resta ingombra"}, {"e": "Tutte le macerie, anche quelle in mezzo al cortile"}]}) == 1
+		sgombre11 = f["rosse"].duplicate() if tutte else mura
+		for k in sgombre11:
+			danger.erase(k)
+		m.nota("Macerie sgombrate: %d spazi non sono più pericolosi." % sgombre11.size())
+	if sacca.has("imboscate"):
+		trappole11.append_array(f["imboscate"])
+		m.nota("Trappole davanti alla porta: chi vi entra perde 3 PF.")
+	if sacca.has("scudo"):
+		polarita = "inversa"
+		m.nota("La polarità dello scudo è invertita: ora ostacola chi arriva da ovest.")
+	if sacca.has("passaggio"):
+		scorciatoia = true
+		m.nota("Il passaggio segreto fra la corte e l'esterno è libero.")
+	elite_ids = []
+	var posto := {"campione": 1, "gigante": 0, "arcimago": 2, "tiratore": 3}
+	var pf_st := {"campione": 16 * c, "gigante": 25 * c, "arcimago": 5 * c + 30, "tiratore": 16 * c}
+	for x in ["A", "B", "C", "D"]:
+		var id: String = ELITE11[x]
+		if m.s["segni"].has(x):
+			alleato11 = "all_" + id
+		else:
+			var pf: int = pf_st[id]
+			if adatta:
+				pf = 2 * c + (3 if id == "gigante" else 1)
+			unita.append({"tipo": "nemico", "id": id, "cella": f["pentagoni"][posto[id]], "pf": pf, "pfmax": pf})
+			mazzi[id] = []
+			elite_ids.append(id)
+
+	for k in c + (0 if adatta else 1):
+		_nasce_fante(f["pentagoni"][1 if k < 2 else (3 if k < 4 else [1, 3][k % 2])])
+	linea = ([alleato11] if alleato11 != "" else []) + ["catapulta", "fante"] + elite_ids
+	if c >= 4 and not adatta:
+		linea.append("raduno11")
+	if sacca.has("difensori"):
+		linea.append("salva11")
+	celle_gruppo = _attorno_cripta()
+	await _schiera("Scegliete una casella accanto alla Cripta.")
+	if alleato11 != "":
+		var lib: Array = _attorno_cripta().filter(func(k): return a_cella(k) == null)
+		unita.append({"tipo": "minatore", "alleato": alleato11, "nome": Dati.NEMICI[alleato11]["nome"], "lettera": "A", "cella": lib[0], "pf": 1, "pfmax": 1})
+		m.nota("%s combatte al vostro fianco." % Dati.NEMICI[alleato11]["nome"])
+	if sacca.has("trappole"):
+		for k in 3:
+			var celle: Array = _celle(func(x): return a_cella(x) == null and not trappole11.has(x) and f["rombi"].any(func(r): return dist(r, x) <= 1))
+			var i: int = await m.chiedi({"tipo": "casella", "titolo": "Trappola %d di 3" % (k + 1), "testo": "Avete preparato trappole vicino alla Cripta. Scegliete una casella: chi vi entra perde 3 PF e la trappola scatta.", "opzioni": celle.map(_op_cella)})
+			trappole11.append(celle[i])
+			m.aggiornato.emit()
+	if sacca.has("difensori"):
+		var sin: Array = _celle(func(x): return x.x <= 8)
+		var j: int = await m.chiedi({"tipo": "casella", "titolo": "I difensori sulle mura", "testo": "Dove mireranno gli arcieri? La Salva Alleata colpisce la casella e quelle accanto, alleati compresi. Dopo ogni salva potrete spostare il bersaglio.", "opzioni": sin.map(_op_cella)})
+		gettone = sin[j]
+	m.nota("Comincia l'assedio. Difendete la Cripta (Resistenza %d): respingete tutte le ondate (rinforzi: %d) e sconfiggete tutti i Nemici. Se la Resistenza arriva a 0 con un Nemico alla Cripta, Veilkeep cade." % [cripta, rinforzi_n])
+	m.aggiornato.emit()
+
+func _op_cella(x: Vector2i) -> Dictionary:
+	return {"e": "Colonna %d, riga %d" % [x.x + 1, x.y + 1], "cella": x}
+
+func _celle(filtro: Callable) -> Array:
+	var out := []
+	for x in nx:
+		for y in ny:
+			var k := Vector2i(x, y)
+			if dentro(k) and filtro.call(k):
+				out.append(k)
+	return out
+
+func _attorno_cripta() -> Array:
+	return _celle(func(k): return not danger.has(k) and Dati.FOGLIO211["cripta"].any(func(v): return dist(v, k) == 1))
+
+func _nasce_fante(centro: Vector2i) -> void:
+	var campo := cammino(centro)
+	var best: Variant = null
+	for k in campo:
+		if a_cella(k) == null and not danger.has(k) and k.x <= 5 and (best == null or campo[k] < campo[best]):
+			best = k
+	var let := _lettera_libera("fante")
+	if best != null and let != "":
+		unita.append({"tipo": "nemico", "id": "fante", "cella": best, "pf": 1, "pfmax": 1, "lettera": let})
+
+## Zone: «Campo di battaglia» fuori dalle mura e «Cripta» dentro. Da una all'altra i danni si dimezzano.
+func _zona11(c: Vector2i) -> int:
+	return 0 if c.x <= 4 or (c.x == 5 and c.y >= 2 and c.y <= 5) else 1
+
+func _campione_vicino(c: Vector2i) -> bool:
+	return _di("campione").any(func(u): return dist(u["cella"], c) <= 2)
+
+## Resistenza a zero e almeno un Nemico entro 1 casella da un rombo: la Cripta è violata.
+func _cripta_violata() -> bool:
+	return cripta <= 0 and nemici().any(func(n): return Dati.FOGLIO211["rombi"].any(func(r): return dist(r, n["cella"]) <= 1))
+
+func _danno_cripta(q: int, perche: String) -> void:
+	cripta = maxi(0, cripta - q)
+	m.nota("%s: la Cripta scende a %d di Resistenza." % [perche, cripta])
+	m.aggiornato.emit()
+
+func _rinforzi11() -> void:
+	if rinforzi_n <= 0 or _di("fante").size() > _meta():
+		return
+	rinforzi_n -= 1
+	m.nota("Arriva una nuova ondata di Fanteria! Rinforzi rimasti: %d." % rinforzi_n)
+	for k in m.n_pg() + (0 if adatta else 1):
+		_nasce_fante(Dati.FOGLIO211["pentagoni"][3 if k % 2 == 0 else 1])
+	m.aggiornato.emit()
+	if rinforzi_n <= _meta() and not adatta:
+		for x in _di("fante"):
+			_verso_rombo(x, 4, 8)
+
+## Muove un Nemico verso la casella libera più vicina fra le mete. Non attraversa il Gruppo né i Nemici sulla Linea della Polarità.
+func _marcia(x: Dictionary, mete: Array, passi: int) -> void:
+	if mete.is_empty() or mete.has(x["cella"]):
+		return
+	var fante: bool = x["id"] == "fante"
+	var vieta := func(k: Vector2i) -> bool: return not dentro(k) or (fante and danger.has(k))
+	var campo := {}
+	var coda := []
+	for t in mete:
+		campo[t] = 0
+		coda.append(t)
+	while not coda.is_empty():
+		var q: Vector2i = coda.pop_front()
+		for v in DIR:
+			var z: Vector2i = q + v
+			if not vieta.call(z) and not campo.has(z) and not _bordo(q, z):
+				campo[z] = campo[q] + 1
+				coda.append(z)
+	var da := {x["cella"]: 0}
+	var prima := {}
+	coda = [x["cella"]]
+	while not coda.is_empty():
+		var q2: Vector2i = coda.pop_front()
+		if da[q2] >= passi:
+			continue
+		if fante and q2 != x["cella"] and q2.x == 7 and prima[q2].x == (6 if polarita == "inversa" else 8) and polarita != "":
+			continue   # lo scudo ferma i Gregari
+		for v in DIR:
+			var z2: Vector2i = q2 + v
+			if vieta.call(z2) or da.has(z2) or _bordo(q2, z2):
+				continue
+			var chi: Variant = a_cella(z2)
+			if chi is Dictionary and (chi["tipo"] == "pg" or chi["tipo"] == "minatore" or z2.x == 7):
+				continue
+			da[z2] = da[q2] + 1
+			prima[z2] = q2
+			coda.append(z2)
+	var best: Vector2i = x["cella"]
+	for k in da:
+		if a_cella(k) != null or not campo.has(k):
+			continue
+		if int(campo[k]) < int(campo.get(best, 999)) or (int(campo[k]) == int(campo.get(best, 999)) and best != x["cella"] and da[k] < da[best]):
+			best = k
+	if best == x["cella"]:
+		return
+	var via := [best]
+	while prima.has(via[0]) and prima[via[0]] != x["cella"]:
+		via.push_front(prima[via[0]])
+	var prec: Vector2i = x["cella"]
+	for k in via:
+		if trappole11.has(k):
+			trappole11.erase(k)
+			_nemico_perde(x, 3, "fa scattare una trappola")
+		if danger.has(k) and unita.has(x):
+			_nemico_perde(x, int(danger[k]), "attraversa le macerie")
+		if not fante and unita.has(x) and k.x == 7 and polarita != "" and prec.x == (6 if polarita == "inversa" else 8):
+			_nemico_perde(x, _danno6(5), "attraversa lo scudo magico")
+		if not unita.has(x):
+			return
+		prec = k
+	_sposta(x, best)
+
+func _nemico_perde(x: Dictionary, q: int, perche: String) -> void:
+	x["pf"] = int(x["pf"]) - q
+	m.nota("%s %s e perde %d PF." % [_nome(x), perche, q])
+	if int(x["pf"]) <= 0:
+		unita.erase(x)
+		m.nota("%s è sconfitto." % _nome(x))
+	m.aggiornato.emit()
+
+## Verso il rombo libero più vicino; se sono tutti occupati, verso il membro del Gruppo più vicino.
+func _verso_rombo(x: Dictionary, passi: int, passi_pg: int) -> void:
+	if Dati.FOGLIO211["rombi"].has(x["cella"]):
+		return
+	var liberi: Array = Dati.FOGLIO211["rombi"].filter(func(r): return a_cella(r) == null)
+	if not liberi.is_empty():
+		_marcia(x, liberi, passi)
+	elif not in_piedi().is_empty():
+		_verso_pg(x, _ordina(x["cella"], "vicino", in_piedi())[0], passi_pg)
+
+func _verso_pg(x: Dictionary, t: Dictionary, passi: int) -> void:
+	if dist(x["cella"], t["cella"]) > 1:
+		_marcia(x, DIR.map(func(v): return t["cella"] + v).filter(func(k): return dentro(k) and not _bordo(k, t["cella"]) and (a_cella(k) == null or a_cella(k) == x)), passi)
+
+## Breccia: un Nemico su un rombo perde 2 PF e la Cripta perde 1 di Resistenza.
+func _breccia(x: Dictionary) -> void:
+	if unita.has(x) and Dati.FOGLIO211["rombi"].has(x["cella"]):
+		_danno_cripta(1, "%s apre una breccia" % _nome(x))
+		_nemico_perde(x, 2, "si logora nell'assalto")
+
+func _copertura11(x: Dictionary, t: Dictionary, passi: int) -> void:
+	_marcia(x, _celle(func(k): return (a_cella(k) == null or k == x["cella"]) and coperto(k, t["cella"])), passi)
+
+func _attiva_assedio(carta: String) -> void:
+	if carta == "catapulta":
+		await _catapulta()
+	elif carta == "fante" or carta == "raduno11":
+		if carta == "raduno11":
+			m.nota("Raduno: la Fanteria Pesante si attiva di nuovo.")
+		for x in _di("fante"):
+			if in_piedi().is_empty() or _cripta_violata():
+				return
+			if unita.has(x):
+				await _carta_fante(x)
+	elif carta == "salva11":
+		await _salva_alleata()
+	elif carta.begins_with("all_"):
+		await _turno_alleato()
+	else:
+		await _carta_elite11(carta)
+	m.aggiornato.emit()
+
+func _catapulta() -> void:
+	var cerchi: Array = Dati.FOGLIO211["cerchi"]
+	var d := 0
+	while true:
+		d = m.rng.randi_range(1, 6)
+		if d == 6 or not colpite11.has(cerchi[d - 1]):
+			break
+	m.nota("La Catapulta lancia: D6 %d." % d)
+	if d == 6:
+		m.nota("Voce 736")
+		if polarita == "inversa":
+			await m._leggi(["Un proiettile della catapulta vola sopra le mura, dritto verso la Cripta. Lo scudo assorbe l’impatto, poi si dissolve."])
+			polarita = ""
+		elif polarita == "normale":
+			await m._leggi(["Un proiettile della catapulta vola sopra le mura, dritto verso la Cripta. Lo scudo lo lascia passare: colpisce il bersaglio e distrugge le rune che lo generano."])
+			polarita = ""
+			_danno_cripta(1, "Il proiettile colpisce")
+		else:
+			await m._leggi(["Un proiettile della catapulta vola sopra le mura e colpisce la Cripta in pieno."])
+			_danno_cripta(1, "Il proiettile colpisce")
+		return
+	var c: Vector2i = cerchi[d - 1]
+	colpite11.append(c)
+	ultimo = {"da": Vector2i(0, 3), "a": c, "divinum": false, "t": Time.get_ticks_msec()}
+	if chiuse.has(c):
+		chiuse.erase(c)
+		m.nota("Il masso sbriciola le rocce accanto alla porta: si apre un nuovo passaggio.")
+	else:
+		m.nota("Il masso si schianta sulle mura (numero %d)." % d)
+	var chi: Variant = a_cella(c)
+	if chi is Dictionary:
+		if chi["tipo"] == "pg":
+			await _colpisci({"tipo": "ambiente", "nome": "Catapulta", "cella": c}, chi, _danno6(5), 12, "Catapulta")
+		elif chi["tipo"] == "nemico":
+			_nemico_perde(chi, 5, "è travolto dal masso")
+
+func _carta_fante(x: Dictionary) -> void:
+	_verso_rombo(x, 8, 8)
+	_breccia(x)
+	if not unita.has(x) or in_piedi().is_empty():
+		return
+	var t: Dictionary = _ordina(x["cella"], "vicino", in_piedi())[0]
+	if dist(t["cella"], x["cella"]) > 2:
+		return
+	var diff: int = 8 + (2 if _campione_vicino(x["cella"]) else 0)
+	if adatta:
+		await _colpisci(x, t, _danno6(5 + _meta()), diff, "Colpo di Picca di %s" % _nome(x))
+		return
+	await _colpisci(x, t, 5 + _meta(), diff, "Colpo di Picca di %s" % _nome(x))
+	if not t.get("ko", false):
+		await _colpisci(x, t, 2 + _meta(), diff, "Secondo colpo di %s" % _nome(x))
+
+func _carta_elite11(id: String, seconda := false) -> void:
+	var a := _di(id)
+	if a.is_empty() or in_piedi().is_empty():
+		return
+	var x: Dictionary = a[0]
+	if mazzi[id].is_empty():
+		mazzi[id] = {"campione": ["A35", "A36"], "gigante": ["A37", "A38"], "arcimago": ["A39", "A40"], "tiratore": ["A41", "A42"]}[id].duplicate()
+	var carta: String = mazzi[id].pop_at(m.rng.randi() % mazzi[id].size())
+	ultima_carta[id] = carta
+	m.nota("%s rivela la carta di Attivazione %s." % [_nome(x), carta])
+	var qui := func() -> Vector2i: return x["cella"]
+	var entro := func(r: int) -> Array: return in_piedi().filter(func(u): return dist(u["cella"], x["cella"]) <= r)
+	match carta:
+		"A35":
+			_verso_pg(x, _ordina(qui.call(), "luna", in_piedi())[0], 8)
+			if unita.has(x) and not entro.call(1).is_empty():
+				var t: Dictionary = _ordina(qui.call(), "sole", entro.call(1))[0]
+				await _colpisci(x, t, _danno6(6 + (2 if t["pg"]["chiavi"].has("Demoniaco") else 0)), 10, "Fendente del Veterano")
+			var fanti: Array = _di("fante").filter(func(u): return dist(u["cella"], x["cella"]) <= 4)
+			if unita.has(x) and not fanti.is_empty():
+				fanti.sort_custom(func(p, q): return dist(p["cella"], x["cella"]) < dist(q["cella"], x["cella"]))
+				if dist(fanti[0]["cella"], x["cella"]) > 1:
+					_marcia(x, DIR.map(func(v): return fanti[0]["cella"] + v).filter(func(k): return dentro(k) and a_cella(k) == null), 3)
+		"A36":
+			for t in entro.call(1):
+				await _colpisci(x, t, _danno6(5), 10, "Posizione Offensiva")
+				if not t.get("ko", false):
+					_spingi(t, _via_da(x["cella"], t["cella"]), 1)
+			_verso_rombo(x, 8, 0)
+			_breccia(x)
+			if unita.has(x):
+				for u in _di("fante"):
+					if dist(u["cella"], x["cella"]) > 4:
+						_marcia(u, _celle(func(k): return dist(k, x["cella"]) <= 2 and a_cella(k) == null and not danger.has(k)), 4)
+		"A37", "A38":
+			_verso_pg(x, _ordina(qui.call(), "vicino", in_piedi())[0], 6)
+			if unita.has(x):
+				if carta == "A37":
+					if entro.call(1).is_empty():
+						if not seconda:
+							m.nota("Furia: il Gigante Marcio non ha bersagli e rivela un'altra carta.")
+							await _carta_elite11(id, true)
+							return
+					for t in entro.call(1):
+						await _colpisci(x, t, _danno6(8), 10, "Fendente Brutale")
+				else:
+					for t in entro.call(3):
+						if not t["pg"].get("marciume", false):
+							await _colpisci(x, t, _danno6(7), 10, "Spore Velenose")
+							for k in (1 if adatta else 2):
+								if not t.get("ko", false):
+									await _terrore(t["pg"])
+			if unita.has(x) and in_piedi().any(func(u): return u["pg"].get("marciume", false) and dist(u["cella"], x["cella"]) <= 2):
+				x["pf"] = mini(int(x["pfmax"]), int(x["pf"]) + (2 if adatta else 5))
+				m.nota("Il Gigante Marcio assorbe il Marciume Fioco e recupera PF (%d)." % x["pf"])
+		"A39":
+			for t in _ordina(qui.call(), "luna", in_piedi()).slice(0, 2):
+				await _colpisci(x, t, _danno6(8 + _meta()), 10, "Dardi di Ghiaccio")
+			if in_piedi().any(func(u): return _zona11(u["cella"]) == _zona11(x["cella"])):
+				_copertura11(x, _ordina(qui.call(), "vicino", in_piedi())[0], 8)
+		"A40":
+			if polarita == "":
+				_danno_cripta(1, "Il Dardo Perforamura colpisce")
+			else:
+				polarita = ""
+				m.nota("L'Arcimago disintegra lo scudo magico: la Polarità è spenta.")
+		"A41":
+			var lont: Array = in_piedi()
+			lont.sort_custom(func(p, q): return dist(p["cella"], x["cella"]) > dist(q["cella"], x["cella"]))
+			await _colpisci(x, lont[0], _danno6(12), 10, "Tiro Incredibile")
+			_verso_rombo(x, 10, 0)
+			_breccia(x)
+			if unita.has(x) and not in_piedi().is_empty():
+				_copertura11(x, _ordina(qui.call(), "vicino", in_piedi())[0], 12)
+		"A42":
+			var b: Dictionary = _ordina(qui.call(), "luna", in_piedi())[0]
+			var centro: Vector2i = b["cella"]
+			for t in in_piedi().filter(func(u): return cheb(u["cella"], centro) <= 1):
+				await _colpisci(x, t, _danno6((6 if t == b else 3) + _meta()), 10, "Pioggia di Frecce")
+			if not in_piedi().is_empty():
+				_copertura11(x, _ordina(qui.call(), "vicino", in_piedi())[0], 10)
+
+func _salva_alleata() -> void:
+	var c: Vector2i = gettone
+	m.nota("Salva Alleata: gli arcieri colpiscono la casella segnata e quelle accanto.")
+	ultimo = {"da": Vector2i(8, 1), "a": c, "divinum": false, "t": Time.get_ticks_msec()}
+	for n in nemici().filter(func(u): return dist(u["cella"], c) <= 1):
+		_nemico_perde(n, maxi(1, 5 - maxi(0, _armatura(n) - 5)), "è trafitto dalle frecce")
+	for t in in_piedi().filter(func(u): return dist(u["cella"], c) <= 1):
+		await _colpisci({"tipo": "ambiente", "nome": "Salva Alleata", "cella": c}, t, _danno6(5), 10, "Salva Alleata")
+	if in_piedi().is_empty() or _finito() != null:
+		return
+	var capo: Dictionary = in_piedi()[0]
+	for u in in_piedi():
+		if int(u["pg"]["att"]["CAR"]) > int(capo["pg"]["att"]["CAR"]):
+			capo = u
+	var celle: Array = _celle(func(k): return dist(k, c) <= 6)
+	var i: int = await m.chiedi({"tipo": "casella", "titolo": "Salva Alleata", "testo": "%s guida gli arcieri: dove mireranno al prossimo Round? Fino a 6 caselle di distanza." % capo["pg"]["nome"], "opzioni": celle.map(_op_cella), "attivo": capo["pg"]["nome"]})
+	gettone = celle[i]
+
+func _dadi11(n: int, diff: int) -> int:
+	var succ := 0
+	for k in n:
+		var v: int = m.rng.randi_range(1, 12)
+		if v >= diff:
+			succ += 2 if v == 12 else 1
+	return succ
+
+## L'alleato si attiva una volta per Round con l'Azione della sua carta Compagno. I Nemici non lo prendono di mira.
+func _turno_alleato() -> void:
+	var al: Array = unita.filter(func(u): return u.has("alleato"))
+	if al.is_empty():
+		return
+	var x: Dictionary = al[0]
+	if alleato11 == "all_campione":
+		guida11 = _dadi11(5, 10)
+		m.nota("Guida Illuminata: il Campione alleato offre %d dadi al Gruppo." % guida11)
+		return
+	var bers: Array = nemici()
+	if alleato11 == "all_gigante":
+		if bers.is_empty():
+			return
+		bers.sort_custom(func(p, q): return dist(p["cella"], x["cella"]) < dist(q["cella"], x["cella"]))
+		var campo := cammino(bers[0]["cella"])
+		var mosse := raggiungibili(x["cella"], 6, func(k): return k["tipo"] == "nemico")
+		var best: Vector2i = x["cella"]
+		for k in mosse:
+			if int(campo.get(k, 99)) < int(campo.get(best, 99)):
+				best = k
+		if best != x["cella"]:
+			_sposta(x, best)
+		bers = nemici().filter(func(n): return dist(n["cella"], x["cella"]) == 1)
+	else:
+		bers = bers.filter(func(n): return dist(n["cella"], x["cella"]) >= 2)
+	if bers.is_empty():
+		m.nota("%s non ha bersagli a portata." % x["nome"])
+		return
+	for giro in (2 if alleato11 == "all_arcimago" else 1):
+		bers = bers.filter(func(n): return unita.has(n))
+		if bers.is_empty():
+			return
+		var i := 0
+		if bers.size() > 1:
+			i = await m.chiedi({"tipo": "casella", "titolo": x["nome"], "testo": "Quale Nemico colpisce il vostro alleato?", "opzioni": bers.map(func(n): return {"e": _nome(n), "cella": n["cella"]})})
+		var n: Dictionary = bers[i]
+		bers.remove_at(i)
+		var succ := _dadi11(6 if alleato11 == "all_gigante" else 5, _difficolta(n) if alleato11 == "all_gigante" else 10)
+		if succ < 1:
+			m.nota("%s manca %s." % [x["nome"], _nome(n)])
+			continue
+		if alleato11 == "all_arcimago":
+			_alleato_colpisce(x, n, int(ceil(m.rng.randi_range(1, 20) / 2.0)), 3)
+		elif alleato11 == "all_gigante":
+			_alleato_colpisce(x, n, succ + 3, 0)
+			for k in nemici().filter(func(u): return u != n and dist(u["cella"], x["cella"]) <= 1):
+				_alleato_colpisce(x, k, succ, 0)
+		else:
+			var centro: Vector2i = n["cella"]
+			_alleato_colpisce(x, n, succ, 0)
+			for k in nemici().filter(func(u): return u != n and dist(u["cella"], centro) <= 2).slice(0, int(ceil(m.rng.randi_range(1, 6) / 2.0))):
+				_alleato_colpisce(x, k, 2, 0)
+
+func _alleato_colpisce(x: Dictionary, n: Dictionary, q: int, ignora: int) -> void:
+	q = maxi(0, q - maxi(0, _armatura(n) - ignora))
+	if _zona11(x["cella"]) != _zona11(n["cella"]):
+		q = q / 2
+	ultimo = {"da": x["cella"], "a": n["cella"], "divinum": alleato11 == "all_arcimago", "t": Time.get_ticks_msec() + registro.size()}
+	registro.append({"chi": x["nome"], "colpo": n["cella"], "da": x["cella"]})
+	if q <= 0:
+		m.nota("%s colpisce %s, ma non lo ferisce." % [x["nome"], _nome(n)])
+	else:
+		_nemico_perde(n, q, "è colpito da: %s," % x["nome"])
+
+## Voci 726, 727 e 729: il passaggio segreto. Restituisce true se l'Attivazione finisce.
+func _cunicolo11(u: Dictionary) -> bool:
+	var g: Dictionary = u["pg"]
+	var qui: Vector2i = u["cella"]
+	var altra: Vector2i = Dati.FOGLIO211["cunicoli"][1 if qui == Dati.FOGLIO211["cunicoli"][0] else 0]
+	if not scorciatoia:
+		await m._leggi(["Nella corte c’è l’ingresso ben nascosto di una galleria segreta, che un tempo portava oltre le mura." if qui.x > 8 else "Ben nascosta fra le rocce e la vegetazione c’è l’uscita di una galleria segreta. Deve portare da qualche parte dentro le mura della fortezza."])
+		var r: Dictionary = await _tira({"chi": g, "att": ["FOR"], "diff": 10, "bonus": [{"q": 2, "chiavi": ["Luce"]}, {"q": 2, "chiavi": ["Orientamento"]}, {"q": 1, "chiavi": ["Atletica", "Tempra"]}], "soglia": 4,
+			"titolo": "Sgombrare la galleria: FOR, difficoltà 10. Con 6 successi il passaggio è aperto, con 4 costa 2 Terrore; altrimenti 2 Terrore e basta.", "supporti": _supporti(u, false)})
+		if r["succ"] < 6:
+			await _terrore(g)
+			await _terrore(g)
+		if r["succ"] < 4:
+			return false
+		scorciatoia = true
+		m.nota("Il passaggio segreto è aperto.")
+	await m._leggi(["Attraverso questa lunga galleria buia si passa da una parte all’altra delle mura senza essere visti, e si può colpire chiunque di sorpresa. Ma attraversarla non sarà facile."])
+	if await m.chiedi({"tipo": "scelta", "titolo": "Il passaggio segreto", "testo": "Attraversarlo costa 2 Terrore.", "opzioni": [{"e": "Entrate nel passaggio (AGI o INT, difficoltà 8)"}, {"e": "Restate qui"}], "attivo": g["nome"]}) == 1:
+		return false
+	var r2: Dictionary = await _tira({"chi": g, "att": ["AGI", "INT"], "diff": 8, "bonus": [{"q": 3, "chiavi": ["Luce"]}, {"q": 1, "chiavi": ["Tempra", "Vigilanza"]}, {"q": -1, "chiavi": ["Oscurità"]}], "soglia": 1,
+		"titolo": "Il passaggio segreto: AGI o INT, difficoltà 8. Con 3 successi passate, con 1 passate ma l'Attivazione finisce.", "supporti": _supporti(u, false)})
+	await _terrore(g)
+	await _terrore(g)
+	if r2["succ"] < 1:
+		return false
+	var chi: Variant = a_cella(altra)
+	if chi is Dictionary:
+		var campo := cammino(altra)
+		var best: Variant = null
+		for k in campo:
+			if a_cella(k) == null and (best == null or campo[k] < campo[best]):
+				best = k
+		chi["cella"] = best
+	registro.append({"chi": _nome(u), "da": qui, "a": altra})
+	u["cella"] = altra
+	m.nota("%s sbuca dall'altra parte delle mura." % g["nome"])
+	m.aggiornato.emit()
+	return int(r2["succ"]) < 3

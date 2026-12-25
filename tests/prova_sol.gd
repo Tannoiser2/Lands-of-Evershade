@@ -33,8 +33,10 @@ func _avvia() -> void:
 		var i: int = ok[rnd.randi() % ok.size()]
 		if OS.get_environment("LOE_FURBO") != "" and M.scontro != null and M.scontro.agguato:
 			i = _furbo(M, o, ok, i)
-		if OS.get_environment("LOE_FURBO") != "" and M.scontro != null and (M.scontro.officina or M.scontro.corrotto or M.scontro.blorc):
+		if OS.get_environment("LOE_FURBO") != "" and M.scontro != null and (M.scontro.officina or M.scontro.corrotto or M.scontro.blorc or M.scontro.assedio):
 			i = _furbo3(M, o, ok, i)
+		if OS.get_environment("LOE_FURBO") != "" and int(M.s.get("scheda", 0)) == 213 and M.scontro == null:
+			i = _furbo13(M, o, ok, i)
 		if fermo[0] > (int(OS.get_environment("LOE_MAX")) if OS.get_environment("LOE_MAX") != "" else 500):
 			M.s["finito"] = true
 			M.s["voce"] = 99999
@@ -56,6 +58,13 @@ func _avvia() -> void:
 		if OS.get_environment("LOE_PREP") != "":
 			root.get_node("Dati").copione["900"] = [{"preparazione_sol": 1}, {"vai": int(OS.get_environment("LOE_START"))}]
 			M.s["voce"] = 900
+		if OS.get_environment("LOE_START") in ["730", "731"]:
+			for k in "ABCDE": M.s["segni"].erase(k)
+			M.s["segni"].append("ABCD"[seme % 4])
+			M.s["sacca6"] = Array(OS.get_environment("LOE_SACCA").split(",", false))
+		if OS.get_environment("LOE_F13") != "":
+			root.get_node("Dati").copione["900"] = [{"setup_sol13": 1}, {"gruppo_spazio8": OS.get_environment("LOE_F13")}, {"brill": 9}, {"vai": int(OS.get_environment("LOE_START"))}]
+			M.s["voce"] = 900
 		if OS.get_environment("LOE_F10") != "":
 			root.get_node("Dati").copione["900"] = [{"setup_sol10": 1}, {"metti10": ["effetto", "Cripta"]}, {"metti10": ["missione", "Cripta"]}, {"metti10": ["terrore", "Campo di Mezzo"]}, {"metti10": ["segnalino", "Campo della Mente"]}, {"oggetto_unico": "Ceppi del Flusso Luminoso"}, {"gruppo_spazio8": "Cripta"}, {"vai": int(OS.get_environment("LOE_START"))}]
 			M.s["voce"] = 900
@@ -70,20 +79,31 @@ func _avvia() -> void:
 		if not M.s.has("varchi"): M.s["varchi"] = []
 		if OS.get_environment("LOE_START") in ["351", "306"]: M.s["scheda"] = 205; M.s["gruppo"] = "210"
 		if OS.get_environment("LOE_START") == "449": M.s["scheda"] = 208; M.s["gruppo"] = "833"; M.s["settimana"] = 1
+		if OS.get_environment("LOE_SOLO") != "":
+			root.get_node("Dati").copione["740"] = [{"fine": 1}]
+			root.get_node("Dati").copione["750"] = [{"fine": 1}]
 		fermo[0] = 0
 		await M.gioca()
-		if int(M.s["voce"]) != M.ULTIMA_SOL:
+		if not M.ULTIMA_SOL.has(int(M.s["voce"])):
 			print("Partita %d ferma alla voce %s (morti tutti: %s, richieste %d): %s" % [seme, M.s["voce"], M.s.get("tutti_morti", false), fermo[0], str(M.diario.slice(-6))])
 			var posti := {}
 			for r in M.diario.slice(-3000):
 				if r.begins_with("Il Gruppo è qui") or r.begins_with("Voce "): posti[r] = posti.get(r, 0) + 1
-			print("  segni ", M.s["segni"], " gruppo ", M.s["gruppo"], " imprese ", M.s["imprese"], " ", posti)
+			print("  segni ", M.s["segni"], " gruppo ", M.s["gruppo"], " imprese ", M.s.get("imprese", []), " ", posti)
 		var chi: int = M.s["pg"].size()
 		conta[chi] = conta.get(chi, [0, 0])
-		for v in [[42, 0], [49, 1], [353, 0], [359, 1], [314, 0], [321, 1], [456, 0], [466, 1]]:
+		for v in [[42, 0], [49, 1], [353, 0], [359, 1], [314, 0], [321, 1], [456, 0], [466, 1], [740, 0], [750, 1]]:
 			if M.diario.has("Voce %d" % v[0]) or tot_prima.get(v[0], 0) < viste.get("Voce %d" % v[0], 0):
 				conta[chi][v[1]] += 1
 			tot_prima[v[0]] = viste.get("Voce %d" % v[0], 0)
+		if OS.get_environment("LOE_SOLO") != "":
+			var rr: int = M.diario.filter(func(r): return r.begins_with("Round ")).size()
+			print("Assedio: pg %d %s round %d, brecce %d" % [M.s["pg"].size(), "vinto" if M.diario.has("Voce 740") else "perso", rr, M.diario.filter(func(r): return r.contains("la Cripta scende")).size()], " ", M.diario.filter(func(r): return r.contains("la Cripta scende")).slice(-1))
+		if M.diario.has("Voce 700"):
+			var mesi := 0
+			for r in M.diario:
+				if r in ["Voce 550", "Voce 560", "Voce 570"]: mesi += 1
+			print("Foglio 13: segni ", M.s["segni"], " fine ", M.s["voce"], " traumi ", M.s["pg"].map(func(g): return g["traumi"]), " richieste ", fermo[0], " vivi ", M.vivi().size())
 		if M.diario.has("Voce 99999"):
 			fini += 1
 	print("Partite: %d, arrivate alla voce 85: %d" % [n_tot, fini])
@@ -138,7 +158,7 @@ func _furbo3(M, o: Array, ok: Array, caso: int) -> int:
 	var t: String = M.richiesta.get("tipo", "")
 	var tit: String = M.richiesta.get("titolo", "")
 	var sc = M.scontro
-	if tit in ["Sala di Manutenzione", "Il Dio Corrotto", "I Blorc delle Cascate Ardenti"]:
+	if tit in ["Sala di Manutenzione", "Il Dio Corrotto", "I Blorc delle Cascate Ardenti", "Veilkeep sotto assedio"]:
 		return 1 if OS.get_environment("LOE_STAMPA") != "" else 0
 	if t == "casella" and tit.begins_with("Movimento"):
 		var qui: Vector2i = sc.in_piedi().filter(func(u): return u["pg"]["nome"] == M.richiesta["attivo"])[0]["cella"]
@@ -163,6 +183,18 @@ func _furbo3(M, o: Array, ok: Array, caso: int) -> int:
 					bd = d
 					best = i
 		return best
+	if tit == "Le macerie":
+		return 0
+	if t == "casella" and sc.assedio and tit in ["Salva Alleata", "I difensori sulle mura"]:
+		var migliore := caso
+		var voto := -99
+		for i in ok:
+			var c: Vector2i = o[i]["cella"]
+			var q: int = sc.nemici().filter(func(n): return sc.dist(n["cella"], c) <= 1).size() - 3 * sc.in_piedi().filter(func(n): return sc.dist(n["cella"], c) <= 1).size()
+			if q > voto:
+				voto = q
+				migliore = i
+		return migliore
 	if t == "casella":
 		return caso
 	if t == "tiro":
@@ -174,3 +206,42 @@ func _furbo3(M, o: Array, ok: Array, caso: int) -> int:
 			if o[i]["e"].contains(chiave):
 				return i
 	return ok[0]
+
+
+## Giocatore sensato per il Foglio 13: monastero, poi un Presagio Oscuro, poi i Campi del Dolore.
+func _meta13(M) -> String:
+	var D = root.get_node("Dati")
+	if ["3", "4", "5", "6"].filter(func(k): return M.s["segni"].has(k)).size() >= 2:
+		return "512"
+	if M.s["missioni"].has("563") or not M.s["effetti10"].has("563"):
+		return "563"
+	return "555"
+
+func _furbo13(M, o: Array, ok: Array, caso: int) -> int:
+	var t: String = M.richiesta.get("tipo", "")
+	var tit: String = M.richiesta.get("titolo", "")
+	var meta := _meta13(M)
+	var D = root.get_node("Dati")
+	if t == "tiro":
+		return ok[-1] if ok.size() > 1 and not M.richiesta.get("successo", false) else ok[0]
+	if tit == "Sulle sue tracce":
+		return 0 if M.s["gruppo"] == meta else (3 if ok.has(3) and M.vivi().any(func(g): return g["ferite"] > 0 or g["terrore"] > 2) else 1)
+	if t == "casella" and tit in ["Viaggiate", "Spostate il Gruppo", "Dove arrivate?"]:
+		var d := {meta: 0}
+		var coda := [meta]
+		while not coda.is_empty():
+			var x: String = coda.pop_front()
+			for v in D.esagoni_vicini(x):
+				if not d.has(v) and not D.TERRENI213[v].has("mare"):
+					d[v] = d[x] + 1
+					coda.append(v)
+		var best := caso
+		for i in ok:
+			if o[i].has("luogo") and d.get(o[i]["luogo"], 99) < d.get(o[best].get("luogo", ""), 99):
+				best = i
+		return best
+	for chiave in ["Chiedete della Madre", "ultimi eventi", "Insistete", "Proseguite fino"]:
+		for i in ok:
+			if o[i]["e"].contains(chiave):
+				return i
+	return caso

@@ -18483,8 +18483,5099 @@
 },
 {
 "t": [
-"COMPLIMENTI! Avete completato l’Atto 5 del Capitolo III di Song of Luada.",
-"L’Atto 6 non è ancora disponibile in questa versione."
+"COMPLIMENTI! Avete completato l’Atto 5 del Capitolo III di Song of Luada."
+]
+},
+{
+"vai": 730
+}
+],
+"730": [
+{
+"t": [
+"Il suono dei corni attraversa la nebbia e la terra comincia a tremare: i tre eserciti avanzano per colpire. Il tempo dei preparativi è finito, la battaglia sta per cominciare. «Buona fortuna», vi dice Skeev, e corre via. L’archivista l’ha assegnata alla difesa di un altro tratto di mura."
+]
+},
+{
+"se_segno": [
+"A"
+],
+"passi": [
+{
+"t": [
+"Un Campione degli Scudi della Luna viene ad aiutarvi nella difesa."
+]
+}
+]
+},
+{
+"se_segno": [
+"B"
+],
+"passi": [
+{
+"t": [
+"Un servitore della Mente Sovrana si avvicina e vi promette un Gigante Marcio per la difesa."
+]
+}
+]
+},
+{
+"se_segno": [
+"C"
+],
+"passi": [
+{
+"t": [
+"Un arcanista esperto delle Terre di Mezzo viene ad aiutarvi nella difesa."
+]
+}
+]
+},
+{
+"se_segno": [
+"D"
+],
+"passi": [
+{
+"t": [
+"Un guerriero delle Terre di Confine viene ad aiutarvi nella difesa."
+]
+}
+]
+},
+{
+"vai": 731
+}
+],
+"731": [
+{
+"t": [
+"Le prime file degli eserciti emergono dalla nebbia. Una parte di chi ha scelto di aiutare i custodi sale sulle mura con i difensori della fortezza, mentre gli altri per ora restano al campo.",
+"Presto saprete se i vostri preparativi sono bastati a salvare la roccaforte."
+]
+},
+{
+"combatti": {
+"foglio": 211,
+"bianchi": 2,
+"neri": 5,
+"vittoria": 740,
+"sconfitta": 750
+}
+}
+],
+"740": [
+{
+"fine_scontro": 1
+},
+{
+"scheda": 0
+},
+{
+"t": [
+"Mentre respingete dalle mura un altro gruppo, il suono di un corno echeggia su Veilkeep…"
+]
+},
+{
+"se_segno": [
+"A"
+],
+"passi": [
+{
+"t": [
+"Gli Scudi della Luna hanno approfittato del momento in cui gli altri tre eserciti erano impegnati nell’assalto e hanno caricato dal fianco! Davanti alle mura scoppia una battaglia feroce."
+]
+}
+]
+},
+{
+"se_segno": [
+"B"
+],
+"passi": [
+{
+"t": [
+"Le forze delle Terre Marce hanno approfittato del momento in cui gli altri tre eserciti erano impegnati nell’assalto e hanno caricato dal fianco! Davanti alle mura scoppia una battaglia feroce."
+]
+}
+]
+},
+{
+"se_segno": [
+"C"
+],
+"passi": [
+{
+"t": [
+"Le truppe delle Terre di Mezzo hanno approfittato del momento in cui gli altri tre eserciti erano impegnati nell’assalto e hanno caricato dal fianco! Davanti alle mura scoppia una battaglia feroce."
+]
+}
+]
+},
+{
+"se_segno": [
+"D"
+],
+"passi": [
+{
+"t": [
+"Le truppe delle Terre di Confine hanno approfittato del momento in cui gli altri tre eserciti erano impegnati nell’assalto e hanno caricato dal fianco! Davanti alle mura scoppia una battaglia feroce."
+]
+}
+]
+},
+{
+"t": [
+"Per un momento gli attaccanti distolgono l’attenzione dalle mura, presi da problemi più immediati. Siete sopravvissuti all’assalto!"
+]
+},
+{
+"effetto": "esp",
+"q": 3
+},
+{
+"pf_pieni_sol": 1
+},
+{
+"effetto": "favori",
+"q": 1
+},
+{
+"vai": 741
+}
+],
+"741": [
+{
+"t": [
+"Capite che Veilkeep non reggerà un’altra ondata, e che il sacrificio del vostro alleato, che combatte contro tre eserciti davanti alla fortezza, può finire in un solo modo.",
+"Proprio adesso, con tutto nel caos e la guarnigione concentrata sulla battaglia, avete l’ultima occasione di riprendere la Scheggia. Le speranze di trovare aiuto e rifugio fra queste mura sono andate in fumo, per colpa di Luada stessa e dell’avidità degli uomini. Vi inventerete qualcos’altro, ma prima dovete portarla via di qui.",
+"Scendete verso la cripta sotto Veilkeep, dove il Capo Archivista ha nascosto la Scheggia. Le guardie sono state mandate di sopra a combattere e non incontrate ostacoli. Almeno finché non notate una lunga scia di sangue sul pavimento.",
+"La seguite e trovate il Capo Archivista in una pozza rossa davanti alla camera blindata. Quando vi vede solleva una mano tremante e indica il corridoio. Guardate, e restate di ghiaccio.",
+"È la Madre Superiora! La guida dell’Ordine del Cuore della Signora della Luna sta fuggendo nel profondo della fortezza, con il contenitore della Scheggia. Getta dietro di sé un pugnale insanguinato. A quanto pare è arrivata alla vostra stessa conclusione. Vi lanciate all’inseguimento."
+]
+},
+{
+"se_segno": [
+"W"
+],
+"passi": [
+{
+"vai": 744
+}
+]
+},
+{
+"vai": 751
+}
+],
+"744": [
+{
+"t": [
+"Nonostante il pesante contenitore sulle spalle, la Madre Superiora è veloce: la magia la solleva appena da terra e scivola per i corridoi come un grande sole d’ottone, che riflette la luce delle torce.",
+"Presto la perdete di vista, ma cominciate a intuire dove sia diretta: al montacarichi che attinge senza sosta l’acqua dal fiume, in fondo alla valle, e che un tempo nutriva i giardini di Veilkeep, ormai calpestati e distrutti.",
+"Cercate di tagliarle la strada ma fallite, e lei svanisce nelle gallerie buie. La seguite e sbucate nella luce fioca di un canyon profondo, fra gli echi della battaglia. La Madre Superiora sta già sparendo sul crinale sopra di voi. La salita vi costa quasi un’ora. Davanti a voi, fra Veilkeep e la riva meridionale del Mare Desolato, si stendono le terre selvagge in cui è scomparsa con il Seme del Vuoto. Ma almeno la sua traccia è ancora fresca…"
+]
+},
+{
+"setup_sol13": 1
+},
+{
+"vai": 700
+}
+],
+"751": [
+{
+"t": [
+"Nonostante il pesante contenitore sulle spalle, la Madre Superiora è veloce: la magia la solleva appena da terra e scivola per i corridoi come un grande sole d’ottone. Presto la perdete di vista. Vi aspettate che punti a una delle porte, ma sembra scendere sempre più in fondo alle gallerie. Alla fine perdete ogni traccia: doveva conoscere un’uscita segreta di cui non sapevate nulla…",
+"Intanto l’assedio riprende. Tornate ad aiutare il Capo Archivista, ma il vecchio è già morto. Andate allora dai comandanti della difesa e dite loro che la Scheggia è stata rubata.",
+"Poco dopo i custodi alzano bandiera bianca e dichiarano di non avere più la Scheggia. Gli assedianti sospettano un trucco: seguono ore di trattative tese, finché le tre fazioni mandano i loro inviati a controllare. Quando il furto è confermato, l’assedio è tolto. Ogni fazione riparte alla ricerca, sperando che Luada la guidi ancora.",
+"Ma Luada tace. Perché? Ci riflettete qualche giorno dopo, mentre partite per le terre desolate a nord di Veilkeep, sulle tracce della Madre Superiora. Non avete detto a nessuno del suo ruolo nel furto, per restare un passo avanti agli altri. Ma così dovrete affrontare da soli il suo mistero…"
+]
+},
+{
+"setup_sol13": 3
+},
+{
+"vai": 700
+}
+],
+"750": [
+{
+"fine_scontro": 1
+},
+{
+"scheda": 0
+},
+{
+"pf_pieni_sol": 1
+},
+{
+"effetto": "favori",
+"q": 1
+},
+{
+"t": [
+"I nemici vi travolgono e vi feriscono gravemente. Guardate impotenti altre forze che irrompono nella corte e assaltano gli edifici interni di Veilkeep. Poi perdete i sensi.",
+"Vi svegliate in un’infermeria piena di feriti. Fuori non si sente più combattere. Da chi entra ed esce sapete che i custodi non sono riusciti a difendere la roccaforte. Eppure, per qualche motivo, ora le fazioni sembrano collaborare.",
+"Il Capo Archivista viene a trovarvi. È ferito anche lui e si muove a fatica. Con vostra sorpresa comincia a farvi domande sui vostri rapporti con la Madre Superiora. Gli raccontate del vostro incontro a Weeping Heart. L’archivista sospira, si assicura che nessuno ascolti e si china verso di voi.",
+"«La Madre Superiora ha rubato la Scheggia. Mentre tutti combattevano è entrata nella cripta dove l’avevamo nascosta. Solo io l’ho vista: quando ho cercato di fermarla mi ha ferito. Scoperto il furto, i combattimenti si sono spenti. Ma non ho ancora detto a nessuno che è stata lei. Questi giorni hanno mostrato che le potenze del mondo sono troppo avide e imprudenti per possedere il Seme. Ma perché rubarlo, una persona così santa? Dovete scoprirlo!»",
+"Passano alcuni giorni prima che possiate rimettervi in viaggio. Poi partite per le terre desolate a nord di Veilkeep, dove a quanto pare la Madre Superiora è fuggita. Ma dove andava? E perché il Canto di Luada non rivela più dov’è il Seme? Con la testa piena di pensieri cupi seguite una traccia ormai fredda."
+]
+},
+{
+"effetto": "esp",
+"q": 2
+},
+{
+"setup_sol13": 3
+},
+{
+"vai": 700
+}
+],
+"700": [
+{
+"t": [
+"Il viaggio che vi aspetta sarà lungo e di certo vi costerà caro, ma non c’è scelta. Prima cominciate a cercare la Madre Superiora, meglio è. Per ora avete un solo indizio: il monastero in cui l’avete incontrata. Le altre fazioni hanno tolto l’assedio, ma non hanno smesso di cercare il Seme. Un’altra buona ragione per lasciare questo luogo sciagurato."
+]
+},
+{
+"se_c10": [
+[
+"segno",
+"X"
+],
+[
+"senza_skeev"
+]
+],
+"passi": [
+{
+"t": [
+"Poco dopo la partenza Skeev vi raggiunge. «I vostri sforzi diplomatici a Veilkeep mi hanno colpita», dice. «Credo che abbiate più possibilità di risolvere questo pasticcio di qualunque mio superiore.»"
+]
+},
+{
+"carta_campo_sol": "SoL C01"
+}
+]
+},
+{
+"foglio": 213
+}
+],
+"550": [
+{
+"se_segno": [
+"2"
+],
+"passi": [
+{
+"vai": 570
+}
+]
+},
+{
+"se_segno": [
+"1"
+],
+"passi": [
+{
+"vai": 560
+}
+]
+},
+{
+"t": [
+"L’etere si agita, e il lamento di Luada si fa sempre più forte."
+]
+},
+{
+"effetto": "fato",
+"q": 1
+},
+{
+"marca_sol": "1"
+},
+{
+"foglio": 213
+}
+],
+"560": [
+{
+"t": [
+"Il vento del cambiamento tormenta le menti deboli…"
+]
+},
+{
+"effetto": "terrore",
+"q": 1
+},
+{
+"marca_sol": "2"
+},
+{
+"foglio": 213
+}
+],
+"570": [
+{
+"t": [
+"Qualcosa sta cambiando nel mondo. E non è poca cosa…"
+]
+},
+{
+"trauma_tutti": 1
+},
+{
+"foglio": 213
+}
+],
+"508": [
+{
+"t": [
+"La strada prosegue. Questa volta viaggiate più in fretta, mentre il sentiero si snoda per le pianure."
+]
+},
+{
+"se_c10": [
+[
+"spazio",
+[
+"546",
+"556",
+"566"
+]
+],
+[
+"non",
+"segnalino",
+"546"
+],
+[
+"non",
+"segnalino",
+"556"
+],
+[
+"non",
+"segnalino",
+"566"
+]
+],
+"passi": [
+{
+"vai": 704
+}
+]
+},
+{
+"scelta": [
+{
+"e": "Andate più lontano – Spostate il Gruppo in uno spazio adiacente.",
+"passi": [
+{
+"adiacente_sol": 1,
+"terra": 1
+},
+{
+"foglio": 213
+}
+],
+"rich": {
+"spazio": [
+"546",
+"556",
+"566"
+]
+}
+},
+{
+"e": "Raccogliete erbe – Liberate lo spazio del Riposo; senza Alchimia o Selvaggio il Tempo avanza di 1.",
+"passi": [
+{
+"riposo_libero": 1
+},
+{
+"senza_chiavi_sol": [
+"Alchimia",
+"Selvaggio"
+],
+"passi": [
+{
+"settimane": 1
+}
+]
+},
+{
+"foglio": 213
+}
+],
+"rich": {
+"riposo": 1
+}
+},
+{
+"e": "Proseguite",
+"passi": [
+{
+"foglio": 213
+}
+]
+}
+]
+}
+],
+"558": [
+{
+"t": [
+"Attraversate i boschi fitti e rigogliosi di Evershade."
+]
+},
+{
+"perdi_pf": 2
+},
+{
+"scelta": [
+{
+"e": "Andate più lontano – Spostate il Gruppo in uno spazio adiacente.",
+"passi": [
+{
+"adiacente_sol": 1,
+"terra": 1
+},
+{
+"foglio": 213
+}
+],
+"rich": {
+"spazio": [
+"534",
+"544",
+"545"
+]
+}
+},
+{
+"e": "Andate a caccia – Liberate lo spazio del Riposo; senza Sopravvivenza o Selvaggio il Tempo avanza di 1.",
+"passi": [
+{
+"riposo_libero": 1
+},
+{
+"senza_chiavi_sol": [
+"Sopravvivenza",
+"Selvaggio"
+],
+"passi": [
+{
+"settimane": 1
+}
+]
+},
+{
+"foglio": 213
+}
+],
+"rich": {
+"riposo": 1
+}
+},
+{
+"e": "Proseguite",
+"passi": [
+{
+"foglio": 213
+}
+]
+}
+]
+}
+],
+"568": [
+{
+"t": [
+"La strada vi porta attraverso gli altipiani di Evershade."
+]
+},
+{
+"scelta": [
+{
+"e": "Esplorate le Montagne Oscure – Una zona interessante di colline e valli dwergen.",
+"passi": [
+{
+"vai": 720
+}
+],
+"rich": {
+"spazio": [
+"504",
+"514"
+]
+}
+},
+{
+"e": "Esplorate i Campi di Magma – Distese di cenere e fiamme fino all’orizzonte.",
+"passi": [
+{
+"vai": 554
+}
+],
+"rich": {
+"spazio": [
+"554",
+"565"
+]
+}
+},
+{
+"e": "Raccogliete erbe – Liberate lo spazio del Riposo; senza Alchimia o Selvaggio il Tempo avanza di 1.",
+"passi": [
+{
+"riposo_libero": 1
+},
+{
+"senza_chiavi_sol": [
+"Alchimia",
+"Selvaggio"
+],
+"passi": [
+{
+"settimane": 1
+}
+]
+},
+{
+"foglio": 213
+}
+],
+"rich": {
+"riposo": 1
+}
+},
+{
+"e": "Proseguite",
+"passi": [
+{
+"foglio": 213
+}
+]
+}
+]
+}
+],
+"532": [
+{
+"t": [
+"Onde grigie coronate di schiuma si infrangono sulla riva rocciosa. È difficile immaginare un luogo più inospitale."
+]
+},
+{
+"se_c10": [
+[
+"mare_min",
+4
+]
+],
+"passi": [
+{
+"scelta": [
+{
+"e": "Indagate sulla nebbia luminosa",
+"passi": [
+{
+"vai": 542
+}
+]
+},
+{
+"e": "Continuate la navigazione",
+"passi": []
+}
+]
+}
+]
+},
+{
+"se_c10": [
+[
+"ha",
+"segnalino",
+"qui"
+]
+],
+"passi": [
+{
+"t": [
+"Qui non c’è altro da scoprire."
+]
+},
+{
+"foglio": 213
+}
+]
+},
+{
+"mare13": {
+"pirati": [
+{
+"t": [
+"Incontrate i pirati!"
+]
+},
+{
+"se_c10": [
+[
+"nosegno",
+"8"
+]
+],
+"passi": [
+{
+"perdi_pf_att": 6,
+"meno": [
+"FOR"
+]
+}
+]
+},
+{
+"se_c10": [
+[
+"segno",
+"8"
+]
+],
+"passi": [
+{
+"t": [
+"Vi riconoscono, e la rissa finisce prima ancora di cominciare."
+]
+}
+]
+},
+{
+"settimane": 1
+},
+{
+"segnalino": "qui",
+"forza": 1
+}
+],
+"calma": [
+{
+"t": [
+"Il mare è calmo."
+]
+},
+{
+"segnalino": "qui",
+"forza": 1
+}
+],
+"bottino": [
+{
+"t": [
+"Trovate un bottino alla deriva!"
+]
+},
+{
+"brill": 2
+},
+{
+"segnalino": "qui",
+"forza": 1
+}
+],
+"nebbia": [
+{
+"vai": 542
+}
+]
+}
+},
+{
+"foglio": 213
+}
+],
+"542": [
+{
+"t": [
+"Vi avevano avvertiti dei pericoli della Baia del Corno, e la nebbia d’argento potrebbe essere il peggiore. Appare all’alba, sale dai luoghi toccati dal sole e comincia a splendere quando la luce la riempie. Eppure non tutti la temono: avete sentito di uomini sinistri, simili ai cultisti di Makrash, spariti fra le sue volute come se il sole non li spaventasse. Sembra una follia, ma se sapessero qualcosa che voi ignorate?",
+"Le acque intorno alla nebbia sono piene di correnti violente e il vento è forte. Ma navigate veloci e coraggiosi, evitate con abilità le chiazze di luce e presto diventate esperti di queste rotte."
+]
+},
+{
+"metti10": [
+"missione",
+"521"
+]
+},
+{
+"foglio": 213
+}
+],
+"521": [
+{
+"t": [
+"Raggiungete una zona sorprendentemente tranquilla. La vasta oscurità sotto di voi vira al verde scuro e al blu, mentre i raggi del sole si fanno più intensi. Quasi non c’è vento. La nebbia della costa fredda ha un bagliore argenteo dove il sole la trafigge."
+]
+},
+{
+"se_c10": [
+[
+"ha",
+"missione",
+"qui"
+]
+],
+"passi": [
+{
+"vai": 567
+}
+]
+},
+{
+"scelta": [
+{
+"e": "Attraversate la nebbia d’argento cercando tesori – Convincere l’equipaggio non sarà facile. Il Tempo avanza di 2.",
+"passi": [
+{
+"settimane": 2
+},
+{
+"tiro": {
+"att": [
+"CAR"
+],
+"diff": 10,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Indagine",
+"Comando"
+]
+}
+],
+"esiti": [
+{
+"min": 3,
+"passi": [
+{
+"oggetto13": [
+"R",
+[
+"Piccolo"
+]
+]
+},
+{
+"vai": 574
+}
+]
+},
+{
+"min": 1,
+"passi": [
+{
+"oggetto13": [
+"R",
+[
+"Piccolo"
+]
+]
+},
+{
+"vai": 549
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"vai": 549
+}
+]
+}
+]
+}
+}
+]
+},
+{
+"e": "Attraversatela il più in fretta possibile – Prima uscite da questo calore maledetto, meglio è. Il Tempo avanza di 1.",
+"passi": [
+{
+"settimane": 1
+},
+{
+"tiro": {
+"att": [
+"AGI"
+],
+"diff": 10,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Orientamento",
+"Destrezza di Mano"
+]
+}
+],
+"esiti": [
+{
+"min": 4,
+"passi": [
+{
+"vai": 574
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"vai": 549
+}
+]
+}
+]
+}
+}
+]
+}
+]
+}
+],
+"567": [
+{
+"t": [
+"Siete ben preparati a navigare fra i raggi del sole e la nebbia d’argento. Sapete che, spingendovi appena più in là, potreste arrivare dove sono finiti i cultisti di Makrash al seguito della Madre Superiora."
+]
+},
+{
+"scelta": [
+{
+"e": "Attraversate la nebbia pensando solo a navigare sicuri – Il Tempo avanza di 1.",
+"passi": [
+{
+"settimane": 1
+},
+{
+"tiro": {
+"att": [
+"AGI",
+"INT"
+],
+"diff": 8,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Arcano",
+"Furtività"
+]
+}
+],
+"esiti": [
+{
+"min": 2,
+"passi": [
+{
+"vai": 574
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"vai": 549
+}
+]
+}
+]
+}
+}
+]
+},
+{
+"e": "Come sopra, ma con calma: 3 dadi in più – Il Tempo avanza di 2.",
+"passi": [
+{
+"settimane": 2
+},
+{
+"tiro": {
+"att": [
+"AGI",
+"INT"
+],
+"diff": 8,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Arcano",
+"Furtività"
+]
+},
+{
+"q": 3,
+"c10": [],
+"nome": "navigate con calma"
+}
+],
+"esiti": [
+{
+"min": 2,
+"passi": [
+{
+"vai": 574
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"vai": 549
+}
+]
+}
+]
+}
+}
+]
+},
+{
+"e": "Attraversate la nebbia cercando anche tesori – Il Tempo avanza di 2.",
+"passi": [
+{
+"settimane": 2
+},
+{
+"tiro": {
+"att": [
+"CAR"
+],
+"diff": 8,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Indagine",
+"Comando"
+]
+}
+],
+"esiti": [
+{
+"min": 3,
+"passi": [
+{
+"oggetto13": [
+"R",
+[
+"Piccolo"
+]
+]
+},
+{
+"vai": 574
+}
+]
+},
+{
+"min": 1,
+"passi": [
+{
+"oggetto13": [
+"R",
+[
+"Piccolo"
+]
+]
+},
+{
+"vai": 549
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"vai": 549
+}
+]
+}
+]
+}
+}
+]
+}
+]
+}
+],
+"549": [
+{
+"t": [
+"Navigate a lungo per mari mezzi svaniti, e la mente si riempie di colori luminescenti che danzano, calmano i pensieri e fanno dimenticare la realtà. Ma l’esposizione alla nebbia d’argento vi fa perdere i sensi.",
+"Vi risvegliate su una spiaggia di ciottoli, accanto al relitto della nave. Il sole vi sta già bruciando una mano: dovete fuggire dalla luce. Notate le tracce dei cultisti di Makrash, che pare siano andati in un’altra direzione."
+]
+},
+{
+"smarca_sol": "7"
+},
+{
+"togli10": [
+"missione",
+"qui"
+]
+},
+{
+"effetto": "terrore",
+"q": 2
+},
+{
+"gruppo_scelta_sol": [
+"511",
+"522"
+]
+},
+{
+"vai": 703
+}
+],
+"574": [
+{
+"t": [
+"Trovate la strada nella nebbia d’argento e navigate per mari mezzi svaniti, con la mente piena di colori luminescenti. Presto raggiungete una spiaggia di ciottoli, una penisola di alberi alti e scuri che si spingono fino al mare. Notate tre barche abbandonate con le vele ammainate. Mentre vi avvicinate per sbarcare sentite un tonfo sordo: lo scafo è squarciato."
+]
+},
+{
+"segnalino": "qui"
+},
+{
+"smarca_sol": "7"
+},
+{
+"togli10": [
+"missione",
+"qui"
+]
+},
+{
+"terrore_meno_sol": 1
+},
+{
+"gruppo_spazio8": "501"
+},
+{
+"foglio": 213
+}
+],
+"703": [
+{
+"t": [
+"Finora questa è la parte più dura del viaggio. Siete costretti ad attraversare campi e colline sbiaditi, pieni di villaggi dimenticati. Provate a ripararvi dalla luce mortale, ma siete abbastanza vicini da soffrire allucinazioni che divorano l’anima. Sagome bianche danzano nella vostra mente e vi bruciano dentro. Un secondo di troppo può costarvi la vita."
+]
+},
+{
+"scelta": [
+{
+"e": "Cercate la strada solo di notte – È più sicuro, ma ci vorrà più tempo. Il Tempo avanza di 1.",
+"passi": [
+{
+"settimane": 1
+},
+{
+"tiro": {
+"att": [
+"FOR"
+],
+"diff": 9,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Tempra",
+"Sotterraneo"
+]
+}
+],
+"esiti": [
+{
+"min": 3,
+"passi": [
+{
+"adiacente_sol": 1,
+"terra": 1
+}
+]
+},
+{
+"min": 1,
+"passi": [
+{
+"settimane": 1
+},
+{
+"adiacente_sol": 1,
+"terra": 1
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"settimane": 2
+},
+{
+"effetto_ultimo13": "sunbleached"
+},
+{
+"adiacente_sol": 1,
+"terra": 1
+}
+]
+}
+]
+}
+}
+]
+},
+{
+"e": "Cercate ombra fra i pendii e gli edifici abbandonati – Prima ne uscite, meglio è!",
+"passi": [
+{
+"tiro": {
+"att": [
+"AGI"
+],
+"diff": 9,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Orientamento",
+"Sopravvivenza"
+]
+}
+],
+"esiti": [
+{
+"min": 4,
+"passi": [
+{
+"adiacente_sol": 1,
+"terra": 1
+}
+]
+},
+{
+"min": 2,
+"passi": [
+{
+"vai": 519
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"settimane": 1
+},
+{
+"vai": 519
+}
+]
+}
+]
+}
+}
+]
+},
+{
+"e": "Indagate lungo la strada sacrificando parte della vostra vitalità – I cultisti di Makrash sono passati di qui, ne siete certi. Il Tempo avanza di 1.",
+"passi": [
+{
+"settimane": 1
+},
+{
+"tiro": {
+"att": [
+"INT"
+],
+"diff": 9,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Sotterfugio",
+"Vigilanza"
+]
+}
+],
+"esiti": [
+{
+"min": 4,
+"passi": [
+{
+"vai": 723
+}
+]
+},
+{
+"min": 2,
+"passi": [
+{
+"segnalino": "qui",
+"forza": 1
+},
+{
+"vai": 723
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"settimane": 1
+},
+{
+"vai": 519
+}
+]
+}
+]
+}
+}
+]
+}
+]
+},
+{
+"foglio": 213
+}
+],
+"519": [
+{
+"t": [
+"Accecati da visioni che straziano l’anima, vi arrendete. Il sole è semplicemente troppo."
+]
+},
+{
+"effetto": "sunbleached",
+"q": 1
+},
+{
+"vai": 703
+}
+],
+"723": [
+{
+"t": [
+"La mente vi si riempie all’improvviso di visioni che non sapete controllare. Vacillate davanti a buchi enormi nel corpo di Luada, poi tutto si oscura e vedete file di tombe e lapidi. Un drago passa sopra di voi. Che cosa? Non esistono più draghi! Quando riaprite gli occhi sentite la fredda presenza del Seme del Vuoto. Vi dice che la Madre Superiora non può essere lontana più di qualche miglio."
+]
+},
+{
+"perdi_pf": 3
+},
+{
+"se_c10": [
+[
+"pf_meta"
+],
+[
+"ha",
+"segnalino",
+"qui"
+]
+],
+"passi": [
+{
+"vai": 519
+}
+]
+},
+{
+"adiacente_sol": 1,
+"terra": 1
+},
+{
+"foglio": 213
+}
+],
+"501": [
+{
+"t": [
+"Raggiungete il Faywoods dopo un lungo cammino su una costa cosparsa di villaggi e penisole in rovina. Vi inoltrate nel regno degli alberi: alcuni marci o coperti di funghi, altri bruciati e sbiaditi dai piccoli raggi di sole che attraversano la dea ferita."
+]
+},
+{
+"se_c10": [
+[
+"ha",
+"segnalino",
+"521"
+]
+],
+"passi": [
+{
+"vai": 708
+}
+]
+},
+{
+"se_c10": [
+[
+"segnalini_min",
+"qui",
+2
+]
+],
+"passi": [
+{
+"t": [
+"Qui non c’è altro da scoprire."
+]
+},
+{
+"foglio": 213
+}
+]
+},
+{
+"se_segno": [
+"2"
+],
+"passi": [
+{
+"vai": 701
+}
+]
+},
+{
+"t": [
+"Trovate una baia selvaggia circondata da frammenti del Regno Superiore. Vi avvicinate alla struttura più grande e sentite un canto sommesso. Nella sua ombra tremolano piccoli falò."
+]
+},
+{
+"tiro": {
+"att": [
+"INT"
+],
+"diff": 8,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Indagine",
+"Vigilanza"
+]
+}
+],
+"esiti": [
+{
+"min": 3,
+"passi": [
+{
+"vai": 708
+}
+]
+},
+{
+"min": 1,
+"passi": [
+{
+"effetto": "terrore",
+"q": 1
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"effetto": "terrore",
+"q": 2
+}
+]
+}
+]
+}
+},
+{
+"t": [
+"Di colpo i seguaci di Makrash sono tutt’intorno. Sono più di voi e sembrano ostili, ma l’impressione svanisce quando trovate il modo di comunicare. Sono un piccolo gruppo di monaci diretti a sud, attraverso il Faywoods, per una sorta di «raduno». Volete sapere dove si terrà, ma su questo sono molto riservati."
+]
+},
+{
+"scelta": [
+{
+"e": "Convinceteli a dirvi di più – Mettete 2 segnalini in questo spazio.",
+"passi": [
+{
+"segnalino": "qui",
+"forza": 1
+},
+{
+"segnalino": "qui",
+"forza": 1
+},
+{
+"tiro": {
+"att": [
+"CAR"
+],
+"diff": 10,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Fascino",
+"Diplomazia",
+"Clero"
+]
+}
+],
+"esiti": [
+{
+"min": 3,
+"passi": [
+{
+"vai": 708
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"t": [
+"Per quanto cauti siate, conviene andarsene."
+]
+},
+{
+"effetto": "terrore",
+"q": 1
+},
+{
+"adiacente_sol": 1,
+"terra": 1
+},
+{
+"settimane": 1
+},
+{
+"foglio": 213
+}
+]
+}
+]
+}
+}
+]
+},
+{
+"e": "Chiedete del loro dio – Prendono in mano la conversazione e fanno di tutto per farvi capire il loro punto di vista. Mettete un segnalino qui; ogni Personaggio ottiene 2 Favori e 2 Terrore.",
+"passi": [
+{
+"segnalino": "qui",
+"forza": 1
+},
+{
+"effetto": "favori",
+"q": 2
+},
+{
+"effetto": "terrore",
+"q": 2
+},
+{
+"foglio": 213
+}
+]
+},
+{
+"e": "Andate via",
+"passi": [
+{
+"foglio": 213
+}
+]
+}
+]
+}
+],
+"701": [
+{
+"t": [
+"Qui la foresta è meno minacciosa, e alcuni alberi hanno perso le foglie. Notate luoghi dove forse un tempo c’erano villaggi, spazzati via da venti fortissimi. Un tempio ricavato da un frammento del Regno Superiore è coperto di stendardi di Makrash e circondato da molti falò. Solo allora vi accorgete di quanto sia inquietante il silenzio."
+]
+},
+{
+"scelta": [
+{
+"e": "Cercate informazioni sui cultisti di Makrash – Mettete 2 segnalini in questo spazio.",
+"passi": [
+{
+"segnalino": "qui",
+"forza": 1
+},
+{
+"segnalino": "qui",
+"forza": 1
+},
+{
+"tiro": {
+"att": [
+"AGI",
+"INT"
+],
+"diff": 10,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Indagine",
+"Orientamento"
+]
+}
+],
+"esiti": [
+{
+"min": 3,
+"passi": [
+{
+"vai": 708
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"t": [
+"Pare che i cultisti se ne siano andati da un pezzo, ma almeno hanno lasciato qualche cianfrusaglia utile."
+]
+},
+{
+"oggetto13": [
+"U",
+[
+"Piccolo"
+]
+]
+},
+{
+"settimane": 1
+},
+{
+"foglio": 213
+}
+]
+}
+]
+}
+}
+]
+},
+{
+"e": "Bruciate gli stendardi di Makrash – Mettete un segnalino qui. Ogni Personaggio ottiene 1 Fato.",
+"passi": [
+{
+"segnalino": "qui",
+"forza": 1
+},
+{
+"effetto": "fato",
+"q": 1
+},
+{
+"ancora": "scelta"
+}
+],
+"rich": {
+"c10": [
+[
+"segnalini_max",
+"qui",
+1
+]
+],
+"perche": "gli stendardi sono già cenere"
+}
+},
+{
+"e": "Andate via",
+"passi": [
+{
+"foglio": 213
+}
+]
+}
+]
+}
+],
+"708": [
+{
+"t": [
+"Scoprite che i cultisti di Makrash stanno arrivando da ogni parte per una specie di celebrazione, e più volte avete colto accenni a una «resurrezione». Lungo la strada incontrate altri piccoli gruppi che non provano nemmeno a nascondere la loro fede. Nessuno sembra attrezzato per attraversare alte montagne o territori sbiaditi."
+]
+},
+{
+"se_c10": [
+[
+"ha",
+"segnalino",
+"521"
+]
+],
+"passi": [
+{
+"effetto": "favori",
+"q": 3
+}
+]
+},
+{
+"se_c10": [
+[
+"non",
+"segnalino",
+"503"
+]
+],
+"passi": [
+{
+"segnalino": "503",
+"forza": 1
+}
+]
+},
+{
+"foglio": 213
+}
+],
+"503": [
+{
+"t": [
+"Raggiungete Deadhills. Facendovi strada fra le rocce incontrate una guarnigione che sbarra la strada da nord a sud. Mentre vi avvicinate, alcuni uomini vi osservano con diffidenza."
+]
+},
+{
+"se_c10": [
+[
+"ha",
+"segnalino",
+"qui"
+]
+],
+"passi": [
+{
+"vai": 571
+}
+]
+},
+{
+"t": [
+"La guarnigione sembra composta da gente delle Terre di Confine. Di certo cercheranno di «convincervi» a restare e lavorare per loro, perché «il pericolo del sole cresce in fretta, e la loro sopravvivenza ora è anche la nostra». Vi lanciano occhiate sospettose e si rifiutano di parlare."
+]
+},
+{
+"tiro": {
+"att": [
+"CAR"
+],
+"diff": 10,
+"bonus": [
+{
+"q": 3,
+"segno": "D"
+},
+{
+"q": 2,
+"segno": "8"
+}
+],
+"esiti": [
+{
+"min": 4,
+"passi": [
+{
+"vai": 571
+}
+]
+},
+{
+"min": 2,
+"passi": [
+{
+"scelta": [
+{
+"e": "Pagate la guarnigione",
+"passi": [
+{
+"vai": 571
+}
+],
+"rich": {
+"paga": "C"
+}
+},
+{
+"e": "Rifiutate",
+"passi": [
+{
+"vai": 715
+}
+]
+}
+]
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"vai": 715
+}
+]
+}
+]
+}
+}
+],
+"571": [
+{
+"t": [
+"Riuscite a vincere la riluttanza della fanteria a lasciarvi passare. Fra loro notate alcuni soldati delle Terre di Mezzo, che forse hanno cambiato bandiera quando le cose si sono messe male. Hanno l’aria abbattuta, ma sembrano tutti decisi a difendere la roccaforte pur di sopravvivere. Ve ne andate con il mal di testa."
+]
+},
+{
+"adiacente_sol": 1,
+"terra": 1
+},
+{
+"foglio": 213
+}
+],
+"715": [
+{
+"t": [
+"Qui la gente sembra del tutto soggiogata dal potere del Seme del Vuoto. Vi riconoscono come nemici e vi danno la caccia con ostinazione per qualche miglio, prima di rinunciare."
+]
+},
+{
+"perdi_dado13": 4
+},
+{
+"gruppo_spazio8": "504"
+},
+{
+"foglio": 213
+}
+],
+"506": [
+{
+"t": [
+"Raggiungete un insediamento abbandonato, che pare estendersi per miglia lungo la pista principale per Veilkeep. Fra le capanne improvvisate giacciono innumerevoli cadaveri."
+]
+},
+{
+"se_c10": [
+[
+"ha",
+"missione",
+"qui"
+]
+],
+"passi": [
+{
+"vai": 722
+}
+]
+},
+{
+"scelta": [
+{
+"e": "Frugate l’insediamento",
+"passi": [
+{
+"vai": 706
+}
+],
+"rich": {
+"c10": [
+[
+"non",
+"segnalino",
+"qui"
+]
+],
+"perche": "già frugato"
+}
+},
+{
+"e": "Andate via",
+"passi": [
+{
+"foglio": 213
+}
+]
+}
+]
+}
+],
+"706": [
+{
+"t": [
+"Purtroppo ogni capanna sembra abbandonata in gran fretta. Sulle tavole c’è ancora del cibo, e accanto al pozzo aspettano secchi pieni d’acqua. I corpi degli abitanti sono sparsi lungo la strada, massacrati. Qualcuno deve aver cercato di difendere sé e la propria famiglia. Contro che cosa?"
+]
+},
+{
+"segnalino": "qui",
+"forza": 1
+},
+{
+"terrore_senza": [
+"Tempra",
+"Rurale"
+]
+},
+{
+"terrore_senza": [
+"Tempra",
+"Rurale"
+]
+},
+{
+"fato_oggetto13": [
+"C",
+"Piccolo"
+]
+},
+{
+"foglio": 213
+}
+],
+"722": [
+{
+"t": [
+"Qui tutto sembra tremare e perfino muoversi. La luce si comporta in modo strano, danza e sfarfalla come agitata da venti invisibili. Siete ancora lontani dalla meta. Vedete cime innevate e coste gelide, poi vi assalgono immagini di omicidi e distruzione. I colpevoli sono passati di qui e sono svaniti, lasciandosi dietro una massa di cadaveri."
+]
+},
+{
+"togli10": [
+"missione",
+"qui"
+]
+},
+{
+"se_segno": [
+"3"
+],
+"passi": [
+{
+"vai": 714
+}
+]
+},
+{
+"marca_sol": "3"
+},
+{
+"foglio": 213
+}
+],
+"714": [
+{
+"t": [
+"Una sopravvissuta comincia a parlare con voce spenta: «Li abbiamo accolti con pane e vino, ma il nostro anziano negò le provviste a quelli con le tuniche, e i giovani sapevano combattere. Senza pensarci due volte hanno cominciato a massacrarci. Hanno preso mio fratello e gli hanno tagliato la testa come a un pollo. Poi…»",
+"Abbracciate la ragazza e la zittite con dolcezza: non deve rivivere tutto questo. Sentite la sua vocina soffocata: «Hanno detto che andavano nella luce. A nord. Seguiteli. Uccideteli.»"
+]
+},
+{
+"terrore_senza": [
+"Tempra"
+]
+},
+{
+"effetto": "fato",
+"q": 1
+},
+{
+"foglio": 213
+}
+],
+"512": [
+{
+"t": [
+"Raggiungete i Campi del Dolore, vaste pianure con piccole colline ondulate, ma man mano che avanzate la quiete svanisce. Ossa gigantesche di drago spuntano dal terreno. Attraversate insediamenti devastati, dove di alcuni edifici restano solo le fondamenta."
+]
+},
+{
+"scelta": [
+{
+"e": "Proseguite fino alla città devastata – Conclude la ricerca.",
+"passi": [
+{
+"vai": 716
+}
+],
+"rich": {
+"c10": [
+[
+"indizi",
+2
+]
+],
+"perche": "servono almeno 2 indizi sulla Madre Superiora: i segni 3, 4, 5 e 6"
+}
+},
+{
+"e": "Non è ancora il momento",
+"passi": [
+{
+"foglio": 213
+}
+]
+}
+]
+}
+],
+"513": [
+{
+"t": [
+"Raggiungete un’antica fortezza di montagna. L’unico modo per arrivarci è scalare la parete, verso cancelli incrostati di ghiaccio. Sembra un’impresa rischiosa, ma l’immaginazione vi mostra già i tesori dei dwerg."
+]
+},
+{
+"se_c10": [
+[
+"ha",
+"missione",
+"qui"
+]
+],
+"passi": [
+{
+"vai": 537
+}
+]
+},
+{
+"se_c10": [
+[
+"ha",
+"segnalino",
+"qui"
+]
+],
+"passi": [
+{
+"vai": 517
+}
+]
+},
+{
+"se_c10": [
+[
+"ha",
+"terrore",
+"qui"
+]
+],
+"passi": [
+{
+"t": [
+"Avete già svuotato la fortezza."
+]
+},
+{
+"foglio": 213
+}
+]
+},
+{
+"scelta": [
+{
+"e": "Entrate nella cittadella – Ogni Personaggio tira FOR o INT, difficoltà 9; si sommano i successi del Gruppo.",
+"passi": []
+},
+{
+"e": "Andate via",
+"passi": [
+{
+"foglio": 213
+}
+]
+}
+]
+},
+{
+"t": [
+"Entrate nel labirinto gelido di antica oscurità, guidati dalla speranza di trovare tesori."
+]
+},
+{
+"somma13": {
+"att": [
+"FOR",
+"INT"
+],
+"diff": 9,
+"bonus": [
+{
+"q": 2,
+"chiavi": [
+"Dwerg",
+"Luce"
+]
+},
+{
+"q": 1,
+"chiavi": [
+"Indagine",
+"Sapere"
+]
+}
+],
+"esiti": [
+{
+"min": "C3",
+"passi": [
+{
+"vai": 517
+}
+]
+},
+{
+"min": "C2",
+"passi": [
+{
+"ferite13": "uno_altri2"
+},
+{
+"vai": 517
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"effetto": "ferita",
+"q": 1
+}
+]
+}
+]
+}
+},
+{
+"foglio": 213
+}
+],
+"517": [
+{
+"t": [
+"Riuscite a orientarvi nelle gallerie dwergen e alla fine trovate una stanza del tesoro intrisa di brillanza! Sperate che non ci siano trappole."
+]
+},
+{
+"somma13": {
+"att": [
+"AGI"
+],
+"diff": 8,
+"bonus": [
+{
+"q": 2,
+"chiavi": [
+"Dwerg"
+]
+},
+{
+"q": 1,
+"chiavi": [
+"Destrezza di Mano",
+"Furtività",
+"Vigilanza"
+]
+}
+],
+"esiti": [
+{
+"min": "C3",
+"passi": []
+},
+{
+"min": "C2",
+"passi": [
+{
+"ferite13": "uno"
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"ferite13": "meta"
+}
+]
+}
+]
+}
+},
+{
+"scelta": [
+{
+"e": "Prendete un’armatura a caso",
+"passi": [
+{
+"oggetto_da": [
+"U",
+"Torso"
+]
+}
+]
+},
+{
+"e": "Prendete 5 brill",
+"passi": [
+{
+"brill": 5
+}
+]
+}
+]
+},
+{
+"svuota13": 1
+},
+{
+"metti10": [
+"terrore",
+"qui"
+]
+},
+{
+"foglio": 213
+}
+],
+"537": [
+{
+"t": [
+"Ai piedi del tempio dwergen trovate le tracce di un accampamento recente. Mentre le esaminate, vi circonda un gruppo di veterani armati fino ai denti. C’è un momento di tensione, poi capite di non essere nemici. Parlate di strani avvistamenti e dei cultisti di Makrash.",
+"Anche loro cercano il Seme del Vuoto: li manda un consiglio di stregoni che vuole rafforzare Luada. Vi dicono ciò che sanno del culto. Di recente in queste terre si sono visti molti fatti insoliti e soprannaturali, e a nord ci sono coste sbiadite da cui un tempo salpò una flotta enorme."
+]
+},
+{
+"togli10": [
+"missione",
+"qui"
+]
+},
+{
+"marca_sol": "5"
+},
+{
+"cura_meta13": 1
+},
+{
+"foglio": 213
+}
+],
+"523": [
+{
+"t": [
+"Raggiungete una costa piena di villaggi, moli e barche. A nord i raggi del sole trapassano il corpo di Luada, e quando toccano le acque nere esplodono in un magnifico gioco di colori. Vi fermate in un villaggio, ma la gente vi guarda con riluttanza."
+]
+},
+{
+"se_c10": [
+[
+"ha",
+"missione",
+"qui"
+]
+],
+"passi": [
+{
+"vai": 718
+}
+]
+},
+{
+"t": [
+"Fate parlare gli abitanti: hanno visto barche con i simboli di Makrash, anche se qualcuno un po’ svitato blatera di cavalli zombi e venti gelidi. A sud ci sono scogliere e foreste, e più in alto una cittadella di montagna. Dicono che sia abbandonata, ma alcuni giurano di averci visto strani personaggi."
+]
+},
+{
+"scelta": [
+{
+"e": "Cercate una barca da comprare",
+"passi": [
+{
+"vai": 709
+}
+],
+"rich": {
+"senza_segno": [
+"7"
+]
+}
+},
+{
+"e": "Rifornitevi – Pagate 3 brill per liberare lo spazio del Riposo.",
+"passi": [
+{
+"riposo_libero": 1
+},
+{
+"ancora": "scelta"
+}
+],
+"rich": {
+"paga": 3,
+"c10": [
+[
+"riposo"
+]
+],
+"perche": "lo spazio del Riposo è già libero"
+}
+},
+{
+"e": "Navigate fino alla cittadella in rovina – Pagate 1 brill; il Tempo non avanza.",
+"passi": [
+{
+"gruppo_spazio8": "524"
+},
+{
+"foglio": 213
+}
+],
+"rich": {
+"paga": 1
+}
+},
+{
+"e": "Navigate fino alla città di Nebuc – Pagate 2 brill; il Tempo non avanza.",
+"passi": [
+{
+"gruppo_spazio8": "543"
+},
+{
+"foglio": 213
+}
+],
+"rich": {
+"paga": 2
+}
+},
+{
+"e": "Indagate sulla cittadella – Pagate 2 brill: un segnalino nello spazio 524.",
+"passi": [
+{
+"se_c10": [
+[
+"segnalini_max",
+"524",
+4
+]
+],
+"passi": [
+{
+"segnalino": "524",
+"forza": 1
+}
+]
+},
+{
+"ancora": "scelta"
+}
+],
+"rich": {
+"paga": 2,
+"c10": [
+[
+"segnalini_max",
+"524",
+4
+]
+],
+"perche": "sapete già tutto"
+}
+},
+{
+"e": "Indagate sulla cittadella – Il Tempo avanza di 1: un segnalino nello spazio 524.",
+"passi": [
+{
+"settimane": 1
+},
+{
+"se_c10": [
+[
+"segnalini_max",
+"524",
+4
+]
+],
+"passi": [
+{
+"segnalino": "524",
+"forza": 1
+}
+]
+},
+{
+"ancora": "scelta"
+}
+],
+"rich": {
+"c10": [
+[
+"segnalini_max",
+"524",
+4
+]
+],
+"perche": "sapete già tutto"
+}
+},
+{
+"e": "Andate via",
+"passi": [
+{
+"foglio": 213
+}
+]
+}
+]
+}
+],
+"718": [
+{
+"t": [
+"Vi raccontano degli ultimi avvistamenti dei cultisti. Li hanno visti su varie strade, ma i gruppi più grandi restavano sulle principali. Per trovarli conviene cominciare dalla pista dei mercanti: pare che di lì siano andati a est."
+]
+},
+{
+"togli10": [
+"missione",
+"qui"
+]
+},
+{
+"se_segno": [
+"3"
+],
+"passi": [
+{
+"vai": 569
+}
+]
+},
+{
+"marca_sol": "3"
+},
+{
+"foglio": 213
+}
+],
+"569": [
+{
+"t": [
+"Gli abitanti ammettono di aver visto una donna dal portamento nobile, con le insegne di Luada, accompagnata da cultisti armati. Un fatto strano: sembrava guidarli, non essere loro prigioniera.",
+"Per di più hanno costretto gli abitanti a cedere le loro preziose barche. Gran parte della flotta è salpata verso nord, ma la sacerdotessa ha preso la via del sud, verso un’antica cittadella."
+]
+},
+{
+"se_c10": [
+[
+"segnalini_max",
+"524",
+4
+]
+],
+"passi": [
+{
+"segnalino": "524",
+"forza": 1
+}
+]
+},
+{
+"se_c10": [
+[
+"segnalini_max",
+"524",
+4
+]
+],
+"passi": [
+{
+"segnalino": "524",
+"forza": 1
+}
+]
+},
+{
+"se_c10": [
+[
+"segnalini_max",
+"524",
+4
+]
+],
+"passi": [
+{
+"segnalino": "524",
+"forza": 1
+}
+]
+},
+{
+"foglio": 213
+}
+],
+"709": [
+{
+"t": [
+"Trovate un mercante disposto a vendervi una barca, ma a caro prezzo. Due borse piene sono troppe? Cominciate a contrattare."
+]
+},
+{
+"tiro": {
+"att": [
+"CAR"
+],
+"diff": 10,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Cittadino",
+"Fascino"
+]
+}
+],
+"esiti": [
+{
+"min": 1,
+"passi": [
+{
+"barca13": 10
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"effetto": "terrore",
+"q": 1
+},
+{
+"settimane": 1
+}
+]
+}
+],
+"diff_se_segno": [
+"C",
+8
+]
+}
+},
+{
+"foglio": 213
+}
+],
+"524": [
+{
+"t": [
+"Raggiungete una cittadella in rovina che domina le scogliere e le valli boscose. Pare costruita non molto tempo fa intorno a un pezzo del Regno Superiore, eppure sembra sul punto di crollare. Il sogno di tesori nascosti continua ad attirare avventurieri da ogni parte."
+]
+},
+{
+"scelta": [
+{
+"e": "Entrate a cercare il tesoro",
+"passi": [
+{
+"vai": 529
+}
+],
+"rich": {
+"c10": [
+[
+"non",
+"terrore",
+"qui"
+]
+],
+"perche": "l’avete già trovato"
+}
+},
+{
+"e": "Studiate la struttura prima di avventurarvi",
+"passi": [
+{
+"tiro": {
+"att": [
+"AGI",
+"INT"
+],
+"diff": 9,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Indagine",
+"Sapere",
+"Terre di Mezzo",
+"Furtività"
+]
+}
+],
+"esiti": [
+{
+"min": 3,
+"passi": [
+{
+"se_c10": [
+[
+"segnalini_max",
+"qui",
+4
+]
+],
+"passi": [
+{
+"segnalino": "qui",
+"forza": 1
+}
+]
+},
+{
+"terrore_uno13": 1
+},
+{
+"foglio": 213
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"settimane": 1
+},
+{
+"foglio": 213
+}
+]
+}
+]
+}
+}
+],
+"rich": {
+"c10": [
+[
+"segnalini_max",
+"qui",
+4
+]
+],
+"perche": "sapete già tutto"
+}
+},
+{
+"e": "Chiedete in giro di avvistamenti insoliti",
+"passi": [
+{
+"vai": 507
+}
+]
+},
+{
+"e": "Navigate fino al borgo dei pescatori – Pagate 1 brill; il Tempo non avanza.",
+"passi": [
+{
+"gruppo_spazio8": "523"
+},
+{
+"foglio": 213
+}
+],
+"rich": {
+"paga": 1
+}
+},
+{
+"e": "Andate via",
+"passi": [
+{
+"foglio": 213
+}
+]
+}
+]
+}
+],
+"507": [
+{
+"t": [
+"Cercate di convincere cacciatori di tesori e sciacalli a dirvi qualcosa. Alcuni sembrano venire dalle Terre di Confine."
+]
+},
+{
+"tiro": {
+"att": [
+"CAR"
+],
+"diff": 9,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Fascino",
+"Diplomazia"
+]
+},
+{
+"q": 3,
+"segno": "D"
+}
+],
+"esiti": [
+{
+"min": 4,
+"passi": []
+},
+{
+"min": 2,
+"passi": [
+{
+"brill_perdi": 1
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"settimane": 1
+},
+{
+"foglio": 213
+}
+]
+}
+]
+}
+},
+{
+"t": [
+"Vi parlano di strane navi incontrate settimane fa e di un piccolo esercito diretto proprio a questa cittadella. I seguaci di Makrash sono stati qui per un po’, ma preferivano i villaggi e le città più piccole, dove erano occupati a convertire la gente."
+]
+},
+{
+"foglio": 213
+}
+],
+"529": [
+{
+"t": [
+"Vedete corridoi monumentali e gelidi, con le pareti coperte di rilievi. Riconoscete, sotto la polvere, il sacrificio di Luada e il terrore degli altri dèi. In alcuni compaiono divinità meno note, che vi riempiono d’istinto di angoscia."
+]
+},
+{
+"tiro": {
+"att": [
+"FOR"
+],
+"diff": 10,
+"bonus": [
+{
+"q": 1,
+"per_segnalino": 1
+}
+],
+"esiti": [
+{
+"min": 4,
+"passi": [
+{
+"vai": 572
+}
+]
+},
+{
+"min": 2,
+"passi": [
+{
+"ferite13": "meta"
+},
+{
+"vai": 572
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"effetto": "ferita",
+"q": 1
+},
+{
+"settimane": 1
+}
+]
+}
+]
+}
+},
+{
+"foglio": 213
+}
+],
+"572": [
+{
+"t": [
+"Avete trovato il tesoro, un capolavoro dwergen intriso dell’elemento dell’oscurità. Uscendo dalla cittadella scoprite le prove che la Madre Superiora è passata di qui. La sua strada, a quanto pare, portava a nord."
+]
+},
+{
+"svuota13": 1
+},
+{
+"metti10": [
+"terrore",
+"qui"
+]
+},
+{
+"marca_sol": "6"
+},
+{
+"scelta": [
+{
+"e": "Prendete un Oggetto da mano a caso",
+"passi": [
+{
+"oggetto_da": [
+"R",
+"Mano"
+]
+}
+]
+},
+{
+"e": "Prendete un paio di calzature a caso",
+"passi": [
+{
+"oggetto_da": [
+"R",
+"Piedi"
+]
+}
+]
+}
+]
+},
+{
+"foglio": 213
+}
+],
+"527": [
+{
+"t": [
+"Raggiungete i dintorni di Veilkeep, che vi sembrano una trappola. Ogni volta che distogliete lo sguardo rivedete i campi devastati da una battaglia terribile, e qualcosa muore dentro di voi. Fra strade e case vi sommerge il ricordo dell’artefatto più potente, rubato sotto i vostri occhi."
+]
+},
+{
+"se_c10": [
+[
+"non",
+"segnalino",
+"qui"
+]
+],
+"passi": [
+{
+"effetto": "favori",
+"q": 1
+},
+{
+"segnalino": "qui",
+"forza": 1
+}
+]
+},
+{
+"foglio": 213
+}
+],
+"535": [
+{
+"t": [
+"Raggiungete una foresta fitta che puzza di decomposizione. Non quella quasi piacevole della terra, ma quella dei cadaveri insepolti. Peggio ancora, ci sono troppi soldati fedeli alla Mente Sovrana, che diffondono la loro malattia nel sottobosco."
+]
+},
+{
+"se_c10": [
+[
+"o",
+[
+"ha",
+"segnalino",
+"qui"
+],
+[
+"ha",
+"terrore",
+"qui"
+]
+]
+],
+"passi": [
+{
+"t": [
+"Qui non c’è altro da fare."
+]
+},
+{
+"foglio": 213
+}
+]
+},
+{
+"scelta": [
+{
+"e": "Bruciate la foresta con tutti i soldati della Mente Sovrana",
+"passi": [
+{
+"vai": 509
+}
+],
+"rich": {
+"c10": [
+[
+"nosegno",
+"B"
+]
+],
+"perche": "la Mente Sovrana è vostra alleata"
+}
+},
+{
+"e": "Aiutateli a riorganizzarsi",
+"passi": [
+{
+"vai": 544
+}
+],
+"rich": {
+"segno": "B"
+}
+},
+{
+"e": "Attraversatela senza farvi vedere – Ogni Personaggio ottiene 1 Fato.",
+"passi": [
+{
+"effetto": "fato",
+"q": 1
+},
+{
+"metti10": [
+"terrore",
+"qui"
+]
+},
+{
+"foglio": 213
+}
+]
+},
+{
+"e": "Andate via",
+"passi": [
+{
+"foglio": 213
+}
+]
+}
+]
+}
+],
+"509": [
+{
+"t": [
+"Ci vuole tempo per accendere un fuoco in una foresta umida, ma quando finalmente prende non c’è modo di fermarlo. L’inferno ruggente divora le schiere della Mente Sovrana, gli sciacalli sfortunati e, quasi, anche voi. Non c’è tempo per pensare alla prudenza. Il mondo sta finendo, e bisogna fare ciò che va fatto."
+]
+},
+{
+"pf_marciume13": 2
+},
+{
+"metti10": [
+"terrore",
+"qui"
+]
+},
+{
+"somma13": {
+"att": [
+"AGI"
+],
+"diff": 9,
+"bonus": [
+{
+"q": 2,
+"chiavi": [
+"Fuoco"
+]
+}
+],
+"esiti": [
+{
+"min": "C4",
+"passi": [
+{
+"effetto": "favori",
+"q": 2
+}
+]
+},
+{
+"min": "C2",
+"passi": [
+{
+"effetto": "favori",
+"q": 1
+},
+{
+"favori_uno13": 1
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"settimane": 1
+}
+]
+}
+]
+}
+},
+{
+"foglio": 213
+}
+],
+"544": [
+{
+"t": [
+"Decidete di aiutare i vostri compagni a riorganizzarsi e a sfuggire ai nemici. La Mente Sovrana vi è grata."
+]
+},
+{
+"terrore_marciume13": 1
+},
+{
+"metti10": [
+"terrore",
+"qui"
+]
+},
+{
+"aiuto13": 1
+},
+{
+"foglio": 213
+}
+],
+"543": [
+{
+"t": [
+"Raggiungete Nebuc, il porto del commercio senza fine, ora in mano ai pirati. Sulla riva della Baia del Corno, costruita in parte su frammenti del Regno Superiore, la città è diventata il rifugio dei superstiti di Veilkeep. Ci sono tende ovunque, nelle strade e intorno alle mura."
+]
+},
+{
+"scelta": [
+{
+"e": "Rifornitevi – Pagate 3 brill per liberare lo spazio del Riposo.",
+"passi": [
+{
+"riposo_libero": 1
+},
+{
+"ancora": "scelta"
+}
+],
+"rich": {
+"paga": 3,
+"c10": [
+[
+"riposo"
+]
+],
+"perche": "lo spazio del Riposo è già libero"
+}
+},
+{
+"e": "Commerciate: Non Comuni non piccoli – 3 brill ciascuno.",
+"passi": [
+{
+"compra_sol": {
+"costo": 3,
+"da": [
+[
+"U",
+"Mano"
+],
+[
+"U",
+"Testa"
+],
+[
+"U",
+"Torso"
+],
+[
+"U",
+"Piedi"
+]
+]
+}
+},
+{
+"ancora": "scelta"
+}
+],
+"rich": {
+"brill_min": 3
+}
+},
+{
+"e": "Commerciate: Comuni non piccoli – 2 brill ciascuno.",
+"passi": [
+{
+"compra_sol": {
+"costo": 2,
+"da": [
+[
+"C",
+"Mano"
+],
+[
+"C",
+"Testa"
+],
+[
+"C",
+"Torso"
+],
+[
+"C",
+"Piedi"
+]
+]
+}
+},
+{
+"ancora": "scelta"
+}
+],
+"rich": {
+"brill_min": 2
+}
+},
+{
+"e": "Commerciate: Piccoli Oggetti Comuni – 1 brill ciascuno.",
+"passi": [
+{
+"compra_sol": {
+"costo": 1,
+"da": [
+[
+"C",
+"Piccolo"
+]
+]
+}
+},
+{
+"ancora": "scelta"
+}
+],
+"rich": {
+"brill_min": 1
+}
+},
+{
+"e": "Indagate sulle montagne oscure – Si dice che gruppi di dwerg siano andati a ovest a esplorare un tempio in alta montagna.",
+"passi": [
+{
+"scelta": [
+{
+"e": "Missione nello spazio 504",
+"passi": [
+{
+"metti10": [
+"missione",
+"504"
+]
+}
+]
+},
+{
+"e": "Missione nello spazio 514",
+"passi": [
+{
+"metti10": [
+"missione",
+"514"
+]
+}
+]
+}
+]
+},
+{
+"ancora": "scelta"
+}
+],
+"rich": {
+"c10": [
+[
+"non",
+"missione",
+"504"
+],
+[
+"non",
+"missione",
+"514"
+],
+[
+"non",
+"missione",
+"513"
+],
+[
+"nosegno",
+"5"
+]
+],
+"perche": "già fatto"
+}
+},
+{
+"e": "Indagate nel quartiere del porto",
+"passi": [
+{
+"vai": 711
+}
+]
+},
+{
+"e": "Chiedete della Madre Superiora",
+"passi": [
+{
+"tiro": {
+"att": [
+"CAR"
+],
+"diff": 9,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Fascino",
+"Clero"
+]
+}
+],
+"esiti": [
+{
+"min": 3,
+"passi": [
+{
+"vai": 559
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"settimane": 1
+},
+{
+"foglio": 213
+}
+]
+}
+]
+}
+}
+]
+},
+{
+"e": "Andate via",
+"passi": [
+{
+"foglio": 213
+}
+]
+}
+]
+}
+],
+"559": [
+{
+"t": [
+"Scoprite che la Madre Superiora è passata di qui molto tempo fa, ma non può essere andata lontano. Da quando i cultisti di Makrash hanno razziato le barche e puntato a ovest, da queste parti non se ne sono più visti."
+]
+},
+{
+"foglio": 213
+}
+],
+"711": [
+{
+"t": [
+"I marinai sono convinti che, qualche tempo fa, una flotta possente con stendardi dorati abbia attraversato senza paura la Baia del Corno, incurante dei mostri marini e del sole a nord. Voi siete certi che non sia andata più in là di qualche decina di miglia."
+]
+},
+{
+"scelta": [
+{
+"e": "Parlate con i pirati perché mettano fine alle loro razzie",
+"passi": [
+{
+"vai": 719
+}
+],
+"rich": {
+"c10": [
+[
+"nosegno",
+"2"
+],
+[
+"segno",
+"3"
+],
+[
+"segno",
+"5"
+]
+],
+"perche": "richiede i segni 3 e 5, senza il 2"
+}
+},
+{
+"e": "Cercate una barca da comprare",
+"passi": [
+{
+"vai": 709
+}
+],
+"rich": {
+"senza_segno": [
+"7"
+]
+}
+},
+{
+"e": "Navigate dall’altra parte della Baia del Corno – Pagate 2 brill; il Tempo non avanza.",
+"passi": [
+{
+"gruppo_scelta_sol": [
+"523",
+"524"
+]
+},
+{
+"foglio": 213
+}
+],
+"rich": {
+"paga": 2
+}
+},
+{
+"e": "Andate via",
+"passi": [
+{
+"foglio": 213
+}
+]
+}
+]
+}
+],
+"719": [
+{
+"t": [
+"I pirati dicono di rubare per necessità, per sfuggire alla miseria. E, visto come vanno le cose, devono continuare. Qualcuno aggiunge che la flotta dei cultisti di Makrash potrebbe essere andata a nord-ovest di Nebuc."
+]
+},
+{
+"marca_sol": "8"
+},
+{
+"foglio": 213
+}
+],
+"555": [
+{
+"t": [
+"Raggiungete un ponte in rovina che scavalca una valle enorme. È fatto di frammenti del Regno Superiore, e al momento lo occupano alcune truppe."
+]
+},
+{
+"se_c10": [
+[
+"ha",
+"missione",
+"qui"
+]
+],
+"passi": [
+{
+"vai": 707
+}
+]
+},
+{
+"t": [
+"Il ponte ha visto giorni migliori: la campata è piena di buchi e al posto dei pezzi mancanti ci sono impalcature di legno. Resta comunque una struttura impressionante, lunga un miglio e retta da statue colossali di dèi."
+]
+},
+{
+"scelta": [
+{
+"e": "Lavorate alle riparazioni – Il Tempo avanza di 1 e ottenete 1 brill.",
+"passi": [
+{
+"settimane": 1
+},
+{
+"brill": 1
+},
+{
+"foglio": 213
+}
+]
+},
+{
+"e": "Andate via",
+"passi": [
+{
+"foglio": 213
+}
+]
+}
+]
+}
+],
+"707": [
+{
+"t": [
+"Cercate a fatica indizi sui Presagi Oscuri. All’improvviso, sotto una delle colonne del ponte, incappate in un piccolo gruppo di cultisti di Makrash. La maga del fuoco che li guida vi attacca senza fare domande."
+]
+},
+{
+"effetto": "terrore",
+"q": 1
+},
+{
+"se_c10": [
+[
+"ha",
+"effetto",
+"qui"
+]
+],
+"passi": [
+{
+"perdi_pf_att": 2,
+"meno": [
+"INT"
+]
+}
+]
+},
+{
+"se_c10": [
+[
+"non",
+"effetto",
+"qui"
+]
+],
+"passi": [
+{
+"perdi_pf_att": 7,
+"meno": [
+"INT"
+]
+}
+]
+},
+{
+"t": [
+"I cultisti sconfitti vi raccontano del loro capo, che pare abbia compreso il Canto di Luada e voglia agire di conseguenza. Il loro accampamento dev’essere abbastanza vicino, o abbastanza in alto, da osservare i mari sbiaditi. Gli altri luoghi dei Presagi Oscuri non vi daranno molti altri indizi, ma forse qualche traccia della Madre Superiora."
+]
+},
+{
+"togli10": [
+"missione",
+"qui"
+]
+},
+{
+"se_segno": [
+"3"
+],
+"passi": [
+{
+"vai": 705
+}
+]
+},
+{
+"marca_sol": "3"
+},
+{
+"foglio": 213
+}
+],
+"705": [
+{
+"t": [
+"Interrogate la maga sanguinante e il suo seguito sconfitto. Cercavano artefatti capaci di controllare il flusso di Divinum, da qualche parte fra le montagne di fuoco, molto probabilmente vulcani. Prima di morire la maga vi lascia un messaggio criptico: «Ci ritroveremo tutti due metri sotto terra.»"
+]
+},
+{
+"settimana_indietro13": 1
+},
+{
+"foglio": 213
+}
+],
+"561": [
+{
+"t": [
+"Raggiungete l’accampamento degli Scudi della Luna. Alcuni di loro erano presenti anche al monastero."
+]
+},
+{
+"se_c10": [
+[
+"ha",
+"segnalino",
+"qui"
+]
+],
+"passi": [
+{
+"vai": 548
+}
+]
+},
+{
+"t": [
+"Anche loro vi riconoscono, e all’inizio vi danno speranza. Ma poi vi circondano, con volti serissimi. Hanno poca fiducia in tutti, come se fossero stati traditi, il che è…"
+]
+},
+{
+"se_segno": [
+"A"
+],
+"passi": [
+{
+"t": [
+"…irragionevole, visto che siete alleati da molto tempo. Riconoscete uno dei vostri compagni d’arme dell’assedio di Veilkeep, e con il suo aiuto riuscite a calmare gli animi."
+]
+}
+]
+},
+{
+"se_segno": [
+"A"
+],
+"passi": [
+{
+"t": [
+"…ragionevole, visto che non portate il loro stemma né i loro simboli religiosi. Perché mai dovrebbero fidarsi di voi?"
+]
+}
+],
+"non": 1
+},
+{
+"scelta": [
+{
+"e": "Andatevene prima che la situazione degeneri",
+"passi": [
+{
+"segnalino": "qui",
+"forza": 1
+},
+{
+"foglio": 213
+}
+]
+},
+{
+"e": "Rifornitevi – Pagate 1 brill per liberare lo spazio del Riposo.",
+"passi": [
+{
+"riposo_libero": 1
+},
+{
+"foglio": 213
+}
+],
+"rich": {
+"paga": 1,
+"riposo": 1,
+"segno": "A"
+}
+},
+{
+"e": "Rifornitevi – Pagate 4 brill per liberare lo spazio del Riposo.",
+"passi": [
+{
+"riposo_libero": 1
+},
+{
+"foglio": 213
+}
+],
+"rich": {
+"paga": 4,
+"riposo": 1,
+"c10": [
+[
+"nosegno",
+"A"
+]
+],
+"perche": "per voi costa meno"
+}
+},
+{
+"e": "Chiedete del loro servizio e della Madre Superiora",
+"passi": [
+{
+"tiro": {
+"att": [
+"INT",
+"CAR"
+],
+"diff": 10,
+"bonus": [
+{
+"q": 2,
+"chiavi": [
+"Clero"
+]
+},
+{
+"q": 2,
+"segno": "A"
+},
+{
+"q": 1,
+"chiavi": [
+"Diplomazia",
+"Sapere"
+]
+}
+],
+"esiti": [
+{
+"min": 4,
+"passi": [
+{
+"vai": 540
+}
+]
+},
+{
+"min": 2,
+"passi": [
+{
+"settimane": 1
+},
+{
+"vai": 540
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"vai": 548
+}
+]
+}
+]
+}
+}
+]
+}
+]
+}
+],
+"540": [
+{
+"t": [
+"Le pattuglie degli Scudi della Luna hanno visto la Madre Superiora imbarcarsi su una delle grandi navi nel porto. Un rapido calcolo vi dice che non può essere andata lontano."
+]
+},
+{
+"effetto": "favori",
+"q": 1
+},
+{
+"foglio": 213
+}
+],
+"548": [
+{
+"t": [
+"Gli Scudi della Luna vi credono seguaci di Makrash o della Mente Sovrana. Da loro non vi aspettate altro che una solenne bastonatura."
+]
+},
+{
+"effetto": "terrore",
+"q": 1
+},
+{
+"se_c10": [
+[
+"segnalini_max",
+"qui",
+0
+]
+],
+"passi": [
+{
+"perdi_pf_att": 6,
+"meno": [
+"FOR"
+]
+}
+]
+},
+{
+"se_c10": [
+[
+"segnalini_min",
+"qui",
+1
+],
+[
+"segnalini_max",
+"qui",
+1
+]
+],
+"passi": [
+{
+"perdi_pf_att": 4,
+"meno": [
+"FOR"
+]
+}
+]
+},
+{
+"se_c10": [
+[
+"segnalini_min",
+"qui",
+2
+],
+[
+"segnalini_max",
+"qui",
+2
+]
+],
+"passi": [
+{
+"perdi_pf_att": 2,
+"meno": [
+"FOR"
+]
+}
+]
+},
+{
+"se_c10": [
+[
+"segnalini_max",
+"qui",
+4
+]
+],
+"passi": [
+{
+"segnalino": "qui",
+"forza": 1
+}
+]
+},
+{
+"foglio": 213
+}
+],
+"563": [
+{
+"t": [
+"Raggiungete il monastero che conoscete così bene, ma questa volta sembra quasi abbandonato. Vedete solo una manciata di sacerdotesse di Luada. Una vi accoglie a braccia aperte e comincia a chiedervi della vostra missione. C’è qualcosa di strano nell’aria."
+]
+},
+{
+"scelta": [
+{
+"e": "Indagate nel monastero",
+"passi": [
+{
+"tiro": {
+"att": [
+"INT"
+],
+"diff": 9,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Indagine",
+"Sapere"
+]
+},
+{
+"q": 1,
+"per_segnalino": 1
+}
+],
+"esiti": [
+{
+"min": 3,
+"passi": [
+{
+"vai": 510
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"settimane": 1
+},
+{
+"se_c10": [
+[
+"segnalini_max",
+"qui",
+4
+]
+],
+"passi": [
+{
+"segnalino": "qui",
+"forza": 1
+}
+]
+},
+{
+"foglio": 213
+}
+]
+}
+]
+}
+}
+],
+"rich": {
+"c10": [
+[
+"non",
+"terrore",
+"qui"
+]
+],
+"perche": "già fatto"
+}
+},
+{
+"e": "Chiedete degli ultimi eventi nel monastero",
+"passi": [
+{
+"tiro": {
+"att": [
+"CAR"
+],
+"diff": 10,
+"bonus": [
+{
+"q": 1,
+"per_segnalino": 1
+}
+],
+"esiti": [
+{
+"min": 3,
+"passi": [
+{
+"vai": 530
+}
+]
+},
+{
+"min": 1,
+"passi": [
+{
+"scelta": [
+{
+"e": "Insistete – Il Tempo avanza di 1.",
+"passi": [
+{
+"settimane": 1
+},
+{
+"vai": 530
+}
+]
+},
+{
+"e": "Lasciate perdere",
+"passi": [
+{
+"foglio": 213
+}
+]
+}
+]
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"settimane": 1
+},
+{
+"se_c10": [
+[
+"segnalini_max",
+"qui",
+4
+]
+],
+"passi": [
+{
+"segnalino": "qui",
+"forza": 1
+}
+]
+},
+{
+"foglio": 213
+}
+]
+}
+]
+}
+}
+],
+"rich": {
+"missione": "qui"
+}
+},
+{
+"e": "Chiedete della Madre Superiora e degli Scudi della Luna",
+"passi": [
+{
+"vai": 520
+}
+],
+"rich": {
+"c10": [
+[
+"non",
+"effetto",
+"qui"
+]
+],
+"perche": "già fatto"
+}
+},
+{
+"e": "Andate via",
+"passi": [
+{
+"foglio": 213
+}
+]
+}
+]
+}
+],
+"510": [
+{
+"t": [
+"Scoprite che il seguace di Makrash che aveva cercato di uccidervi è ancora qui. Si stupisce di vedervi, ma è pacifico, e spiega che i suoi cari fratelli e sorelle lo hanno curato. Ormai desidera solo la pace, perché presto la Madre Superiora li libererà tutti."
+]
+},
+{
+"metti10": [
+"terrore",
+"qui"
+]
+},
+{
+"scelta": [
+{
+"e": "Affrontatelo",
+"passi": [
+{
+"vai": 518
+}
+]
+},
+{
+"e": "Lasciatelo stare – Un Personaggio ottiene 2 Favori.",
+"passi": [
+{
+"favori_uno13": 2
+},
+{
+"foglio": 213
+}
+]
+}
+]
+}
+],
+"518": [
+{
+"t": [
+"«La salvezza attende tutti noi, e la Madre Superiora è colei che la renderà possibile. Amici, cresciuti nella mia stessa ombra infernale, dovete capire che ormai non si tratta solo della vendetta di Makrash. Tutti soffriamo e temiamo di non arrivare a domani. Ci sono potenze che accumulano il Divinum e prosciugano il mondo delle sue scarse risorse.",
+"La vostra stessa dea implora riposo. È stanca quanto questo mondo. Se la Madre Superiora e i sommi sacerdoti di Makrash raggiungeranno Luada e finiranno ciò che il mio eroe, Makrash, ha cominciato… solo allora saremo davvero liberi.»"
+]
+},
+{
+"scelta": [
+{
+"e": "Combattetelo",
+"passi": [
+{
+"vai": 538
+}
+]
+},
+{
+"e": "Lasciatelo stare – Un Personaggio ottiene 2 Favori.",
+"passi": [
+{
+"favori_uno13": 2
+},
+{
+"foglio": 213
+}
+]
+}
+]
+}
+],
+"538": [
+{
+"t": [
+"Colpite in fretta, ma anche ferito e un po’ più lento resta un avversario difficile."
+]
+},
+{
+"duello13": 1,
+"perso": [
+{
+"foglio": 213
+}
+]
+},
+{
+"t": [
+"L’assassino cade in ginocchio, stringendosi il ventre che sanguina. Avete chiarito la vostra posizione: Luada vivrà, e nessun seguace di Makrash sputerà sul suo santo nome!"
+]
+},
+{
+"oggetto_da": [
+"U",
+"Mano"
+]
+},
+{
+"foglio": 213
+}
+],
+"520": [
+{
+"t": [
+"Un’inserviente fidata si avvicina e vi dice che molti altri se ne sono andati, sostituiti di recente da gente losca. Sospetta che almeno qualcuno abbia a che fare con il culto di Makrash.",
+"Conferma anche che la Madre Superiora è stata qui, ma è ripartita e ora potrebbe essere ovunque. È arrivata al monastero da sola, ma in quei giorni in tutta la regione si vedevano grandi raduni del culto di Makrash, simili a eserciti. L’inserviente li chiama «Presagi Oscuri»."
+]
+},
+{
+"metti10": [
+"missione",
+"506"
+]
+},
+{
+"metti10": [
+"missione",
+"523"
+]
+},
+{
+"metti10": [
+"missione",
+"555"
+]
+},
+{
+"metti10": [
+"effetto",
+"qui"
+]
+},
+{
+"foglio": 213
+}
+],
+"530": [
+{
+"t": [
+"Scoprite che la Madre Superiora ha visitato il monastero qualche settimana fa. Sembrava avere fretta. La sacerdotessa vi dice che era venuta per una specie di lancia, forse citata nel Canto di Luada. Era fredda e determinata."
+]
+},
+{
+"tiro": {
+"att": [
+"CAR"
+],
+"diff": 11,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Clero",
+"Oscurità"
+]
+}
+],
+"esiti": [
+{
+"min": 2,
+"passi": [
+{
+"marca_sol": "4"
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"settimane": 1
+},
+{
+"marca_sol": "4"
+}
+]
+}
+]
+}
+},
+{
+"t": [
+"Capite che le sacerdotesse potrebbero sapere di più e insistete. Presto rivelano la verità sul nuovo tesoro della Madre Superiora: la Scheggia del Seme del Vuoto. Vuole usare la lancia e la Scheggia per qualcosa di grandioso. Poi vi accorgete che non state parlando solo con fedeli di Luada: le sacerdotesse curano anche molti seguaci di Makrash feriti."
+]
+},
+{
+"se_c10": [
+[
+"chiave_meta",
+"Clero"
+]
+],
+"passi": [
+{
+"effetto": "favori",
+"q": 1
+}
+]
+},
+{
+"se_c10": [
+[
+"ha",
+"missione",
+"qui"
+]
+],
+"passi": [
+{
+"togli10": [
+"missione",
+"qui"
+]
+},
+{
+"effetto": "fato",
+"q": 1
+}
+]
+},
+{
+"foglio": 213
+}
+],
+"514": [
+{
+"t": [
+"Vi fate strada fra le colline."
+]
+},
+{
+"se_c10": [
+[
+"ha",
+"segnalino",
+"qui"
+]
+],
+"passi": [
+{
+"brill": 1
+},
+{
+"settimane": 1
+},
+{
+"foglio": 213
+}
+]
+},
+{
+"segnalino": "qui",
+"forza": 1
+},
+{
+"t": [
+"Incontrate dei dwerg impegnati nei loro scavi. Come reagiranno?"
+]
+},
+{
+"somma13": {
+"att": [
+"FOR",
+"CAR"
+],
+"diff": 9,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Intimidazione",
+"Tempra",
+"Rurale"
+]
+},
+{
+"q": 3,
+"chiavi": [
+"Dwerg"
+]
+}
+],
+"esiti": [
+{
+"min": 5,
+"passi": [
+{
+"oggetto13": [
+"U",
+[
+"Piccolo"
+]
+]
+}
+]
+},
+{
+"min": 2,
+"passi": [
+{
+"brill": 2
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"ferite13": "meta"
+}
+]
+}
+]
+}
+},
+{
+"foglio": 213
+}
+],
+"720": [
+{
+"t": [
+"Le colline sono piene di piccoli villaggi e rovine del Regno Superiore. Incontrate spesso viandanti dwergen e, più viaggiate, più salite. Le rovine spariscono e lasciano il posto a foreste di montagna. Ogni tanto nevica."
+]
+},
+{
+"tiro": {
+"att": [
+"FOR"
+],
+"diff": 9,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Sopravvivenza",
+"Selvaggio"
+]
+}
+],
+"esiti": [
+{
+"min": 2,
+"passi": []
+},
+{
+"ko": 1,
+"passi": [
+{
+"neve13": 1
+}
+]
+}
+]
+}
+},
+{
+"se_c10": [
+[
+"o",
+[
+"ha",
+"missione",
+"514"
+],
+[
+"ha",
+"missione",
+"504"
+]
+]
+],
+"passi": [
+{
+"togli10": [
+"missione",
+"514"
+]
+},
+{
+"togli10": [
+"missione",
+"504"
+]
+},
+{
+"vai": 724
+}
+]
+},
+{
+"vai": 514
+}
+],
+"724": [
+{
+"t": [
+"Sentite parlare di un gruppo di avventurieri che cerca la Scheggia del Seme del Vuoto. Sarebbero andati verso le montagne dwergen, a nord di qui. I dwerg che ve lo raccontano sono molto loquaci e quasi non vi lasciano andare."
+]
+},
+{
+"senza_chiavi_sol": [
+"Dwerg",
+"Rurale"
+],
+"passi": [
+{
+"settimane": 1
+}
+]
+},
+{
+"se_c10": [
+[
+"non",
+"segnalino",
+"qui"
+]
+],
+"passi": [
+{
+"segnalino": "qui",
+"forza": 1
+}
+]
+},
+{
+"se_segno": [
+"5"
+],
+"passi": [
+{
+"metti10": [
+"missione",
+"513"
+]
+}
+],
+"non": 1
+},
+{
+"foglio": 213
+}
+],
+"554": [
+{
+"t": [
+"Raggiungete colline ripide coperte di foreste ostili. Dopo qualche giorno trovate stagni stranamente belli, che presto lasciano il posto a laghi gialli orlati di zolfo. L’aria è acre e i fondali ricordano le viscere di un gigante demoniaco. Accelerate il passo, finché un altro ostacolo vi sbarra la strada: alte colonne di basalto a picco."
+]
+},
+{
+"ognuno13": {
+"att": [
+"FOR"
+],
+"diff": 9,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Alchimia",
+"Tempra",
+"Sopravvivenza"
+]
+}
+],
+"esiti": [
+[
+3
+],
+[
+1,
+[
+"pf",
+2
+]
+],
+[
+0,
+[
+"ferita",
+1
+]
+]
+]
+}
+},
+{
+"se_segno": [
+"T"
+],
+"passi": [
+{
+"vai": 710
+}
+]
+},
+{
+"t": [
+"Superate alcune difficili colline di basalto, vedete davanti a voi un vulcano. Dalla cima sale una colonna di fumo scuro, striata di fulmini e, con vostro orrore, trafitta da un raggio di sole. Fate del vostro meglio per sfuggire all’ira della natura e incontrate due villaggi abbandonati, mezzo sepolti dalla cenere rovente."
+]
+},
+{
+"danni_c_sol": 2,
+"per": "meta",
+"meno": [
+"INT"
+]
+},
+{
+"se_c10": [
+[
+"non",
+"terrore",
+"564"
+],
+[
+"non",
+"segnalino",
+"564"
+]
+],
+"passi": [
+{
+"segnalino": "564",
+"forza": 1
+}
+]
+},
+{
+"foglio": 213
+}
+],
+"710": [
+{
+"t": [
+"Attraversate qualche collina rocciosa e finalmente vedete il vulcano in tutta la sua gloria. Il sentiero si fa più facile e incontrate un uomo del posto. Vi riconosce e vi invita nel suo villaggio a nome degli anziani."
+]
+},
+{
+"scelta": [
+{
+"e": "Accettate l’invito",
+"passi": []
+},
+{
+"e": "Rifiutate e andate via",
+"passi": [
+{
+"foglio": 213
+}
+]
+}
+]
+},
+{
+"t": [
+"L’uomo vi racconta dei giorni burrascosi del passato. Negli ultimi mesi però hanno ricominciato a commerciare con gli altri villaggi, e tutti vi sono grati per esservi occupati del demone del fuoco."
+]
+},
+{
+"gruppo_spazio8": "564"
+},
+{
+"vai": 564
+}
+],
+"564": [
+{
+"t": [
+"Raggiungete gli altipiani vulcanici dopo una catena di montagne bassa ma impegnativa. Avete sentito dire che questa zona nasconde tesori."
+]
+},
+{
+"se_c10": [
+[
+"nosegno",
+"T"
+],
+[
+"non",
+"terrore",
+"qui"
+],
+[
+"non",
+"segnalino",
+"qui"
+]
+],
+"passi": [
+{
+"segnalino": "qui",
+"forza": 1
+}
+]
+},
+{
+"se_c10": [
+[
+"ha",
+"segnalino",
+"qui"
+]
+],
+"passi": [
+{
+"vai": 717
+}
+]
+},
+{
+"se_c10": [
+[
+"segno",
+"5"
+],
+[
+"ha",
+"missione",
+"qui"
+]
+],
+"passi": [
+{
+"togli10": [
+"missione",
+"qui"
+]
+},
+{
+"effetto": "fato",
+"q": 2
+}
+]
+},
+{
+"scelta": [
+{
+"e": "Raccogliete informazioni sul Culto di Makrash",
+"passi": [
+{
+"vai": 702
+}
+],
+"rich": {
+"missione": "qui"
+}
+},
+{
+"e": "Visitate il villaggio vulcanico",
+"passi": [
+{
+"vai": 713
+}
+],
+"rich": {
+"segno": "T"
+}
+},
+{
+"e": "Scavate – Il Tempo avanza di 1 e ottenete 1 brill.",
+"passi": [
+{
+"settimane": 1
+},
+{
+"brill": 1
+},
+{
+"foglio": 213
+}
+]
+},
+{
+"e": "Andate via",
+"passi": [
+{
+"foglio": 213
+}
+]
+}
+]
+}
+],
+"717": [
+{
+"t": [
+"Dopo i campi rocciosi entrate in una penisola vulcanica, divisa da un fiume di lava incandescente. All’improvviso la terra vi trema sotto i piedi: un demone del fuoco vi carica!"
+]
+},
+{
+"ognuno13": {
+"att": "max",
+"diff": 10,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Ghiaccio"
+]
+}
+],
+"piu_segnalini": 1,
+"esiti": [
+[
+3
+],
+[
+0,
+[
+"ferita",
+1
+],
+[
+"terrore",
+3
+]
+]
+]
+}
+},
+{
+"t": [
+"Il demone è ostinato, ma anche la sua furia ha una fine, e alla fine crolla morto."
+]
+},
+{
+"settimane": 1
+},
+{
+"svuota13": 1
+},
+{
+"oggetto_da": [
+"R",
+"Mano"
+]
+},
+{
+"metti10": [
+"terrore",
+"qui"
+]
+},
+{
+"foglio": 213
+}
+],
+"713": [
+{
+"t": [
+"L’uomo vi porta nel villaggio vulcanico che avete visitato qualche mese fa, dove vi aspettano una calda accoglienza e un pasto caldo. In segno di gratitudine vi regalano un oggetto riportato alla luce da poco."
+]
+},
+{
+"settimane": 1
+},
+{
+"togli_segno": "T"
+},
+{
+"reliquia13": [
+"Tunica Recuperata",
+"Falce Recuperata"
+]
+},
+{
+"metti10": [
+"terrore",
+"qui"
+]
+},
+{
+"scelta": [
+{
+"e": "Accampatevi",
+"passi": [
+{
+"campo": 1
+}
+]
+},
+{
+"e": "Ripartite subito",
+"passi": []
+}
+]
+},
+{
+"foglio": 213
+}
+],
+"702": [
+{
+"t": [
+"Guardandovi intorno scoprite le tracce di accampamenti recenti. Di colpo vi circonda un gruppo di avventurieri armati fino ai denti.",
+"C’è un momento di tensione, poi capite di non essere nemici. Parlate di strani avvistamenti e dei cultisti di Makrash. Anche loro cercano il Seme del Vuoto, mandati da un consiglio di stregoni che vuole rafforzare Luada, e vi dicono ciò che sanno del culto."
+]
+},
+{
+"togli10": [
+"missione",
+"qui"
+]
+},
+{
+"se_segno": [
+"5"
+],
+"passi": [
+{
+"effetto": "esp",
+"q": 1
+},
+{
+"marca_sol": "5"
+}
+],
+"non": 1
+},
+{
+"cura_meta13": 1
+},
+{
+"foglio": 213
+}
+],
+"704": [
+{
+"t": [
+"Per le molte eruzioni nella zona il cielo è grigio scuro, e cadono fiocchi di cenere come neve. In questo scenario da incubo superate alcuni edifici coperti di Marciume Fioco e gli accampamenti di soldati delle Terre di Mezzo, che qui devono essersi scontrati con i servitori della Mente Sovrana."
+]
+},
+{
+"se_segno": [
+"3"
+],
+"passi": [
+{
+"vai": 546
+}
+]
+},
+{
+"se_segno": [
+"C"
+],
+"passi": [
+{
+"vai": 546
+}
+]
+},
+{
+"se_segno": [
+"B"
+],
+"passi": [
+{
+"vai": 552
+}
+]
+},
+{
+"scelta": [
+{
+"e": "Aiutateli e indagate su ciò che è successo",
+"passi": [
+{
+"tiro": {
+"att": [
+"CAR"
+],
+"diff": 9,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Alchimia",
+"Diplomazia",
+"Medicina"
+]
+}
+],
+"esiti": [
+{
+"min": 4,
+"passi": [
+{
+"vai": 546
+}
+]
+},
+{
+"min": 1,
+"passi": [
+{
+"effetto": "favori",
+"q": 1
+},
+{
+"effetto": "terrore",
+"q": 1
+},
+{
+"ancora": "scelta"
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"effetto": "terrore",
+"q": 1
+},
+{
+"settimane": 1
+},
+{
+"foglio": 213
+}
+]
+}
+]
+}
+}
+]
+},
+{
+"e": "Aiutateli per pura bontà d’animo – Pagate 2 brill: ogni Personaggio ottiene 1 Fato.",
+"passi": [
+{
+"effetto": "fato",
+"q": 1
+},
+{
+"ancora": "scelta"
+}
+],
+"rich": {
+"paga": 2
+}
+},
+{
+"e": "Commerciate: Piccoli Oggetti Non Comuni – 3 brill ciascuno.",
+"passi": [
+{
+"compra_sol": {
+"costo": 3,
+"da": [
+[
+"U",
+"Piccolo"
+]
+]
+}
+},
+{
+"ancora": "scelta"
+}
+],
+"rich": {
+"brill_min": 3
+}
+},
+{
+"e": "Andate via",
+"passi": [
+{
+"foglio": 213
+}
+]
+}
+]
+}
+],
+"546": [
+{
+"t": [
+"Scoprite che, mentre i soldati delle Terre di Mezzo combattevano la Mente Sovrana, i cultisti di Makrash si sono uniti a entrambi gli schieramenti per seminare ancora più caos. Un tradimento insopportabile. Pare che uno dei loro capi sia ancora nei paraggi. Forse riuscite a trovarlo?"
+]
+},
+{
+"segnalino": "546",
+"forza": 1
+},
+{
+"segnalino": "556",
+"forza": 1
+},
+{
+"segnalino": "566",
+"forza": 1
+},
+{
+"metti10": [
+"effetto",
+"555"
+]
+},
+{
+"foglio": 213
+}
+],
+"552": [
+{
+"t": [
+"Vi sputano addosso e vi attaccano come alleati della Mente Sovrana."
+]
+},
+{
+"perdi_pf_att": 5,
+"meno": [
+"FOR"
+]
+},
+{
+"segnalino": "546",
+"forza": 1
+},
+{
+"segnalino": "556",
+"forza": 1
+},
+{
+"segnalino": "566",
+"forza": 1
+},
+{
+"foglio": 213
+}
+],
+"716": [
+{
+"se_c10": [
+[
+"indizi",
+3
+]
+],
+"passi": [
+{
+"vai": 712
+}
+]
+},
+{
+"t": [
+"La grande città devastata appare davanti a voi, e subito vi colpisce la moltitudine di tende. Quasi tutte portano i simboli primitivi di Makrash. Più in alto notate una collina avvolta dal chiarore del Divinum. Il luogo brulica: i sacerdoti assorbono il Divinum e offrono otri di pelle a Makrash, mentre gli altri prigionieri scuotono le gabbie.",
+"E c’è di peggio: forse vi sbagliate, ma vi sembra di vedere fra i cultisti anche alcuni sacerdoti di Luada. Sarà difficile avvicinarsi, e ancora di più mescolarsi alla folla."
+]
+},
+{
+"fine_foglio_sol": 1
+},
+{
+"togli_segni": [
+"J",
+"K",
+"L",
+"M",
+"N",
+"O",
+"P",
+"Q",
+"1",
+"2",
+"3",
+"4",
+"5",
+"6",
+"7",
+"8"
+]
+},
+{
+"effetto": "esp",
+"q": 2
+},
+{
+"t": [
+"COMPLIMENTI! Avete completato l’Atto 6 del Capitolo III di Song of Luada.",
+"L’Atto 7 non è ancora disponibile in questa versione."
+]
+},
+{
+"fine": 1
+}
+],
+"712": [
+{
+"t": [
+"La grande città devastata appare davanti a voi, e subito vi colpisce la moltitudine di tende. Quasi tutte portano i simboli primitivi di Makrash. Più in alto notate una collina avvolta dal chiarore del Divinum. Il luogo brulica: i sacerdoti assorbono il Divinum e offrono otri di pelle a Makrash, mentre gli altri prigionieri scuotono le gabbie.",
+"Eppure non sarà difficile arrivare al cuore del campo: conoscete i modi, la lingua e il pensiero dei seguaci di Makrash."
+]
+},
+{
+"fine_foglio_sol": 1
+},
+{
+"togli_segni": [
+"J",
+"K",
+"L",
+"M",
+"N",
+"O",
+"P",
+"Q",
+"1",
+"2",
+"3",
+"4",
+"5",
+"6",
+"7",
+"8"
+]
+},
+{
+"effetto": "esp",
+"q": 3
+},
+{
+"t": [
+"COMPLIMENTI! Avete completato l’Atto 6 del Capitolo III di Song of Luada.",
+"L’Atto 7 non è ancora disponibile in questa versione."
 ]
 },
 {

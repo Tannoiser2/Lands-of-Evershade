@@ -6,7 +6,7 @@ signal cella_scelta(i: int)
 
 const LARGO := 10.0
 func larg() -> float:
-	return LARGO * (1.8 if scheda_vista == 13 else (1.45 if scheda_vista == 205 else 1.0))
+	return LARGO * (1.8 if scheda_vista == 13 else (1.7 if scheda_vista == 211 else (1.45 if scheda_vista == 205 else 1.0)))
 var cam: Camera3D
 var bersaglio := Vector3(0, 0, 0.4)
 var imbardata := 0.0
@@ -74,7 +74,7 @@ func _tex(nome: String) -> Texture2D:
 
 func _camera() -> void:
 	inclinazione = clamp(inclinazione, 0.35, 1.5)
-	distanza = clamp(distanza, 4.0, 22.0)
+	distanza = clamp(distanza, 4.0, 30.0 if scheda_vista == 211 else 22.0)
 	bersaglio.x = clamp(bersaglio.x, -6.0, 6.0)
 	bersaglio.z = clamp(bersaglio.z, -6.0, 6.0)
 	var dir := Vector3(sin(imbardata) * cos(inclinazione), sin(inclinazione), cos(imbardata) * cos(inclinazione))
@@ -109,9 +109,12 @@ func _metti_scheda(n: int) -> void:
 	for k in pedine:
 		pedine[k].queue_free()
 	pedine.clear()
-	var scontro: bool = n == 2 or n == 4 or n == 6 or n == 7 or n == 10 or n == 13 or n == 15 or n == 103 or n == 107 or n == 108 or n == 105 or n == 116 or n == 202 or n == 206 or n == 207 or n == 209
+	var scontro: bool = n == 2 or n == 4 or n == 6 or n == 7 or n == 10 or n == 13 or n == 15 or n == 103 or n == 107 or n == 108 or n == 105 or n == 116 or n == 202 or n == 206 or n == 207 or n == 209 or n == 211
 	bersaglio = Vector3(0, 0, 0.3) if scontro else Vector3(0, 0, -0.6 if n <= 1 else 0.9)
-	distanza = (19.0 if n == 13 else 14.5 if n == 116 else (14.0 if n == 4 or n == 6 or n == 10 or n == 103 or n == 107 or n == 108 or n == 105 or n == 116 or n == 202 or n == 206 or n == 207 or n == 209 else (13.0 if n == 7 else 11.5))) if scontro else (12.5 if n <= 1 else 16.5)
+	distanza = (19.0 if n == 13 else 20.5 if n == 211 else 14.5 if n == 116 else (14.0 if n == 4 or n == 6 or n == 10 or n == 103 or n == 107 or n == 108 or n == 105 or n == 116 or n == 202 or n == 206 or n == 207 or n == 209 else (13.0 if n == 7 else 11.5))) if scontro else (12.5 if n <= 1 else 16.5)
+	if n == 211:   # mappa larga: si allontana quanto serve per farla stare tutta nella vista
+		var v := get_viewport().get_visible_rect().size
+		distanza = clampf(24.6 / maxf(0.5, v.x / maxf(1.0, v.y)), 16.0, 30.0)
 	imbardata = 0.0
 	_camera()
 
@@ -262,7 +265,7 @@ func aggiorna() -> void:
 	var n: int = int(s.get("scheda", 0))
 	_metti_scheda(n)
 	var voluti := {}   # chiave -> {pos, crea: Callable, giu: bool}
-	if (n == 2 or n == 4 or n == 6 or n == 7 or n == 10 or n == 13 or n == 15 or n == 103 or n == 107 or n == 108 or n == 105 or n == 116 or n == 202 or n == 206 or n == 207 or n == 209) and Motore.scontro != null:
+	if (n == 2 or n == 4 or n == 6 or n == 7 or n == 10 or n == 13 or n == 15 or n == 103 or n == 107 or n == 108 or n == 105 or n == 116 or n == 202 or n == 206 or n == 207 or n == 209 or n == 211) and Motore.scontro != null:
 		var sc = Motore.scontro
 		var alta: float = lato_cella() * 1.05
 		for u in sc.unita:
@@ -285,6 +288,10 @@ func aggiorna() -> void:
 					voluti["radice:" + u["lettera"]] = {"pos": p, "crea": _radice.bind(lato_cella())}
 				elif u["id"] in ["servo6", "vestig", "vestig2"]:
 					voluti[u["id"] + ":" + u["lettera"]] = {"pos": p, "crea": _sagoma.bind(("servo6_" if u["id"] == "servo6" else "vestig_") + u["lettera"], alta, Color(0.35, 0.35, 0.45))}
+				elif u["id"] == "fante":
+					voluti["fante:" + u["lettera"]] = {"pos": p, "crea": _sagoma.bind("fante11", alta * 0.95, Color(0.45, 0.35, 0.2))}
+				elif u["id"] in ["campione", "gigante", "arcimago", "tiratore"]:
+					voluti["nemico:" + u["id"]] = {"pos": p, "crea": _sagoma.bind({"campione": "scudo11", "gigante": "gigante11", "arcimago": "arcimago11", "tiratore": "tiratore11"}[u["id"]], alta * 1.25, Color(0.6, 0.12, 0.1))}
 				elif u["id"] == "blorc":
 					voluti["blorc:" + u["lettera"]] = {"pos": p, "giu": u.get("rovescio", false), "crea": _sagoma.bind("blorc", alta * 0.85, Color(0.45, 0.4, 0.25))}
 				elif u["id"] in ["capoblorc", "forgia", "seme", "demone", "demone2"]:
@@ -297,6 +304,8 @@ func aggiorna() -> void:
 					voluti["scagnozzo:" + u["lettera"]] = {"pos": p, "crea": _sagoma.bind(("divling_" if u["id"] == "divling" else "scagnozzo_") + u["lettera"], alta, Color(0.4, 0.3, 0.2))}
 				else:
 					voluti["nemico:" + u["id"]] = {"pos": p, "crea": _sagoma.bind("valerius" if u["id"] == "valerius2" else u["id"], alta * 1.1, Color(0.5, 0.1, 0.1))}
+			elif u["tipo"] == "minatore" and u.has("alleato"):
+				voluti["alleato"] = {"pos": p, "crea": _sagoma.bind({"all_campione": "scudo11", "all_gigante": "gigante11", "all_arcimago": "arcimago11", "all_tiratore": "tiratore11"}[u["alleato"]], alta * 1.2, Color(0.2, 0.55, 0.3))}
 			elif u["tipo"] == "minatore":
 				voluti["minatore:" + u["lettera"]] = {"pos": p, "crea": _sagoma.bind("sgherro", alta * 0.85, Color(0.3, 0.5, 0.3))}
 			elif u["tipo"] == "assassino":
@@ -315,6 +324,16 @@ func aggiorna() -> void:
 			for k in sc.chiuse:
 				if not Dati.FOGLIO209["rocce"].has(k):
 					voluti["masso:%d,%d" % [k.x, k.y]] = {"pos": _mondo_cella(k), "crea": _gettone.bind(Color(0.4, 0.38, 0.36), 0.42)}
+		if sc.assedio:
+			for k in sc.trappole11:
+				voluti["trappola:%d,%d" % [k.x, k.y]] = {"pos": _mondo_cella(k), "crea": _gettone.bind(Color(0.32, 0.07, 0.14), 0.24)}
+			for k in Dati.FOGLIO211["triangoli"]:
+				if sc.chiuse.has(k):
+					voluti["barricata:%d,%d" % [k.x, k.y]] = {"pos": _mondo_cella(k), "crea": _gettone.bind(Color(0.4, 0.28, 0.16), 0.42)}
+			for k in sc.colpite11:
+				voluti["colpita:%d,%d" % [k.x, k.y]] = {"pos": _mondo_cella(k) + Vector3(0.3, 0, -0.3), "crea": _gettone.bind(Color(0.5, 0.48, 0.45), 0.2)}
+			for k in sc.sgombre11:
+				voluti["sgombra:%d,%d" % [k.x, k.y]] = {"pos": _mondo_cella(k), "crea": _gettone.bind(Color(0.5, 0.48, 0.45), 0.36)}
 		if sc.officina:
 			for t in sc.anello:
 				voluti["sfera:%d" % sc.anello.find(t)] = {"pos": _mondo_cella(Dati.FOGLIO206["anello"][t[0]]), "crea": _gettone.bind(Color(0.25, 0.35, 0.95) if t[1] else Color(0.75, 0.75, 0.75), 0.32 if t[1] else 0.2)}
@@ -327,7 +346,7 @@ func aggiorna() -> void:
 		if sc.ultimo.has("t") and sc.ultimo["t"] != ultimo_colpo:
 			ultimo_colpo = sc.ultimo["t"]
 			_colpo(_mondo_cella(sc.ultimo["da"]), _mondo_cella(sc.ultimo["a"]), sc.ultimo.get("divinum", false))
-	elif n <= 1 or n == 3 or n == 5 or n == 8 or n == 11 or n == 12 or n == 14 or n == 101 or n == 102 or n == 103 or n == 104 or n == 106 or n == 109 or n == 111 or n == 113 or n == 201 or n == 203 or n == 205 or n == 208 or n == 210:
+	elif n <= 1 or n == 3 or n == 5 or n == 8 or n == 11 or n == 12 or n == 14 or n == 101 or n == 102 or n == 103 or n == 104 or n == 106 or n == 109 or n == 111 or n == 113 or n == 201 or n == 203 or n == 205 or n == 208 or n == 210 or n == 213:
 		var L: Dictionary = Dati.luoghi(n)
 		if L.has(s.get("gruppo", "")):
 			var p := _mondo(L[s["gruppo"]]["p"]) + Vector3(-0.3, 0, 0.42)
@@ -339,6 +358,11 @@ func aggiorna() -> void:
 			var lp: String = s["pericoli"][pi]
 			if L.has(lp):
 				voluti["pericolo%d" % pi] = {"pos": _mondo(L[lp]["p"]) + Vector3(0.32 + 0.3 * pi, 0, 0.42), "crea": _miniatura.bind("pericolo", 0.9, Color(0.46, 0.13, 0.12))}
+		if n == 213:
+			for l in s.get("effetti10", []):
+				voluti["brill13:" + l] = {"pos": _mondo(L[l]["p"]) + Vector3(0.3, 0, -0.3), "crea": _gettone.bind(Color(0.9, 0.8, 0.35), 0.2)}
+			for l in s.get("terrori10", []):
+				voluti["terrore13:" + l] = {"pos": _mondo(L[l]["p"]) + Vector3(0.35, 0, 0.1), "crea": _gettone.bind(Color(0.6, 0.08, 0.2), 0.2)}
 		if n == 210 and s.has("fiducia"):
 			for l in s.get("effetti10", []):
 				voluti["effetto10:" + l] = {"pos": _mondo(L[l]["p"]) + Vector3(0.75, 0, -0.35), "crea": _gettone.bind(Color(0.55, 0.3, 0.75), 0.24)}
@@ -370,7 +394,7 @@ func aggiorna() -> void:
 					voluti["bordo:%d" % int(bd)] = {"pos": (_mondo(L[b2[0]]["p"]) + _mondo(L[b2[1]]["p"])) * 0.5, "crea": _gettone.bind(Color(0.35, 0.35, 0.4), 0.3)}
 		for l in s.get("missioni", []):
 			if L.has(l):
-				voluti["miss:" + l] = {"pos": _mondo(L[l]["p"]) + Vector3(-0.55, 0, -0.25), "crea": _gettone.bind(Color(0.25, 0.5, 0.8), 0.24)}
+				voluti["miss:" + l] = {"pos": _mondo(L[l]["p"]) + Vector3(-0.2 if n == 213 else -0.55, 0, -0.25), "crea": _gettone.bind(Color(0.25, 0.5, 0.8), 0.24)}
 	for k in pedine.keys():
 		if not voluti.has(k):
 			pedine[k].queue_free()

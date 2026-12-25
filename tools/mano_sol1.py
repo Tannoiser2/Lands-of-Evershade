@@ -123,5 +123,6 @@ exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'mano_sol3.py'
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'mano_sol4.py')).read())
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'mano_sol5.py')).read())
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'mano_sol6.py')).read())
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'mano_sol7.py')).read())
 json.dump(V,open(f'{base}/data/sol1.json','w'),ensure_ascii=False,indent=0)
 print(len(V),'voci')

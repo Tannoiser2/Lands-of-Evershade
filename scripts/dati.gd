@@ -38,10 +38,10 @@ var LUOGHI203 := {}
 
 ## Spazio vicino in una delle sei direzioni (0 nord, 1 nord-est, 2 sud-est, 3 sud, 4 sud-ovest, 5 nord-ovest), "" se fuori dal Foglio.
 func esagono(da: String, dir: int) -> String:
-	var base := 800 if int(da) >= 800 else 120
+	var base := 800 if int(da) >= 800 else (500 if int(da) >= 500 else 120)
 	var c := (int(da) - base) / 10
 	var r := int(da) % 10
-	var su := c % 2 == 1
+	var su := (c % 2 == 1) != (base == 500)
 	match dir:
 		0: r -= 1
 		3: r += 1
@@ -57,7 +57,7 @@ func esagono(da: String, dir: int) -> String:
 	return k if c >= 0 and r >= 1 and terreni(da).has(k) else ""
 
 func terreni(spazio: String) -> Dictionary:
-	return TERRENI208 if int(spazio) >= 800 else TERRENI203
+	return TERRENI208 if int(spazio) >= 800 else (TERRENI213 if int(spazio) >= 500 else TERRENI203)
 
 ## Il Foglio 8 ha due zone di Luce del Sole: gli spazi accanto espongono al Pericolo Ignoto.
 func accanto_al_sole(da: String) -> bool:
@@ -112,6 +112,40 @@ const LUOGHI210 := {
 }
 const SPAZI210 := ["Mastio", "Corte", "Cripta", "Giardino", "Dintorni"]
 const FAZIONI210 := {"mezzo": "Terre di Mezzo", "confine": "Terre di Confine", "scudi": "Scudi della Luna", "mente": "Mente Sovrana"}
+
+## SoL Foglio 13 «Sulle sue tracce»: esagoni 500 + 10 x colonna + riga; qui le colonne pari sono quelle spostate in alto.
+const TERRENI213 := {
+	"501": ["boschi", "acque"], "502": ["boschi", "acque"], "503": ["boschi", "piane"], "504": ["monti", "piane"], "505": ["piane"], "506": ["acque", "piane"],
+	"511": ["piane"], "512": ["monti", "piane"], "513": ["monti"], "514": ["monti", "piane"], "515": ["piane"], "516": ["boschi", "acque"],
+	"521": ["mare"], "522": ["piane"], "523": ["monti", "piane"], "524": ["boschi", "piane"], "525": ["piane"], "526": ["boschi", "piane"], "527": ["monti"],
+	"531": ["mare"], "532": ["mare"], "533": ["mare"], "534": ["boschi"], "535": ["boschi", "acque"], "536": ["boschi", "acque"],
+	"541": ["mare"], "542": ["mare"], "543": ["piane", "acque"], "544": ["boschi", "acque"], "545": ["boschi", "acque"], "546": ["piane"],
+	"551": ["boschi", "piane"], "552": ["boschi"], "553": ["acque", "piane"], "554": ["monti", "boschi"], "555": ["piane", "acque"], "556": ["piane"],
+	"561": ["boschi", "piane"], "562": ["boschi"], "563": ["boschi", "acque"], "564": ["monti"], "565": ["acque", "monti"], "566": ["piane"],
+}
+const NOMI213 := {"527": "Veilkeep", "543": "Nebuc", "563": "Monastero di Weeping Heart", "501": "Faywoods", "503": "Deadhills", "512": "Campi del Dolore", "513": "Fortezza dwergen", "523": "Borgo dei pescatori", "524": "Cittadella in rovina", "555": "Ponte in rovina"}
+## Spazi con una voce propria che comincia con «Raggiungete»: negli altri vale il terreno.
+const VOCI213 := ["501", "503", "506", "512", "513", "521", "523", "524", "527", "535", "543", "554", "555", "561", "563", "564"]
+var LUOGHI213 := {}
+
+## SoL Fogli 11 e 12 affiancati, «Veilkeep sotto assedio» (colonna 0-16, riga 0-7). Cerchi 1-5 = mura (bersagli della Catapulta; il 3 è una roccia
+## che la Catapulta può abbattere), pentagoni 1-4 = arrivo dei Nemici, rombi = attorno alla Cripta, triangoli = barricate, colonna 7 = Linea della Polarità.
+const FOGLIO211 := {
+	"chiuse": [Vector2i(0, 3), Vector2i(0, 4), Vector2i(1, 2), Vector2i(1, 3), Vector2i(1, 6), Vector2i(1, 7), Vector2i(6, 2), Vector2i(9, 0),
+		Vector2i(12, 2), Vector2i(13, 2), Vector2i(11, 3), Vector2i(12, 3), Vector2i(13, 3), Vector2i(14, 3), Vector2i(11, 4), Vector2i(12, 4), Vector2i(13, 4), Vector2i(14, 4), Vector2i(12, 5), Vector2i(13, 5),
+		Vector2i(15, 6), Vector2i(15, 7)],
+	"cripta": [Vector2i(12, 2), Vector2i(13, 2), Vector2i(11, 3), Vector2i(14, 3), Vector2i(11, 4), Vector2i(14, 4), Vector2i(12, 5), Vector2i(13, 5)],
+	"bordi": [[Vector2i(4, 0), Vector2i(5, 0)], [Vector2i(4, 1), Vector2i(5, 1)], [Vector2i(5, 1), Vector2i(5, 2)],
+		[Vector2i(4, 6), Vector2i(5, 6)], [Vector2i(4, 7), Vector2i(5, 7)], [Vector2i(5, 5), Vector2i(5, 6)], [Vector2i(6, 5), Vector2i(6, 6)], [Vector2i(7, 5), Vector2i(7, 6)], [Vector2i(8, 5), Vector2i(8, 6)],
+		[Vector2i(16, 0), Vector2i(16, 1)]],
+	"rosse": [Vector2i(2, 3), Vector2i(6, 0), Vector2i(6, 1), Vector2i(9, 5), Vector2i(10, 5), Vector2i(15, 0), Vector2i(16, 2), Vector2i(16, 6)],
+	"cerchi": [Vector2i(5, 0), Vector2i(5, 1), Vector2i(6, 2), Vector2i(5, 6), Vector2i(5, 7)],
+	"pentagoni": [Vector2i(1, 1), Vector2i(3, 3), Vector2i(0, 6), Vector2i(3, 5)],
+	"rombi": [Vector2i(15, 3), Vector2i(15, 4), Vector2i(15, 5), Vector2i(14, 5), Vector2i(12, 6), Vector2i(13, 6), Vector2i(14, 6)],
+	"triangoli": [Vector2i(4, 5), Vector2i(8, 7), Vector2i(11, 1)],
+	"imboscate": [Vector2i(6, 3), Vector2i(6, 4), Vector2i(6, 5)],
+	"cunicoli": [Vector2i(0, 7), Vector2i(16, 0)],
+}
 
 var LUOGHI201 := {}
 var ADIACENZE201 := []
@@ -368,6 +402,7 @@ const GRIGLIE := {
 	105: {"x0": 0.1501, "x1": 0.9746, "y0": 0.1281, "y1": 0.7736, "nx": 9, "ny": 7},
 	116: {"x0": 0.08353, "x1": 0.89927, "y0": 0.1281, "y1": 0.7736, "nx": 16, "ny": 7},
 	202: {"x0": 0.152, "x1": 0.797, "y0": 0.0573, "y1": 0.695, "nx": 7, "ny": 7},
+	211: {"x0": 0.06976, "x1": 0.97156, "y0": 0.04516, "y1": 0.95484, "nx": 17, "ny": 8},
 	209: {"x0": 0.1511, "x1": 0.8882, "y0": 0.0709, "y1": 0.7086, "nx": 8, "ny": 7},
 	206: {"x0": 0.2029, "x1": 0.852, "y0": 0.073, "y1": 0.7112, "nx": 7, "ny": 7},
 	207: {"x0": 0.146, "x1": 0.7914, "y0": 0.0756, "y1": 0.7138, "nx": 7, "ny": 7},
@@ -546,6 +581,18 @@ const NEMICI := {
 	"blorc": {"nome": "Blorc", "carta": "SoL_E12", "pf_c": 0, "arm": 0, "diff": 9},
 	"capoblorc": {"nome": "Capo dei Blorc", "carta": "SoL_E13", "pf_c": 16, "arm": 0, "diff": 9, "elite": true},
 	"influsso": {"nome": "Influsso del Seme del Vuoto", "carta": "SoL_E14", "ambiente": true},
+	"fante": {"nome": "Fanteria Pesante", "carta": "SoL_E25", "pf_c": 0, "arm": 0, "diff": 8},
+	"catapulta": {"nome": "Catapulta", "carta": "SoL_E26", "ambiente": true},
+	"campione": {"nome": "Campione degli Scudi della Luna", "carta": "SoL_E27", "pf_c": 16, "arm": 0, "diff": 10, "elite": true},
+	"gigante": {"nome": "Gigante Marcio", "carta": "SoL_E28", "pf_c": 25, "arm": 2, "diff": 10, "elite": true},
+	"arcimago": {"nome": "Arcimago di Whitewell", "carta": "SoL_E29", "pf_c": 5, "pf_extra": 30, "arm": 1, "diff": 10, "elite": true},
+	"tiratore": {"nome": "Tiratore delle Terre di Confine", "carta": "SoL_E30", "pf_c": 16, "arm": 0, "diff": 10, "elite": true},
+	"salva11": {"nome": "Salva Alleata", "carta": "SoL_E31", "ambiente": true},
+	"raduno11": {"nome": "Raduno", "carta": "EC01", "ambiente": true},
+	"all_campione": {"nome": "Campione alleato", "carta": "SoL_O05", "ambiente": true},
+	"all_gigante": {"nome": "Gigante Marcio alleato", "carta": "SoL_O03", "ambiente": true},
+	"all_arcimago": {"nome": "Arcimago alleato", "carta": "SoL_O02", "ambiente": true},
+	"all_tiratore": {"nome": "Tiratore alleato", "carta": "SoL_O04", "ambiente": true},
 	"tremblor": {"nome": "Scossa", "carta": "AoH_E09", "ambiente": true},
 	"minatori": {"nome": "Minatori", "carta": "AoH_E05", "ambiente": true},
 	"dive": {"nome": "Tuffo Rapido", "carta": "AoH_E04", "ambiente": true},
@@ -739,6 +786,9 @@ func _ready() -> void:
 		var jso = JSON.parse_string(fso.get_as_text())
 		if jso is Dictionary:
 			copione_sol = jso
+	for k in TERRENI213:
+		var c13 := (int(k) - 500) / 10
+		LUOGHI213[k] = {"p": Vector2([283.0, 440.0, 593.0, 748.0, 903.0, 1060.0, 1217.0][c13] / 1932.0, ((219.0 if c13 % 2 == 0 else 308.0) + 178.5 * (int(k) % 10 - 1)) / 1932.0), "v": 0, "s": ""}
 	for k in TERRENI208:
 		var c8 := (int(k) - 800) / 10
 		LUOGHI208[k] = {"p": Vector2([268.0, 425.0, 582.0, 742.0, 900.0, 1056.0, 1212.0][c8] / 1932.0, ((300.0 if c8 % 2 == 1 else 390.0) + 178.3 * (int(k) % 10 - 1)) / 1932.0), "v": int(VOCI208.get(k, 0)), "s": ""}
@@ -771,6 +821,8 @@ func luoghi(scheda: int) -> Dictionary:
 		return LUOGHI203
 	if scheda == 210:
 		return LUOGHI210
+	if scheda == 213:
+		return LUOGHI213
 	if scheda == 208:
 		return LUOGHI208
 	if scheda == 205:
@@ -805,7 +857,7 @@ func griglia(scheda: int) -> Dictionary:
 	return GRIGLIE.get(scheda, GRIGLIE[2])
 
 func vicini(luogo: String, scheda := 1) -> Array:
-	if scheda == 203 or scheda == 208:
+	if scheda == 203 or scheda == 208 or scheda == 213:
 		return esagoni_vicini(luogo)
 	var out := []
 	for a in (ADIACENZE205 if scheda == 205 else ADIACENZE201 if scheda == 201 else ADIACENZE106 if scheda == 106 else ADIACENZE104 if scheda == 104 else ADIACENZE102 if scheda == 102 else ADIACENZE101 if scheda == 101 else ADIACENZE14 if scheda == 14 else ADIACENZE12 if scheda == 12 else ADIACENZE11 if scheda == 11 else ADIACENZE8 if scheda == 8 else (ADIACENZE5 if scheda == 5 else (ADIACENZE3 if scheda == 3 else ADIACENZE))):

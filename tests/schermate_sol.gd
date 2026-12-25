@@ -54,13 +54,20 @@ func _ready() -> void:
 		Dati.copione["900"] = [{"setup_sol10": 1}, {"fiducia10": "scudi", "n": 2}, {"fiducia10": "mente", "n": -1}, {"metti10": ["effetto", "Cripta"]}, {"metti10": ["missione", "Cripta"]}, {"metti10": ["terrore", "Campo di Mezzo"]}, {"metti10": ["segnalino", "Campo della Mente"]}, {"segnalino": "qui"}, {"foglio": 210}]
 		Motore.s["voce"] = 900
 		Motore.s["segni"] = ["A", "F", "J", "K", "U", "X", "1", "4"]
+	if quale == "00213":
+		Dati.copione["900"] = [{"setup_sol13": 1}, {"metti10": ["missione", "555"]}, {"metti10": ["missione", "523"]}, {"metti10": ["effetto", "563"]}, {"metti10": ["terrore", "524"]}, {"segnalino": "546"}, {"marca_sol": "3"}, {"marca_sol": "7"}, {"gruppo_spazio8": "543"}, {"foglio": 213}]
+		Motore.s["voce"] = 900
+	if quale == "assedio":
+		Motore.s["segni"] = ["A", "F", "X"]
+		Motore.s["sacca6"] = ["barricate", "imboscate", "trappole", "difensori", "scale"]
+		Motore.s["voce"] = 731
 	if quale == "0696":
 		Dati.copione["900"] = [{"setup_sol10": 1}, {"metti10": ["effetto", "Cripta"]}, {"metti10": ["effetto", "Giardino"]}, {"preparativi10": 1}, {"vai": 696}]
 		Motore.s["voce"] = 900
 	main._parti()
 	var n := 0
 	var foto := 0
-	var max_foto := 8
+	var max_foto := 8 if quale != "assedio" else 14
 	while n < 60 and foto < max_foto:
 		await get_tree().create_timer(0.15).timeout
 		var r: Dictionary = Motore.richiesta
@@ -69,7 +76,7 @@ func _ready() -> void:
 		n += 1
 		var t: String = r.get("tipo", "")
 		var tit: String = r.get("titolo", "")
-		if (quale in ["mappa", "terza"]) or quale.begins_with("0") or (quale == "prep" and t == "scelta") or tit.begins_with("Agguato") or quale == "quarta" or tit.contains("azione") or tit.contains("Azione") or (t == "casella" and foto < 2):
+		if (quale in ["mappa", "terza"]) or quale.begins_with("0") or (quale == "prep" and t == "scelta") or tit.begins_with("Agguato") or quale == "quarta" or (quale == "assedio" and n % 2 == 1) or tit.contains("azione") or tit.contains("Azione") or (t == "casella" and foto < 2):
 			await get_tree().create_timer(0.7).timeout
 			await RenderingServer.frame_post_draw
 			get_viewport().get_texture().get_image().save_png("%s/%s_%d.png" % [OS.get_environment("LOE_FOTO"), quale, foto])
@@ -79,6 +86,9 @@ func _ready() -> void:
 		for i in o.size():
 			if o[i].get("attiva", true) and o[i]["e"] != "Annulla":
 				ok.append(i)
+		if quale == "00213" and tit == "Sulle sue tracce":
+			Motore.rispondi(1)
+			continue
 		Motore.rispondi(ok[3] if quale == "mappa" and ok.size() == 4 else (ok[-1] if quale in ["terza", "00203", "00208"] and o.size() == 3 and (tit.begins_with("Seguendo") or tit.begins_with("Viaggio")) else ok[0]))
 	print("FOTO ", quale, " ", foto)
 	get_tree().quit()
