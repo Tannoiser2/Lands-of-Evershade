@@ -310,7 +310,7 @@ func aggiorna() -> void:
 		if sc.ultimo.has("t") and sc.ultimo["t"] != ultimo_colpo:
 			ultimo_colpo = sc.ultimo["t"]
 			_colpo(_mondo_cella(sc.ultimo["da"]), _mondo_cella(sc.ultimo["a"]), sc.ultimo.get("divinum", false))
-	elif n <= 1 or n == 3 or n == 5 or n == 8 or n == 11 or n == 12 or n == 14 or n == 101 or n == 102 or n == 103 or n == 104 or n == 106 or n == 109 or n == 111 or n == 113 or n == 201:
+	elif n <= 1 or n == 3 or n == 5 or n == 8 or n == 11 or n == 12 or n == 14 or n == 101 or n == 102 or n == 103 or n == 104 or n == 106 or n == 109 or n == 111 or n == 113 or n == 201 or n == 203:
 		var L: Dictionary = Dati.luoghi(n)
 		if L.has(s.get("gruppo", "")):
 			var p := _mondo(L[s["gruppo"]]["p"]) + Vector3(-0.3, 0, 0.42)
@@ -396,8 +396,8 @@ func _richiesta() -> void:
 		if o[i].has("luogo"):
 			var d := MeshInstance3D.new()
 			var cm := CylinderMesh.new()
-			cm.top_radius = 0.62
-			cm.bottom_radius = 0.62
+			cm.top_radius = 0.38 if scheda_vista == 203 else 0.62
+			cm.bottom_radius = cm.top_radius
 			cm.height = 0.02
 			d.mesh = cm
 			var dm := StandardMaterial3D.new()
@@ -405,7 +405,7 @@ func _richiesta() -> void:
 			dm.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 			dm.albedo_color = Color(0.4, 0.95, 0.55, 0.3)
 			d.material_override = dm
-			d.position = _mondo(Dati.luoghi(scheda_vista)[o[i]["luogo"]]["p"]) + Vector3(0, 0.015, 0.25)
+			d.position = _mondo(Dati.luoghi(scheda_vista)[o[i]["luogo"]]["p"]) + Vector3(0, 0.015, 0.0 if scheda_vista == 203 else 0.25)
 			add_child(d)
 			evidenze.append(d)
 			celle_attive.append({"punto": d.position, "i": i})
@@ -435,11 +435,20 @@ func _tocco(pos: Vector2) -> void:
 		return
 	var p := da + dir * (-da.y / dir.y)
 	var lato := lato_cella()
+	# fra i luoghi vicini vince quello più vicino al dito, non il primo dell'elenco
+	var scelto := -1
+	var dm := 0.75
 	for c in celle_attive:
 		if c.has("punto"):
-			if Vector2(p.x - c["punto"].x, p.z - c["punto"].z).length() <= 0.75:
-				cella_scelta.emit(c["i"])
-				return
+			var dp := Vector2(p.x - c["punto"].x, p.z - c["punto"].z).length()
+			if dp <= dm:
+				dm = dp
+				scelto = c["i"]
+	if scelto >= 0:
+		cella_scelta.emit(scelto)
+		return
+	for c in celle_attive:
+		if c.has("punto"):
 			continue
 		var w := _mondo_cella(c["cella"])
 		if abs(p.x - w.x) <= lato / 2 and abs(p.z - w.z) <= lato / 2:

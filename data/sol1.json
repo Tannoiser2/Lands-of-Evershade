@@ -2052,7 +2052,7 @@
 {
 "q": 1,
 "chiavi": [
-"Heart",
+"Cuore",
 "Orientamento",
 "Vigilanza"
 ]
@@ -2197,7 +2197,7 @@
 {
 "q": 1,
 "chiavi": [
-"Heart",
+"Cuore",
 "Orientamento",
 "Vigilanza"
 ]
@@ -2521,7 +2521,7 @@
 "q": 1,
 "chiavi": [
 "Nobile",
-"Rimlands",
+"Terre di Confine",
 "Arte della Guerra"
 ]
 }
@@ -3187,9 +3187,9 @@
 "q": 1,
 "chiavi": [
 "Fuoco",
-"Ice",
+"Ghiaccio",
 "Tempra",
-"Rotlands"
+"Terre Marce"
 ]
 }
 ]
@@ -3271,7 +3271,7 @@
 "Fuoco",
 "Luce",
 "Tempra",
-"Rotlands",
+"Terre Marce",
 "Sopravvivenza"
 ]
 }
@@ -3899,7 +3899,7 @@
 {
 "q": 1,
 "chiavi": [
-"Fiendish",
+"Demoniaco",
 "Forestiero",
 "Tempra"
 ]
@@ -4002,8 +4002,3296 @@
 "Vi spiega di aver lasciato il suo ordine ed essere venuto qui a meditare perché il monastero si trova al centro del disco, proprio sotto il cuore pulsante di Luada. Qui sente il Canto più nitido che in ogni altro luogo. Anzi, ne ha già tradotto alcuni versi.",
 "Poiché il vostro committente era probabilmente infiltrato da una forza malvagia che voleva assassinare il Gran Maestro, il vecchio accetta di condividere ciò che sa solo se promettete di non riferirlo a chi vi ha mandati.",
 "Con la testa che duole per il Canto, qui più forte che mai, accettate, disperati di farlo tacere.",
-"Solo allora il saggio vi rivela ciò che è riuscito a tradurre. Vi conduce davanti a una mappa di Evershade, pronto a condividere ciò che ha scoperto finora…",
-"L’Atto 2 non è ancora disponibile in questa versione."
+"Solo allora il saggio vi rivela ciò che è riuscito a tradurre. Vi conduce davanti a una mappa di Evershade, pronto a condividere ciò che ha scoperto finora…"
+]
+},
+{
+"vai": 115
+}
+],
+"9": [
+{
+"vai": 105
+}
+],
+"67": [
+{
+"vai": 105
+}
+],
+"332": [
+{
+"vai": 105
+}
+],
+"589": [
+{
+"vai": 105
+}
+],
+"192": [
+{
+"vai": 106
+}
+],
+"278": [
+{
+"vai": 106
+}
+],
+"494": [
+{
+"vai": 106
+}
+],
+"621": [
+{
+"vai": 106
+}
+],
+"115": [
+{
+"t": [
+"Luada canta della Scheggia del Seme del Vuoto, sopravvissuta alla caduta del Regno Superiore e ora nascosta da qualche parte in Evershade. Il Canto è pieno di indizi oscuri sul luogo in cui riposa, e il vecchio ne ha già decifrati la maggior parte.",
+"Comincia a tradurvi i primi versi dalla lingua del Regno Superiore. Parlano di una scheggia di seme che spezzò la luce, perduta nella notte senza fine; di un luogo dove il raggio corruttore del sole cade all’alba e al tramonto per un terzo di giorno; di qualcosa sepolto fra le zampe tese di un uccello e un corno di sale, vicino alla più antica ferita ardente della dea, dove va rivolto verso l’alto il volto del padre.",
+"«Alcune cose ormai mi sono chiare. La scheggia che spezzò la luce deve far parte del seme del vuoto di Makrash: proprio l’oggetto che ruppe il nostro sole! Se ne è sopravvissuto un pezzo, è pericolosissimo. Con i culti di Makrash in ascesa ovunque, non stupisce che Luada voglia che la gente di Evershade lo trovi e lo metta al sicuro.»",
+"«Ho decifrato anche altro. La “notte senza fine” è Evershade stessa. Il “terzo di giorno” era più insidioso. All’inizio pensavo a un luogo esposto al sole per un terzo della giornata al mattino e un terzo alla sera. Ma quella non è certo una notte senza fine! Ogni terra che riceve tanto sole è diventata da tempo un deserto bianco.»",
+"«Solo dopo lunghe meditazioni e ricerche negli archivi di questo convento ho capito. La Signora della Luna non era del nostro mondo. Per secoli visse nel Regno Superiore, vicinissima al sole. Là i giorni erano molto più corti: appena un’ora, secondo gli scritti. Un “terzo di giorno” per lei equivale a circa venti minuti per noi.»",
+"Il vecchio traccia sulla vostra mappa un anello con al centro il Weeping Heart, che attraversa le Terre di Mezzo.",
+"«I luoghi che ricevono venti minuti di sole ogni mattina e ogni sera stanno a questa profondità. Più vicino al bordo le ore di luce si allungano, più vicino al Weeping Heart si accorciano. Ma frugare l’intero anello richiederebbe decenni! Per fortuna ci sono altri indizi. Qui però mi trovo in difficoltà.»"
+]
+},
+{
+"giorno_enigma": 0
+},
+{
+"vai": 116
+}
+],
+"116": [
+{
+"t": [
+"Vi chinate sulla mappa di Evershade insieme al vecchio Gran Maestro. Accanto a voi c’è la pergamena con la parte decifrata del Canto. «Fra le zampe tese dell’uccello e il corno di sale», ripete l’uomo. «Che cosa sono le zampe dell’uccello? Avete qualche idea? Se perdiamo troppo tempo su questo enigma, le altre potenze del mondo ci raggiungeranno e potrebbero arrivare prima di noi.»"
+]
+},
+{
+"scelta": [
+{
+"e": "Indicate l’ovest – Il lago Riposo di Utua, che si trova lì, somiglia un po’ alle zampe di un uccello.",
+"passi": [
+{
+"vai": 9
+}
+]
+},
+{
+"e": "Indicate il sud-est – Lì sorge la città gemella di Elkhorn Crossing, che ha un uccello nello stemma.",
+"passi": [
+{
+"vai": 67
+}
+]
+},
+{
+"e": "Indicate l’est – Un’isola nella parte orientale del Drysea somiglia vagamente a un uccello.",
+"passi": [
+{
+"vai": 129
+}
+]
+},
+{
+"e": "Indicate il nord-est – Sulla cima più alta di una catena montuosa c’è un celebre luogo di nidificazione di falchi pellegrini giganti.",
+"passi": [
+{
+"vai": 332
+}
+]
+},
+{
+"e": "Indicate il nord – Lì un fungo gigante sembra coperto di una crescita simile a piume, e ha un piede enorme.",
+"passi": [
+{
+"vai": 589
+}
+]
+}
+]
+}
+],
+"105": [
+{
+"t": [
+"Passate molto tempo a discutere la vostra proposta con il Gran Maestro. Purtroppo sembra un vicolo cieco: il punto che avete scelto non si concilia con gli altri indizi. Infine cala la notte.",
+"«Ora devo riposare e cercare la saggezza nel sonno», dice il vecchio. «Domani torneremo sulla questione con occhi freschi.»"
+]
+},
+{
+"giorno_enigma": 1
+},
+{
+"vai": 116
+}
+],
+"106": [
+{
+"t": [
+"Passate molto tempo a discutere la vostra proposta con il Gran Maestro. Purtroppo sembra un vicolo cieco: il punto che avete scelto non si accorda con il resto degli indizi.",
+"Infine cala la notte.",
+"«È così frustrante», brontola il vecchio. «Avevamo appena fatto un gran passo avanti, e siamo di nuovo fermi! Devo cercare la saggezza nel sonno. Domani torneremo da capo sulla questione.»"
+]
+},
+{
+"giorno_enigma": 1
+},
+{
+"vai": 129
+}
+],
+"129": [
+{
+"t": [
+"«Per Luada, avete ragione!», esclama il vecchio. «Come ho fatto a non vederlo? Questa strana isola in mezzo al Drysea un tempo si chiamava Albatria! Le zampe dell’albatro devono essere il suo punto più basso. Ora l’altra parte: il “corno di sale”. Altre idee brillanti su dove possa trovarsi?»"
+]
+},
+{
+"scelta": [
+{
+"e": "Indicate l’estremo ovest – Lì una palude salmastra, la Conca di Salamoia, ospita gli elusivi Spekii, antilopi di palude dalle lunghe corna.",
+"passi": [
+{
+"vai": 192
+}
+]
+},
+{
+"e": "Indicate il nord-est – Una catena montuosa affacciata sul Drysea ha una cima che somiglia un po’ a un corno.",
+"passi": [
+{
+"vai": 278
+}
+]
+},
+{
+"e": "Indicate il sud-est – Firstlight, la città più grande delle Terre di Confine, un tempo era famosa per le miniere di salgemma e sorge sulle pendici di un monte enorme.",
+"passi": [
+{
+"vai": 494
+}
+]
+},
+{
+"e": "Indicate il sud-ovest – La città gemella di Elkhorn Crossing ha un corno nel nome. E la sua gente è nota per avere sempre da ridire, con parole piene di sale.",
+"passi": [
+{
+"vai": 621
+}
+]
+},
+{
+"e": "Indicate l’ovest – Il Mare Desolato è una distesa d’acqua salatissima e quasi del tutto morta, con un tratto che somiglia a un corno.",
+"passi": [
+{
+"vai": 885
+}
+]
+}
+]
+}
+],
+"885": [
+{
+"t": [
+"«Che la dea mi assista! Avete di nuovo ragione!», dice il vecchio. «Magari avessi avuto prima il vostro aiuto. Chissà dove saremmo arrivati! La Baia del Corno dev’essere il posto giusto. E ora…»",
+"Prende uno stilo e traccia una linea sottile fra l’estremità inferiore dell’isola di Albatria e la punta della Baia del Corno. La lunga linea attraversa il margine meridionale del Weeping Heart e sfiora Whitewell.",
+"«Se il Canto dice il vero, ciò che cerchiamo si trova su questa linea, fra i due punti. Ma dove, di preciso? Il Canto parlava della più antica ferita ardente.» Questa volta non dovete nemmeno indovinare.",
+"«Whitewell», rispondete. «È la più antica ferita conosciuta di Luada: la luce vi si aprì un varco quasi seicento anni fa.» Il Gran Maestro sorride e segna il punto della linea più vicino alla città.",
+"«Ecco! È qui che dobbiamo andare, a cercare e rivolgere verso l’alto il volto del padre. Con ogni probabilità un’effigie di Omu, che di Luada fu il padre. Più vicino di quanto temessi, ma più lontano di quanto sperassi.»",
+"«Arrivarci sarà un bel viaggio: raggiungere il margine del Weeping Heart, attraversare Blackridge, percorrere parte delle Terre di Mezzo… E la regione è così vasta che potrebbero volerci settimane, se non mesi! Siete pronti per un’avventura?» Annuite. Nemmeno nei sogni più arditi avreste immaginato di partire con il Gran Maestro degli Scudi della Luna alla ricerca di una scheggia del Seme del Vuoto!",
+"«Cominciamo subito i preparativi.»"
+]
+},
+{
+"se_giorni_enigma_max": 4,
+"passi": [
+{
+"vai": 119
+}
+]
+},
+{
+"t": [
+"«Vorrei partire appena…»",
+"Si ferma a metà frase e vi fa cenno di tacere. Restate immobili, finché sentite un fruscio lievissimo dietro la porta chiusa della stanza. Il Gran Maestro si lancia verso di essa e voi lo seguite, afferrando un’arma.",
+"Quando balzate nel corridoio è già vuoto; il rumore dei passi si spegne in lontananza. Ma sul pavimento di pietra, sotto la porta, notate un singolo grano di preghiera perduto.",
+"«Perfino qui qualcuno ci spiava», sospira il Gran Maestro. «A maggior ragione dobbiamo affrettarci. Torniamo a noi.»"
+]
+},
+{
+"segna": "U"
+},
+{
+"vai": 119
+}
+],
+"119": [
+{
+"t": [
+"I preparativi finiscono presto e siete pronti a partire. Per fortuna nel frattempo le sorelle hanno riparato il montacarichi, e la discesa dal monastero sarà molto più facile. Salutate la Madre Superiora e le altre, poi scendete di nuovo nella giungla del Weeping Heart.",
+"Sapete più o meno in quale parte del mondo cominciare la ricerca, ma vi servono indizi più precisi. Che cosa aveva in mente Luada? Il centro della Baia del Corno o la sua punta? Quante miglia vuol dire “vicino” a Whitewell? E la statua di Omu di cui parla il Canto potrebbe essere ben nascosta. È tutto poco chiaro, ma avete ancora un vantaggio sugli altri gruppi di Evershade, e conviene sfruttarlo."
+]
+},
+{
+"setup_sol3": 1
+},
+{
+"foglio": 203
+}
+],
+"120": [
+{
+"t": [
+"Vale la pena guardarsi intorno. Il Seme del Vuoto potrebbe essere nascosto proprio qui."
+]
+},
+{
+"scelta": [
+{
+"e": "Viaggiate fra colline e montagne",
+"passi": [
+{
+"vai": 138
+}
+],
+"rich": {
+"terreno": "monti"
+}
+},
+{
+"e": "Viaggiate nei boschi",
+"passi": [
+{
+"vai": 147
+}
+],
+"rich": {
+"terreno": "boschi"
+}
+},
+{
+"e": "Viaggiate lungo le vie d’acqua",
+"passi": [
+{
+"vai": 159
+}
+],
+"rich": {
+"terreno": "acque"
+}
+},
+{
+"e": "Percorrete le pianure – Il Tempo avanza di 1.",
+"passi": [
+{
+"settimane": 1
+},
+{
+"foglio": 203
+}
+],
+"rich": {
+"terreno": "piane"
+}
+}
+]
+}
+],
+"121": [
+{
+"t": [
+"Raggiungete il margine del Weeping Heart.",
+"Da qui comincia la vostra spedizione. Dovete trovare il Seme del Vuoto seguendo gli indizi del Canto di Luada. Dovrebbe trovarsi in questa regione, ma il Canto non indica un luogo preciso. Vi servono altri indizi! Notate anche un’altra cosa. Vi eravate abituati a un Canto che era solo un mormorio lontano ai margini della coscienza, ma di recente si è fatto più forte."
+]
+},
+{
+"foglio": 203
+}
+],
+"127": [
+{
+"se_segno": [
+"Z"
+],
+"passi": [
+{
+"vai": 167
+}
+]
+},
+{
+"se_segno": [
+"Y"
+],
+"passi": [
+{
+"vai": 178
+}
+]
+},
+{
+"se_segno": [
+"X"
+],
+"passi": [
+{
+"vai": 189
+}
+]
+},
+{
+"t": [
+"Il Canto di Luada si fa più forte. Risveglia in voi strane visioni di seicento anni fa: a quanto pare la Scheggia del Seme del Vuoto fu nascosta in origine vicino a una grande città."
+]
+},
+{
+"effetto": "terrore",
+"q": 1
+},
+{
+"terrore_con": [
+"Cittadino"
+]
+},
+{
+"segna": "X"
+},
+{
+"foglio": 203
+}
+],
+"189": [
+{
+"t": [
+"Il Canto di Luada si fa più forte e vi agita nella mente strane visioni. Vedete dei costruttori, assoldati per innalzare un edificio sopra il nascondiglio del Seme. Soffrono per la mancanza di acqua dolce, che va portata da lontano: nei dintorni non ci sono fiumi né laghi."
+]
+},
+{
+"effetto": "terrore",
+"q": 2
+},
+{
+"terrore_con": [
+"Orientamento"
+]
+},
+{
+"segna": "Y"
+},
+{
+"foglio": 203
+}
+],
+"178": [
+{
+"t": [
+"Il Canto di Luada si fa più forte e vi agita nella mente strane visioni. In esse uscite dal luogo in cui era nascosto e respirate una brezza salmastra. Il mare si vede all’orizzonte, non lontano da dove siete."
+]
+},
+{
+"effetto": "terrore",
+"q": 2
+},
+{
+"segna": "Z"
+},
+{
+"foglio": 203
+}
+],
+"167": [
+{
+"t": [
+"Il Canto di Luada si fa più forte e vi agita nella mente strane visioni: alcune ripetono cose già note, altre sono nuove. Siete quasi certi che seicento anni fa la Scheggia fosse nascosta vicino a una grande città, senza accesso a fiumi o strade e a poca distanza dalla costa."
+]
+},
+{
+"effetto": "terrore",
+"q": 3
+},
+{
+"foglio": 203
+}
+],
+"138": [
+{
+"t": [
+"Volete attraversare gli altopiani di Evershade."
+]
+},
+{
+"se_spazio": [
+152,
+162,
+173
+],
+"passi": [
+{
+"se_impresa": "Rovina delle Terre di Mezzo",
+"passi": [
+{
+"vai": 194
+}
+]
+}
+]
+},
+{
+"scelta": [
+{
+"e": "Proseguite oltre – Blackridge è sicura e non dovreste incontrare guai. Ma il Canto è più forte: senza accorgervene cominciate a ripeterne le parole. Mettete il Gruppo in uno spazio adiacente.",
+"passi": [
+{
+"adiacente_sol": 1
+},
+{
+"foglio": 203
+}
+],
+"rich": {
+"spazio": [
+152,
+162,
+173
+],
+"imprese_una": [
+"Salvatore delle Terre di Mezzo"
+]
+}
+},
+{
+"e": "Esplorate il fondale prosciugato – L’occasione potrebbe non ripresentarsi, ma richiederà del tempo.",
+"passi": [
+{
+"vai": 154
+}
+],
+"rich": {
+"spazio": [
+136,
+146
+],
+"senza_segnalini_in": [
+136,
+146
+]
+}
+},
+{
+"e": "Raccogliete erbe rigeneranti – Togliete il segnalino dal Riposo. Senza Alchimia o Selvaggio il Tempo avanza di 1.",
+"passi": [
+{
+"riposo_libero": 1
+},
+{
+"senza_chiavi_sol": [
+"Alchimia",
+"Selvaggio"
+],
+"passi": [
+{
+"settimane": 1
+}
+]
+},
+{
+"foglio": 203
+}
+],
+"rich": {
+"riposo": 1
+}
+},
+{
+"e": "Continuate",
+"passi": [
+{
+"foglio": 203
+}
+]
+}
+]
+}
+],
+"147": [
+{
+"t": [
+"Vi avventurate nei boschi oscuri di Evershade. Le strane piante luminose tutt’intorno rendono questo cammino fuori dal comune."
+]
+},
+{
+"perdi_pf": 2
+},
+{
+"scelta": [
+{
+"e": "Visitate l’insediamento – A quanto pare un villaggio di shrewick ha bisogno del vostro aiuto.",
+"passi": [
+{
+"vai": 157
+}
+],
+"rich": {
+"spazio": [
+163,
+174
+],
+"senza_segnalini_in": [
+163,
+174
+]
+}
+},
+{
+"e": "Andate a caccia – Togliete il segnalino dal Riposo. Senza Sopravvivenza o Selvaggio il Tempo avanza di 1.",
+"passi": [
+{
+"riposo_libero": 1
+},
+{
+"senza_chiavi_sol": [
+"Sopravvivenza",
+"Selvaggio"
+],
+"passi": [
+{
+"settimane": 1
+}
+]
+},
+{
+"foglio": 203
+}
+],
+"rich": {
+"riposo": 1
+}
+},
+{
+"e": "Continuate",
+"passi": [
+{
+"foglio": 203
+}
+]
+}
+]
+}
+],
+"159": [
+{
+"t": [
+"Viaggiate lungo le vie d’acqua che, proprio come le piste dei mercanti, sono comode ma attirano bande di predoni."
+]
+},
+{
+"dado_tab": 6,
+"tab": [
+{
+"da": 1,
+"a": 2,
+"passi": [
+{
+"t": [
+"Incontrate dei banditi!"
+]
+},
+{
+"perdi_pf_att": 3,
+"meno": [
+"FOR"
+],
+"piu_meta": 1
+}
+]
+},
+{
+"da": 3,
+"a": 4,
+"passi": [
+{
+"t": [
+"Incontrate una carovana di mercanti."
+]
+},
+{
+"compra_sol": {
+"costo": 3,
+"da": [
+[
+"U",
+"Testa"
+],
+[
+"U",
+"Torso"
+],
+[
+"U",
+"Piedi"
+]
+]
+}
+}
+]
+},
+{
+"da": 5,
+"a": 5,
+"passi": [
+{
+"t": [
+"Arrivate a un accogliente villaggio di pescatori."
+]
+},
+{
+"riposo_libero": 1
+}
+]
+},
+{
+"da": 6,
+"a": 6,
+"passi": [
+{
+"t": [
+"Il viaggio procede senza intoppi."
+]
+}
+]
+}
+]
+},
+{
+"foglio": 203
+}
+],
+"194": [
+{
+"t": [
+"Vicino alla pista vi imbattete in un Gazewraith errante. Prima che riusciate a scacciarlo vi colpisce. A quanto pare le vostre azioni hanno portato alla caduta di Blackridge, e tribù selvagge e branchi di bestie pericolose ne hanno approfittato per invadere la zona.",
+"Forse c’è modo di rimediare, ma serviranno molto tempo e fatica.",
+"E il Canto è diventato più forte: senza accorgervene cominciate a ripeterne le parole."
+]
+},
+{
+"perdi_pf_att": 6,
+"meno": [
+"FOR",
+"AGI",
+"INT",
+"CAR"
+],
+"piu_meta": 1
+},
+{
+"scelta": [
+{
+"e": "Liberate Blackridge dai pericoli – Richiederà molto tempo.",
+"passi": [
+{
+"vai": 188
+}
+]
+},
+{
+"e": "Continuate",
+"passi": [
+{
+"foglio": 203
+}
+]
+}
+]
+}
+],
+"188": [
+{
+"t": [
+"L’origine del male è un rotgiant che si è stabilito fra i monti e ha radunato altre bestie intorno a sé. Se riuscite a ucciderlo, Blackridge potrà forse ritrovare la pace. Senza concedervi una pausa esplorate la zona in cerca della sua tana, anche se le condizioni fra i monti sono spaventose."
+]
+},
+{
+"tiro_ognuno": {
+"att": [
+"FOR",
+"AGI"
+],
+"diff": 8,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Orientamento",
+"Tempra"
+]
+}
+],
+"min": 2,
+"salva": 4,
+"ko": [
+[
+"ferita",
+1
+]
+]
+}
+},
+{
+"vai": 191
+}
+],
+"191": [
+{
+"t": [
+"La tana del rotgiant è in un vecchio vulcano. Lungo la via incontrate un misterioso Monaco Rosso, che vi dà informazioni preziose. A suo dire il rotgiant era un innocuo emissario del Weeping Heart, ma di recente qualcosa è cambiato, e ora è più che ostile. Il Monaco Rosso vi mostra anche un passaggio segreto nel vulcano."
+]
+},
+{
+"scelta": [
+{
+"e": "Seguite il consiglio del monaco e attaccate il rotgiant di sorpresa",
+"passi": []
+},
+{
+"e": "Convincete il monaco ad aiutarvi nello scontro",
+"passi": [
+{
+"tiro": {
+"att": [
+"CAR"
+],
+"diff": 11,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Fascino",
+"Inganno"
+]
+}
+],
+"esiti": [
+{
+"min": 4,
+"passi": [
+{
+"segnalino": "qui",
+"forza": 1
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"t": [
+"Il Monaco Rosso si adira e diventa minaccioso. Dovrete combattere da soli."
+]
+},
+{
+"effetto": "terrore",
+"q": 2
+}
+]
+}
+]
+}
+}
+]
+}
+]
+},
+{
+"vai": 183
+}
+],
+"183": [
+{
+"t": [
+"Riuscite a soffocare la paura e, armi in pugno, caricate il rotgiant. Il mostro è colto di sorpresa, ma si batte bene. Vi aspetta uno scontro sanguinoso."
+]
+},
+{
+"tiro_somma": {
+"diff": 10,
+"bonus": [
+{
+"q": 2,
+"segnalino_qui": 1
+},
+{
+"q": 1,
+"chiavi": [
+"Atletica",
+"Divinum",
+"Erudizione"
+]
+}
+],
+"per_pg": 3,
+"ko": [
+{
+"effetto": "ferita",
+"q": 1
+},
+{
+"effetto": "terrore",
+"q": 3
+}
+]
+}
+},
+{
+"vai": 181
+}
+],
+"181": [
+{
+"t": [
+"Grazie all’aiuto del Monaco Rosso siete riusciti a uccidere il rotgiant. Ora avete il tempo di esaminarne il corpo. A quanto pare il mostro perse il senno quando una scheggia appuntita del Regno Superiore gli spezzò la spina dorsale e vi rimase conficcata. Il Monaco Rosso, che un tempo ne era amico, è distrutto. Decide di seppellire il corpo e di partire per un anno di pellegrinaggio. Vi ringrazia per aver liberato l’amico dalle sue sofferenze e vi dona il suo scettro. È un momento triste, ma vi consola sapere che Blackridge sarà al sicuro."
+]
+},
+{
+"oggetto_unico": "Scettro Rosso"
+},
+{
+"perdi_impresa": "Rovina delle Terre di Mezzo"
+},
+{
+"effetto": "esp",
+"q": 1
+},
+{
+"riposo_libero": 1
+},
+{
+"settimane": 2
+},
+{
+"foglio": 203
+}
+],
+"123": [
+{
+"t": [
+"Raggiungete la riva di un lago così vasto che non se ne vede l’altra sponda. Scendete al villaggio lì accanto, dove gli abitanti vi stupiscono con le loro storie. A quanto pare da qualche parte c’è un’isola di vulcani, abitata da una tribù che vive lì dalla caduta del Regno Superiore. Ma qualcosa vi turba. Il Canto è diventato un tormento quotidiano: è la prima cosa che sentite aprendo gli occhi e vi risuona in testa finché non li chiudete."
+]
+},
+{
+"scelta": [
+{
+"e": "Esplorate l’isola – Tenete conto che il viaggio può richiedere alcuni giorni.",
+"passi": [
+{
+"vai": 137
+}
+],
+"rich": {
+"segnalini_qui": [
+0,
+0
+]
+}
+},
+{
+"e": "Andate via",
+"passi": [
+{
+"foglio": 203
+}
+]
+}
+]
+}
+],
+"137": [
+{
+"t": [
+"La gente del villaggio vi presta una barca, ma il viaggio verso l’isola misteriosa è duro. La distanza è enorme e le onde sono furiose."
+]
+},
+{
+"tiro": {
+"att": [
+"AGI",
+"INT"
+],
+"diff": 10,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Mare Desolato",
+"Vigilanza"
+]
+}
+],
+"esiti": [
+{
+"min": 4,
+"passi": [
+{
+"vai": 139
+}
+]
+},
+{
+"min": 2,
+"passi": [
+{
+"ferita_minore": "AGI"
+},
+{
+"vai": 139
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"t": [
+"La barca si schianta sugli scogli ben lontano dall’isola!"
+]
+},
+{
+"segnalino": "qui",
+"forza": 1
+},
+{
+"foglio": 203
+}
+]
+}
+]
+}
+}
+],
+"139": [
+{
+"t": [
+"Dopo un viaggio estenuante avvistate finalmente un’isola rocciosa con una nera spiaggia vulcanica. Potrebbe essere la vostra meta, ma non avete tempo di chiedervelo: un gruppo di cacciatori arriva e vi circonda. Dal modo in cui vi puntano le rozze armi e dagli sguardi feroci si capisce che non si fidano affatto. Intendete a malapena le loro parole, ma con ogni probabilità vogliono che vi dimostriate degni di fiducia."
+]
+},
+{
+"scelta": [
+{
+"e": "Abbattete una bestia – Un Personaggio con Natura o Sopravvivenza subisce 9 danni, meno la sua FOR o AGI.",
+"passi": [
+{
+"danni_scelto": {
+"q": 9,
+"chiavi": [
+"Natura",
+"Sopravvivenza"
+],
+"meno": [
+"FOR",
+"AGI"
+]
+}
+},
+{
+"vai": 141
+}
+],
+"rich": {
+"chiavi": [
+"Natura",
+"Sopravvivenza"
+]
+}
+},
+{
+"e": "Riparate il loro altare spezzato, fatto di brillanza – Pagate 3 brill, oppure mettete un segnalino in questo spazio.",
+"passi": [
+{
+"scelta": [
+{
+"e": "Pagate 3 brill",
+"passi": [],
+"rich": {
+"paga": 3
+}
+},
+{
+"e": "Mettete un segnalino",
+"passi": [
+{
+"segnalino": "qui",
+"forza": 1
+}
+]
+}
+]
+},
+{
+"vai": 141
+}
+],
+"rich": {
+"chiavi": [
+"Arcano",
+"Arte"
+]
+}
+},
+{
+"e": "Sbrigate commissioni minori nel villaggio – Diversi giorni di lavoro sfiancante: mettete due segnalini in questo spazio.",
+"passi": [
+{
+"segnalino": "qui",
+"forza": 1
+},
+{
+"segnalino": "qui",
+"forza": 1
+},
+{
+"vai": 141
+}
+]
+}
+]
+}
+],
+"141": [
+{
+"t": [
+"Ora dopo ora vi capite sempre meglio, e quando gli abitanti decidono di condividere ciò che sanno chinate il capo e ascoltate.",
+"Vi raccontano la storia del “Fuoco dal Cuore dell’Isola”, che potrebbe indicarvi la via per il santuario perduto della Scheggia. Li ringraziate e partite, certi che intendessero un vulcano. Presto ne trovate uno, ma appena vi addentrate vi assale un demone del fuoco rimasto a lungo sopito."
+]
+},
+{
+"tiro_ognuno": {
+"att": "max",
+"diff": 10,
+"bonus": [
+{
+"q": 2,
+"chiavi": [
+"Ghiaccio"
+]
+},
+{
+"q": 1,
+"chiavi": [
+"Atletica",
+"Erudizione"
+]
+}
+],
+"min": 3,
+"ko": [
+[
+"ferita",
+1
+],
+[
+"terrore",
+3
+]
+]
+}
+},
+{
+"t": [
+"Quando sconfiggete il demone, le sue ultime grida scuotono la terra. Il vulcano si risveglia lentamente e avete solo un momento per esplorare la caverna. Trovate misteriose pitture murali, con figure e contorni simili ai fiumi e alle montagne di questa parte di Evershade. Una mostra una vasta prateria e, su una collina all’orizzonte, una sagoma contro il sole al tramonto. La figura ha una forma nera nel petto. È Makrash con il Seme del Vuoto? Qualcuno nascose la Scheggia in superficie? Un attimo dopo dovete fuggire, e le pitture alle vostre spalle sono perdute per sempre."
+]
+},
+{
+"segnalino": "qui",
+"forza": 1
+},
+{
+"segna": "T"
+},
+{
+"settimane": "segnalini"
+},
+{
+"segnalini_tranne_uno": 1
+},
+{
+"foglio": 203
+}
+],
+"135": [
+{
+"t": [
+"Raggiungete le rovine di un grande porto. In mezzo alla città si apre un ampio cratere pieno d’acqua. Fra le case cadenti e sventrate incontrate un gruppo di profughi malridotti.",
+"«Ci nascondiamo», dice il loro capo. «Un culto misterioso ci dà la caccia, e quella gente non ha pietà.»",
+"Non è però il vostro problema peggiore. Il Canto vi circonda da ogni parte, assordante, soffocante. A ogni verso sentite la follia farsi più vicina."
+]
+},
+{
+"scelta": [
+{
+"e": "Aiutate i profughi – Richiederà di certo molto tempo.",
+"passi": [
+{
+"vai": 126
+}
+],
+"rich": {
+"segnalini_qui": [
+0,
+0
+]
+}
+},
+{
+"e": "Andate via",
+"passi": [
+{
+"foglio": 203
+}
+]
+}
+]
+}
+],
+"126": [
+{
+"t": [
+"I profughi sono convinti che gli esploratori del culto abbiano già raggiunto la città, e vi chiedono di perlustrarla. Dicono di avere troppa paura per affrontarli da soli. Più vi addentrate, migliori vi appaiono gli edifici. Alcuni sono impeccabili. Inoltre fate fatica a ritrovare il cratere. Cominciate a insospettirvi."
+]
+},
+{
+"tiro": {
+"att": [
+"AGI",
+"INT"
+],
+"diff": 10,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Inganno",
+"Fayling",
+"Orientamento"
+]
+}
+],
+"esiti": [
+{
+"min": 3,
+"passi": [
+{
+"vai": 122
+}
+]
+},
+{
+"min": 1,
+"passi": [
+{
+"t": [
+"Vagate per le strade cercando di capire che cosa stia succedendo."
+]
+},
+{
+"segnalino": "qui",
+"forza": 1
+},
+{
+"vai": 122
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"vai": 130
+}
+]
+}
+]
+}
+}
+],
+"122": [
+{
+"t": [
+"Ormai siete quasi certi che la città cambi a ogni ora che passate qui. Gli edifici sembrano più nuovi e più belli, e comincia ad apparire qualche persona. Vi pare di tornare indietro nel tempo. Del cratere, però, nessuna traccia. Dov’è finito? Potrebbe essere l’origine del problema!"
+]
+},
+{
+"scelta": [
+{
+"e": "Cercate di tornare in voi provocandovi dolore – Un Personaggio a scelta ottiene una Ferita.",
+"passi": [
+{
+"ferita_scelta": 1
+},
+{
+"vai": 125
+}
+]
+},
+{
+"e": "Spezzate l’illusione con le vostre capacità magiche",
+"passi": [
+{
+"tiro": {
+"att": [
+"AGI",
+"INT"
+],
+"diff": 10,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Arcano",
+"Inganno",
+"Sapere"
+]
+}
+],
+"esiti": [
+{
+"min": 3,
+"passi": [
+{
+"vai": 125
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"terrore_ultimo": 3
+},
+{
+"vai": 125
+}
+]
+}
+]
+}
+}
+],
+"rich": {
+"chiavi": [
+"Magia da Battaglia",
+"Magia di Supporto"
+]
+}
+},
+{
+"e": "Cercate un’altra via – Ci vorrà tempo, ma prima o poi il cratere dovrete trovarlo! Mettete un segnalino in questo spazio.",
+"passi": [
+{
+"segnalino": "qui",
+"forza": 1
+},
+{
+"vai": 125
+}
+]
+}
+]
+}
+],
+"125": [
+{
+"t": [
+"Scendete nel cratere. Non c’è acqua, ma sul fondo vedete un sarcofago aperto. Vi chiedete se la città sia davvero caduta vittima di un disastro. Forse la causa della sua fine è proprio il sarcofago?",
+"Vi avvicinate e all’interno vedete un frammento scheggiato di una tavola di pietra, con pochi caratteri incisi."
+]
+},
+{
+"segnalino": "qui",
+"forza": 1
+},
+{
+"segna": "R"
+},
+{
+"settimane": "segnalini"
+},
+{
+"segnalini_tranne_uno": 1
+},
+{
+"foglio": 203
+}
+],
+"130": [
+{
+"t": [
+"Vi ci sono voluti alcuni giorni per lasciare finalmente la città, o meglio la sua illusione. Lungo la strada però avete parlato con alcuni abitanti dell’illusione, e vi hanno detto che fra le montagne vicine c’è un luogo che commemora la caduta della città. Ma se fosse una trappola?"
+]
+},
+{
+"trauma_tutti": 1
+},
+{
+"segnalino": "qui",
+"forza": 1
+},
+{
+"settimane": 1
+},
+{
+"foglio": 203
+}
+],
+"142": [
+{
+"t": [
+"Raggiungete un fungo gigantesco che cresce sulla riva di un fiume nella foresta. Fra gli alberi scorgete infetti dal Marciume Fioco che camminano verso di esso da ogni direzione.",
+"Non siete del tutto sicuri di essere pronti allo scontro, perché il Canto è diventato un tormento quotidiano: è la prima cosa che sentite aprendo gli occhi e vi risuona in testa finché non li chiudete. Ma c’è del lavoro da fare."
+]
+},
+{
+"scelta": [
+{
+"e": "Esaminate il fungo gigante – È grande come un castello: vi servirà un giorno per girarci intorno, e di più se volete studiarlo.",
+"passi": [
+{
+"vai": 158
+}
+],
+"rich": {
+"segnalini_qui": [
+0,
+0
+]
+}
+},
+{
+"e": "Andate via",
+"passi": [
+{
+"foglio": 203
+}
+]
+}
+]
+}
+],
+"158": [
+{
+"t": [
+"Intorno al fungo si trascinano alcune persone infette dal Marciume Fioco. Decidete che sarebbe saggio osservarle per un po’, per capire che cosa accade."
+]
+},
+{
+"tiro": {
+"att": [
+"AGI"
+],
+"diff": 10,
+"bonus": [
+{
+"q": 3,
+"marciume": 1
+},
+{
+"q": 1,
+"chiavi": [
+"Inganno",
+"Piccolo",
+"Furtività"
+]
+}
+],
+"esiti": [
+{
+"min": "C+1",
+"passi": [
+{
+"vai": 160
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"t": [
+"Vi scoprono! Gli infetti vi inseguono e si fanno più guardinghi."
+]
+},
+{
+"perdi_pf_mob": 10
+},
+{
+"segnalino": "qui",
+"forza": 1
+},
+{
+"foglio": 203
+}
+]
+}
+]
+}
+}
+],
+"160": [
+{
+"t": [
+"A furia di osservarlo vi fate l’idea che il fungo non sia protetto. Gli infetti arrivano da tutta la zona e gli girano intorno lentamente per un po’. Forse il fungo comunica con loro? Poi si disperdono in lunghe file dritte in sei direzioni: nord, sud, nord-ovest, sud-ovest, nord-est e sud-est.",
+"La Mente Sovrana sa qualcosa che voi non sapete? Vi viene in mente che potreste fingervi infetti e avvicinarvi. Forse riuscireste a danneggiare il fungo e a mandare all’aria i piani della Mente Sovrana."
+]
+},
+{
+"scelta": [
+{
+"e": "Sabotate il Fungo Gigante – Primo passo: avvicinatevi fingendovi infetti. Secondo passo: colpitelo con tutto ciò che avete.",
+"passi": [
+{
+"tiro": {
+"att": [
+"CAR"
+],
+"diff": 10,
+"bonus": [
+{
+"q": 3,
+"marciume": 1
+},
+{
+"q": 1,
+"chiavi": [
+"Inganno",
+"Medicina",
+"Intrattenitore"
+]
+}
+],
+"esiti": [
+{
+"min": "C+1",
+"passi": [
+{
+"segnalino": "qui",
+"forza": 1
+},
+{
+"vai": 479
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"t": [
+"Vi scoprono! Gli infetti vi inseguono e si fanno più guardinghi."
+]
+},
+{
+"perdi_pf_mob": 10
+},
+{
+"segnalino": "qui",
+"forza": 1
+},
+{
+"foglio": 203
+}
+]
+}
+]
+}
+}
+]
+},
+{
+"e": "Andate via – Mettete un segnalino in questo spazio. Il Tempo avanza di 1.",
+"passi": [
+{
+"segnalino": "qui",
+"forza": 1
+},
+{
+"settimane": 1
+},
+{
+"foglio": 203
+}
+]
+}
+]
+}
+],
+"479": [
+{
+"t": [
+"Lo stratagemma funziona! Vi avvicinate al fungo e, quando siete abbastanza vicini, lo attaccate."
+]
+},
+{
+"fungo_sol": {
+"zero": [
+{
+"t": [
+"Abbattete il Fungo Gigante con i vostri attacchi feroci. La gente del villaggio diventa subito confusa o assente. Riuscite ad andarvene in pace prima che torni in sé."
+]
+},
+{
+"segna": "O"
+}
+],
+"poco": [
+{
+"t": [
+"Riuscite a distruggere il Fungo Gigante, ma vi serve troppo tempo. Gli infetti vi sommergono. Vi aprite la strada combattendo fra decine di loro, che vi coprono di graffi e morsi."
+]
+},
+{
+"segna": "O"
+},
+{
+"perdi_pf_mob": 9,
+"marciume_da": 4
+}
+],
+"molto": [
+{
+"t": [
+"Venite sommersi prima di riuscire a danneggiare abbastanza il fungo. Vi aprite la strada combattendo fra decine di infetti, che vi coprono di graffi e morsi."
+]
+},
+{
+"perdi_pf_mob": 10,
+"marciume_da": 4
+}
+]
+}
+},
+{
+"foglio": 203
+}
+],
+"154": [
+{
+"t": [
+"Il Canto vi circonda da ogni parte, assordante, soffocante. A ogni verso sentite la follia farsi più vicina.",
+"Cercate di ignorarla: sarebbe sciocco non visitare un luogo tanto affascinante. Il fondale prosciugato è coperto di vegetazione rigogliosa, ma presto notate i resti di navi affondate che spuntano qua e là. Gli scafi avvolti dalle liane si vedono appena, eppure distinguete fiancate squarciate e alberi spezzati, i segni di una feroce battaglia navale.",
+"Notate la nave più imponente, di certo l’ammiraglia. La sua stiva è protetta da un glifo magico."
+]
+},
+{
+"scelta": [
+{
+"e": "Disattivate il glifo – Servono la giusta soluzione chimica o una temperatura molto bassa.",
+"passi": [],
+"rich": {
+"chiavi": [
+"Alchimia",
+"Ghiaccio"
+]
+}
+},
+{
+"e": "Fate esplodere il glifo",
+"passi": [
+{
+"tiro": {
+"att": [
+"INT"
+],
+"diff": 10,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Arcano",
+"Ingegneria"
+]
+}
+],
+"esiti": [
+{
+"min": 3,
+"passi": []
+},
+{
+"ko": 1,
+"passi": [
+{
+"ferita_tiratore": 1
+}
+]
+}
+]
+}
+}
+]
+}
+]
+},
+{
+"vai": 155
+}
+],
+"155": [
+{
+"t": [
+"La stiva è piena di un’enorme scorta di materiali metallurgici. I documenti trovati all’ingresso indicano che si tratta di materie prime di grande qualità, ma anche un solo lingotto è troppo pesante da portare. Dovrete accontentarvi delle carte e di qualche altro oggetto di valore."
+]
+},
+{
+"segna": "V"
+},
+{
+"brill": 2
+},
+{
+"segnalino": "qui",
+"forza": 1
+},
+{
+"settimane": 1
+},
+{
+"foglio": 203
+}
+],
+"151": [
+{
+"t": [
+"Raggiungete una zona dominata da banchi di una nebbia opalescente, innaturale. Non avete mai visto nulla di simile.",
+"Notate anche un sottile cambiamento. Vi eravate abituati a un Canto che era solo un mormorio lontano ai margini della coscienza, ma ora sembra più forte."
+]
+},
+{
+"scelta": [
+{
+"e": "Esaminate la nebbia – Può richiedere del tempo.",
+"passi": [
+{
+"vai": 168
+}
+],
+"rich": {
+"segnalini_qui": [
+0,
+0
+]
+}
+},
+{
+"e": "Andate via",
+"passi": [
+{
+"foglio": 203
+}
+]
+}
+]
+}
+],
+"168": [
+{
+"t": [
+"Con il cuore in gola entrate nella nebbia. Non sapete che cosa aspettarvi, ma avete l’impressione che possa essere stata creata per nascondere qualcosa di prezioso. All’improvviso sentite delle voci. Si chiamano a vicenda, come se si fossero perse. Ma la visibilità è scarsa e trovarle sarà difficile, anche perché sembrano spostarsi di continuo."
+]
+},
+{
+"nebbia_sol": 1
+},
+{
+"settimane": "segnalini"
+},
+{
+"segnalini_tranne_uno": 1
+},
+{
+"foglio": 203
+}
+],
+"169": [
+{
+"se_qui_min": 0,
+"passi": [
+{
+"t": [
+"I custodi sono sollevati e vi ringraziano del salvataggio. Vi raccontano la loro storia. Con un’altra collega, una giovane shrewick di nome Skeev, erano stati mandati a mettere al sicuro un artefatto pericoloso. Il Canto che conduceva all’artefatto li portò nella zona della nebbia opalescente. Pensando che la nebbia facesse parte delle sue protezioni, decisero di esplorarla. Skeev invece ritenne più saggio separarsi dai compagni: era convinta che l’artefatto fosse nascosto altrove. Partì per esplorare le catene montuose della zona, mentre i colleghi continuavano a scandagliare la nebbia."
+]
+}
+]
+},
+{
+"scelta": [
+{
+"e": "Continuate a cercare l’origine della nebbia – Non è il momento di arrendersi! Mettete un segnalino in questo spazio.",
+"passi": [
+{
+"segnalino": "qui",
+"forza": 1
+},
+{
+"tiro": {
+"att": [
+"INT"
+],
+"diff": 10,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Arcano",
+"Ghiaccio",
+"Magia di Supporto"
+]
+}
+],
+"esiti": [
+{
+"min": "C+1",
+"passi": [
+{
+"vai": 124
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"segnalino": "qui",
+"forza": 1
+},
+{
+"se_qui_max": 4,
+"passi": [
+{
+"vai": 169
+}
+]
+},
+{
+"foglio": 203
+}
+]
+}
+]
+}
+}
+]
+},
+{
+"e": "Andate via – Il Tempo avanza di 1 per ogni segnalino in questo spazio.",
+"passi": [
+{
+"settimane": "segnalini"
+},
+{
+"segnalini_tranne_uno": 1
+},
+{
+"foglio": 203
+}
+]
+}
+]
+}
+],
+"124": [
+{
+"t": [
+"L’esplorazione è durata giorni. Alla fine, insieme ai due custodi, scoprite delle sorgenti calde e, sommerso nell’acqua bollente, un ritrovamento affascinante: un murale in frantumi del Regno Superiore, con scene bellissime e misteriose. I suoi colori magici reagiscono in qualche modo con l’acqua calda e generano la nebbia.",
+"Blythe il Custode è al settimo cielo. Da anni sosteneva la teoria secondo cui una pioggia di meteoriti, citata in archivi scritti seicento anni fa poco prima dell’intervento cosmico di Luada, fosse in realtà fatta di pezzi del Regno Superiore.",
+"I custodi restano per mettere al sicuro il murale e riportarlo a Veilkeep. Vi chiedono di salutare Skeev, se la troverete. La fortuna vi assiste: lasciando la zona trovate anche un oggetto di valore."
+]
+},
+{
+"dado_tab": 10,
+"tab": [
+{
+"da": 1,
+"a": 1,
+"passi": [
+{
+"oggetto_da": [
+"R",
+"Mano"
+]
+}
+]
+},
+{
+"da": 2,
+"a": 3,
+"passi": [
+{
+"oggetto_da": [
+"R",
+"Testa"
+]
+}
+]
+},
+{
+"da": 4,
+"a": 5,
+"passi": [
+{
+"oggetto_da": [
+"R",
+"Torso"
+]
+}
+]
+},
+{
+"da": 6,
+"a": 7,
+"passi": [
+{
+"oggetto_da": [
+"R",
+"Piedi"
+]
+}
+]
+},
+{
+"da": 8,
+"a": 10,
+"passi": [
+{
+"oggetto_da": [
+"R",
+"Piccolo"
+]
+}
+]
+}
+]
+},
+{
+"settimane": "segnalini"
+},
+{
+"segnalini_tranne_uno": 1
+},
+{
+"foglio": 203
+}
+],
+"153": [
+{
+"t": [
+"Raggiungete un obelisco singolare, forse proveniente dal Regno Superiore. È ancora coperto di file di glifi leggibili, che sembrano avere a che fare con lunghi viaggi. Ma forse solo gli eredi del Divinum possono attivarli. Il viaggio fin qui è stato faticoso, perché il Canto è diventato un tormento quotidiano: è la prima cosa che sentite aprendo gli occhi e vi risuona in testa finché non li chiudete.",
+"Eppure siete pronti per la sfida che vi attende."
+]
+},
+{
+"scelta": [
+{
+"e": "Usate l’obelisco – Un Personaggio tira il suo dado Divinum: 1-4 il Gruppo si muove di 1 spazio, 5-8 di 2 spazi esatti in linea retta, 9 o più di 3 spazi esatti in linea retta. Il Tempo avanza di 1.",
+"passi": [
+{
+"obelisco_sol": 1
+},
+{
+"settimane": 1
+},
+{
+"foglio": 203
+}
+]
+},
+{
+"e": "Andate via",
+"passi": [
+{
+"foglio": 203
+}
+]
+}
+]
+}
+],
+"157": [
+{
+"t": [
+"Raggiungete, stanchi per il viaggio, una piccola comunità shrewick sulla riva di un fiume nella foresta. Il Canto è diventato un tormento quotidiano, ma cercate di soffocarlo, perché un trambusto attira la vostra attenzione. Gli abitanti sono agitati e disperati.",
+"«Sono i pirati! Continuano a venire a derubarci! Ci fanno del male e non sappiamo difenderci. Un giorno, quando diventeranno davvero insolenti…»",
+"All’improvviso una barca nera compare sull’acqua, con un gruppo di guerrieri assetati di sangue a prua.",
+"«Sono loro!», gridano gli shrewick. «Poveri noi!»"
+]
+},
+{
+"scelta": [
+{
+"e": "Difendete il villaggio",
+"passi": [
+{
+"tiro": {
+"att": [
+"FOR"
+],
+"diff": 9,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Comando",
+"Arte della Guerra"
+]
+}
+],
+"esiti": [
+{
+"min": 3,
+"passi": []
+},
+{
+"ko": 1,
+"passi": [
+{
+"perdi_pf": 4
+}
+]
+}
+]
+}
+}
+]
+},
+{
+"e": "Negoziate",
+"passi": [
+{
+"tiro": {
+"att": [
+"CAR"
+],
+"diff": 10,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Diplomazia",
+"Rurale"
+]
+}
+],
+"esiti": [
+{
+"min": 2,
+"passi": []
+},
+{
+"ko": 1,
+"passi": [
+{
+"vai": 165
+}
+]
+}
+]
+}
+}
+]
+},
+{
+"e": "Corrompete i pirati perché lascino in pace il villaggio",
+"passi": [],
+"rich": {
+"paga": 2
+}
+},
+{
+"e": "Corrompete i pirati perché vi lascino andare via",
+"passi": [
+{
+"vai": 165
+}
+],
+"rich": {
+"paga": 1
+}
+}
+]
+},
+{
+"vai": 161
+}
+],
+"161": [
+{
+"t": [
+"In qualche modo i vostri sforzi danno frutto e il pericolo è scongiurato. Negli occhi degli shrewick c’è solo gratitudine."
+]
+},
+{
+"segnalino": "qui",
+"forza": 1
+},
+{
+"brill": 3
+},
+{
+"segna": "W"
+},
+{
+"scelta": [
+{
+"e": "Andate con loro alla fortezza segreta – Il Gruppo va allo spazio 164. Il Tempo avanza di 2.",
+"passi": [
+{
+"gruppo_in_sol": "164"
+},
+{
+"settimane": 2
+},
+{
+"foglio": 203
+}
+]
+},
+{
+"e": "Continuate – Il Tempo avanza di 1.",
+"passi": [
+{
+"settimane": 1
+},
+{
+"foglio": 203
+}
+]
+}
+]
+}
+],
+"165": [
+{
+"t": [
+"I pirati caricano con un ruggito di battaglia. Presto le capanne sono in fiamme e gli shrewick fuggono. Il capo dei pirati vi si avvicina.",
+"«Basta così», riuscite a dire. «Basta razzie. Guardate quei poveri contadini. Non sanno difendersi!» «Mi sa che vi hanno informati male!», ride il capo dei pirati. «Quegli shrewick rubano dai nostri magazzini da anni! Noi non attacchiamo, ci riprendiamo il nostro! Mai fidarsi di uno shrewick, ve lo dico io: una razza di imbroglioni. Siete vittime dei loro intrighi quanto noi. Possiamo darvi un passaggio, o prestarvi una barca che vi porterà ovunque molto più in fretta.»"
+]
+},
+{
+"segnalino": "qui",
+"forza": 1
+},
+{
+"bonus_terreno": "acque"
+},
+{
+"scelta": [
+{
+"e": "Approfittate della compagnia – Il Gruppo si muove fino a 5 spazi lungo le Vie d’Acqua. Il Tempo avanza di 2.",
+"passi": [
+{
+"fiume_sol": 5
+},
+{
+"settimane": 2
+},
+{
+"foglio": 203
+}
+]
+},
+{
+"e": "Andate per la vostra strada – Il Tempo avanza di 1.",
+"passi": [
+{
+"settimane": 1
+},
+{
+"foglio": 203
+}
+]
+}
+]
+}
+],
+"164": [
+{
+"t": [
+"Raggiungete una roccaforte shrewick ben nascosta, in una valle montana difficile da raggiungere. Siete sfiniti dal viaggio, perché il Canto è ormai un vero parassita: le sue parole vi stordiscono, la melodia vi si pianta in testa e rende difficile pensare. Le guardie della roccaforte, per di più, sono meticolose e severe, e vi esaminano con grande attenzione."
+]
+},
+{
+"se_chiave": [
+"Shrewick"
+],
+"passi": [
+{
+"t": [
+"Entrate senza alcun problema."
+]
+},
+{
+"vai": 177
+}
+]
+},
+{
+"se_segno": [
+"W"
+],
+"passi": [
+{
+"t": [
+"Entrate senza alcun problema."
+]
+},
+{
+"vai": 177
+}
+]
+},
+{
+"scelta": [
+{
+"e": "Convincete le guardie a farvi entrare",
+"passi": [
+{
+"tiro": {
+"att": [
+"CAR"
+],
+"diff": 9,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Fascino",
+"Forestiero"
+]
+}
+],
+"esiti": [
+{
+"min": 2,
+"passi": [
+{
+"vai": 177
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"t": [
+"Le guardie vi catturano e vi portano al loro avamposto fra i monti. Lì passate diversi giorni cercando di convincerle della vostra innocenza, finché vi rimettono in libertà."
+]
+},
+{
+"adiacente_sol": "monti"
+},
+{
+"settimane": 1
+},
+{
+"foglio": 203
+}
+]
+}
+]
+}
+}
+]
+},
+{
+"e": "Andate via",
+"passi": [
+{
+"foglio": 203
+}
+]
+}
+]
+}
+],
+"177": [
+{
+"t": [
+"Dentro la roccaforte degli shrewick avvertite quasi subito un’aria di inquietudine. È quasi palpabile: qualcosa preoccupa questa gente."
+]
+},
+{
+"scelta": [
+{
+"e": "Chiedete aiuto agli abitanti – Gli shrewick vi lasciano usare le loro gallerie: il Gruppo va in uno spazio Colline e Montagne a scelta. Il Tempo avanza di 2.",
+"passi": [
+{
+"spazio_sol": "monti"
+},
+{
+"settimane": 2
+},
+{
+"foglio": 203
+}
+],
+"rich": {
+"segno": "W"
+}
+},
+{
+"e": "Aiutate gli abitanti – Potrebbe richiedere del tempo.",
+"passi": [
+{
+"vai": 146
+}
+],
+"rich": {
+"senza_segno": [
+"W"
+]
+}
+},
+{
+"e": "Andate via",
+"passi": [
+{
+"foglio": 203
+}
+]
+}
+]
+}
+],
+"146": [
+{
+"t": [
+"Il signore della roccaforte vi invita a casa sua, dove annuncia che l’alchimista del luogo è stato avvelenato da una delle sue stesse pozioni. Prima di perdere i sensi è riuscito a scrivere quella che sembra la ricetta dell’antidoto, ma nessuno si sente in grado di prepararla. Il signore chiede a voi di farlo. Stimate che la preparazione sarà lunga, ma l’alchimista dovrebbe resistere fino ad allora."
+]
+},
+{
+"tiro": {
+"att": [
+"INT"
+],
+"diff": 10,
+"bonus": [
+{
+"q": 2,
+"chiavi": [
+"Alchimia"
+]
+},
+{
+"q": 1,
+"chiavi": [
+"Indagine",
+"Medicina",
+"Shrewick"
+]
+}
+],
+"esiti": [
+{
+"min": 4,
+"passi": [
+{
+"vai": 102
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"t": [
+"L’antidoto non funziona, così cambiate tattica e provate a modo vostro. Grazie ai vostri sforzi l’alchimista si risveglia, anche se gli ci vorrà molto per riprendersi. Il signore dà un lauto banchetto in vostro onore, ma non offre altra ricompensa."
+]
+},
+{
+"segna": "W"
+},
+{
+"settimane": 2
+},
+{
+"foglio": 203
+}
+]
+}
+]
+}
+}
+],
+"102": [
+{
+"t": [
+"Mentre preparate l’antidoto scoprite che in realtà è la ricetta di una potente pozione di forza. Capendo che non lo guarirà, provate un metodo vostro e ci riuscite. L’alchimista si risveglia e, per gratitudine, divide con voi la pozione."
+]
+},
+{
+"oggetto_unico": "Infuso Energizzante"
+},
+{
+"segna": "W"
+},
+{
+"settimane": 1
+},
+{
+"foglio": 203
+}
+],
+"166": [
+{
+"t": [
+"Raggiungete una cittadina di buone dimensioni in riva a un lago, in parte sbiadita ma ancora abitata. Siete sfiniti dal viaggio, perché il Canto è ormai un vero parassita: le sue parole vi stordiscono, la melodia vi si pianta in testa e rende difficile pensare."
+]
+},
+{
+"scelta": [
+{
+"e": "Esplorate la città – Potrebbe richiedere del tempo.",
+"passi": [
+{
+"vai": 179
+}
+],
+"rich": {
+"segnalini_qui": [
+0,
+0
+]
+}
+},
+{
+"e": "Liberatevi del Marciume Fioco – La vicinanza della luce del sole vi dà una buona possibilità di guarire, ma senza un medico esperto dovete dosare l’esposizione con lentezza e cautela. Fino a 2 Personaggi scartano la Condizione. Il Tempo avanza di 1.",
+"passi": [
+{
+"marciume_via": 2
+},
+{
+"settimane": 1
+},
+{
+"foglio": 203
+}
+],
+"rich": {
+"marciume": 1
+}
+},
+{
+"e": "Andate via",
+"passi": [
+{
+"foglio": 203
+}
+]
+}
+]
+}
+],
+"179": [
+{
+"t": [
+"Girando per la città notate che moltissimi abitanti portano le cicatrici di un contatto ravvicinato con il sole. Anche edifici e alberi sono coperti di macchie biancastre. C’è un raggio di luce che ha trafitto Luada, ma tocca terra a distanza di sicurezza dalle mura.",
+"Il mistero si risolve il pomeriggio del primo giorno. Quando il fuoco del sole cala sulla superficie del lago, le acque riflettono e disperdono la luce. I riflessi del Sole Spezzato penetrano in città, ed è difficilissimo nascondersi. Chiedete agli abitanti perché non abbiano abbandonato questa trappola. Quasi tutti tacciono e vi fissano con sguardo vuoto, troppo Sunbleached per curarsene ancora. Altri alzano le spalle: è casa loro, e la sorte del profugo sarebbe ancora più dura. C’è anche chi vorrebbe liberarsi del Canto che gli risuona in testa senza tregua, attirato qui dalle storie su un uomo che c’è riuscito."
+]
+},
+{
+"scelta": [
+{
+"e": "Restate in città e cercate l’uomo guarito dal Canto – Trovare una persona in una città così grande può richiedere giorni. Intanto dovrete stare attenti a non diventare Sunbleached!",
+"passi": [
+{
+"tiro": {
+"att": [
+"CAR"
+],
+"diff": 10,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Fascino",
+"Cittadino",
+"Diplomazia"
+]
+}
+],
+"esiti": [
+{
+"min": 4,
+"passi": [
+{
+"segnalino": "qui",
+"forza": 1
+},
+{
+"vai": 140
+}
+]
+},
+{
+"min": 2,
+"passi": [
+{
+"segnalino": "qui",
+"forza": 1
+},
+{
+"segnalino": "qui",
+"forza": 1
+},
+{
+"vai": 140
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"segnalino": "qui",
+"forza": 1
+},
+{
+"segnalino": "qui",
+"forza": 1
+},
+{
+"segnalino": "qui",
+"forza": 1
+},
+{
+"ancora": "scelta"
+}
+]
+}
+]
+}
+}
+]
+},
+{
+"e": "Andate via – Con più di tre segnalini in questo spazio ogni Personaggio diventa Sunbleached. Il Tempo avanza di 1 per ogni segnalino.",
+"passi": [
+{
+"se_qui_min": 4,
+"passi": [
+{
+"effetto": "sunbleached",
+"q": 1
+}
+]
+},
+{
+"settimane": "segnalini"
+},
+{
+"segnalini_tranne_uno": 1
+},
+{
+"foglio": 203
+}
+]
+}
+]
+}
+],
+"140": [
+{
+"t": [
+"Durante le ricerche scoprite che un uomo è guarito davvero. Con la sua piccola setta si è stabilito da qualche parte a nord del lago.",
+"Decidete di fargli visita.",
+"Il capo della setta è un giovane dallo sguardo assente e dalla voce ipnotica e calma. Le sue parole vi sorprendono: il bagno nel sole gli ha portato la pace della mente, e ora è suo dovere mostrare agli altri la via del sollievo. Non potete seguirne l’esempio. Il prezzo per liberarsi del Canto sarebbe troppo alto.",
+"Riuscite a farvi raccontare la sua storia: viene dalle Terre di Confine orientali e, proprio come voi, è andato verso ovest seguendo il Canto. A ogni giorno di cammino il Canto si faceva più nitido, e quando raggiunse la città era troppo forte da sopportare. Ma il bagno nel lago ne ha placato gli effetti. Significa che la meta indicata dal Canto è da qualche parte a ovest di qui?",
+"State per lasciare il sedicente profeta quando si accorge che anche voi siete tormentati dal Canto. Con vostro orrore, ordina ai seguaci di afferrarvi e liberarvi del peso. Vi mettete a correre, inseguiti da Sunbleached instancabili e inarrestabili."
+]
+},
+{
+"tiro_ognuno": {
+"att": [
+"FOR",
+"AGI"
+],
+"diff": 9,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Orientamento",
+"Tempra"
+]
+}
+],
+"min": 2,
+"salva": 4,
+"ko": [
+[
+"sunbleached",
+1
+]
+]
+}
+},
+{
+"settimane": "segnalini"
+},
+{
+"segnalini_tranne_uno": 1
+},
+{
+"foglio": 203
+}
+],
+"172": [
+{
+"se_segnalino": "qui",
+"vai": 187
+},
+{
+"se_impresa": "Terrore di Valerius",
+"passi": [
+{
+"vai": 198
+}
+]
+},
+{
+"t": [
+"Raggiungete la città di Whitewell, dove notate un sottile cambiamento. Vi eravate abituati a un Canto che era solo un mormorio lontano ai margini della coscienza, ma ora si è fatto più forte.",
+"Benché turbata dai disordini recenti, Whitewell resta aperta ai visitatori."
+]
+},
+{
+"scelta": [
+{
+"e": "Visitate il nuovo tempio",
+"passi": [
+{
+"vai": 199
+}
+],
+"rich": {
+"imprese_una": [
+"Salvatore delle Terre di Mezzo"
+]
+}
+},
+{
+"e": "Cercate informazioni presso i Livellatori",
+"passi": [
+{
+"vai": 196
+}
+],
+"rich": {
+"imprese_una": [
+"Agente dei Livellatori"
+]
+}
+},
+{
+"e": "Comprate equipaggiamento non comune (4 brill)",
+"passi": [
+{
+"compra_sol": {
+"costo": 4,
+"una": 1,
+"da": [
+[
+"U",
+"Testa"
+],
+[
+"U",
+"Torso"
+],
+[
+"U",
+"Piedi"
+],
+[
+"U",
+"Mano"
+]
+]
+}
+},
+{
+"ancora": "scelta"
+}
+],
+"rich": {
+"brill_min": 4
+}
+},
+{
+"e": "Comprate piccoli oggetti (2 brill)",
+"passi": [
+{
+"compra_sol": {
+"costo": 2,
+"una": 1,
+"da": [
+[
+"C",
+"Piccolo"
+],
+[
+"U",
+"Piccolo"
+]
+]
+}
+},
+{
+"ancora": "scelta"
+}
+],
+"rich": {
+"brill_min": 2
+}
+},
+{
+"e": "Contattate gli Scudi della Luna",
+"passi": [
+{
+"vai": 190
+}
+]
+},
+{
+"e": "Liberatevi del Marciume Fioco – La vicinanza della luce del sole vi dà una buona possibilità di guarire, ma senza un medico esperto dovete dosare l’esposizione con lentezza e cautela. Fino a 2 Personaggi scartano la Condizione. Il Tempo avanza di 1.",
+"passi": [
+{
+"marciume_via": 2
+},
+{
+"settimane": 1
+},
+{
+"foglio": 203
+}
+],
+"rich": {
+"marciume": 1
+}
+},
+{
+"e": "Andate via",
+"passi": [
+{
+"foglio": 203
+}
+]
+}
+]
+}
+],
+"187": [
+{
+"t": [
+"Purtroppo a Whitewell non vi resta più nulla da fare. È ora di partire."
+]
+},
+{
+"scelta": [
+{
+"e": "Viaggiate con i mercanti che lasciano la città – Coprirete un tratto in sicurezza e comodità. Pagate 1 brill e spostate il Gruppo in uno spazio Pianure adiacente.",
+"passi": [
+{
+"adiacente_sol": "piane"
+},
+{
+"foglio": 203
+}
+],
+"rich": {
+"paga": 1
+}
+},
+{
+"e": "Andate via",
+"passi": [
+{
+"foglio": 203
+}
+]
+}
+]
+}
+],
+"190": [
+{
+"se_impresa": "Alleato degli Scudi della Luna",
+"passi": [
+{
+"vai": 163
+}
+]
+},
+{
+"t": [
+"Il vecchio Gran Maestro, che viaggia con voi in incognito, non vi segue alla sede degli Scudi della Luna. È ancora ricercato e non vuole correre rischi inutili.",
+"Visitate comunque la sede e vi accorgete che non badano molto a voi. Hanno mille problemi da affrontare, soprattutto ora che il loro maestro è scomparso e la ricerca della Scheggia non ha dato frutti. Riuscite a dare un’occhiata alla mappa delle operazioni e capite che hanno radunato nella zona forze notevoli. Senza dubbio contano ancora parecchio, da queste parti."
+]
+},
+{
+"scelta": [
+{
+"e": "Aiutate gli Scudi della Luna con commissioni minori per averne l’appoggio – Diversi giorni di lavoro sfiancante: mettete due segnalini in questo spazio.",
+"passi": [
+{
+"segnalino": "qui",
+"forza": 1
+},
+{
+"segnalino": "qui",
+"forza": 1
+},
+{
+"vai": 193
+}
+]
+},
+{
+"e": "Convincete gli Scudi della Luna ad aiutarvi subito",
+"passi": [
+{
+"tiro": {
+"att": [
+"CAR"
+],
+"diff": 10,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Divinum",
+"Comando",
+"Nobile"
+]
+}
+],
+"esiti": [
+{
+"min": "C+1",
+"passi": [
+{
+"vai": 193
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"segnalino": "qui",
+"forza": 1
+},
+{
+"ancora": "scelta"
+}
+]
+}
+]
+}
+}
+]
+},
+{
+"e": "Sabotate gli Scudi della Luna – Bloccherà la loro ricerca della Scheggia.",
+"passi": [
+{
+"tiro": {
+"att": [
+"AGI"
+],
+"diff": 10,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Inganno",
+"Destrezza di Mano",
+"Furto"
+]
+}
+],
+"esiti": [
+{
+"min": "C+1",
+"passi": [
+{
+"vai": 195
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"effetto": "ferita",
+"q": 1
+},
+{
+"ancora": "scelta"
+}
+]
+}
+]
+}
+}
+]
+},
+{
+"e": "Andate via",
+"passi": [
+{
+"foglio": 203
+}
+]
+}
+]
+}
+],
+"163": [
+{
+"t": [
+"Gli Scudi della Luna restano di sasso nel vedervi e afferrano di colpo le armi. A quanto pare avreste dovuto tenervi in contatto con loro quando avete raggiunto il tempio. Un silenzio così lungo li ha convinti che li abbiate traditi, o che facciate il doppio gioco. Dovete fuggire!"
+]
+},
+{
+"perdi_pf_att": 4,
+"meno": [
+"FOR"
+]
+},
+{
+"segnalino": "qui",
+"forza": 1
+},
+{
+"adiacente_sol": 1
+},
+{
+"settimane": 1
+},
+{
+"foglio": 203
+}
+],
+"193": [
+{
+"t": [
+"Riuscite a convincere gli Scudi della Luna di essere un alleato prezioso. Dopo qualche esitazione decidono di dirvi ciò che sanno. Secondo loro la Scheggia dev’essere da qualche parte a sud o a sud-ovest di Whitewell. La distanza però non è nota."
+]
+},
+{
+"segnalino": "qui",
+"forza": 1
+},
+{
+"settimane": 1
+},
+{
+"foglio": 203
+}
+],
+"195": [
+{
+"t": [
+"Riuscite a entrare di nascosto nella sala principale degli Scudi della Luna e a fare una copia approssimativa della loro mappa. Credono che la Scheggia si trovi a sud o a sud-ovest di Whitewell. La distanza non è indicata. Poi distruggete tutte le loro mappe e i loro documenti. Senza informazioni, le mosse dell’ordine subiranno una battuta d’arresto."
+]
+},
+{
+"segna": "P"
+},
+{
+"settimane": 1
+},
+{
+"foglio": 203
+}
+],
+"196": [
+{
+"t": [
+"Tutti i membri di spicco della società sono partiti per tramare in altre parti di Evershade. A quanto pare la ricerca di un altro artefatto potente, che potrebbe rendere i nobili ancora più forti, non li preoccupa troppo. Alcuni di loro potrebbero trovarsi nella città di Shimmerpass, molto lontano dalla zona delle vostre ricerche."
+]
+},
+{
+"vai": 172
+}
+],
+"199": [
+{
+"t": [
+"Siete stati voi a rendere possibile questo tempio. Grazie a ciò che avete fatto nelle Terre di Mezzo e alla pace che ne è seguita, la parte di Blackridge vicina a Whitewell ha attirato coloni e nuovi arrivati. Fra loro c’era un guerriero che uccise il rotgiant che terrorizzava la regione, ma purtroppo morì per le ferite.",
+"Gli abitanti raccolsero il tesoro lasciato dal mostro ed eressero un tempio in ricordo della battaglia. Ora, per ricompensarvi delle vostre imprese, vi donano uno scettro misterioso lasciato dall’eroe caduto."
+]
+},
+{
+"oggetto_unico": "Scettro Rosso"
+},
+{
+"vai": 172
+}
+],
+"198": [
+{
+"t": [
+"Durante la vostra assenza sono accadute cose drammatiche. Per via di ciò che avete fatto da queste parti, Valerius è riuscito a prendere il controllo assoluto della città e a chiuderne le porte. La popolazione vive nel terrore dei suoi soldati e delle sue spie."
+]
+},
+{
+"scelta": [
+{
+"e": "Contattate la sede locale degli Scudi della Luna – Sono stati cacciati dalla città e hanno il quartier generale in uno dei centri vicini.",
+"passi": [
+{
+"vai": 190
+}
+],
+"rich": {
+"senza_segno": [
+"P"
+]
+}
+},
+{
+"e": "Infiltratevi in città – Può richiedere del tempo, ma forse dentro troverete il modo di chiudere ciò che avete cominciato molto tempo fa.",
+"passi": [
+{
+"vai": 156
+}
+]
+},
+{
+"e": "Lasciate la città",
+"passi": [
+{
+"vai": 187
+}
+]
+}
+]
+}
+],
+"156": [
+{
+"t": [
+"Vi siete scelti un compito difficile. Vi infiltrate nella città terrorizzata per capire il più possibile la situazione, ma in ogni momento le spie di Valerius potrebbero scoprirvi. È passato molto tempo dalla vostra ultima visita, ma l’ultimo patrizio della città vi dà ancora la caccia."
+]
+},
+{
+"tiro": {
+"att": [
+"CAR"
+],
+"diff": 10,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Arte",
+"Inganno",
+"Intrattenitore"
+]
+}
+],
+"esiti": [
+{
+"min": "C+1",
+"passi": [
+{
+"vai": 152
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"t": [
+"Per poco non cadete nelle mani di Valerius, e siete costretti a lasciare la città."
+]
+},
+{
+"effetto": "terrore",
+"q": 1
+},
+{
+"segnalino": "qui",
+"forza": 1
+},
+{
+"settimane": 1
+},
+{
+"vai": 187
+}
+]
+}
+]
+}
+}
+],
+"152": [
+{
+"t": [
+"Siete riusciti a stabilire un contatto con la resistenza clandestina. Quasi tutti sono parenti in cerca di vendetta delle persone assassinate dagli sgherri di Valerius, ma ci sono anche ex Livellatori e perfino membri delle bande di strada. Forse potrete unirli in una forza capace di sfidare il suo dominio."
+]
+},
+{
+"settimane": 1
+},
+{
+"tiro": {
+"att": [
+"CAR"
+],
+"diff": 10,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Cittadino",
+"Comando",
+"Terre di Mezzo",
+"Arte della Guerra"
+]
+}
+],
+"esiti": [
+{
+"min": "C+2",
+"passi": []
+},
+{
+"ko": 1,
+"passi": [
+{
+"t": [
+"Per poco non cadete nelle mani di Valerius, e siete costretti a lasciare la città."
+]
+},
+{
+"effetto": "terrore",
+"q": 1
+},
+{
+"segnalino": "qui",
+"forza": 1
+},
+{
+"settimane": 1
+},
+{
+"vai": 187
+}
+]
+}
+]
+}
+},
+{
+"t": [
+"Dopo molte notti insonni riuscite a scatenare una rivolta. In una serie di brutali scontri di strada Valerius viene abbandonato dagli alleati e costretto a fuggire. La gente festeggia nelle strade, felice di aver ritrovato la libertà.",
+"In cambio chiedete di consultare tutto ciò che gli studiosi e i saggi di Whitewell hanno raccolto sui canti. Non è molto, ma i pochi elementi solidi che trovate restringono la posizione della Scheggia a una zona a sud o a sud-ovest della città."
+]
+},
+{
+"perdi_impresa": "Terrore di Valerius"
+},
+{
+"effetto": "esp",
+"q": 1
+},
+{
+"foglio": 203
+}
+],
+"184": [
+{
+"t": [
+"Raggiungete Elkhorn Crossing, dove il Canto si è fatto più forte. Senza accorgervene cominciate a ripeterne le parole."
+]
+},
+{
+"se_segno": [
+"J"
+],
+"passi": [
+{
+"vai": 186
+}
+]
+},
+{
+"t": [
+"La città di Elkhorn Crossing sorge su un grande ramo del fiume Moonveil. Purtroppo ora il livello dell’acqua è bassissimo. Le strade traboccano di profughi venuti dalle zone colpite da una dura siccità.",
+"Peggio ancora, qui si è sparsa la voce che abbiate contribuito al fallimento della spedizione partita da Elkhorn per distruggere la diga a monte. Dovrete stare alla larga da questo posto…"
+]
+},
+{
+"foglio": 203
+}
+],
+"186": [
+{
+"t": [
+"La città di Elkhorn Crossing sorge dove il fiume Moonveil si divide in due. Fino a poco tempo fa la città e le campagne intorno soffrivano per la siccità. Ma il fiume è tornato con una forza travolgente dopo che qualcuno ha distrutto la diga a monte. Purtroppo nessuno dei soldati mandati lassù è tornato vivo a raccontare l’accaduto…",
+"Ora le acque in piena allagano la città e i campi vicini e seminano un gran caos. Combinare qualcosa qui non sarà facile…"
+]
+},
+{
+"scelta": [
+{
+"e": "Cercate informazioni – Vari gruppi che cercano la Scheggia in questa zona devono essersi fermati qui, prima o poi…",
+"passi": [
+{
+"tiro": {
+"att": [
+"INT"
+],
+"diff": 9,
+"bonus": [
+{
+"q": 1,
+"chiavi": [
+"Indagine",
+"Sapere",
+"Terre di Mezzo"
+]
+}
+],
+"esiti": [
+{
+"min": "C+1",
+"passi": [
+{
+"segnalino": "qui",
+"forza": 1
+},
+{
+"vai": 197
+}
+]
+},
+{
+"ko": 1,
+"passi": [
+{
+"segnalino": "qui",
+"forza": 1
+},
+{
+"segnalino": "qui",
+"forza": 1
+},
+{
+"vai": 197
+}
+]
+}
+]
+}
+}
+],
+"rich": {
+"segnalini_qui": [
+0,
+0
+]
+}
+},
+{
+"e": "Andate via",
+"passi": [
+{
+"foglio": 203
+}
+]
+}
+]
+}
+],
+"197": [
+{
+"t": [
+"Vecchi registri commerciali citano diversi grandi centri di scambio scomparsi dalle mappe nel corso dei secoli. Una di queste città sorgeva presso un fiume prosciugato, molto a ovest di qui, e fu abbandonata dopo la Rottura del Sole, quando una pioggia di frammenti del Regno Superiore cadde su di essa e sui dintorni.",
+"Se la Scheggia è venuta dall’alto, forse è lì che dovreste cercare?"
+]
+},
+{
+"settimane": "segnalini"
+},
+{
+"segnalini_tranne_uno": 1
+},
+{
+"foglio": 203
+}
+],
+"145": [
+{
+"t": [
+"Raggiungete un tempio in rovina, addossato a una rupe a strapiombo. Fra le macerie trovate una statua di Omu, riversa con il volto a terra. È questo che cercavate?",
+"«A quanto pare avevamo ragione, dopotutto. Il “padre” di cui parlava il Canto era Omu.» Il vecchio Gran Maestro si fa avanti ed esamina la statua. «Ora dobbiamo solo…»",
+"I versi del Canto vi tornano in mente. Allungate una mano, afferrate la testa della statua e ne ruotate il volto verso l’alto. All’improvviso nella parete si apre una porta.",
+"Riposate un po’, raccogliete le forze e vi avventurate nel buio, con il Gran Maestro che avanza cauto dietro di voi."
+]
+},
+{
+"fine_foglio_sol": 1
+},
+{
+"effetto": "esp",
+"q": 2
+},
+{
+"se_segno": [
+"Z"
+],
+"passi": [
+{
+"segna": "U"
+}
+]
+},
+{
+"togli_segni": [
+"J",
+"K",
+"L",
+"M",
+"N",
+"O",
+"P",
+"Q",
+"W",
+"X",
+"Y",
+"Z"
+]
+},
+{
+"campo": 1
+},
+{
+"t": [
+"COMPLIMENTI! Avete completato l’Atto 2 del Capitolo I di Song of Luada.",
+"L’Atto 3 non è ancora disponibile in questa versione."
 ]
 },
 {

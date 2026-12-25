@@ -48,3 +48,5 @@ LUOGHI.update({'Temple District':'Distretto dei Templi','Market':'Mercato','Gran
  'Warehouses':'Magazzini','Industrial Area':'Zona Industriale','Squalid District':'Distretto Squallido','Dimrot Asylum':'Manicomio di Dimrot','Mud Terraces':'Terrazze di Fango'})
 LUOGHI['Map Vestigial']='Mappa Vestigiale'
 LUOGHI.update({'Herbs':'Erbe','Tablet of Flight':'Tavoletta del Volo','Elegant Shoes':'Scarpe Eleganti','Exquisite Regalia':'Insegne Preziose','Ceremonial Fur Cap':'Berretto di Pelliccia Cerimoniale','Fashionable Circlet':'Cerchietto alla Moda','Formal Robe':'Veste Formale'})
+
+CHIAVI.update({'Rimlands':'Terre di Confine','Rotlands':'Terre Marce','Heart':'Cuore','Ice':'Ghiaccio','Fiendish':'Demoniaco','Forlorn Sea':'Mare Desolato'})

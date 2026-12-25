@@ -261,3 +261,10 @@ Immagini originali dei Fogli 1-3 in `tools/libro/fogli_aoh/` (1_9, 2_10, 3_11; g
 - Foglio 2 (scheda 202, modo `agguato` in scontro.gd): la carta delle Radici si risolve una volta sola per tutte; nessuna copertura dai bordi. Versione «Adattata»: PF 4C+2, Armatura 2, colpi -3. Prove con tests/prova_sol.gd (LOE_FURBO, LOE_PREP, LOE_LUOGO, LOE_STAMPA): come stampato 0 vittorie su 40, adattata circa 1 su 3.
 - AoH Foglio 5/16: Pendii, caselle rosse, Minatori (6), Servitori (lettere) riletti dalla griglia; il Foglio 16 prolunga il 5 verso est (griglia 16x7, immagine composta). Mancavano le carte Nemico in Dati.NEMICI. Da verificare: lettere di partenza dei Servitori (usate A e C) e casella del Sovrintendente (15,2).
 - Barra in alto su due righe con a capo: prima le etichette spingevano fuori schermo il pannello dei comandi. Schermate: tests/SchermateSol.tscn (LOE_QUALE, LOE_FOTO).
+
+### Song of Luada: Atto 2 (25/12)
+- tools/mano_sol3.py: enigma della mappa (115-119, 129, 885) e Foglio 3 «Seguendo il Canto» (scheda 203, 40 spazi esagonali in Dati.TERRENI203). 182 voci in tutto. L'Atto 3 comincia dalla 201 (Fogli 5 e 4).
+- Viaggio: ogni destinazione raggiungibile su un solo tipo di terreno, fino al numero di spazi della tabella. Settimane: 4 caselle in tondo, superata la quarta si legge la 127.
+- Interpretazione da verificare: nella 105/106 il segnalino dei Giorni dell'enigma conta in avanti (il libro dice «riducete» partendo da 1); fino al giorno 4 nessuna spia.
+- Rimandi al Manuale del giocatore (P18, P20, P22, P24, P26, P29, P48, P63) omessi: dipendono da parole chiave personali non presenti. L'Armatura non riduce i danni del Fungo (nel gioco gli Oggetti non hanno ancora effetti).
+- Tocco sulla mappa: ora vince il luogo più vicino al dito (prima il primo dell'elenco entro il raggio).

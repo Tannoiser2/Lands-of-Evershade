@@ -17,6 +17,41 @@ var LUOGHI104 := {}
 var LUOGHI109 := {}
 var LUOGHI113 := {}
 var LUOGHI111 := {}
+## SoL Foglio 3 «Seguendo il Canto»: spazi esagonali 121-185 (colonna + riga). Le colonne 130, 150 e 170 sono sfalsate di mezzo spazio in alto.
+const TERRENI203 := {
+	"121": ["boschi", "acque"], "122": ["boschi", "acque"], "123": ["monti", "acque"], "124": ["piane"], "125": ["piane"],
+	"131": ["boschi", "acque"], "132": ["boschi"], "133": ["piane", "acque"], "134": ["piane"], "135": ["piane"], "136": ["monti"],
+	"141": ["boschi", "acque"], "142": ["piane", "acque"], "143": ["boschi", "acque"], "144": ["boschi", "piane"], "145": ["monti"], "146": ["monti"],
+	"151": ["boschi", "acque", "piane"], "152": ["monti"], "153": ["monti"], "154": ["piane", "boschi", "acque"], "155": ["piane"], "156": ["piane"],
+	"161": ["piane", "boschi"], "162": ["boschi", "monti"], "163": ["boschi", "acque"], "164": ["monti", "boschi"], "165": ["piane", "acque"], "166": ["piane"],
+	"171": ["boschi"], "172": ["piane"], "173": ["monti"], "174": ["boschi", "acque"], "175": ["monti"], "176": ["piane", "acque"],
+	"181": ["piane"], "182": ["piane"], "183": ["piane"], "184": ["acque", "boschi"], "185": ["acque", "piane"],
+}
+const NOMI_TERRENI := {"piane": "Pianure", "acque": "Vie d'Acqua", "boschi": "Boschi", "monti": "Colline e Montagne"}
+var LUOGHI203 := {}
+
+## Spazio vicino in una delle sei direzioni (0 nord, 1 nord-est, 2 sud-est, 3 sud, 4 sud-ovest, 5 nord-ovest), "" se fuori dal Foglio.
+func esagono(da: String, dir: int) -> String:
+	var c := (int(da) - 120) / 10
+	var r := int(da) % 10
+	var su := c % 2 == 1
+	match dir:
+		0: r -= 1
+		3: r += 1
+		1, 5:
+			c += 1 if dir == 1 else -1
+			if su:
+				r -= 1
+		2, 4:
+			c += 1 if dir == 2 else -1
+			if not su:
+				r += 1
+	var k := str(120 + 10 * c + r)
+	return k if c >= 0 and r >= 1 and TERRENI203.has(k) else ""
+
+func esagoni_vicini(da: String) -> Array:
+	return range(6).map(func(d): return esagono(da, d)).filter(func(x): return x != "")
+
 var LUOGHI201 := {}
 var ADIACENZE201 := []
 var copione_sol := {}
@@ -594,6 +629,10 @@ func _ready() -> void:
 		var jso = JSON.parse_string(fso.get_as_text())
 		if jso is Dictionary:
 			copione_sol = jso
+	for k in TERRENI203:
+		var c3 := (int(k) - 120) / 10
+		var y3 := (270.0 if c3 % 2 == 1 else 349.0) + 157.0 * (int(k) % 10 - 1)
+		LUOGHI203[k] = {"p": Vector2([256.0, 397.0, 533.0, 671.0, 808.0, 946.0, 1082.0][c3] / 1700.0, y3 / 1700.0), "v": 0, "s": ""}
 	var fs1 := FileAccess.open("res://data/sol_foglio1.json", FileAccess.READ)
 	if fs1:
 		var js1 = JSON.parse_string(fs1.get_as_text())
@@ -615,6 +654,8 @@ func usa(avv: String) -> void:
 func luoghi(scheda: int) -> Dictionary:
 	if scheda == 201:
 		return LUOGHI201
+	if scheda == 203:
+		return LUOGHI203
 	if scheda == 101:
 		return LUOGHI101
 	if scheda == 102:
@@ -645,6 +686,8 @@ func griglia(scheda: int) -> Dictionary:
 	return GRIGLIE.get(scheda, GRIGLIE[2])
 
 func vicini(luogo: String, scheda := 1) -> Array:
+	if scheda == 203:
+		return esagoni_vicini(luogo)
 	var out := []
 	for a in (ADIACENZE201 if scheda == 201 else ADIACENZE106 if scheda == 106 else ADIACENZE104 if scheda == 104 else ADIACENZE102 if scheda == 102 else ADIACENZE101 if scheda == 101 else ADIACENZE14 if scheda == 14 else ADIACENZE12 if scheda == 12 else ADIACENZE11 if scheda == 11 else ADIACENZE8 if scheda == 8 else (ADIACENZE5 if scheda == 5 else (ADIACENZE3 if scheda == 3 else ADIACENZE))):
 		if a[0] == luogo:

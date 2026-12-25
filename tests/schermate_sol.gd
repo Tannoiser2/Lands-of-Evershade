@@ -16,15 +16,22 @@ func _ready() -> void:
 	main.scelti = [0, 1, 2, 3]
 	Motore.rng.seed = 5
 	Motore.nuova(main.scelti, 5, "aoh" if quale in ["105", "116"] else "sol")
-	Motore.s["voce"] = {"mappa": -201, "agguato": 87, "105": 306, "116": 369, "prep": 1}.get(quale, int(quale))
+	Motore.s["voce"] = {"mappa": -201, "terza": 119, "agguato": 87, "105": 306, "116": 369, "prep": 1}.get(quale, int(quale))
 	if quale == "mappa" or quale == "agguato" or quale.begins_with("0"):
 		Motore.s["scheda"] = 201
 		Motore.s["gruppo"] = "Altopiano Scivoloso" if quale == "mappa" else "Affluente di Moonveil"
 		Motore.s["segnalini"] = ["Nuovo Monastero", "Porta dei Dwergen"]
+	if quale == "00203":
+		Motore.s["voce"] = -203
+		Motore.s["scheda"] = 203
+		Motore.s["gruppo"] = "155"
+		Motore.s["segnalini"] = ["145", "166", "166"]
+		Motore.s["settimana"] = 3
+		Motore.s["terreni_bonus"] = ["piane", "acque", "boschi", "monti"]
 	main._parti()
 	var n := 0
 	var foto := 0
-	var max_foto := 6
+	var max_foto := 8
 	while n < 60 and foto < max_foto:
 		await get_tree().create_timer(0.15).timeout
 		var r: Dictionary = Motore.richiesta
@@ -33,7 +40,7 @@ func _ready() -> void:
 		n += 1
 		var t: String = r.get("tipo", "")
 		var tit: String = r.get("titolo", "")
-		if (quale == "mappa") or quale.begins_with("0") or (quale == "prep" and t == "scelta") or tit.begins_with("Agguato") or tit.contains("azione") or tit.contains("Azione") or (t == "casella" and foto < 2):
+		if (quale in ["mappa", "terza"]) or quale.begins_with("0") or (quale == "prep" and t == "scelta") or tit.begins_with("Agguato") or tit.contains("azione") or tit.contains("Azione") or (t == "casella" and foto < 2):
 			await get_tree().create_timer(0.7).timeout
 			await RenderingServer.frame_post_draw
 			get_viewport().get_texture().get_image().save_png("%s/%s_%d.png" % [OS.get_environment("LOE_FOTO"), quale, foto])
@@ -43,6 +50,6 @@ func _ready() -> void:
 		for i in o.size():
 			if o[i].get("attiva", true) and o[i]["e"] != "Annulla":
 				ok.append(i)
-		Motore.rispondi(ok[3] if quale == "mappa" and ok.size() == 4 else ok[0])
+		Motore.rispondi(ok[3] if quale == "mappa" and ok.size() == 4 else (ok[2] if quale in ["terza", "00203"] and o.size() == 3 and tit.begins_with("Seguendo") else ok[0]))
 	print("FOTO ", quale, " ", foto)
 	get_tree().quit()

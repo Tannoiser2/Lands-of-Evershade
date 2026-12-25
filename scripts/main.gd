@@ -520,7 +520,7 @@ func _menu() -> void:
 	nuova_aoh.custom_minimum_size = Vector2(500, 64)
 	nuova_aoh.pressed.connect(_nuova.bind("aoh"))
 	riga_av.add_child(nuova_aoh)
-	var nuova_sol := _bottone("Song of Luada (Atto 1)", 28, true)
+	var nuova_sol := _bottone("Song of Luada (Atti 1-2)", 28, true)
 	nuova_sol.alignment = HORIZONTAL_ALIGNMENT_CENTER
 	nuova_sol.custom_minimum_size = Vector2(500, 64)
 	nuova_sol.pressed.connect(_nuova.bind("sol"))
@@ -686,12 +686,23 @@ func _mostra() -> void:
 		if not (con_carte and x.has("carta")):
 			visibili += 1
 	var n_vis := 0
+	# tante destinazioni sulla mappa: pulsanti corti su quattro colonne, così il pannello non esce dallo schermo
+	var griglia_corta: GridContainer = null
+	if visibili > 10 and not compatto and o.all(func(x): return x.has("corto")):
+		griglia_corta = GridContainer.new()
+		griglia_corta.columns = 4
+		griglia_corta.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		griglia_corta.add_theme_constant_override("h_separation", 8)
+		griglia_corta.add_theme_constant_override("v_separation", 8)
+		opzioni.add_child(griglia_corta)
 	for i in o.size():
 		if con_carte and o[i].has("carta"):
 			continue
 		n_vis += 1
 		var et: String = o[i]["e"]
-		if visibili > 1 and n_vis <= 9:
+		if griglia_corta != null:
+			et = o[i]["corto"]
+		elif visibili > 1 and n_vis <= 9:
 			et = "%d   %s" % [n_vis, et]
 		var b := _bottone(et, dim, compatto)
 		b.disabled = not o[i].get("attiva", true)
@@ -704,6 +715,11 @@ func _mostra() -> void:
 		if compatto:
 			b.custom_minimum_size = Vector2(400, 46)
 			lat.add_child(b)
+		elif griglia_corta != null:
+			b.alignment = HORIZONTAL_ALIGNMENT_CENTER
+			b.custom_minimum_size = Vector2(90, 44)
+			b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			griglia_corta.add_child(b)
 		else:
 			opzioni.add_child(b)
 	if compatto:
@@ -928,6 +944,10 @@ func _stato() -> void:
 		barra.add_child(_chip("Brill: %d" % Motore.brill_totali(), DIVINUM))
 	elif int(s.get("scheda", 0)) == 109:
 		barra.add_child(_chip("Allerta: %d/9" % int(s.get("allerta", 0)), Color("c0604a")))
+		barra.add_child(_chip("Brill: %d" % Motore.brill_totali(), DIVINUM))
+	elif int(s.get("scheda", 0)) == 203:
+		barra.add_child(_chip("Settimana: %d/4" % int(s.get("settimana", 1)), Color("e8b060")))
+		barra.add_child(_chip("Riposo: %s" % ("usato" if s.get("riposo_sol", false) else "libero"), Color("6aa86a")))
 		barra.add_child(_chip("Brill: %d" % Motore.brill_totali(), DIVINUM))
 	elif int(s.get("scheda", 0)) == 201:
 		barra.add_child(_chip("Meteo: %s" % Motore.meteo_nome(), Color("7aa6d8") if Motore.meteo() == 0 else Color("c0604a")))

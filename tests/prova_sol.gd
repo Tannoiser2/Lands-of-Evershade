@@ -54,7 +54,10 @@ func _avvia() -> void:
 			root.get_node("Dati").copione["900"] = [{"preparazione_sol": 1}, {"vai": int(OS.get_environment("LOE_START"))}]
 			M.s["voce"] = 900
 		if OS.get_environment("LOE_LUOGO") != "":
-			M.s["scheda"] = 201
+			M.s["scheda"] = 203 if OS.get_environment("LOE_LUOGO").is_valid_int() else 201
+			M.s["settimana"] = 1
+			M.s["imprese"] = Array(OS.get_environment("LOE_IMPRESE").split(",", false))
+			M.s["terreni_bonus"] = []
 			M.s["tsol"] = 1 + seme % 8
 			M.s["gruppo"] = OS.get_environment("LOE_LUOGO")
 		fermo[0] = 0

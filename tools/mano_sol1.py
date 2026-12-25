@@ -119,5 +119,6 @@ V['99']=[T('Purtroppo siete arrivati troppo tardi. La stagione delle tempeste è
  'Quando siete abbastanza forti per camminare, lasciate l’infermeria e vi dirigete verso l’edificio principale del monastero, pronti a proseguire la missione.'),
  {'nota':'Perdete C brill e ogni Personaggio scarta 1 Oggetto a scelta (da gestire a mano).'},{'fine':1}]
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'mano_sol2.py')).read())
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'mano_sol3.py')).read())
 json.dump(V,open(f'{base}/data/sol1.json','w'),ensure_ascii=False,indent=0)
 print(len(V),'voci')
