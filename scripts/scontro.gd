@@ -64,6 +64,15 @@ var roccia = null
 var cerchi5: Array = []
 var morti_servi := 0
 var da_ritiro := false
+var agguato := false         # SoL Foglio 2 (Agguato dei Lurelight)
+var arm_lure := 5           # Armatura stampata; 2 nella versione adattata
+var danni_lure := 0         # sconto ai danni nella versione adattata
+var tagli := 0              # segnalini sulla carta Lurelight: ognuno toglie 1 Armatura
+var case_fatte: Array = []  # case già esaminate (segnalino Terrore)
+var nucleo := false         # la carta Estrarre il Nucleo (R05) è in gioco
+var morsa_carica := false   # segnalino sulla carta Morsa della Natura
+var divorato = null         # Personaggio nello spazio Divorato!
+var div_traccia := 0
 var esito := ""             # voce da leggere al posto di vittoria/sconfitta ("87" Scavatori spaventati, "84" tane crollate)
 var da_fase2 = null        # Valerius è a 0 PF: la fase 2 comincia al prossimo punto sicuro
 
@@ -91,7 +100,7 @@ func _piccoli() -> Array:
 
 func a_cella(c: Vector2i):
 	for u in unita:
-		if u["cella"] == c and not u.get("ko", false) and not u.get("fuori", false):
+		if u["cella"] == c and not u.get("ko", false) and not u.get("fuori", false) and u.get("id", "") != "radici":
 			return u
 	return null
 
@@ -100,7 +109,7 @@ func dentro(c: Vector2i) -> bool:
 
 ## Bordo speciale Entresol (Foglio 8): invalicabile fra le colonne 4 e 5, righe 1-5.
 func _bordo(a: Vector2i, b: Vector2i) -> bool:
-	if nido:
+	if nido or agguato:
 		for e in bordi:
 			if (e[0] == a and e[1] == b) or (e[0] == b and e[1] == a):
 				return true
@@ -199,6 +208,12 @@ func esegui() -> bool:
 	return false
 
 func _finito():
+	if generico and agguato:
+		if in_piedi().is_empty():
+			return false
+		if unita.filter(func(u): return u.get("id", "") == "lure").is_empty():
+			return true
+		return null
 	if generico and miniera:
 		if in_piedi().is_empty():
 			return false
@@ -319,6 +334,9 @@ func _attiva_pg(u: Dictionary) -> void:
 	attivati.append(u)
 	u["lure"] = 0
 	var g: Dictionary = u["pg"]
+	if u.get("divorato", false):
+		await _attiva_divorato(u)
+		return
 	# le carte tornano sul lato chiaro; Comando solo pagando 1 Fato
 	var scure: Array = usate[g["nome"]]
 	for c in scure.duplicate():
@@ -392,6 +410,13 @@ func _attiva_pg(u: Dictionary) -> void:
 			cosa.append("catena")
 		if miniera:
 			_azioni_miniera(u, ops, cosa)
+		if agguato:
+			ops.append({"e": "Esaminare le liane (INT, difficoltà 10, +1 dado con Indagine, Sapere o Vigilanza: con 3 successi leggete la voce di una casa entro 2 caselle)", "attiva": not _case_libere(u["cella"], 2).is_empty()})
+			cosa.append("liane")
+			if nucleo:
+				var lu: Array = _lurelight()
+				ops.append({"e": "Estrarre il Nucleo (AGI, difficoltà 9, +1 dado con Addestrare Animali, Sapere o Piccolo: il Lurelight perde 15 PF)", "attiva": not lu.is_empty() and dist(lu[0]["cella"], u["cella"]) == 1})
+				cosa.append("nucleo")
 		if trono:
 			var qui_trono: bool = u["cella"] == Dati.FOGLIO15["trono"]
 			ops.append({"e": "Sedersi sul Trono (INT, difficoltà 10: il Trono scotta)", "attiva": qui_trono})
@@ -433,6 +458,13 @@ func _attiva_pg(u: Dictionary) -> void:
 			if j >= celle.size():
 				continue
 			_sposta(u, celle[j])
+			if agguato and _radice_in(u["cella"]) != null:
+				unita.erase(_radice_in(u["cella"]))
+				m.nota("%s calpesta la Radice: viene scartata." % g["nome"])
+		elif a == "liane":
+			await _esamina_liane(u)
+		elif a == "nucleo":
+			await _estrai_nucleo(u, 0)
 		elif a == "sudorso":
 			await _salta_sul_dorso(u)
 		elif a == "giu":
@@ -533,7 +565,7 @@ func _sposta(u: Dictionary, a: Vector2i) -> void:
 		salvati += 1
 		m.nota("Un Minatore è in salvo (%d segnalini sulla carta Minatori)." % salvati)
 		_controlla_minatori()
-	if (burrowers or nido or miniera) and u["tipo"] == "pg":
+	if (burrowers or nido or miniera or agguato) and u["tipo"] == "pg":
 		if danger.has(a):
 			var g3: Dictionary = u["pg"]
 			g3["pf"] = max(0, g3["pf"] - int(danger[a]))
@@ -542,7 +574,7 @@ func _sposta(u: Dictionary, a: Vector2i) -> void:
 				u["ko"] = true
 				g3["fato"] = min(10, g3["fato"] + 1)
 				g3["ferite"] += 1
-		if a == Dati.FOGLIO103["rumore89"] and not rumore:
+		if burrowers and a == Dati.FOGLIO103["rumore89"] and not rumore:
 			_scopri_rumore(a)
 	if u["tipo"] == "pg" and pericolose.has(a):
 		var g: Dictionary = u["pg"]
@@ -600,6 +632,10 @@ func _nome(u: Dictionary) -> String:
 	if u["tipo"] == "nemico":
 		if u.get("ritornato", false):
 			return "Figmento Ritornato"
+		if u.get("id", "") == "radici":
+			return "Radice"
+		if u.get("id", "") == "servo5":
+			return "Servitore %s" % u["lettera"]
 		if u.get("id", "") == "piccoli":
 			return "Piccolo Scavatore %s" % u["lettera"]
 		if u.get("id", "") == "servitore" or u.get("id", "") == "guardia":
@@ -694,6 +730,8 @@ func _armatura(n: Dictionary) -> int:
 		return 0
 	if n.get("ritornato", false):
 		return 2
+	if n["id"] == "lure":
+		return max(0, arm_lure - tagli)
 	if n["id"] == "femmina":
 		return max(0, int(ceil(m.n_pg() / 2.0)) + 2 - min(4, terrore_f))
 	var a = Dati.NEMICI[n["id"]]["arm"]
@@ -990,6 +1028,9 @@ func _prepara_generico() -> void:
 	if int(cfg["foglio"]) == 105 or int(cfg["foglio"]) == 116:
 		await _prepara_miniera()
 		return
+	if int(cfg["foglio"]) == 202:
+		await _prepara_agguato()
+		return
 	if int(cfg["foglio"]) == 108:
 		await _prepara_cantina()
 		return
@@ -1113,6 +1154,9 @@ func _attiva_generico(carta: String) -> void:
 		return
 	if miniera:
 		await _attiva_miniera(carta)
+		return
+	if agguato:
+		await _attiva_agguato(carta)
 		return
 	if carta == "dorso":
 		await _rodeo()
@@ -2136,7 +2180,7 @@ func _prepara_miniera() -> void:
 	var c: int = m.n_pg()
 	var st: Dictionary = m.s.get("miniera", {})
 	fase5 = 2 if int(cfg["foglio"]) == 116 else 1
-	nx = 9
+	nx = 16 if int(cfg["foglio"]) == 116 else 9
 	ny = 7
 	integrita = 2 * c + 8
 	cfg["bianchi"] = 1
@@ -2149,7 +2193,7 @@ func _prepara_miniera() -> void:
 	salvati = int(st.get("salvati", 0))
 	if fase5 == 1:
 		elite_ids = []
-		for cc in f["servitori"]:
+		for cc in f["lettere"]["A"] + f["lettere"]["C"]:
 			unita.append({"tipo": "nemico", "id": "servo5", "cella": cc, "pf": 1, "pfmax": 1, "lettera": _etichetta_nuova()})
 		var L := "ABCDEF"
 		for k in f["minatori"].size():
@@ -2157,19 +2201,19 @@ func _prepara_miniera() -> void:
 		linea = ["tremblor", "servo5", "minatori", "dive"]
 		if c >= 4:
 			linea.append("raduno5")
-		var ancora: Vector2i = Vector2i(0, 0) if m.s["segni"].has("D") else f["minatori"][0]
+		var ancore: Array = f["case"] if m.s["segni"].has("D") else f["minatori"]
 		celle_gruppo = []
-		for dx in range(-1, 2):
-			for dy in range(-1, 2):
-				var cc2: Vector2i = ancora + Vector2i(dx, dy)
-				if dentro(cc2) and a_cella(cc2) == null and not f["minatori"].has(cc2):
+		for ancora in ancore:
+			for v in [Vector2i(0, 0)] + DIR:
+				var cc2: Vector2i = ancora + v
+				if dentro(cc2) and a_cella(cc2) == null and not danger.has(cc2) and not celle_gruppo.has(cc2):
 					celle_gruppo.append(cc2)
 		if celle_gruppo.size() < c:
 			celle_gruppo = []
 			for x in nx:
 				for y in ny:
 					var c3 := Vector2i(x, y)
-					if dentro(c3) and a_cella(c3) == null and dist(c3, ancora) <= 3:
+					if dentro(c3) and a_cella(c3) == null and dist(c3, ancore[0]) <= 3:
 						celle_gruppo.append(c3)
 		m.s["fase5"] = 1
 		m.nota("Inizia il Combattimento nel Pozzo Minerario: Servitori e Minatori. Integrità del Tunnel %d. Obiettivo: sconfiggete quanti Nemici potete e salvate i Minatori." % integrita)
@@ -2279,17 +2323,11 @@ func _tuffo() -> void:
 	for x in unita.filter(func(u): return u.get("id", "") == "servo5"):
 		unita.erase(x)
 	var lett := {1: ["B", "A"], 2: ["B", "C"], 3: ["A", "C"]}
-	var riga := {"C": 4, "B": 5, "A": 6}
 	m.nota("Tuffo Rapido (segnalino %d): i Servitori si tuffano e ne arrivano di nuovi." % dive_n)
 	for L in lett[dive_n]:
-		var c := Vector2i(8, riga[L])
-		var best: Variant = null
-		var campo := cammino(c)
-		for k in campo:
-			if a_cella(k) == null and (best == null or campo[k] < campo[best]):
-				best = k
-		if best != null:
-			unita.append({"tipo": "nemico", "id": "servo5", "cella": best, "pf": 1, "pfmax": 1, "lettera": _etichetta_nuova()})
+		for c in Dati.FOGLIO105["lettere"][L]:
+			if a_cella(c) == null:
+				unita.append({"tipo": "nemico", "id": "servo5", "cella": c, "pf": 1, "pfmax": 1, "lettera": _etichetta_nuova()})
 	if dive_n >= 3:
 		dive_n = 0
 
@@ -2505,3 +2543,349 @@ func _strappa_tentacoli(u: Dictionary) -> void:
 		"titolo": "Strappare i Tentacoli: FOR, difficoltà 11, un dado in meno per ogni Personaggio vicino al Sovrintendente.", "supporti": _supporti(u, false)})
 	if r["succ"] >= 2:
 		_ferisci_nemico(u, tk[0], 4 + 4 * vic, false, true)
+
+## ---------- Song of Luada, Foglio 2: «Agguato dei Lurelight» ----------
+## Le Radici sono segnalini: non bloccano il movimento e non hanno lettere, quindi la loro carta si risolve una volta sola per tutte.
+
+func _lurelight() -> Array:
+	return unita.filter(func(u): return u.get("id", "") == "lure")
+
+func _radici() -> Array:
+	return unita.filter(func(u): return u.get("id", "") == "radici")
+
+func _radice_in(c: Vector2i):
+	for u in _radici():
+		if u["cella"] == c:
+			return u
+	return null
+
+## Personaggi in piedi sul Foglio (non quello divorato).
+func _sul_foglio() -> Array:
+	return in_piedi().filter(func(u): return not u.get("divorato", false))
+
+func _case_libere(da: Vector2i, raggio: int) -> Array:
+	return Dati.FOGLIO202["case"].filter(func(c): return not case_fatte.has(c) and dist(c, da) <= raggio)
+
+func _pianta_radice(c: Vector2i) -> bool:
+	if not dentro(c) or danger.has(c) or a_cella(c) != null or _radice_in(c) != null:
+		return false
+	unita.append({"tipo": "nemico", "id": "radici", "cella": c, "pf": 1, "pfmax": 1, "lettera": _etichetta_nuova()})
+	return true
+
+## Una Radice entro 1 casella da ognuno dei centri: la più vicina al Gruppo fra quelle libere.
+func _spunta_radici(centri: Array) -> void:
+	var fatte := 0
+	for c in centri:
+		var celle := DIR.map(func(v): return c + v)
+		celle.sort_custom(func(a, b): return _dist_gruppo(a) < _dist_gruppo(b))
+		for k in celle:
+			if _pianta_radice(k):
+				fatte += 1
+				break
+	m.nota("Spuntano %d Radici (ora %d in campo)." % [fatte, _radici().size()])
+	m.aggiornato.emit()
+
+func _dist_gruppo(c: Vector2i) -> int:
+	var d := 99
+	for u in _sul_foglio():
+		d = min(d, dist(u["cella"], c))
+	return d
+
+func _prepara_agguato() -> void:
+	agguato = true
+	var c: int = m.n_pg()
+	var f: Dictionary = Dati.FOGLIO202
+	nx = 7
+	ny = 7
+	chiuse = []
+	vuoti = f["vuoti"] + f["case"]
+	bordi = f["bordi"]
+	celle_gruppo = f["triangoli"]
+	danger = {}
+	for x in f["rosse"]:
+		danger[x] = 2
+	for k in c:
+		danger[f["cerchi"][k]] = 2
+	cfg["bianchi"] = 3 if m.meteo() == 0 else 1
+	cfg["neri"] = 3
+	elite_ids = ["lure"]
+	var d: Dictionary = Dati.NEMICI["lure"]
+	var pf: int = int(d["pf_c"]) * c + int(d["pf_extra"])
+	var adatta: int = await m.chiedi({"tipo": "scelta", "titolo": "Agguato dei Lurelight", "testo": "È uno scontro pensato per Personaggi con 7 Avanzamenti, Oggetti e Compagni, che nel gioco non hanno ancora tutti i loro effetti. Come lo affrontate? Anche perdendo la storia continua.",
+		"opzioni": [{"e": "Adattato al vostro Gruppo: Lurelight con meno PF, meno Armatura e colpi più deboli"}, {"e": "Come stampato: %d PF e Armatura 5 (durissimo)" % pf}]})
+	if adatta == 0:
+		pf = int(OS.get_environment("LOE_PF")) * c if OS.get_environment("LOE_PF") != "" else 4 * c + 2
+		arm_lure = 2
+		danni_lure = 3
+	unita.append({"tipo": "nemico", "id": "lure", "cella": f["case"][m.rng.randi() % 4], "pf": pf, "pfmax": pf})
+	mazzi["lure"] = []
+	linea = ["radici", "lure"]
+	if c >= 4:
+		linea.append("morsa")
+	for g in m.vivi():
+		usate[g["nome"]] = []
+		var libere: Array = celle_gruppo.filter(func(x): return a_cella(x) == null)
+		var i: int = await m.chiedi({"tipo": "casella", "titolo": "Schieramento", "testo": "Dove parte %s? Scegliete una casella con il triangolo." % g["nome"],
+			"opzioni": libere.map(func(x): return {"e": "Colonna %d, riga %d" % [x.x + 1, x.y + 1], "cella": x})})
+		unita.append({"tipo": "pg", "pg": g, "cella": libere[i]})
+		m.aggiornato.emit()
+	for centro in f["case"] + f["cerchi"].slice(0, c):
+		for v in DIR:
+			_pianta_radice(centro + v)
+	m.nota("Inizia il Combattimento: il Lurelight (%d PF, Armatura %d) e %d Radici. Obiettivo: sconfiggete il Lurelight." % [pf, arm_lure, _radici().size()])
+	if not m.s["segni"].has("F"):
+		var lento: Dictionary = _sul_foglio()[0]
+		for u in _sul_foglio():
+			if int(u["pg"]["att"]["AGI"]) < int(lento["pg"]["att"]["AGI"]):
+				lento = u
+		await m._leggi(["Prima che riusciate a reagire, le fauci di un Lurelight gigantesco sono già sopra di voi, pronte a divorarvi!"])
+		if c <= 2:
+			_perde(lento, 4)
+		else:
+			await _divora(lento)
+
+## Perdita di PF senza reazioni, con le conseguenze di chi arriva a 0.
+func _perde(u: Dictionary, q: int) -> void:
+	var g: Dictionary = u["pg"]
+	g["pf"] = max(0, g["pf"] - q)
+	m.nota("%s perde %d PF (%d PF)." % [g["nome"], q, g["pf"]])
+	if g["pf"] <= 0:
+		if u.get("divorato", false):
+			_eliminato(u)
+		else:
+			u["ko"] = true
+			g["fato"] = min(10, g["fato"] + 1)
+			g["ferite"] += 1
+			m.nota("%s è a terra: ottiene 1 Fato e una Ferita." % g["nome"])
+	m.aggiornato.emit()
+
+func _eliminato(u: Dictionary) -> void:
+	u["ko"] = true
+	u["fuori"] = true
+	u["divorato"] = false
+	u["pg"]["fato"] = min(10, u["pg"]["fato"] + 1)
+	divorato = null
+	div_traccia = 0
+	m.nota("%s è eliminato dal Combattimento." % u["pg"]["nome"])
+	m.aggiornato.emit()
+
+func _divora(u: Dictionary) -> void:
+	divorato = u
+	div_traccia = 1
+	u["divorato"] = true
+	u["fuori"] = true
+	u["cella"] = Vector2i(-9, -9)
+	m.nota("%s è Divorato! È dentro il Lurelight: ha poco tempo per liberarsi." % u["pg"]["nome"])
+	m.aggiornato.emit()
+	await _terrore(u["pg"])
+
+func _avanza_traccia() -> bool:
+	div_traccia += 1
+	m.nota("La traccia Divorato! avanza a %s." % ("%d di 5" % div_traccia if div_traccia <= 5 else "fine corsa"))
+	if div_traccia > 5 and divorato != null:
+		_eliminato(divorato)
+		return true
+	m.aggiornato.emit()
+	return false
+
+func _attiva_divorato(u: Dictionary) -> void:
+	var g: Dictionary = u["pg"]
+	if _avanza_traccia():
+		return
+	await _terrore(g)
+	_perde(u, 1)
+	var azioni := 2
+	while azioni > 0 and u.get("divorato", false) and _finito() == null:
+		var lu: Dictionary = _lurelight()[0]
+		var vicini: int = _sul_foglio().filter(func(x): return dist(x["cella"], lu["cella"]) <= 2).size()
+		var ops := [{"e": "Liberarsi (FOR o AGI, difficoltà 9, %+d dadi per i compagni vicini e le case esaminate: servono 4 successi; se fallite del tutto la traccia avanza)" % (vicini + case_fatte.size())},
+			{"e": "Indagare più a fondo (AGI o INT, difficoltà 9, +1 dado con Tempra, Piccolo o Sopravvivenza: con 3 successi leggete la voce di una casa)", "attiva": not _case_libere(Vector2i(3, 3), 99).is_empty()}]
+		var cod := ["libera", "indaga"]
+		if nucleo:
+			ops.append({"e": "Scavare più a fondo (Estrarre il Nucleo con 2 dadi in più)"})
+			cod.append("nucleo")
+		var i: int = await m.chiedi({"tipo": "scelta", "titolo": "%s, Divorato! Azione %d di 2" % [g["nome"], 3 - azioni], "testo": "%d PF. Traccia Divorato! %d di 5: dopo il 5 siete eliminati dal Combattimento." % [g["pf"], div_traccia], "opzioni": ops, "attivo": g["nome"], "mano": true})
+		azioni -= 1
+		if cod[i] == "libera":
+			var r: Dictionary = await _tira({"chi": g, "att": ["FOR", "AGI"], "diff": 9, "bonus": [], "extra": vicini + case_fatte.size(), "soglia": 4, "titolo": "Liberarsi: FOR o AGI, difficoltà 9, servono 4 successi.", "supporti": _supporti(u, false)})
+			if r["succ"] >= 4:
+				var libere: Array = []
+				for raggio in range(1, 13):
+					for x in nx:
+						for y in ny:
+							var c := Vector2i(x, y)
+							if dist(c, lu["cella"]) == raggio and dentro(c) and a_cella(c) == null:
+								libere.append(c)
+					if not libere.is_empty():
+						break
+				u["divorato"] = false
+				u["fuori"] = false
+				u["cella"] = libere[0]
+				divorato = null
+				div_traccia = 0
+				m.nota("%s si libera!" % g["nome"])
+				m.aggiornato.emit()
+				return
+			if r["succ"] < 1 and _avanza_traccia():
+				return
+		elif cod[i] == "indaga":
+			var r2: Dictionary = await _tira({"chi": g, "att": ["AGI", "INT"], "diff": 9, "bonus": [{"q": 1, "chiavi": ["Tempra", "Piccolo", "Sopravvivenza"]}], "soglia": 3, "titolo": "Indagare più a fondo: AGI o INT, difficoltà 9, servono 3 successi.", "supporti": _supporti(u, false)})
+			if r2["succ"] >= 3:
+				await _leggi_casa(u, _case_libere(Vector2i(3, 3), 99))
+		else:
+			await _estrai_nucleo(u, 2)
+
+func _esamina_liane(u: Dictionary) -> void:
+	var r: Dictionary = await _tira({"chi": u["pg"], "att": ["INT"], "diff": 10, "bonus": [{"q": 1, "chiavi": ["Indagine", "Sapere", "Vigilanza"]}], "soglia": 3, "titolo": "Esaminare le liane: INT, difficoltà 10, servono 3 successi.", "supporti": _supporti(u, false)})
+	if r["succ"] >= 3:
+		await _leggi_casa(u, _case_libere(u["cella"], 2))
+
+func _leggi_casa(u: Dictionary, libere: Array) -> void:
+	var i := 0
+	if libere.size() > 1:
+		i = await m.chiedi({"tipo": "casella", "titolo": "Quale casa?", "testo": "Toccate la casa da esaminare.", "opzioni": libere.map(func(x): return {"e": "Colonna %d, riga %d" % [x.x + 1, x.y + 1], "cella": x}), "attivo": u["pg"]["nome"]})
+	var c: Vector2i = libere[i]
+	case_fatte.append(c)
+	var v: int = Dati.FOGLIO202["voci"][Dati.FOGLIO202["case"].find(c)]
+	m.nota("Voce %d" % v)
+	match v:
+		107:
+			await m._leggi(["Al centro della radura paludosa scorgete una fossa da cui sale un fetore acre e marcio. Intorno non cresce nulla: né piante né funghi.", "Quando notate una piccola radice che si contorce fuori dalla fossa, agite senza esitare e la recidete. Il Lurelight lancia un gemito stridulo e per un attimo si contorce dal dolore, dandovi giusto il tempo di agire."])
+			u["pg"]["fato"] = min(10, u["pg"]["fato"] + 2)
+			m.nota("%s ottiene 2 Fato." % u["pg"]["nome"])
+			tagli += 1
+		112:
+			await m._leggi(["Fra la massa intricata di radici e micelio scorgete una mano umana che spunta dal fango. Lì vicino giace il teschio di un dwerg sconosciuto, ripulito molto tempo fa dalle creature della foresta.", "Il posto che state frugando è chiaramente una discarica: la fossa dei rifiuti per ciò che le piante non sono riuscite a digerire. Sparsi fra i resti ci sono piccoli ninnoli, anche d’oro!"])
+			await m._passi([{"brill": 2}])
+			tagli += 1
+		113:
+			await m._leggi(["Recidete le radici del Lurelight che si contorcono e scorgete un corpo che sporge dal fango. È recente.", "A giudicare dall’equipaggiamento era un soldato. Il resto del corpo è intatto e, viste le circostanze, la sua attrezzatura non gli servirà più."])
+			await m._passi([{"oggetto_da": ["U", "Testa"]}])
+			tagli += 1
+		114:
+			await m._leggi(["Riuscite a trovare un groviglio di radici pulsanti che attingono acqua dal ruscello sottostante. Sono esposte, senza terra né micelio a proteggerle, e vi è facile reciderle. Il Lurelight si contorce per la furia."])
+			tagli += 2
+	m.nota("L'Armatura del Lurelight scende a %d." % max(0, arm_lure - tagli))
+	if case_fatte.size() == 3:
+		nucleo = true
+		m.nota("Voce 104")
+		await m._leggi(["Le vostre azioni hanno indebolito gravemente il Lurelight e potete avvicinarvi al suo bulbo vulnerabile. Affondate la mano nelle sue viscere carnose e, con vostra sorpresa, si chiude intorno a un oggetto duro e sferico incastrato nelle fauci. La massa verde si aggrappa subito al globo, come per proteggerlo.", "A giudicare dalla reazione della bestia, strapparlo via la indebolirebbe molto. Ora potete Estrarre il Nucleo."])
+	m.aggiornato.emit()
+
+func _estrai_nucleo(u: Dictionary, extra: int) -> void:
+	var r: Dictionary = await _tira({"chi": u["pg"], "att": ["AGI"], "diff": 9, "bonus": [{"q": 1, "chiavi": ["Addestrare Animali", "Sapere", "Piccolo"]}], "extra": extra, "soglia": 2, "titolo": "Estrarre il Nucleo: AGI, difficoltà 9. Con 4 successi riesce, con 2 riesce ma costa 3 Terrore, altrimenti 2 Terrore.", "supporti": _supporti(u, false)})
+	if r["succ"] < 2:
+		for k in 2:
+			await _terrore(u["pg"])
+		return
+	if r["succ"] < 4:
+		for k in 3:
+			await _terrore(u["pg"])
+	nucleo = false
+	u["pg"]["zaino"].append("Nucleo di Lurelight")
+	m.nota("%s strappa il Nucleo di Lurelight: la bestia perde 15 PF." % u["pg"]["nome"])
+	for x in _lurelight():
+		x["pf"] = int(x["pf"]) - 15
+		if x["pf"] <= 0:
+			unita.erase(x)
+			m.nota("Il Lurelight è sconfitto.")
+	m.aggiornato.emit()
+
+## Tira `u` di n caselle verso `meta`, una alla volta: ogni spazio pericoloso attraversato fa danni.
+func _tira_verso(u: Dictionary, meta: Vector2i, n: int) -> void:
+	for k in n:
+		if u.get("ko", false) or u["cella"] == meta:
+			return
+		var best: Vector2i = u["cella"]
+		for v in DIR:
+			var x: Vector2i = u["cella"] + v
+			if dentro(x) and a_cella(x) == null and not _bordo(u["cella"], x) and dist(x, meta) < dist(best, meta):
+				best = x
+		if best == u["cella"]:
+			return
+		_sposta(u, best)
+
+func _attiva_agguato(carta: String) -> void:
+	if carta == "radici":
+		await _carta_radici()
+	elif carta == "lure":
+		await _carta_lurelight()
+	elif carta == "morsa":
+		if morsa_carica:
+			morsa_carica = false
+			var d: int = m.rng.randi_range(1, 8) + (-2 if m.meteo() == 0 else 2)
+			m.nota("Morsa della Natura: il D8 dà %d." % d)
+			if d <= 5:
+				await _carta_radici()
+			else:
+				await _carta_lurelight()
+		else:
+			morsa_carica = true
+			m.nota("Morsa della Natura: un segnalino sulla carta.")
+			_spunta_radici(Dati.FOGLIO202["case"])
+	m.aggiornato.emit()
+
+func _carta_radici() -> void:
+	if _radici().is_empty():
+		return
+	m.nota("Le Radici trascinano nel bosco.")
+	for u in _ordina(Vector2i(3, 3), "luna", _sul_foglio()):
+		var n: int = 2 * _radici().filter(func(x): return dist(x["cella"], u["cella"]) <= 1).size()
+		if n == 0:
+			continue
+		var pozzi: Array = danger.keys().filter(func(c): return a_cella(c) == null)
+		pozzi.sort_custom(func(a, b): return dist(a, u["cella"]) < dist(b, u["cella"]))
+		if not pozzi.is_empty():
+			_tira_verso(u, pozzi[0], n)
+	for u in _sul_foglio():
+		var vicine: Array = _radici().filter(func(x): return dist(x["cella"], u["cella"]) <= 1)
+		if not vicine.is_empty():
+			await _colpisci(vicine[0], u, _meta(), 7, "Puntura di Spine")
+
+func _carta_lurelight() -> void:
+	var lu: Array = _lurelight()
+	if lu.is_empty():
+		return
+	var x: Dictionary = lu[0]
+	if mazzi["lure"].is_empty():
+		mazzi["lure"] = ["A12", "A13"]
+	var carta: String = mazzi["lure"].pop_at(m.rng.randi() % mazzi["lure"].size())
+	m.nota("Il Lurelight rivela la carta di Attivazione %s." % carta)
+	var c: int = m.n_pg()
+	if carta == "A12":
+		x["cella"] = Dati.FOGLIO202["case"][m.rng.randi() % 4]
+		m.nota("Cambia disegno: il Lurelight spunta in colonna %d, riga %d." % [x["cella"].x + 1, x["cella"].y + 1])
+		m.aggiornato.emit()
+		var lontani: Array = _ordina(x["cella"], "luna", _sul_foglio().filter(func(u): return dist(u["cella"], x["cella"]) <= 5))
+		if not lontani.is_empty():
+			await _colpisci(x, lontani[0], max(1, c + 3 - danni_lure), 10, "Sputo di Spine")
+			if not lontani[0].get("ko", false):
+				await _terrore(lontani[0]["pg"])
+		var vicini: Array = _ordina(x["cella"], "sole", _sul_foglio().filter(func(u): return dist(u["cella"], x["cella"]) <= 3))
+		if not vicini.is_empty():
+			await _colpisci(x, vicini[0], max(1, c + 5 - danni_lure), 10, "Frustata di Spine")
+		return
+	_spunta_radici(danger.keys())
+	for u in _sul_foglio():
+		if u.get("ko", false):
+			continue
+		var r: Dictionary = await _tira({"chi": u["pg"], "att": ["AGI"], "diff": 10, "bonus": [{"q": 1, "chiavi": ["Grande", "Rurale"]}], "soglia": 1, "titolo": "Vuole mangiarci! %s tira AGI, difficoltà 10: viene trascinato di 5 caselle meno i successi verso il Lurelight; senza successi ottiene anche 1 Terrore." % u["pg"]["nome"]})
+		if r["succ"] < 1:
+			await _terrore(u["pg"])
+		_tira_verso(u, x["cella"], max(0, 5 - int(r["succ"])))
+	# voce 101
+	if divorato != null:
+		var dv: Dictionary = divorato
+		if not _avanza_traccia():
+			_perde(dv, max(0, 7 - int(dv["pg"]["att"]["FOR"])))
+		return
+	var preda: Array = _sul_foglio().filter(func(u): return dist(u["cella"], x["cella"]) <= 3)
+	if preda.is_empty():
+		return
+	preda.sort_custom(func(a, b): return a["pg"]["pf"] < b["pg"]["pf"])
+	var t: Dictionary = preda[0]
+	var rt: Dictionary = await _tira({"chi": t["pg"], "att": ["FOR"], "diff": 9, "bonus": [{"q": 1, "chiavi": ["Grande"]}], "soglia": 4, "titolo": "Il Lurelight afferra %s! FOR, difficoltà 9: con 4 successi si libera, altrimenti è Divorato." % t["pg"]["nome"], "supporti": _supporti(t, true)})
+	if rt["succ"] >= 4:
+		m.nota("%s si divincola." % t["pg"]["nome"])
+	else:
+		await _divora(t)

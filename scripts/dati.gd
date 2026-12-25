@@ -270,7 +270,8 @@ const GRIGLIE := {
 	107: {"x0": 0.0155, "x1": 0.6651, "y0": 0.0889, "y1": 0.7292, "nx": 7, "ny": 7},
 	108: {"x0": 0.165, "x1": 0.807, "y0": 0.0828, "y1": 0.731, "nx": 7, "ny": 7},
 	105: {"x0": 0.1501, "x1": 0.9746, "y0": 0.1281, "y1": 0.7736, "nx": 9, "ny": 7},
-	116: {"x0": -0.0208, "x1": 0.8165, "y0": 0.1412, "y1": 0.7735, "nx": 9, "ny": 7},
+	116: {"x0": 0.08353, "x1": 0.89927, "y0": 0.1281, "y1": 0.7736, "nx": 16, "ny": 7},
+	202: {"x0": 0.152, "x1": 0.797, "y0": 0.0573, "y1": 0.695, "nx": 7, "ny": 7},
 	103: {"x0": 0.1527, "x1": 0.8877, "y0": 0.0915, "y1": 0.8258, "nx": 8, "ny": 8},
 }
 ## AoH Foglio 3, «Scontro nella Caverna» (colonna, riga). Triangoli 1-6 = tane dei Piccoli Scavatori; cerchi puntati = fonti di rumore
@@ -298,20 +299,32 @@ const FOGLIO107 := {
 	"nota372": Vector2i(0, 0),
 }
 
-## AoH Foglio 5, «Pozzo Minerario» (colonna, riga; uscita in 0,0). Posizioni approssimate dalla Scheda.
+## AoH Foglio 5, «Pozzo Minerario» (colonna, riga; uscita dei Minatori in 0,0), letto dalla griglia della Scheda.
 const FOGLIO105 := {
-	"pendii": [Vector2i(3, 1), Vector2i(3, 2), Vector2i(5, 4), Vector2i(5, 5)],
-	"pericoli": {Vector2i(4, 2): 2, Vector2i(2, 4): 2, Vector2i(6, 5): 2},
-	"minatori": [Vector2i(3, 0), Vector2i(2, 2), Vector2i(1, 3), Vector2i(4, 1)],
-	"servitori": [Vector2i(8, 1), Vector2i(8, 3), Vector2i(8, 5)],
+	"pendii": [Vector2i(0, 1), Vector2i(1, 1), Vector2i(2, 1), Vector2i(3, 1), Vector2i(4, 1), Vector2i(5, 2), Vector2i(6, 2), Vector2i(7, 2), Vector2i(8, 2)],
+	"pericoli": {Vector2i(2, 3): 2, Vector2i(1, 4): 2, Vector2i(4, 4): 2, Vector2i(1, 5): 2, Vector2i(6, 5): 2, Vector2i(3, 6): 2},
+	"minatori": [Vector2i(6, 4), Vector2i(3, 5), Vector2i(5, 5), Vector2i(7, 5), Vector2i(5, 6), Vector2i(7, 6)],
+	"lettere": {"A": [Vector2i(8, 2), Vector2i(8, 6)], "B": [Vector2i(8, 1), Vector2i(8, 5)], "C": [Vector2i(8, 0), Vector2i(8, 4)]},
+	"case": [Vector2i(5, 0), Vector2i(6, 0)],
 }
-## Foglio 16, «Camera del Sovrintendente».
+## Foglio 16, «Camera Dissigillata»: prolunga il Foglio 5 verso est (la sua colonna 0 è la colonna 7 del Foglio 5), quindi la griglia è 16x7.
 const FOGLIO116 := {
-	"pendii": [Vector2i(4, 0), Vector2i(4, 1), Vector2i(2, 5), Vector2i(2, 6)],
-	"pericoli": {Vector2i(3, 3): 2, Vector2i(6, 2): 2, Vector2i(6, 4): 2},
-	"cerchi": [Vector2i(8, 1), Vector2i(8, 3), Vector2i(8, 5), Vector2i(7, 0), Vector2i(7, 6), Vector2i(6, 3)],
-	"capo": Vector2i(7, 3),
-	"roccia": Vector2i(5, 3),
+	"pendii": [Vector2i(0, 1), Vector2i(1, 1), Vector2i(2, 1), Vector2i(3, 1), Vector2i(4, 1), Vector2i(5, 2), Vector2i(6, 2), Vector2i(7, 2), Vector2i(8, 2), Vector2i(9, 2), Vector2i(10, 2), Vector2i(11, 2), Vector2i(14, 4), Vector2i(15, 4)],
+	"pericoli": {Vector2i(2, 3): 2, Vector2i(1, 4): 2, Vector2i(4, 4): 2, Vector2i(1, 5): 2, Vector2i(6, 5): 2, Vector2i(3, 6): 2, Vector2i(8, 0): 2, Vector2i(11, 0): 1, Vector2i(13, 0): 2, Vector2i(8, 1): 1, Vector2i(9, 1): 1, Vector2i(12, 2): 1, Vector2i(7, 3): 1, Vector2i(8, 3): 1, Vector2i(10, 4): 1, Vector2i(8, 5): 2, Vector2i(10, 6): 1},
+	"cerchi": [Vector2i(11, 6), Vector2i(10, 0), Vector2i(10, 3), Vector2i(8, 6), Vector2i(12, 1)],
+	"capo": Vector2i(15, 2),
+	"roccia": Vector2i(14, 1),
+}
+## SoL Foglio 2, «Agguato dei Lurelight» (colonna, riga). Case 1-4 = dove spunta il Lurelight (chiuse da bordi invalicabili, con la voce da
+## leggere); cerchi 1-6 = segnalini Spazio pericoloso; triangoli = partenza del Gruppo; caselle rosse = 2 danni.
+const FOGLIO202 := {
+	"vuoti": [Vector2i(0, 0), Vector2i(1, 0), Vector2i(3, 2), Vector2i(4, 3), Vector2i(6, 5), Vector2i(6, 6)],
+	"case": [Vector2i(5, 6), Vector2i(6, 0), Vector2i(0, 1), Vector2i(3, 3)],
+	"voci": [113, 114, 107, 112],
+	"cerchi": [Vector2i(2, 3), Vector2i(5, 2), Vector2i(4, 4), Vector2i(3, 1), Vector2i(3, 6), Vector2i(0, 4)],
+	"triangoli": [Vector2i(0, 5), Vector2i(1, 5), Vector2i(0, 6), Vector2i(1, 6), Vector2i(2, 6)],
+	"rosse": [Vector2i(5, 0), Vector2i(0, 2), Vector2i(5, 5)],
+	"bordi": [[Vector2i(0, 4), Vector2i(0, 5)], [Vector2i(2, 6), Vector2i(3, 6)]],
 }
 const FOGLIO103 := {
 	"chiuse": [Vector2i(7, 5), Vector2i(0, 7), Vector2i(1, 7), Vector2i(3, 7), Vector2i(5, 7), Vector2i(6, 7), Vector2i(7, 7)],
@@ -386,8 +399,16 @@ const NEMICI := {
 	"canaglia": {"nome": "Canaglia", "carta": "ItW_E03", "pf_c": 5, "arm": "meta", "diff": 8, "elite": true, "mazzo": ["A06", "A07", "A08"]},
 	"capo": {"nome": "Capo dei Fuorilegge", "carta": "ItW_E10", "pf_c": 6, "arm": 2, "diff": 8, "elite": true, "mazzo": ["A04", "A05", "A06"]},
 	"salva": {"nome": "Salva di Frecce", "carta": "ItW_E11", "ambiente": true},
-	"servo5": {"nome": "Servitore", "carta": "AoH_E04", "pf_c": 0, "arm": "meta3", "diff": 8},
-	"tskm": {"nome": "Sovrintendente", "carta": "AoH_E09", "pf_c": 15, "pf_extra": 9, "arm": "meta", "diff": 10, "elite": true},
+	"radici": {"nome": "Radici", "carta": "SoL_E01", "pf_c": 0, "arm": 0, "diff": 7},
+	"lure": {"nome": "Lurelight", "carta": "SoL_E02", "pf_c": 5, "pf_extra": 50, "arm": 5, "diff": 10, "elite": true},
+	"morsa": {"nome": "Morsa della Natura", "carta": "SoL_E03", "ambiente": true},
+	"tremblor": {"nome": "Scossa", "carta": "AoH_E09", "ambiente": true},
+	"minatori": {"nome": "Minatori", "carta": "AoH_E05", "ambiente": true},
+	"dive": {"nome": "Tuffo Rapido", "carta": "AoH_E04", "ambiente": true},
+	"tendrils": {"nome": "Tentacoli del Sovrintendente", "carta": "AoH_E07", "ambiente": true},
+	"raduno5": {"nome": "Raduno", "carta": "EC01", "ambiente": true},
+	"servo5": {"nome": "Servitore", "carta": "AoH_E08", "pf_c": 0, "arm": "meta3", "diff": 8},
+	"tskm": {"nome": "Sovrintendente", "carta": "AoH_E06", "pf_c": 15, "pf_extra": 9, "arm": "meta", "diff": 10, "elite": true},
 	"mago": {"nome": "Mago", "carta": "ItW_E04", "pf_c": 5, "arm": 0, "diff": 8, "elite": true, "mazzo": ["A09", "A10", "A11"]},
 	"barili": {"nome": "Barili", "carta": "ItW_E06", "ambiente": true},
 	"scagnozzo": {"nome": "Scagnozzi", "carta": "ItW_E05", "pf": 1, "arm": 1, "diff": 6, "mazzo": ["A12"]},
@@ -471,6 +492,12 @@ const CAMPO := {
 		"d": "INT o CAR, difficoltà 9, +1 dado con Sapere. Con 1 successo tu e un altro Personaggio guarite 1 Terrore; altrimenti solo tu."}]},
 	"C24": {"nome": "Falò", "posti": "meta", "azioni": [{"e": "Preparati", "tipo": "favore", "d": "Ottieni 1 Favore."},
 		{"e": "Guarda nelle fiamme", "tipo": "fiamme", "d": "Guarisci 1 Terrore."}]},
+	"C09": {"nome": "Tenda Affidabile", "posti": "tutti", "azioni": [{"e": "Cura", "tipo": "tenda", "d": "Tira un D6 e aggiungi il tuo Attributo più alto: con 8 o più scarti 1 Ferita e 1 Trauma."},
+		{"e": "Riposa la mente", "tipo": "mente", "d": "Guarisci 2 Terrore."}]},
+	"C20": {"nome": "Postazione di Battaglia", "posti": 1, "azioni": [{"e": "Preparati", "tipo": "favori2", "d": "Ottieni 2 Favori (4 se non ne hai) e dividili fra te e gli altri Personaggi."}]},
+	"C21": {"nome": "Laboratorio", "posti": 1, "azioni": [{"e": "Preparati", "tipo": "favori2", "d": "Ottieni 2 Favori (4 se non ne hai) e dividili fra te e gli altri Personaggi."}]},
+	"C26": {"nome": "Pira", "posti": "tutti", "azioni": [{"e": "Preparati", "tipo": "favore_coppia", "d": "Tu e un altro Personaggio ottenete 1 Favore."},
+		{"e": "Guarda nelle fiamme", "tipo": "fiamme_fato", "d": "Ottieni 1 Fato e guarisci 1 Terrore."}]},
 	"ItW C01": {"nome": "Lioreth, l'Apprendista Ferita", "img": "ItW_C01", "posti": 1, "en": "Lioreth, the Wounded Apprentice", "azioni": [{"e": "Parla", "tipo": "voce", "voce": 250, "d": "Vai alla voce 250."}]},
 	"ItW C02": {"nome": "Ilsi, la Piccola Mendicante", "posti": 1, "en": "Ilsi, Child Beggar", "azioni": []},
 }
@@ -573,7 +600,7 @@ func _ready() -> void:
 		if js1 is Dictionary:
 			for k in js1["luoghi"]:
 				var l1: Dictionary = js1["luoghi"][k]
-				LUOGHI201[k] = {"p": Vector2(float(l1["x"]), float(l1["y"])), "v": int(l1["voce"]), "alto": int(l1["alto"]), "s": ""}
+				LUOGHI201[k] = {"p": Vector2(float(l1["x"]), float(l1["y"])), "v": int(l1["voce"]), "alto": int(l1["alto"]), "fulmine": int(l1.get("fulmine", 0)) == 1, "s": ""}
 			ADIACENZE201 = js1["adiacenze"]
 	var fs := FileAccess.open("res://data/segreti.json", FileAccess.READ)
 	if fs:

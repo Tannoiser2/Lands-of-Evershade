@@ -2,6 +2,8 @@
 extends SceneTree
 
 var viste := {}
+var conta := {}      # Personaggi -> [vittorie, sconfitte] nell'Agguato
+var tot_prima := {}
 
 func _initialize() -> void:
 	_avvia.call_deferred()
@@ -28,7 +30,9 @@ func _avvia() -> void:
 			quit(1)
 			return
 		var i: int = ok[rnd.randi() % ok.size()]
-		if fermo[0] > 500:
+		if OS.get_environment("LOE_FURBO") != "" and M.scontro != null and M.scontro.agguato:
+			i = _furbo(M, o, ok, i)
+		if fermo[0] > (int(OS.get_environment("LOE_MAX")) if OS.get_environment("LOE_MAX") != "" else 500):
 			M.s["finito"] = true
 			M.s["voce"] = 99999
 		M.rispondi.call_deferred(i))
@@ -46,12 +50,65 @@ func _avvia() -> void:
 		M.s["voce"] = int(OS.get_environment("LOE_START")) if OS.get_environment("LOE_START") != "" else 1
 		for m in OS.get_environment("LOE_SEGNI").split(""):
 			if m != "" and not M.s["segni"].has(m): M.s["segni"].append(m)
+		if OS.get_environment("LOE_PREP") != "":
+			root.get_node("Dati").copione["900"] = [{"preparazione_sol": 1}, {"vai": int(OS.get_environment("LOE_START"))}]
+			M.s["voce"] = 900
+		if OS.get_environment("LOE_LUOGO") != "":
+			M.s["scheda"] = 201
+			M.s["tsol"] = 1 + seme % 8
+			M.s["gruppo"] = OS.get_environment("LOE_LUOGO")
 		fermo[0] = 0
 		await M.gioca()
+		var chi: int = M.s["pg"].size()
+		conta[chi] = conta.get(chi, [0, 0])
+		for v in [[42, 0], [49, 1]]:
+			if M.diario.has("Voce %d" % v[0]) or tot_prima.get(v[0], 0) < viste.get("Voce %d" % v[0], 0):
+				conta[chi][v[1]] += 1
+			tot_prima[v[0]] = viste.get("Voce %d" % v[0], 0)
 		if M.diario.has("Voce 99999"):
 			fini += 1
 	print("Partite: %d, arrivate alla voce 85: %d" % [n_tot, fini])
 	var k := viste.keys()
 	k.sort()
-	print("Voci viste: ", ", ".join(k.map(func(x): return x.substr(5))))
+	print("Voci viste: ", ", ".join(k.map(func(x): return "%s x%d" % [x.substr(5), viste[x]])))
+	print("Agguato, vittorie e sconfitte per numero di Personaggi: ", conta)
 	quit(0)
+
+## Giocatore sensato per l'Agguato: reagisce, esamina le liane, estrae il nucleo, attacca, si avvicina.
+func _furbo(M, o: Array, ok: Array, caso: int) -> int:
+	var t: String = M.richiesta.get("tipo", "")
+	var tit: String = M.richiesta.get("titolo", "")
+	var sc = M.scontro
+	if tit.begins_with("Agguato"):
+		return 1 if OS.get_environment("LOE_STAMPA") != "" else 0
+	if t == "casella" and tit.begins_with("Movimento"):
+		var lu: Array = sc._lurelight()
+		var meta: Vector2i = lu[0]["cella"]
+		if not sc.nucleo and sc.tagli < 3:
+			var qui: Vector2i = sc.in_piedi().filter(func(u): return u["pg"]["nome"] == M.richiesta["attivo"])[0]["cella"]
+			var lib: Array = sc._case_libere(qui, 99)
+			lib.sort_custom(func(a, b): return sc.dist(a, qui) < sc.dist(b, qui))
+			if not lib.is_empty():
+				meta = lib[0]
+		var best := caso
+		var bd := 99
+		for i in ok:
+			if o[i].has("cella") and sc.dist(o[i]["cella"], meta) < bd and not sc.danger.has(o[i]["cella"]):
+				bd = sc.dist(o[i]["cella"], meta)
+				best = i
+		return best
+	if t == "casella":
+		for i in ok:
+			if not sc._lurelight().is_empty() and o[i].get("cella") == sc._lurelight()[0]["cella"]:
+				return i
+	if t == "tiro":
+		return ok[-1] if ok.size() > 1 and not M.richiesta.get("successo", false) else ok[0]
+	for chiave in ["Primo Soccorso", "Scavare", "Estrarre", "Liberarsi", "Esaminare", "Difficoltà del Nemico", "Esplosione", "Muovi"]:
+		if chiave == "Esaminare" and sc.tagli >= 5:
+			continue
+		if chiave == "Esplosione" and M.rng.randi() % 3 != 0:
+			continue
+		for i in ok:
+			if o[i]["e"].contains(chiave) and not (chiave == "Difficoltà del Nemico" and sc._lurelight()[0]["cella"].distance_to(Vector2i(0, 0)) < -1):
+				return i
+	return ok[0]

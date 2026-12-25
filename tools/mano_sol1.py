@@ -118,5 +118,6 @@ V['3']=[T('L’accampamento è deserto.'),F1()]
 V['99']=[T('Purtroppo siete arrivati troppo tardi. La stagione delle tempeste è giunta: gli abitanti del Weeping Heart si ritirano nel profondo delle loro case. Trovate un riparo di fortuna e cercate di aspettare che il sentiero verso il monastero torni transitabile. Ma invece della pausa sperata, arrivano la fame e la malattia. Settimane dopo, quando il cielo si calma finalmente, i cacciatori del posto vi trovano a malapena vivi in un accampamento in rovina. Vi portano all’infermeria vicino al monastero di Luada, dove le sorelle issano il vostro corpo semicosciente su per la scogliera con il loro montacarichi. Lì si prendono cura di voi fino alla guarigione, detraendo dai vostri averi un’adeguata offerta.',
  'Quando siete abbastanza forti per camminare, lasciate l’infermeria e vi dirigete verso l’edificio principale del monastero, pronti a proseguire la missione.'),
  {'nota':'Perdete C brill e ogni Personaggio scarta 1 Oggetto a scelta (da gestire a mano).'},{'fine':1}]
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'mano_sol2.py')).read())
 json.dump(V,open(f'{base}/data/sol1.json','w'),ensure_ascii=False,indent=0)
 print(len(V),'voci')

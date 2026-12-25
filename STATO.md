@@ -253,3 +253,11 @@ Immagini originali dei Fogli 1-3 in `tools/libro/fogli_aoh/` (1_9, 2_10, 3_11; g
 - Segnalino Meteo (8 caselle): 1 Sereno, 2 Tempesta, 3 Pioggia, 4 Pioggia, 5 Sereno, 6 Pioggia, 7 Tempesta, 8 Pioggia (letto dal segnalino). Tracciato dei Giorni 1-2-3-4, voce 11, 5, voce 99: confermato dal Foglio 1.
 - Terreno Alto/Basso letto dalle icone del Foglio 1 (Nuovo Monastero, Ponte di Corda e Diga: nessuna icona, solo fulmine). Pioggia in Terreno Basso: -1 PF; tempesta in Terreno Alto: 3 Tuono + 1 Terrore.
 - Ancora stimate: adiacenze tra gli spazi (dai confini della mappa); Foglio del Campo (carte C01 ecc.).
+
+### Song of Luada: Atto 1 completo (25/12)
+- 108 voci (tools/mano_sol1.py + mano_sol2.py): tutto il Foglio 1, la scalata, la voce 89. L'Atto 2 comincia dalla 115 e non c'è ancora.
+- Icona del fulmine (Ponte di Corda, Diga, Nuovo Monastero, Bosco Infestato) = «Trigger icon» del regolamento: entrando si legge subito la voce. Adiacenze rilette dai bordi della Scheda (oro = invalicabile).
+- Preparazione del Gruppo (pag. 5): gli alberi del gioco hanno solo 4 spazi, gli altri 3 Avanzamenti restano da parte. Carte Accampamento C09, C20, C21, C26 aggiunte. I Doni sono i Favori.
+- Foglio 2 (scheda 202, modo `agguato` in scontro.gd): la carta delle Radici si risolve una volta sola per tutte; nessuna copertura dai bordi. Versione «Adattata»: PF 4C+2, Armatura 2, colpi -3. Prove con tests/prova_sol.gd (LOE_FURBO, LOE_PREP, LOE_LUOGO, LOE_STAMPA): come stampato 0 vittorie su 40, adattata circa 1 su 3.
+- AoH Foglio 5/16: Pendii, caselle rosse, Minatori (6), Servitori (lettere) riletti dalla griglia; il Foglio 16 prolunga il 5 verso est (griglia 16x7, immagine composta). Mancavano le carte Nemico in Dati.NEMICI. Da verificare: lettere di partenza dei Servitori (usate A e C) e casella del Sovrintendente (15,2).
+- Barra in alto su due righe con a capo: prima le etichette spingevano fuori schermo il pannello dei comandi. Schermate: tests/SchermateSol.tscn (LOE_QUALE, LOE_FOTO).

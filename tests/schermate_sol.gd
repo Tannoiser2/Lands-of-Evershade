@@ -1,0 +1,48 @@
+## Schermate con l'interfaccia vera: mappa del Foglio 1 e Agguato di Song of Luada, Pozzo Minerario di AoH.
+extends Node
+
+func _ready() -> void:
+	Net.offline = true
+	Motore.prove = true
+	var main: Control = load("res://scenes/Main.tscn").instantiate()
+	add_child(main)
+	await get_tree().create_timer(0.6).timeout
+	if OS.get_environment("LOE_QUALE") == "menu":
+		await RenderingServer.frame_post_draw
+		get_viewport().get_texture().get_image().save_png("%s/menu_0.png" % OS.get_environment("LOE_FOTO"))
+		get_tree().quit()
+		return
+	var quale := OS.get_environment("LOE_QUALE")
+	main.scelti = [0, 1, 2, 3]
+	Motore.rng.seed = 5
+	Motore.nuova(main.scelti, 5, "aoh" if quale in ["105", "116"] else "sol")
+	Motore.s["voce"] = {"mappa": -201, "agguato": 87, "105": 306, "116": 369, "prep": 1}.get(quale, int(quale))
+	if quale == "mappa" or quale == "agguato" or quale.begins_with("0"):
+		Motore.s["scheda"] = 201
+		Motore.s["gruppo"] = "Altopiano Scivoloso" if quale == "mappa" else "Affluente di Moonveil"
+		Motore.s["segnalini"] = ["Nuovo Monastero", "Porta dei Dwergen"]
+	main._parti()
+	var n := 0
+	var foto := 0
+	var max_foto := 6
+	while n < 60 and foto < max_foto:
+		await get_tree().create_timer(0.15).timeout
+		var r: Dictionary = Motore.richiesta
+		if r.is_empty():
+			continue
+		n += 1
+		var t: String = r.get("tipo", "")
+		var tit: String = r.get("titolo", "")
+		if (quale == "mappa") or quale.begins_with("0") or (quale == "prep" and t == "scelta") or tit.begins_with("Agguato") or tit.contains("azione") or tit.contains("Azione") or (t == "casella" and foto < 2):
+			await get_tree().create_timer(0.7).timeout
+			await RenderingServer.frame_post_draw
+			get_viewport().get_texture().get_image().save_png("%s/%s_%d.png" % [OS.get_environment("LOE_FOTO"), quale, foto])
+			foto += 1
+		var o: Array = r["opzioni"]
+		var ok := []
+		for i in o.size():
+			if o[i].get("attiva", true) and o[i]["e"] != "Annulla":
+				ok.append(i)
+		Motore.rispondi(ok[3] if quale == "mappa" and ok.size() == 4 else ok[0])
+	print("FOTO ", quale, " ", foto)
+	get_tree().quit()

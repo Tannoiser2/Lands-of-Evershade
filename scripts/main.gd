@@ -27,7 +27,7 @@ var dadi_box: HBoxContainer
 var mano: HBoxContainer
 var opzioni: VBoxContainer
 var gruppo: HBoxContainer
-var barra: HBoxContainer
+var barra: HFlowContainer
 var nemici_box: HBoxContainer
 var libro: PanelContainer
 var dorso: ColorRect
@@ -201,14 +201,20 @@ func _costruisci() -> void:
 	sin.add_child(alto)
 	var ha := HBoxContainer.new()
 	ha.add_theme_constant_override("separation", 14)
-	alto.add_child(ha)
+	# due righe: titolo e pulsanti sopra, etichette sotto
+	var righe_alto := VBoxContainer.new()
+	righe_alto.add_theme_constant_override("separation", 6)
+	alto.add_child(righe_alto)
+	righe_alto.add_child(ha)
 	var logo := _ombra(_etichetta("Lands of Evershade", 30, ORO_CHIARO, f_titoli))
+	logo.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	ha.add_child(logo)
-	barra = HBoxContainer.new()
-	barra.add_theme_constant_override("separation", 8)
+	# le etichette vanno a capo: non devono mai allargare la barra e spingere fuori il pannello dei comandi
+	barra = HFlowContainer.new()
+	barra.add_theme_constant_override("h_separation", 8)
+	barra.add_theme_constant_override("v_separation", 6)
 	barra.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	barra.clip_contents = true
-	ha.add_child(barra)
+	righe_alto.add_child(barra)
 	btn_carte = _bottone("", 20, true)
 	btn_carte.custom_minimum_size = Vector2(190, 44)
 	btn_carte.size_flags_horizontal = Control.SIZE_SHRINK_END
@@ -488,7 +494,7 @@ func _menu() -> void:
 	var t := _ombra(_etichetta("Lands of Evershade", 76, ORO_CHIARO, f_titoli), Color(0, 0, 0, 0.9), 4)
 	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	c.add_child(t)
-	var st := _ombra(_etichetta("Into the Whitewell  ·  Ashes of Heavens", 30, Color("d8dcec"), f_corsivo))
+	var st := _ombra(_etichetta("Into the Whitewell  ·  Ashes of Heavens  ·  Song of Luada", 30, Color("d8dcec"), f_corsivo))
 	st.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	c.add_child(st)
 	c.add_child(_divisore())
@@ -514,7 +520,7 @@ func _menu() -> void:
 	nuova_aoh.custom_minimum_size = Vector2(500, 64)
 	nuova_aoh.pressed.connect(_nuova.bind("aoh"))
 	riga_av.add_child(nuova_aoh)
-	var nuova_sol := _bottone("Song of Luada (anteprima)", 28, true)
+	var nuova_sol := _bottone("Song of Luada (Atto 1)", 28, true)
 	nuova_sol.alignment = HORIZONTAL_ALIGNMENT_CENTER
 	nuova_sol.custom_minimum_size = Vector2(500, 64)
 	nuova_sol.pressed.connect(_nuova.bind("sol"))
@@ -906,7 +912,7 @@ func _stato() -> void:
 	if s.is_empty():
 		return
 	var segni: Array = s["segni"]
-	barra.add_child(_chip("Voce %d" % s["voce"] if int(s["voce"]) >= 0 else "Foglio %d" % -int(s["voce"]), ORO_CHIARO))
+	barra.add_child(_chip("Voce %d" % s["voce"] if int(s["voce"]) >= 0 else "Foglio %d" % (-int(s["voce"]) % 100), ORO_CHIARO))
 	if int(s.get("scheda", 0)) == 5 or int(s.get("scheda", 0)) == 8:
 		if int(s.get("ora", -1)) >= 0:
 			barra.add_child(_chip("Ora: %s" % Dati.ORE[clampi(int(s["ora"]), 0, 6)]))
@@ -934,6 +940,11 @@ func _stato() -> void:
 	elif (int(s.get("scheda", 0)) == 105 or int(s.get("scheda", 0)) == 116) and Motore.scontro != null:
 		barra.add_child(_chip("Integrità del Tunnel: %d" % Motore.scontro.integrita, Color("c0604a")))
 		barra.add_child(_chip("Minatori in salvo: %d" % Motore.scontro.salvati, Color("6aa86a")))
+	elif int(s.get("scheda", 0)) == 202 and Motore.scontro != null:
+		barra.add_child(_chip("Meteo: %s" % Motore.meteo_nome(), Color("7aa6d8")))
+		barra.add_child(_chip("Case esaminate: %d/3" % min(3, Motore.scontro.case_fatte.size()), Color("6aa86a")))
+		if Motore.scontro.divorato != null:
+			barra.add_child(_chip("Divorato! %s %d/5" % [Motore.scontro.divorato["pg"]["nome"], Motore.scontro.div_traccia], Color("c0604a")))
 	elif int(s.get("scheda", 0)) == 113:
 		var DNOM := ["S", "-", "-", "1", "2", "3", "4", "5", "6", "7", "8", "9"]
 		barra.add_child(_chip("Inseguimento: %s" % DNOM[clampi(int(s.get("danger", 0)), 0, 11)], Color("c0604a")))
@@ -1027,11 +1038,17 @@ func _nemici(sc) -> void:
 				d = "PF %d/%d" % [vivi_e[0]["pf"], vivi_e[0]["pfmax"]] if not vivi_e.is_empty() else "sconfitto"
 				if e == "femmina" and not vivi_e.is_empty():
 					d += " - Terrore %d" % sc.terrore_f
+				if e == "lure" and not vivi_e.is_empty():
+					d += " - Arm. %d" % max(0, sc.arm_lure - sc.tagli)
+			elif e == "morsa":
+				d = "carica" if sc.morsa_carica else ""
+			elif e == "minatori":
+				d = "da salvare: %d" % sc.unita.filter(func(u): return u["tipo"] == "minatore").size()
 			elif e == "scagnozzo" or e == "divling" or e == "servitore" or e == "guardia":
 				d = "in campo: %d" % vivi_e.size()
 			elif e == "spinta":
 				d = "marcatori: %d" % sc.spinte
-			elif e == "piccoli":
+			elif e == "piccoli" or e == "radici" or e == "servo5":
 				d = "in campo: %d" % vivi_e.size()
 			elif e == "altri":
 				d = "spaventati: %d/%d" % [sc.scared, Motore.n_pg() + 3]

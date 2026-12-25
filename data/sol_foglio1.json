@@ -4,115 +4,134 @@
    "x": 0.10400390625,
    "y": 0.1318359375,
    "voce": 18,
-   "alto": 1
+   "alto": 1,
+   "fulmine": 0
   },
   "Giungla Fitta": {
    "x": 0.2890625,
    "y": 0.11865234375,
    "voce": 15,
-   "alto": 0
+   "alto": 0,
+   "fulmine": 0
   },
   "Altopiano Infestato": {
    "x": 0.0712890625,
    "y": 0.326171875,
    "voce": 96,
-   "alto": 1
+   "alto": 1,
+   "fulmine": 0
   },
   "Affluente di Moonveil": {
    "x": 0.28125,
    "y": 0.31640625,
    "voce": 25,
-   "alto": 0
+   "alto": 0,
+   "fulmine": 0
   },
   "Ossario sulla Scogliera": {
    "x": 0.09033203125,
    "y": 0.43701171875,
    "voce": 29,
-   "alto": 1
+   "alto": 1,
+   "fulmine": 0
   },
   "Ponte di Corda": {
    "x": 0.37109375,
    "y": 0.44677734375,
    "voce": 50,
-   "alto": -1
+   "alto": -1,
+   "fulmine": 1
   },
   "Santuario di Luada": {
    "x": 0.46484375,
    "y": 0.244140625,
    "voce": 40,
-   "alto": 0
+   "alto": 0,
+   "fulmine": 0
   },
   "Vecchio Monastero": {
    "x": 0.6201171875,
    "y": 0.3154296875,
    "voce": 58,
-   "alto": 1
+   "alto": 1,
+   "fulmine": 0
   },
   "Bosco Carnivoro": {
    "x": 0.6591796875,
    "y": 0.1318359375,
    "voce": 64,
-   "alto": 0
+   "alto": 0,
+   "fulmine": 0
   },
   "Altopiano Scivoloso": {
    "x": 0.4931640625,
    "y": 0.41015625,
    "voce": 175,
-   "alto": 1
+   "alto": 1,
+   "fulmine": 0
   },
   "Acque Stagnanti di Moonveil": {
    "x": 0.2490234375,
    "y": 0.47119140625,
    "voce": 180,
-   "alto": 0
+   "alto": 0,
+   "fulmine": 0
   },
   "Borgo sulla Cima": {
    "x": 0.60791015625,
    "y": 0.48095703125,
    "voce": 100,
-   "alto": 1
+   "alto": 1,
+   "fulmine": 0
   },
   "Bosco Umido": {
    "x": 0.08544921875,
    "y": 0.63232421875,
    "voce": 84,
-   "alto": 0
+   "alto": 0,
+   "fulmine": 0
   },
   "Diga di Moonveil": {
    "x": 0.29541015625,
    "y": 0.65673828125,
    "voce": 75,
-   "alto": -1
+   "alto": -1,
+   "fulmine": 1
   },
   "Campi a Terrazze": {
    "x": 0.513671875,
    "y": 0.59326171875,
    "voce": 88,
-   "alto": 0
+   "alto": 0,
+   "fulmine": 0
   },
   "Porta dei Dwergen": {
    "x": 0.64599609375,
    "y": 0.63720703125,
    "voce": 60,
-   "alto": 1
+   "alto": 1,
+   "fulmine": 0
   },
   "Nuovo Monastero": {
    "x": 0.78125,
    "y": 0.1611328125,
    "voce": 90,
-   "alto": -1
+   "alto": -1,
+   "fulmine": 1
   },
   "Bosco Infestato": {
    "x": 0.8076171875,
    "y": 0.302734375,
    "voce": 118,
-   "alto": 0
+   "alto": 0,
+   "fulmine": 1
   },
   "Strana Macchina": {
    "x": 0.83837890625,
    "y": 0.458984375,
    "voce": 110,
-   "alto": 1
+   "alto": 1,
+   "fulmine": 0
   }
  },
  "adiacenze": [
@@ -138,15 +157,19 @@
   ],
   [
    "Ossario sulla Scogliera",
+   "Affluente di Moonveil"
+  ],
+  [
+   "Ossario sulla Scogliera",
    "Acque Stagnanti di Moonveil"
+  ],
+  [
+   "Ossario sulla Scogliera",
+   "Bosco Umido"
   ],
   [
    "Affluente di Moonveil",
    "Acque Stagnanti di Moonveil"
-  ],
-  [
-   "Affluente di Moonveil",
-   "Ponte di Corda"
   ],
   [
    "Acque Stagnanti di Moonveil",
@@ -157,20 +180,16 @@
    "Bosco Umido"
   ],
   [
-   "Acque Stagnanti di Moonveil",
-   "Diga di Moonveil"
-  ],
-  [
    "Bosco Umido",
    "Diga di Moonveil"
   ],
   [
-   "Ponte di Corda",
-   "Altopiano Scivoloso"
-  ],
-  [
    "Diga di Moonveil",
    "Campi a Terrazze"
+  ],
+  [
+   "Ponte di Corda",
+   "Altopiano Scivoloso"
   ],
   [
    "Santuario di Luada",
@@ -181,8 +200,12 @@
    "Vecchio Monastero"
   ],
   [
+   "Altopiano Scivoloso",
+   "Borgo sulla Cima"
+  ],
+  [
    "Vecchio Monastero",
-   "Altopiano Scivoloso"
+   "Borgo sulla Cima"
   ],
   [
    "Vecchio Monastero",
@@ -203,18 +226,6 @@
   [
    "Bosco Infestato",
    "Strana Macchina"
-  ],
-  [
-   "Bosco Infestato",
-   "Borgo sulla Cima"
-  ],
-  [
-   "Altopiano Scivoloso",
-   "Borgo sulla Cima"
-  ],
-  [
-   "Borgo sulla Cima",
-   "Campi a Terrazze"
   ],
   [
    "Borgo sulla Cima",

@@ -109,9 +109,9 @@ func _metti_scheda(n: int) -> void:
 	for k in pedine:
 		pedine[k].queue_free()
 	pedine.clear()
-	var scontro: bool = n == 2 or n == 4 or n == 6 or n == 7 or n == 10 or n == 13 or n == 15 or n == 103 or n == 107 or n == 108 or n == 105 or n == 116
+	var scontro: bool = n == 2 or n == 4 or n == 6 or n == 7 or n == 10 or n == 13 or n == 15 or n == 103 or n == 107 or n == 108 or n == 105 or n == 116 or n == 202
 	bersaglio = Vector3(0, 0, 0.3) if scontro else Vector3(0, 0, -0.6 if n <= 1 else 0.9)
-	distanza = (19.0 if n == 13 else (14.0 if n == 4 or n == 6 or n == 10 or n == 103 or n == 107 or n == 108 or n == 105 or n == 116 else (13.0 if n == 7 else 11.5))) if scontro else (12.5 if n <= 1 else 16.5)
+	distanza = (19.0 if n == 13 else 14.5 if n == 116 else (14.0 if n == 4 or n == 6 or n == 10 or n == 103 or n == 107 or n == 108 or n == 105 or n == 116 or n == 202 else (13.0 if n == 7 else 11.5))) if scontro else (12.5 if n <= 1 else 16.5)
 	imbardata = 0.0
 	_camera()
 
@@ -219,6 +219,26 @@ func _gettone(colore: Color, raggio: float) -> Node3D:
 	n.add_child(b)
 	return n
 
+## Radice dei Lurelight: tre viticci che escono dal terreno.
+func _radice(lato: float) -> Node3D:
+	var n := Node3D.new()
+	var m := StandardMaterial3D.new()
+	m.albedo_color = Color(0.32, 0.42, 0.72)
+	m.roughness = 0.85
+	for k in 3:
+		var b := MeshInstance3D.new()
+		var c := CylinderMesh.new()
+		c.top_radius = 0.01
+		c.bottom_radius = lato * 0.06
+		c.height = lato * (0.55 - 0.1 * k)
+		b.mesh = c
+		b.material_override = m
+		var ang := TAU * k / 3.0
+		b.position = Vector3(cos(ang) * lato * 0.14, c.height * 0.42, sin(ang) * lato * 0.14)
+		b.rotation = Vector3(sin(ang) * 0.5, 0, -cos(ang) * 0.5)
+		n.add_child(b)
+	return n
+
 func _segnalino() -> Node3D:
 	var n := Node3D.new()
 	var b := MeshInstance3D.new()
@@ -242,7 +262,7 @@ func aggiorna() -> void:
 	var n: int = int(s.get("scheda", 0))
 	_metti_scheda(n)
 	var voluti := {}   # chiave -> {pos, crea: Callable, giu: bool}
-	if (n == 2 or n == 4 or n == 6 or n == 7 or n == 10 or n == 13 or n == 15 or n == 103 or n == 107 or n == 108 or n == 105 or n == 116) and Motore.scontro != null:
+	if (n == 2 or n == 4 or n == 6 or n == 7 or n == 10 or n == 13 or n == 15 or n == 103 or n == 107 or n == 108 or n == 105 or n == 116 or n == 202) and Motore.scontro != null:
 		var sc = Motore.scontro
 		var alta: float = lato_cella() * 1.05
 		for u in sc.unita:
@@ -261,6 +281,8 @@ func aggiorna() -> void:
 					voluti["fuga:" + u["id"] + u["lettera"]] = {"pos": p, "crea": _sagoma.bind("servo" if u["id"] == "servitore" else "guardia", alta * 0.9, Color(0.5, 0.35, 0.15) if u["id"] == "servitore" else Color(0.3, 0.3, 0.4))}
 				elif u["id"] == "piccoli":
 					voluti["piccolo:" + u["lettera"]] = {"pos": p, "crea": _sagoma.bind("piccolo_" + u["lettera"], alta * 0.75, Color(0.45, 0.35, 0.15))}
+				elif u["id"] == "radici":
+					voluti["radice:" + u["lettera"]] = {"pos": p, "crea": _radice.bind(lato_cella())}
 				elif u["id"] == "servo5":
 					voluti["servo5:" + u["lettera"]] = {"pos": p, "crea": _sagoma.bind("servo", alta * 0.9, Color(0.45, 0.4, 0.3))}
 				elif u["id"] == "sgherri" or u["id"] == "infetti":
@@ -277,6 +299,12 @@ func aggiorna() -> void:
 				voluti["melmoso:" + u["lettera"]] = {"pos": p, "crea": _sagoma.bind("melmoso_" + u["lettera"], alta, Color(0.35, 0.4, 0.2))}
 		for fk in sc.funghi:
 			voluti["fungo:%d,%d" % [fk.x, fk.y]] = {"pos": _mondo_cella(fk), "crea": _gettone.bind(Color(0.3, 0.65, 0.45), 0.3)}
+		if sc.agguato:
+			for k in sc.danger:
+				if not Dati.FOGLIO202["rosse"].has(k):
+					voluti["pozzo:%d,%d" % [k.x, k.y]] = {"pos": _mondo_cella(k), "crea": _gettone.bind(Color(0.3, 0.04, 0.06), 0.3)}
+			for k in sc.case_fatte:
+				voluti["casa:%d,%d" % [k.x, k.y]] = {"pos": _mondo_cella(k) + Vector3(-0.3, 0, 0.3), "crea": _gettone.bind(Color(0.4, 0.3, 0.55), 0.18)}
 		if sc.gettone != null:
 			voluti["effetto"] = {"pos": _mondo_cella(sc.gettone), "crea": _gettone.bind(Color(0.75, 0.15, 0.1), 0.3)}
 		if sc.ultimo.has("t") and sc.ultimo["t"] != ultimo_colpo:
